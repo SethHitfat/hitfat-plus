@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Trial RM19 · HITFAT Kubang Kerian</title>
-<meta name="description" content="Cuba 2 sesi kelas Unlimited Sabtu pagi di HITFAT Kubang Kerian dengan RM19. Latihan bersama coach, imbasan InBody dan konsultasi. Sesi pertama mula 5 Disember 2026.">
+<meta name="description" content="Cuba 2 sesi kelas Unlimited Sabtu pagi di HITFAT Kubang Kerian dengan RM19. Latihan bersama coach, imbasan InBody dan konsultasi. Kelas Sabtu pagi, Disember 2026.">
 <meta property="og:title" content="Trial RM19 · Unlimited Sabtu pagi · HITFAT">
-<meta property="og:description" content="Latihan bersama coach, imbasan InBody dan konsultasi. Sesi pertama mula 5 Disember 2026.">
+<meta property="og:description" content="Latihan bersama coach, imbasan InBody dan konsultasi. Kelas Sabtu pagi, Disember 2026.">
 <meta property="og:image" content="https://hitfat.io/trial/img/unlimited.jpg">
 <meta name="theme-color" content="#0B0B0B">
 <link rel="canonical" href="https://hitfat.io/trial/">
@@ -223,7 +223,7 @@ footer img{height:40px;margin-bottom:12px}
   <div class="facts">
     <div><b>2 sesi</b><small>RM19 sahaja</small></div>
     <div><b>Sabtu</b><small>9.30–10.15 pagi</small></div>
-    <div><b>5 Dis</b><small>sesi pertama</small></div>
+    <div><b id="f-next">19 Dis</b><small>sesi pertama</small></div>
   </div>
   <a class="btn" href="#daftar">Daftar trial RM19</a>
   <p class="when">Daftar sekarang · <b>kelas lelaki &amp; wanita</b></p>
@@ -241,7 +241,7 @@ footer img{height:40px;margin-bottom:12px}
     </div>
     <ul>
       <li><i>✓</i><span>Sabtu · 9.30–10.15 pagi</span></li>
-      <li><i>✓</i><span>Pilih sesi pertama: 5, 19 atau 26 Dis. Tarikh sesi kedua anda tetapkan bersama coach.</span></li>
+      <li><i>✓</i><span>Pilih sesi pertama: <span id="f-dates">19 atau 26 Dis</span>. Tarikh sesi kedua anda tetapkan bersama coach.</span></li>
       <li><i>✓</i><span>Latihan bersama coach, imbasan InBody dan konsultasi</span></li>
     </ul>
   </div>
@@ -424,6 +424,13 @@ DATES.forEach(function(x){
     $('slot').textContent = x[1] + ', ' + d + ' Dis · ' + SLOT; };
   box.appendChild(b);
 });
+/* the hero and offer show only the Saturdays still open */
+(function(){
+  var open = DATES.filter(function(x){ return x[0] > todayKL(); }).map(function(x){ return +x[0].slice(8); });
+  if (!open.length) { $('f-next').textContent = 'Penuh'; $('f-dates').textContent = 'tarikh Disember sudah ditutup, WhatsApp kami'; return; }
+  $('f-next').textContent = open[0] + ' Dis';
+  $('f-dates').textContent = open.length === 1 ? open[0] + ' Dis' : open.slice(0, -1).join(', ') + ' atau ' + open[open.length-1] + ' Dis';
+})();
 [].forEach.call($('ch').children, function(b){
   b.onclick = function(){ st.ch = +b.getAttribute('data-ch'); [].forEach.call($('ch').children, function(x){ x.classList.toggle('on', x===b); }); };
 });
