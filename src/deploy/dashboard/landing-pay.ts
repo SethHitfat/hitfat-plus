@@ -173,6 +173,17 @@ const LANDING: Record<string, string> = {
   prog_sync30: '/sync/berjaya/',            // HITFAT SYNC 30, RM59 (24 Nov 2026)
 };
 
+/* A launch price that ends on a fixed date (4 Dec 2026, Seth: "1 dlu" — SYNC's RM59 is a launch price,
+   RM89 from 1 Jan 2027; sync/index.html counts down to the same moment). Until `until` the catalogue
+   price is charged; from then on `after`. Change both together. */
+const LAUNCH: Record<string, { until: string; after: number }> = {
+  prog_sync30: { until: '2027-01-01T00:00:00+08:00', after: 89 },
+};
+function priceOf(sku: string): number {
+  const l = LAUNCH[sku];
+  return l && Date.now() >= Date.parse(l.until) ? l.after : CATALOGUE[sku].price;
+}
+
 /* the "baru sertai" card counts orders paid from here on (see ?action=recent) */
 const SHOW_FROM = '2026-10-29T00:00:00+08:00';
 
@@ -375,7 +386,7 @@ Deno.serve(async (req: Request) => {
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return json({ error: 'Emel tidak sah.' }, 400);
       if (phone.replace(/\D/g, '').length < 9) return json({ error: 'Masukkan no. telefon penuh.' }, 400);
       const channel = CHANNELS.indexOf(Number(b?.channel)) > -1 ? Number(b.channel) : 1;
-      const price = CATALOGUE[sku].price;
+      const price = priceOf(sku);
 
       const rnd = crypto.getRandomValues(new Uint8Array(6)), tail = Array.from(rnd, (x) => (x % 36).toString(36)).join('').toUpperCase();
       const order_number = 'HL' + Date.now().toString(36).toUpperCase() + tail;

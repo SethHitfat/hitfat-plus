@@ -117,7 +117,7 @@ function showPaid(sure){
     fbq('init', PIXEL_ID); fbq('track','PageView');
     var k='hf_px_sync30_'+(order||'x'), seen=false;
     try{ seen=!!localStorage.getItem(k); localStorage.setItem(k,'1'); }catch(e){}
-    if(!seen) fbq('track','Purchase',{value:59,currency:'MYR',content_ids:['prog_sync30'],content_type:'product'}, order?{eventID:'sync30-'+order}:undefined);
+    if(!seen) fbq('track','Purchase',{value:(Date.now()>=Date.parse('2027-01-01T00:00:00+08:00')?89:59),currency:'MYR',content_ids:['prog_sync30'],content_type:'product'}, order?{eventID:'sync30-'+order}:undefined);
   }
 }
 /* still settling after a minute: it opens by itself once the bank tells us */

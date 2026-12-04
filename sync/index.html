@@ -111,6 +111,23 @@ h2{font-size:clamp(26px,6vw,40px);font-weight:900;letter-spacing:-.03em;line-hei
 .st{padding:18px;border-radius:14px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
 .st b{display:block;font-family:Oswald,Impact,sans-serif;font-weight:700;font-size:42px;line-height:1;background:linear-gradient(90deg,#FF4D5E,#FFB27A);-webkit-background-clip:text;background-clip:text;color:transparent}
 .st span{display:block;font-size:13px;color:var(--mut);margin-top:6px;font-weight:700}
+/* launch price + countdown (4 Dec 2026, Seth: urgency with a countdown, "x nk kalau nampak makin serabut", then "1 dlu").
+   RM59 is the launch price until 31 Dec 2026, 11:59pm; from 1 Jan 2027 it is RM89 (landing-pay charges the same, by
+   the same date). One fixed date for everyone, never a timer that restarts. Worded as a launch price that rises,
+   never "harga asal": SYNC has only ever sold at RM59. After the date the page shows RM89 and the timers go. */
+.cdbar{position:sticky;top:0;z-index:21;display:flex;align-items:center;justify-content:center;gap:8px;padding:7px 12px;background:var(--red);color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.01em;text-align:center}
+.cdbar b{font-variant-numeric:tabular-nums;font-weight:900}
+body:not(.after) .cdbar+.nav{top:var(--cdh,32px)}
+.cdt{display:flex;gap:6px;margin-top:12px}
+.cdt div{flex:1;min-width:0;padding:8px 0 7px;border-radius:10px;background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);text-align:center}
+.cdt b{display:block;font-size:24px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.cdt span{display:block;margin-top:4px;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.lp-later{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:10px;font-size:14px;font-weight:700;color:var(--mut)}
+.lp-later b{color:#fff;font-size:16px}
+.lp-save{font-size:12.5px;font-weight:800;color:#fff;background:rgba(255,46,67,.22);box-shadow:inset 0 0 0 1px rgba(255,46,67,.5);padding:4px 9px;border-radius:999px}
+.ck-lp{margin:4px 0 12px;padding:9px 12px;border-radius:10px;background:rgba(255,46,67,.14);box-shadow:inset 0 0 0 1px rgba(255,46,67,.4);font-size:13px;font-weight:700;color:rgba(255,255,255,.86)}
+.ck-lp b{color:#fff;font-variant-numeric:tabular-nums}
+body.after [data-launch]{display:none!important}
 /* price */
 .pr{margin-top:22px;border-radius:22px;padding:26px 22px;background:linear-gradient(160deg,#3a0911 0%,#1a0b0d 60%,#140e0f 100%);box-shadow:inset 0 0 0 1px rgba(255,46,67,.35),0 30px 70px rgba(0,0,0,.45);display:grid;gap:18px}
 .pr .amt{display:flex;align-items:baseline;gap:10px}
@@ -345,6 +362,7 @@ details p{padding:0 0 16px;color:var(--mut);font-size:14.5px}
   <symbol id="i-sunrise" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M4.9 8.9 6.3 10.3M19.1 8.9l-1.4 1.4M3 17h18M6 17a6 6 0 0 1 12 0M8 21h8"/></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></symbol><symbol id="i-repeat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2.5 20.5 6 17 9.5"/><path d="M3.5 11V9.5A3.5 3.5 0 0 1 7 6h13.5M7 21.5 3.5 18 7 14.5"/><path d="M20.5 13v1.5A3.5 3.5 0 0 1 17 18H3.5"/></symbol><symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.1A8 8 0 1 1 20 12z"/></symbol><symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-timer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 13V9M9 2.5h6M18.5 6.5 20 5"/></symbol><symbol id="i-bored" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 15.5h8M8 10h2.5M13.5 10H16"/></symbol><symbol id="i-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol><symbol id="i-question" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.9-1.1 1.6v.5"/><path d="M12 17.2v.1"/></symbol><symbol id="i-speaker" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4h3.5L12 18V6l-5.5 4H3z"/><path d="M16 9.2a4 4 0 0 1 0 5.6M18.6 6.6a7.6 7.6 0 0 1 0 10.8"/></symbol><symbol id="i-headphones" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="6.5" rx="1.6"/><rect x="16.5" y="14" width="4.5" height="6.5" rx="1.6"/></symbol><symbol id="i-lyrics" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h11M4 18h14"/></symbol><symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5.5h4V20"/></symbol><symbol id="i-briefcase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 13h18"/></symbol><symbol id="i-sprout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8.5"/><path d="M12 12.5C12 8.6 9.2 6 5 6c0 4.1 2.8 6.5 7 6.5zM12 10.5c0-3.3 2.4-5.5 6.5-5.5 0 3.5-2.6 5.5-6.5 5.5z"/></symbol><symbol id="i-dumbbell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></symbol><symbol id="i-bandage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="8.2" width="19" height="7.6" rx="3.8" transform="rotate(-45 12 12)"/><path d="M10.6 12h.01M13.4 12h.01M12 10.6v.01M12 13.4v.01"/></symbol><symbol id="i-hourglass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 21h12M7 3v3.5l5 5.5-5 5.5V21M17 3v3.5L12 12l5 5.5V21"/></symbol><symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></symbol><symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol><symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="12" cy="13.5" r="3.5"/><path d="m8.5 7 1.5-3h4l1.5 3"/></symbol><symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 13v5.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V13"/></symbol><symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2" width="11" height="20" rx="2.8"/><path d="M11 18.2h2"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10M17 7 7 17"/></symbol>
 </defs></svg>
 
+<div class="cdbar" data-launch>Harga pelancaran RM59 tamat dalam <b data-cd="short">…</b></div>
 <header class="nav">
   <a class="brand" href="#top"><img class="logo-h" src="img/logo_sync_mendatar.webp?v=4" alt="HITFAT SYNC" width="160" height="30"></a>
   <a class="btn sm buy" href="#get">Dapatkan · RM59</a>
@@ -496,12 +514,14 @@ details p{padding:0 0 16px;color:var(--mut);font-size:14.5px}
     <!-- price -->
     <section id="get">
       <div class="pill">Harga</div>
-      <h2>Satu kelas walk-in, atau 30 hari SYNC.</h2>
-      <p class="sub">Satu kelas walk-in di gym HITFAT ialah RM40. Dengan RM59, anda dapat 30 hari latihan berpandu, setiap hari, di rumah.</p>
+      <h2 data-launch>Kunci RM59 sebelum harga naik.</h2><h2 class="after-only" hidden>Satu kelas walk-in, atau 30 hari SYNC.</h2>
+      <p class="sub"><span data-launch>Harga pelancaran RM59 tamat 31 Disember, 11:59 malam. Mulai 1 Januari, RM89. </span>Satu kelas walk-in di gym HITFAT ialah RM40. Dengan RM59, anda dapat 30 hari latihan berpandu, setiap hari, di rumah.</p>
       <div class="pr">
         <div>
-          <div class="kick">HITFAT SYNC 30</div>
+          <div class="kick">HITFAT SYNC 30<span data-launch> · Harga pelancaran</span></div>
           <div class="amt"><b>RM59</b><span>sekali bayar</span></div>
+          <div data-launch><div class="lp-later">Mulai 1 Januari: <b>RM89</b><span class="lp-save">Jimat RM30 kalau mula sekarang</span></div>
+          <div class="cdt"><div><b data-cd="d">–</b><span>Hari</span></div><div><b data-cd="h">–</b><span>Jam</span></div><div><b data-cd="m">–</b><span>Minit</span></div><div><b data-cd="s">–</b><span>Saat</span></div></div></div>
           <p class="sub" style="margin-top:6px">Tiada langganan. Mula hari ni, ikut masa anda sendiri.</p>
           <span class="perday">Kurang RM2 sehari untuk 30 hari</span>
         </div>
@@ -530,6 +550,7 @@ details p{padding:0 0 16px;color:var(--mut);font-size:14.5px}
         <details><summary>Lepas bayar, macam mana nak mula?</summary><p>Buka app HITFAT+ di telefon anda, dan log masuk dengan e-mel yang sama anda guna untuk bayar. HITFAT SYNC 30 dah menunggu anda di situ.</p></details>
         <details><summary>Perlu muat turun app ke?</summary><p>Tak perlu. HITFAT SYNC 30 dibuka dalam app HITFAT+ di app.hitfat.io, terus dari pelayar telefon anda. Anda boleh tambah ke skrin utama supaya ia macam app biasa.</p></details>
         <details><summary>Boleh guna iPhone dan Android?</summary><p>Boleh. Buka app.hitfat.io di telefon anda, log masuk, dan tekan play. Pakai earphone untuk dengar coach dengan jelas.</p></details>
+        <details data-launch><summary>Kenapa RM59 sekarang?</summary><p>Ini harga pelancaran HITFAT SYNC 30, sehingga 31 Disember 2026, 11:59 malam. Mulai 1 Januari 2027 harganya RM89. Kalau anda bayar RM59 sekarang, program ini milik anda selamanya dan anda tak perlu bayar lagi bila harga naik.</p></details>
         <details><summary>Ini langganan ke?</summary><p>Bukan. Sekali bayar RM59 untuk keseluruhan program.</p></details>
       </div>
     </section>
@@ -570,6 +591,7 @@ details p{padding:0 0 16px;color:var(--mut);font-size:14.5px}
 <div class="ck" id="ck" role="dialog" aria-modal="true" aria-labelledby="ck-t">
   <form class="ck-in" id="ck-f" novalidate>
     <div class="ck-hd"><b id="ck-t">HITFAT SYNC 30 · RM59</b><button type="button" class="ck-x" aria-label="Tutup" onclick="ckClose()">✕</button></div>
+    <div class="ck-lp" data-launch>Harga pelancaran <b>RM59</b> tamat dalam <b data-cd="short">…</b>. Mulai 1 Januari, RM89.</div>
     <p class="ck-p">Bayar sekali, milik anda selamanya. Selepas bayar, log masuk app HITFAT+ dengan emel yang sama.</p>
     <label for="ck-n">Nama</label><input id="ck-n" autocomplete="name" placeholder="Nama penuh">
     <label for="ck-e">Emel</label><input id="ck-e" type="email" autocomplete="email" inputmode="email" placeholder="nama@contoh.com">
@@ -586,6 +608,26 @@ details p{padding:0 0 16px;color:var(--mut);font-size:14.5px}
 <script>
 /* paying: this page's sheet → landing-pay (Bayarcash) → /sync/berjaya/ → the app, as THE START does */
 var PAY_FN='https://ercvaagznsndvrewlvgt.supabase.co/functions/v1/landing-pay', SKU='prog_sync30', PRICE=59;
+/* the launch price (4 Dec 2026): RM59 until 1 Jan 2027 00:00 Malaysia time, then RM89, the same moment as
+   landing-pay's LAUNCH. On the local preview only, ?now=2027-01-01T00:00:01%2B08:00 shows the page after it. */
+var LAUNCH_END=Date.parse('2027-01-01T00:00:00+08:00'), AFTER_PRICE=89, NOW_SHIFT=0;
+if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname)){ var nq=new URLSearchParams(location.search).get('now'); if(nq && !isNaN(Date.parse(nq))) NOW_SHIFT=Date.parse(nq)-Date.now(); }
+function afterLaunch(){
+  PRICE=AFTER_PRICE; document.body.classList.add('after');
+  var i, ao=document.querySelectorAll('.after-only'); for(i=0;i<ao.length;i++) ao[i].hidden=false;
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT), n;
+  while((n=w.nextNode())){ if(/RM59|RM2 sehari/.test(n.nodeValue)) n.nodeValue=n.nodeValue.replace(/RM59/g,'RM89').replace('Kurang RM2 sehari','Kurang RM3 sehari'); }
+  var al=document.querySelectorAll('[aria-label*="RM59"]'); for(i=0;i<al.length;i++) al[i].setAttribute('aria-label',al[i].getAttribute('aria-label').replace('RM59','RM89'));
+  if(window.VAL) VAL.value=PRICE;
+}
+function cdTick(){
+  var t=LAUNCH_END-(Date.now()+NOW_SHIFT);
+  if(t<=0){ if(PRICE!==AFTER_PRICE) afterLaunch(); return; }
+  var p=function(x){ return (x<10?'0':'')+x; }, d=Math.floor(t/864e5), h=Math.floor(t%864e5/36e5), m=Math.floor(t%36e5/6e4), sc=Math.floor(t%6e4/1e3),
+      v={d:d, h:p(h), m:p(m), s:p(sc), short:(d>0?d+' hari ':'')+p(h)+':'+p(m)+':'+p(sc)}, el=document.querySelectorAll('[data-cd]');
+  for(var i=0;i<el.length;i++) el[i].textContent=v[el[i].getAttribute('data-cd')];
+  setTimeout(cdTick, 1005-(Date.now()%1000));
+}
 var META_PIXEL_ID='1860516742038949';     /* HITFAT+ Pixel, as /start and /ladies */
 var TIKTOK_PIXEL_ID='';   /* TikTok Pixel ID */
 /* conversion tracking: PageView on open, ViewContent when the price is seen, InitiateCheckout on every buy tap.
@@ -597,10 +639,11 @@ if(META_PIXEL_ID){
 if(TIKTOK_PIXEL_ID){
   !function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"];ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e};ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{};ttq._i[e]=[];ttq._i[e]._u=i;ttq._t=ttq._t||{};ttq._t[e]=+new Date;ttq._o=ttq._o||{};ttq._o[e]=n||{};var o=d.createElement("script");o.type="text/javascript";o.async=!0;o.src=i+"?sdkid="+e+"&lib="+t;var a=d.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};ttq.load(TIKTOK_PIXEL_ID);ttq.page();}(window,document,'ttq');
 }
-var VAL={value:59,currency:'MYR',content_name:'HITFAT SYNC 30',content_type:'product',content_ids:['prog_sync30']};
+var VAL={value:PRICE,currency:'MYR',content_name:'HITFAT SYNC 30',content_type:'product',content_ids:['prog_sync30']};
+cdTick();
 function track(ev,custom){
   try{ if(window.fbq) custom?fbq('trackCustom',ev,VAL):fbq('track',ev,VAL); }catch(e){}
-  try{ if(window.ttq) ttq.track(custom?'ClickButton':ev,{value:59,currency:'MYR',content_id:'prog_sync30',content_name:'HITFAT SYNC 30'}); }catch(e){}
+  try{ if(window.ttq) ttq.track(custom?'ClickButton':ev,{value:PRICE,currency:'MYR',content_id:'prog_sync30',content_name:'HITFAT SYNC 30'}); }catch(e){}
 }
 var S=[['Full Body','Asas seluruh badan'],['Legs','Lunge, squat dan lompat'],['Upper Body + Core','Dada, lengan dan perut'],['Full Body 2','Seluruh badan, gerakan baru'],
   ['Legs + Cardio','Kaki kuat, jantung laju'],['Core','Perut dan pinggang'],['Push','Dada, bahu dan trisep'],['Leg Power','Kaki, punggung dan lompat'],['HIIT','Kardio habis-habisan'],['Final Test','Lihat sejauh mana anda dah pergi']];
@@ -638,7 +681,7 @@ function fbcFromUrl(){ var c=(location.search.match(/[?&]fbclid=([^&]+)/)||[])[1
 document.getElementById('ck-f').addEventListener('submit',function(e){
   e.preventDefault();
   var n=document.getElementById('ck-n').value.trim(), em=document.getElementById('ck-e').value.trim(), ph=document.getElementById('ck-ph').value.trim(),
-      er=document.getElementById('ck-err'), go=document.getElementById('ck-go'), back=function(m){ er.textContent=m; go.disabled=false; go.textContent='Bayar RM59'; };
+      er=document.getElementById('ck-err'), go=document.getElementById('ck-go'), back=function(m){ er.textContent=m; go.disabled=false; go.textContent='Bayar RM'+PRICE; };
   if(n.length<2){ er.textContent='Masukkan nama anda.'; return; }
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){ er.textContent='Semak emel anda.'; return; }
   if(ph.replace(/\D/g,'').length<9){ er.textContent='Masukkan no. telefon penuh.'; return; }
