@@ -22,3 +22,6 @@
 # THE START (11 Nov 2026): its landing page lives at /start; the program's full name finds it too
 /thestart    /start/        301
 /thestart/*  /start/:splat  301
+
+# A gym Trial RM19 registration push (27 Nov 2026): an older service worker still lands on the Trial page in HITFAT OS
+/os-trial  https://os.hitfat.io/?v=trial  302
