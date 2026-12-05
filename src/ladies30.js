@@ -94,7 +94,7 @@ var LB30_WEEKS=[
   {n:'Strong',s:'Sembilan hari terakhir. Anda lebih kuat daripada wanita yang mula pada Hari 1.', from:22, to:30}
 ];
 var LB30_DAYS=[
-  {n:'Check-in & Fit Test',      k:'test',    r:1, ex:LB30_TEST},
+  {n:'Your First Workout',       k:'test',    r:1, ex:LB30_TEST},
   {n:'Full Body Basics',        k:'work',    r:2, ex:['Bodyweight Squat','Knee Push Ups','Hip Thrust','Reverse Crunch','Calf Raises']},
   {n:'Glutes & Legs',              k:'work',    r:2, ex:['Bodyweight Squat','Reverse Lunges','Hip Thrust','Side Lunges','Squat Hold']},
   {n:'Core Basics',                k:'work',    r:2, ex:['Glutes Bridge Hold','Crunch','Side Plank','Reverse Crunch','Plank']},
@@ -586,6 +586,9 @@ function lbQBody(){
 function lbQuizSave(){
   var d=lbData(); lbQA.done=true; lbQA.at=iso(0);
   d.me=lbQA; d.profile={wt:lbQA.wt, ht:lbQA.ht, age:lbQA.age};
+  /* the weight she just gave is Day 1's, so the check-in is not asked twice */
+  var kg=parseFloat(lbQA.wt)||0; d.body=d.body||{};
+  if(kg && lbDone()===0 && !(d.body[1] && d.body[1].kg)){ d.body[1]=d.body[1]||{}; d.body[1].kg=kg; }
   HF.save(); lbQ=-1; lbTab='plan'; lbWeek=-1; renderLB30(); $('screen').scrollTop=0; toast('Pelan anda sudah sedia');
   if(lbFirst()==='phone') lbInstSheet();
 }
@@ -743,6 +746,7 @@ function lbTourEnd(){
   var ov=$('lbtour'); if(ov) ov.parentNode.removeChild(ov);
   lbTourAt=-1; lbData().tour=1; HF.save();
   if($('screen')) $('screen').scrollTop=0;   /* back to today's Start */
+  setTimeout(lbPushPlan,500);
 }
 /* ── Bara's reminders, asked when a day is done (31 Oct 2026). Home's ask waits
    for the app on the Home Screen and for Kenali Bara, which most buyers never
@@ -759,15 +763,18 @@ function lbPushDue(){
     return st==='off' && Notification.permission==='default' ? 'ask' : '';
   }catch(e){ return ''; }
 }
-function lbPushAsk(n){
+function lbPushAsk(n,plan){
   var due=lbPushDue(); if(!due || !$('scc') || $('scc').style.display==='flex') return false;
+  if(plan && due!=='ask') return false;   /* before Day 1 the install steps are on her first card already */
   var a=null; try{ a=JSON.parse(localStorage.getItem('hf_push_ask')||'null'); }catch(e){}
   try{ localStorage.setItem('hf_push_ask', JSON.stringify({n:((a&&a.n)||0)+1, t:Date.now()})); }catch(e){}
   var pose=typeof scTone==='function'?scTone('cheer','w_cheer'):'aktif';
   $('scc').className='scc scc-meet';
   $('scc').innerHTML='<div class="scc-in">'+(typeof scMomentBell==='function'?scMomentBell(pose):'')+
+    (plan?'<div class="scc-t">Pelan awak dah siap! 🎉</div>'+
+      '<div class="scc-s">Boleh Bara ingatkan awak supaya Hari 1 tak terlupa? Paling banyak 3 sehari, bila ada sebab je.</div>':
     '<div class="scc-t">Hari '+n+' siap! 🎉</div>'+
-    '<div class="scc-s">Boleh Bara ingatkan awak esok? Pagi untuk check-in, malam bila streak awak dalam bahaya. Paling banyak 3 sehari, bila ada sebab je.</div>'+
+    '<div class="scc-s">Boleh Bara ingatkan awak esok? Pagi untuk check-in, malam bila streak awak dalam bahaya. Paling banyak 3 sehari, bila ada sebab je.</div>')+
     '<div class="scc-s" style="font-size:13px;opacity:.7;margin-top:6px">'+(due==='install'?'iPhone hanya benarkan peringatan bila app ada di skrin telefon.':'Lepas tekan, telefon akan tanya. Pilih <b>Allow</b>.')+'</div>'+
     '<button class="bigbtn scc-share" onclick="'+(due==='install'?'lbPushInst()':'pushAskYes()')+'">'+(due==='install'?'Tunjuk caranya':'Hidupkan peringatan')+'</button>'+
     '<button class="scc-x" onclick="scCelebrateClose()">Nanti dulu</button></div>';
@@ -776,6 +783,14 @@ function lbPushAsk(n){
   return true;
 }
 function lbPushInst(){ scCelebrateClose(); lbInstSheet(true); }
+/* before Day 1 too (5 Dec 2026): asked only once a day was done, the buyers
+   who never did one were never asked, and two thirds of them never pressed
+   Start. Now, with her plan built and the tour behind her, on the plan page. */
+function lbPushPlanDue(){
+  return lbOwned() && !!lbMe() && lbDone()===0 && lbQ<0 && lbTab==='plan' && lbTourAt<0 && !!lbData().tour &&
+    !($('pwm') && $('pwm').classList.contains('on')) && lbPushDue()==='ask';
+}
+function lbPushPlan(){ if(lbPushPlanDue() && lbTourSeen()) lbPushAsk(1,true); }
 /* the questions alone, without the facts between them */
 function lbQCount(upto){ var c=0; for(var i=0;i<Math.min(upto,LB30_Q.length);i++) if(LB30_Q[i].k!=='fact') c++; return c; }
 function lbQuiz(){
@@ -1074,7 +1089,7 @@ function renderLB30(){
         '<div class="lbx-p">'+LB30_WEEKS[wi].n+'. '+(liveStreak()>1?liveStreak()+'-day streak 🔥':'One day at a time.')+'</div></div></div>'+
       '<div class="lbx-today" onclick="lbOpenDay('+nx+')">'+
         '<div class="lbx-today-ph" style="background-image:url(\''+lbDayImg(nx)+'\')"><span class="lbx-badge">Today</span></div>'+
-        '<div class="lbx-today-b"><div class="lbx-k">'+(d.k==='test'?'Check-in & fit test':d.k==='recover'?'Recovery':'Workout')+' · '+lbMinutes(d)+' min · '+d.ex.length+' moves</div>'+
+        '<div class="lbx-today-b"><div class="lbx-k">'+(d.k==='test'&&nx>0?'Check-in & fit test':d.k==='recover'?'Recovery':'Workout')+' · '+lbMinutes(d)+' min · '+d.ex.length+' moves</div>'+
         '<div class="lbx-t">'+d.n+'</div></div></div>'+
       '<button class="lbx-go" onclick="lbOpenDay('+nx+')">'+glyph('play')+(done?'Continue Day '+(nx+1):'Start Day 1')+'</button></div>';
   } else {
@@ -1096,6 +1111,7 @@ function renderLB30(){
   h+='</div>';
   $('pgd-body').innerHTML=h;
   if(lbTourDue()) setTimeout(lbTourStart,600);
+  else if(lbPushPlanDue()) setTimeout(lbPushPlan,900);
 }
 /* the MAK2FIT 30 logo (Seth's, 26 Oct 2026): '' plum and rose gold for light
    grounds, 'w' white and rose gold on photographs, 'ww' all white on magenta */
@@ -1140,7 +1156,7 @@ function lbPlan(){
     return '<div class="lbx-day'+(isDone?' done':'')+(now?' now':'')+' k-'+d.k+'" onclick="lbOpenDay('+gi+')">'+
       '<div class="lbx-day-n"><small>DAY</small><b>'+(gi+1)+'</b>'+(isDone?'<span class="ck">'+glyph('check')+'</span>':'')+'</div>'+
       '<div class="lbx-day-t">'+d.n+'</div>'+
-      '<div class="lbx-day-m">'+(d.k==='test'?'Check-in':d.k==='recover'?'Recovery · '+lbMinutes(d)+' min':lbMinutes(d)+' min')+'</div>'+
+      '<div class="lbx-day-m">'+(d.k==='test'&&gi>0?'Check-in':d.k==='recover'?'Recovery · '+lbMinutes(d)+' min':lbMinutes(d)+' min')+'</div>'+
       (now?'<span class="lbx-day-now">Today</span>':'')+'</div>';
   }).join('')+'</div>';
   return h;
@@ -1211,8 +1227,24 @@ function lbOpenDay(gi){
   var isCheck=LB30_CHECKINS.indexOf(gi+1)>=0;
   if(!owned){
     h+='<button class="lbx-go" onclick="lbBuy()">'+glyph('lock')+'Unlock · RM'+LB30_PRICE+'</button>';
+  } else if(d.k==='test' && gi===0){
+    /* day 1 (5 Dec 2026): of the buyers past their tenth day, 80% built a plan
+       and 33% finished Day 1. It asked for the scale, a tape and a photo
+       "pagi, sebelum sarapan" before a single move, and most who pressed
+       Start closed it in the first 20 seconds. Now it is the workout: one
+       button, nothing to count. The body and the reps wait, folded, for
+       whenever she likes; the quiz has already put in her weight. */
+    h+='<div class="lbx-card lbx-steps"><div class="lbx-step"><span class="n">'+glyph('play')+'</span><div class="tx"><div class="t">'+lbMinutes(d)+' minutes, that&rsquo;s all</div>'+
+       '<div class="s">Lima gerakan, satu pusingan, tanpa lompat. Tak perlu kira apa-apa: tekan Start dan ikut je video coach. Boleh buat di ruang tamu, sekarang juga.</div></div></div></div>'+
+       '<button class="lbx-go" onclick="lbPlay(0)">'+glyph('play')+'Start Day 1</button>'+
+       '<button class="lbx-ghost" onclick="lbSkipTest(0)">'+glyph('check')+'Mark done without playing</button>'+
+       '<details class="lbx-opt"><summary>'+glyph('flag')+'Body Check-in<span>optional</span></summary><div class="lbx-opt-b">'+
+       '<div class="s">Untuk dibanding pada Hari 15 dan 30. Paling tepat pagi sebelum sarapan, tapi boleh isi bila-bila minggu ini.</div>'+
+       lbBodyForm(1)+
+       '<div class="s">Nak tahu kemajuan? Lepas workout, isi berapa kali anda buat setiap gerakan (plank: berapa saat).</div>'+
+       lbFitForm('d1')+'</div></details>';
   } else if(d.k==='test'){
-    /* day 1 and day 30: the body first, then the fit test, which may be skipped */
+    /* day 30: the body first, then the fit test, which may be skipped */
     h+='<div class="lbx-card lbx-steps"><div class="lbx-step"><span class="n">1</span><div class="tx"><div class="t">Body Check-in</div>'+
        '<div class="s">Berat, pinggang dan pinggul — pagi, sebelum sarapan. Gambar jika anda mahu.</div></div></div>'+
        lbBodyForm(gi+1)+

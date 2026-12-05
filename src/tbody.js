@@ -4331,6 +4331,7 @@ print("\n── MAK2FIT 30 ──");
   try{ keepAsk=localStorage.getItem('hf_push_ask'); localStorage.removeItem('hf_push_ask'); }catch(e){}
   HF.userId='t'; sb=sb||{}; pushState=function(){ return 'install'; };
   ok("an iPhone in Safari is shown how to add the app", lbPushDue()==='install');
+  ok("...but not by the before-Day-1 ask, whose first card has the steps already", lbPushAsk(1,true)===false);
   hfInApp=function(){ return 'Facebook'; }; ok("...not inside Facebook, where it cannot", lbPushDue()==='');
   hfInApp=function(){ return ''; }; pushState=function(){ return 'on'; }; ok("reminders on: nothing to ask", lbPushDue()==='');
   try{ localStorage.setItem('hf_push_ask',JSON.stringify({n:3,t:0})); pushState=function(){ return 'install'; }; ok("three asks is the most", lbPushDue()===''); 
@@ -4373,8 +4374,11 @@ print("\n── MAK2FIT 30 ──");
      LB30_WEEKS.map(function(w){ return w.n; }).join()==='Start,Build,Glow,Strong');
   ok("...and the shared screens stay in English", (lbLang(true), LANG!=='ms'));
   ok("Start Here carries the safety note", html.indexOf('baru bersalin (kurang 6 minggu)')>0 && html.indexOf('caesarean')>0 && html.indexOf('hamil')>0);
-  ok("day 1: the check-in first, then the fit test, which may be skipped", d1.indexOf('Body Check-in')>0 && d1.indexOf('Body Check-in')<d1.indexOf('Low-Impact Fit Test') &&
-     d1.indexOf('Hips')>0 && d1.indexOf('lbSkipTest(0)')>0);
+  ok("day 1 (5 Dec): Start first, nothing to count; the check-in and the reps folded, optional", d1.indexOf('lbPlay(0)')>0 && d1.indexOf('Start Day 1')>0 &&
+     d1.indexOf('lbPlay(0)')<d1.indexOf('<details class="lbx-opt"') && d1.indexOf('Hips')>d1.indexOf('<details class="lbx-opt"') && d1.indexOf('optional')>0 &&
+     d1.indexOf('lbSkipTest(0)')>0 && d1.indexOf('sebelum sarapan')>d1.indexOf('<details') && LB30_DAYS[0].n==='Your First Workout');
+  lbOpenDay(29); var d30=$('dd-body').innerHTML;
+  ok("...day 30 keeps the check-in first, then the fit test", d30.indexOf('Body Check-in')>0 && d30.indexOf('Body Check-in')<d30.indexOf('Low-Impact Fit Test') && d30.indexOf('lbSkipTest(29)')>0);
   /* her own plan (25 Oct 2026): the questionnaire rebuilds the 30 days */
   var lb=lbData(); delete lb.me;
   ok("no answers: the template, as it was", lbDay(3)===LB30_DAYS[3] && (lbTab='plan', renderLB30(), $('pgd-body').innerHTML.indexOf('lbGo()')>0 && lbFirst()==='plan'));
@@ -4418,7 +4422,11 @@ print("\n── MAK2FIT 30 ──");
   ok("her plan's summary says what changed, and only that", res.indexOf('Selepas bersalin')>0 && res.indexOf('Lutut selamat')<0 && res.indexOf('min sehari')>0 &&
      res.indexOf('5 kali sehari')>0 && res.indexOf('Tanpa ikan')>0 && res.indexOf('Tanpa pedas')>0 && res.indexOf('mudah dibeli')>0 && (res.match(/role="img"/g)||[]).length===2);
   ok("...12 questions counted, the research screens not", lbQCount(LB30_Q.length)===12 && LB30_Q.length===15);
+  var keepB1=lbData().body[1], keepP=HF.data.progress[LB30_ID]; delete lbData().body[1]; HF.data.progress[LB30_ID]=0;
   lbQuizSave(); ok("saved: her plan card, her days", lbMe() && lbMe().act==='duduk' && lbQ===-1 && $('pgd-body').innerHTML.indexOf('lbq-me')>0 && lbDay(1).dur===30);
+  ok("...and the weight she gave is Day 1's, not asked twice", lbData().body[1] && lbData().body[1].kg===70);
+  lbData().body[1]={kg:65}; lbQuizSave(); ok("...never over a weight she wrote herself", lbData().body[1].kg===65);
+  if(keepB1) lbData().body[1]=keepB1; else delete lbData().body[1]; HF.data.progress[LB30_ID]=keepP;
   /* her menu: her meals a day, nothing she doesn't eat, her rice */
   ok("five meals: breakfast, two snacks, lunch, dinner, the shares whole", lbSlots().map(function(m){ return m[0]; }).join()==='sarapan,pagi,tengahari,petang,malam' &&
      [3,4,5,6].every(function(n){ return Math.abs(LB30_MEALS[n].reduce(function(a,m){ return a+m[1]; },0)-1)<0.001 && LB30_MEALS[n].length===n; }));
