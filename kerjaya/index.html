@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Kerja di HITFAT · Coach, Sales & Customer Service</title>
-<meta name="description" content="HITFAT Functional Gym, Kota Bharu, cari coach, sales dan customer service, part time dan full time. Kami latih anda melalui HITFAT Academy.">
-<meta property="og:title" content="Kerja di HITFAT · Coach, Sales & Customer Service">
-<meta property="og:description" content="Kami cari coach, sales dan customer service, part time dan full time, di Kota Bharu. Coach dilatih melalui HITFAT Academy.">
+<title>Kerja di HITFAT · Coach, Sales, Customer Service & Recovery</title>
+<meta name="description" content="HITFAT Functional Gym, Kota Bharu, cari coach, sales, customer service dan sports massage & recovery, part time dan full time. Kami latih anda melalui HITFAT Academy.">
+<meta property="og:title" content="Kerja di HITFAT · Coach, Sales, Customer Service & Recovery">
+<meta property="og:description" content="Kami cari coach, sales, customer service dan sports massage & recovery di Kota Bharu. Coach dilatih melalui HITFAT Academy.">
 <meta property="og:image" content="https://hitfat.io/kerjaya/img/gym2.jpg">
 <meta property="og:url" content="https://hitfat.io/kerjaya">
 <link rel="canonical" href="https://hitfat.io/kerjaya">
@@ -130,7 +130,9 @@ section{padding:96px 0}
 .sal b{font:900 clamp(40px,5vw,54px)/1 Archivo,Inter,sans-serif;letter-spacing:-.02em}
 .sal span{font:600 16px Inter;opacity:.9}
 .chip.lain{color:var(--red);text-decoration:none;font-weight:700}
-.lain-g{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.lain-g{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.lain-c .only{align-self:flex-start;margin-top:-2px;margin-bottom:10px;font:800 12px Inter;letter-spacing:.4px;text-transform:uppercase;color:var(--red);background:rgba(215,25,31,.09);padding:5px 10px;border-radius:99px}
+@media(max-width:1080px){.lain-g{grid-template-columns:1fr 1fr}}
 .lain-c{border-radius:var(--r);padding:30px;background:var(--card);display:flex;flex-direction:column}
 .lain-c .ico{width:52px;height:52px;border-radius:16px;background:var(--red);color:#fff;display:grid;place-items:center;font-size:24px}
 .lain-c h3{font-size:clamp(28px,3.2vw,38px);margin:16px 0 6px}
@@ -289,7 +291,7 @@ footer a{text-decoration:none}
         <a class="btn ghost" href="#academy">Tengok HITFAT Academy</a>
       </div>
       <div class="chips">
-        <span class="chip">Part time</span><span class="chip hot">Full time dari <span data-c="ftFrom"></span></span><span class="chip">Coach lelaki & wanita</span><a class="chip lain" href="#lain">+ Sales & Customer Service</a><span class="chip">Latihan disediakan</span><span class="chip">Sejak 2015</span>
+        <span class="chip">Part time</span><span class="chip hot">Full time dari <span data-c="ftFrom"></span></span><span class="chip">Coach lelaki & wanita</span><a class="chip lain" href="#lain">+ Sales, Customer Service & Recovery</a><span class="chip">Latihan disediakan</span><span class="chip">Sejak 2015</span>
       </div>
     </div>
     <div style="position:relative">
@@ -350,13 +352,14 @@ footer a{text-decoration:none}
   </div>
 </section>
 
-<!-- jawatan lain: sales & customer service (Seth, 22 Nov 2026: "tambah hiring jugak team sale & customer service") -->
+<!-- jawatan lain: sales & customer service (Seth, 22 Nov 2026: "tambah hiring jugak team sale & customer service")
+     + Sports Massage & Recovery, part time sahaja (Seth, 9 Dec 2026: "yang ni khas untuk part time") -->
 <section id="lain" style="padding-top:0">
   <div class="wrap">
     <div class="sec-h rv">
       <span class="eyebrow">Bukan coach? Kami juga cari</span>
-      <h2 class="h">Sales & Customer Service</h2>
-      <p>Pasukan di belakang lantai gym. Anda orang pertama yang bakal ahli jumpa, dan orang yang ahli cari bila perlukan bantuan. Part time atau full time.</p>
+      <h2 class="h">Sales, Customer Service<br>& Recovery</h2>
+      <p>Pasukan di belakang lantai gym. Anda orang pertama yang bakal ahli jumpa, orang yang ahli cari bila perlukan bantuan, dan tangan yang bantu badan mereka pulih.</p>
     </div>
     <div class="lain-g">
       <div class="lain-c rv">
@@ -384,6 +387,20 @@ footer a{text-decoration:none}
         </ul>
         <div class="pay"><b>Gaji bulanan</b>Butiran penuh diterangkan semasa temuduga.</div>
         <a class="btn" href="#mohon" data-bidang="Customer Service">Mohon Customer Service <span class="ar">→</span></a>
+      </div>
+      <div class="lain-c rv">
+        <span class="ico" aria-hidden="true">💆</span>
+        <h3 class="h">Sports Massage &amp; Recovery</h3>
+        <span class="only">Part time sahaja</span>
+        <p class="sub">Untuk yang tahu urut sukan dan suka bantu badan orang pulih selepas latihan.</p>
+        <ul>
+          <li>Sports massage untuk ahli selepas latihan dan sebelum race</li>
+          <li>Bantu ahli dengan stretching, foam roller dan mobiliti</li>
+          <li>Sesi recovery untuk ahli HYROX dan yang bersedia untuk pertandingan</li>
+          <li>Bantu recovery semasa event HITFAT</li>
+        </ul>
+        <div class="pay"><b>Part time</b>Waktu dan bayaran diterangkan semasa temuduga.</div>
+        <a class="btn" href="#mohon" data-bidang="Sports Massage &amp; Recovery">Mohon Recovery <span class="ar">→</span></a>
       </div>
     </div>
   </div>
@@ -490,6 +507,7 @@ footer a{text-decoration:none}
           <label><input type="radio" name="bd" value="Coach" checked><span>Coach</span></label>
           <label><input type="radio" name="bd" value="Sales"><span>Sales</span></label>
           <label><input type="radio" name="bd" value="Customer Service"><span>Customer Service</span></label>
+          <label><input type="radio" name="bd" value="Sports Massage &amp; Recovery"><span>Sports Massage &amp; Recovery</span></label>
         </div>
       </fieldset>
       <fieldset class="f full">
@@ -571,7 +589,7 @@ footer a{text-decoration:none}
 <section class="final">
   <div class="wrap rv">
     <h2 class="h">Lantai gym<br>tunggu <em>anda</em>.</h2>
-    <p>Coach, sales atau customer service. Part time atau full time, kami sedia bentuk anda.</p>
+    <p>Coach, sales, customer service atau sports massage &amp; recovery. Kami sedia bentuk anda.</p>
     <a class="btn red" href="#mohon">Mohon sekarang <span class="ar">→</span></a>
   </div>
 </section>
@@ -632,7 +650,8 @@ show(0);
 var BD = {
   'Coach':            { ex:'Pengalaman coaching', cr:'cth. CPT, HYROX, first aid', mt:'Bila anda boleh ajar', bi:'Boleh coach dalam English?', wy:'Kenapa anda nak jadi coach?' },
   'Sales':            { ex:'Pengalaman sales', cr:'cth. sijil pemasaran, lesen memandu', mt:'Bila anda boleh kerja', bi:'Boleh bercakap dalam English?', wy:'Kenapa anda sesuai untuk sales?' },
-  'Customer Service': { ex:'Pengalaman customer service', cr:'cth. sijil perkhidmatan pelanggan', mt:'Bila anda boleh kerja', bi:'Boleh bercakap dalam English?', wy:'Kenapa anda sesuai untuk customer service?' }
+  'Customer Service': { ex:'Pengalaman customer service', cr:'cth. sijil perkhidmatan pelanggan', mt:'Bila anda boleh kerja', bi:'Boleh bercakap dalam English?', wy:'Kenapa anda sesuai untuk customer service?' },
+  'Sports Massage & Recovery': { ex:'Pengalaman urut / massage', cr:'cth. sijil sports massage, terapi, first aid', mt:'Bila anda boleh kerja', bi:'Boleh bercakap dalam English?', wy:'Kenapa anda sesuai untuk sports massage & recovery?', pt:true, short:'Recovery' }
 };
 function bidang(){ return (document.querySelector('input[name=bd]:checked') || {}).value || 'Coach'; }
 function setBidang(v){
@@ -641,6 +660,11 @@ function setBidang(v){
   document.getElementById('exl').textContent = b.ex; document.getElementById('cr').placeholder = b.cr;
   document.getElementById('mtl').textContent = b.mt; document.getElementById('bil').textContent = b.bi;
   document.getElementById('wyl').textContent = b.wy;
+  /* Sports Massage & Recovery: part time sahaja */
+  document.querySelectorAll('input[name=jw]').forEach(function(r){
+    var lab = r.closest('label'); lab.style.display = (b.pt && r.value !== 'Part time') ? 'none' : '';
+    if(b.pt) r.checked = r.value === 'Part time';
+  });
 }
 document.querySelectorAll('input[name=bd]').forEach(function(r){ r.addEventListener('change', function(){ setBidang(r.value); }); });
 document.querySelectorAll('[data-bidang]').forEach(function(a){ a.addEventListener('click', function(){ setBidang(a.dataset.bidang); }); });
@@ -735,7 +759,7 @@ document.getElementById('f').addEventListener('submit', function(e){
   ].filter(function(x){ return x !== ''; });
   var waUrl = 'https://wa.me/' + CONFIG.WA + '?text=' + encodeURIComponent(lines.join('\n'));
   /* jawatan = "Sales · Full time" (maks 30 aksara dalam OS), supaya OS tunjuk bidang tanpa perubahan OS; bidang juga dihantar sendiri */
-  var p = { bidang:bd, jawatan:(coach ? jw : bd + ' · ' + jw), name:g('nm'), phone:g('ph'), umur:g('ag'), tinggal:g('ct'), pengalaman:g('ex'), sijil:g('cr'), masa:mt, english:bi, sosial:g('ig'), kenapa:g('wy'), hp:g('hp') };
+  var p = { bidang:bd, jawatan:(coach ? jw : ((BD[bd] && BD[bd].short) || bd) + ' · ' + jw), name:g('nm'), phone:g('ph'), umur:g('ag'), tinggal:g('ct'), pengalaman:g('ex'), sijil:g('cr'), masa:mt, english:bi, sosial:g('ig'), kenapa:g('wy'), hp:g('hp') };
   var nFiles = FILES.resume.length + FILES.sijil.length;
   if(nFiles) waUrl += encodeURIComponent('\n\n(Saya ada ' + (FILES.resume.length ? 'resume' : '') + (FILES.resume.length && FILES.sijil.length ? ' dan ' : '') + (FILES.sijil.length ? 'sijil' : '') + ' untuk dihantar.)');
   sb.disabled = true; var lbl = sb.innerHTML, upFail = 0; sb.textContent = 'Menghantar…';
