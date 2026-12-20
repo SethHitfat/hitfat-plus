@@ -349,7 +349,8 @@ img{display:block}
 </svg>
 
 <div class="ann" id="ann">
-  <span class="on">New: Hybrid Performance Tee · RM69</span>
+  <span class="on">New: Malaysia Training Tee · RM59</span>
+  <span>New: Hybrid Performance Tee · RM69</span>
   <span>New: Washed Oversized Tee · RM69</span>
   <span>New: Dri-Fit Training Tee in Navy, Black and Red · RM59</span>
   <span>Performance Tee: buy 3 or more · RM59 each</span>
@@ -387,6 +388,7 @@ img{display:block}
     <a href="#" data-open="merah-putih" data-close>Hybrid Performance Tee</a>
     <a href="#" data-open="hitam-merah" data-close>Performance Tee</a>
     <a href="#" data-open="drifit-navy" data-close>Dri-Fit Training Tee</a>
+    <a href="#" data-open="malaysia-navy" data-close>Malaysia Training Tee</a>
     <a href="#" data-open="oversized-black" data-close>Washed Oversized Tee</a>
     <a href="#harga" data-close>Bulk Pricing</a>
     <a href="#kedai" data-close>Store</a>
@@ -404,7 +406,7 @@ img{display:block}
     </div>
     <div class="tx pad">
       <h1 class="disp">Built to<br>sweat</h1>
-      <p>Made for race day and every session before it. Shop the new Hybrid Performance Tee, the Performance Tee, the Dri-Fit Training Tee and the Washed Oversized Tee.</p>
+      <p>Made for race day and every session before it. Shop the new Malaysia Training Tee, the Hybrid Performance Tee, the Performance Tee, the Dri-Fit Training Tee and the Washed Oversized Tee.</p>
       <div class="row">
         <a class="btn w" href="#baru">Shop Performance</a>
         <a class="btn o" href="#harga">Bulk Pricing</a>
@@ -439,7 +441,7 @@ img{display:block}
   <section class="sec pad" id="harga">
     <div class="sh2"><h2 class="disp">Buy More, Save More</h2></div>
     <div class="tiers" id="tiers"></div>
-    <p class="note">Performance Tee only. Mix colours and sizes: once your bag has 3 Performance Tees, every one of them is RM59. The Hybrid Performance Tee and the Washed Oversized Tee are RM69 and the Dri-Fit Training Tee RM59, on their own.</p>
+    <p class="note">Performance Tee only. Mix colours and sizes: once your bag has 3 Performance Tees, every one of them is RM59. The Hybrid Performance Tee and the Washed Oversized Tee are RM69 and the Dri-Fit Training Tee and the Malaysia Training Tee RM59, on their own.</p>
   </section>
 
   <section class="sec pad">
@@ -468,7 +470,7 @@ img{display:block}
 <footer class="ft"><div class="pad">
   <div class="cols">
     <div><h4>Help</h4><a href="#" data-wa>WhatsApp us</a><a href="#" data-open="hitam-merah">Size guide</a><a href="/refund">Refund policy</a></div>
-    <div><h4>Shop</h4><a href="#" data-open="merah-putih">Hybrid Performance Tee</a><a href="#" data-open="hitam-merah">Performance Tee</a><a href="#" data-open="drifit-navy">Dri-Fit Training Tee</a><a href="#" data-open="oversized-black">Washed Oversized Tee</a><a href="#harga">Bulk pricing</a><a href="#kedai">Collection point</a></div>
+    <div><h4>Shop</h4><a href="#" data-open="merah-putih">Hybrid Performance Tee</a><a href="#" data-open="hitam-merah">Performance Tee</a><a href="#" data-open="drifit-navy">Dri-Fit Training Tee</a><a href="#" data-open="malaysia-navy">Malaysia Training Tee</a><a href="#" data-open="oversized-black">Washed Oversized Tee</a><a href="#harga">Bulk pricing</a><a href="#kedai">Collection point</a></div>
     <div><h4>HITFAT</h4><a href="/">HITFAT+ App</a><a href="/trial/">Try a class</a></div>
     <div><h4>Payment</h4><span>FPX</span><span>DuitNow QR</span><span>Secured by Bayarcash</span></div>
   </div>
@@ -648,6 +650,8 @@ var CHART = {XS:[36,25,15,8], S:[38,26,16,8.5], M:[40,27,17,9], L:[42,28,18,9.5]
    Performance Tee: RM69, no promo, same sizes and chart; quick-dry, mesh side panels.
    (20 Dec 2026, Seth) Washed Oversized Tee: washed black, RM69 every size, no promo; sizes XS to 3XL
    for now and no size chart yet ("sizing nanti").
+   (20 Dec 2026, Seth) Malaysia Training Tee: a new design, "kualiti sama" as the Dri-Fit tee, so RM59,
+   XS to 3XL, no promo, no size chart yet; navy, crescent and star on the chest, HF on the sleeve.
    shop-pay holds the same list and works out the real price. */
 var PRODUCTS = {
   perf: {name:'Performance Tee', fit:'Regular Fit', price:PRICE_ONE, bulk:true, sizes:SIZES, chart:CHART,
@@ -668,6 +672,12 @@ var PRODUCTS = {
     feats:[['i-drop','Quick-Dry','Dries fast, from the first run to the last station.'],
       ['i-shirt','Mesh Side Panels','Mesh down both sides to let the air through.'],
       ['i-ruler','XS to 6XL',"Ten sizes. Check the size guide or WhatsApp us if you're unsure."]]},
+  msia: {name:'Malaysia Training Tee', fit:'Dri-Fit', price:59, bulk:false, sizes:['XS','S','M','L','XL','2XL','3XL'], chart:null,
+    desc:'A navy Dri-Fit training tee with the crescent and star on the chest, a red and white stripe over the shoulder, the HF emblem on the sleeve and HITFAT across the back. Seven sizes, from XS to 3XL.',
+    big:'Designed for training, made for Malaysia. The same Dri-Fit tee, with the crescent and star on the chest.',
+    feats:[['i-drop','Dri-Fit','The same Dri-Fit fabric as the Dri-Fit Training Tee.'],
+      ['i-shirt','Crescent & Star','On the chest, with a red and white stripe over the shoulder and HF on the sleeve.'],
+      ['i-ruler','XS to 3XL',"Seven sizes. WhatsApp us if you're unsure which one."]]},
   over: {name:'Washed Oversized Tee', fit:'Oversized Fit', price:69, bulk:false, sizes:['XS','S','M','L','XL','2XL','3XL'], chart:null,
     desc:'An oversized tee in washed black, with HITFAT across the chest and a tall HITFAT print down the back.',
     big:'Made for after the session. A washed black oversized tee with HITFAT front and back.',
@@ -677,6 +687,7 @@ var PRODUCTS = {
 };
 /* each colour: its product, its photos (img/<name>.jpg, the first is the main one) */
 var COLOURS = [
+  {id:'malaysia-navy', p:'msia', name:'Navy', dot:'#1B2A4A', badge:'New', imgs:['malaysia-navy-1','malaysia-navy-2']},
   {id:'oversized-black', p:'over', name:'Washed Black', dot:'#2B2B2B', badge:'New', imgs:['oversized-black-1','oversized-black-2','oversized-black-3','oversized-black-4']},
   {id:'drifit-navy', p:'drifit', name:'Navy', dot:'#1B2A4A', badge:'New', imgs:['drifit-navy-1','drifit-navy-2']},
   {id:'drifit-black', p:'drifit', name:'Black', dot:'#111', badge:'New', imgs:['drifit-black-1','drifit-black-2']},
