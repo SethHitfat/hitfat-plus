@@ -1,305 +1,533 @@
 <!doctype html>
-<html lang="ms">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>HITFAT Performance Tee · RM69, 3 helai RM59 sehelai</title>
-<meta name="description" content="Baju HITFAT Performance. RM69 sehelai, beli 3 helai atau lebih RM59 sehelai. Saiz XS hingga 6XL. Bayar FPX atau DuitNow QR, ambil di HITFAT Kota Bharu.">
-<meta property="og:title" content="HITFAT Performance Tee">
-<meta property="og:description" content="RM69 sehelai · Beli 3, RM59 sehelai · XS hingga 6XL · Ambil di HITFAT Kota Bharu">
+<title>Hitfat Athletic · Performance Tee RM69, buy 3 for RM59 each</title>
+<meta name="description" content="Hitfat Athletic Performance Tee. RM69 each, or RM59 each when you buy 3 or more. Sizes XS to 6XL. Pay by FPX or DuitNow QR, collect at HITFAT Kota Bharu.">
+<meta property="og:title" content="Hitfat Athletic · Performance Tee">
+<meta property="og:description" content="RM69 each · Buy 3, RM59 each · XS to 6XL · Collect at HITFAT Kota Bharu">
 <meta property="og:image" content="https://app.hitfat.io/shop/img/hitam-merah.jpg">
 <meta property="og:url" content="https://app.hitfat.io/shop/">
-<meta name="theme-color" content="#0B0B0C">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@1,100..125,800..900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0B0B0C;--card:#141416;--card2:#1C1C1F;--line:#26262A;--ink:#F5F5F6;--ink2:#9C9CA4;--r:#E5233A;--r2:#FF4458;--ok:#2ED47A}
+:root{--ink:#000;--ink2:#6B6B6B;--ink3:#9B9B9B;--bg:#fff;--soft:#F3F3F3;--line:#E4E4E4;--r:#E5233A;--ok:#1E9E5A}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-body.has-cart{padding-bottom:88px}
-button{font:inherit;color:inherit}
-a{color:inherit}
-.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
-.disp{font-family:'Archivo',sans-serif;font-style:italic;font-weight:900;font-stretch:112%;letter-spacing:-.01em;line-height:.95;text-transform:uppercase}
-.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:56px;padding:0 22px;border:0;border-radius:16px;background:var(--r);color:#fff;font-weight:800;font-size:16px;cursor:pointer;text-decoration:none;box-shadow:0 10px 26px rgba(229,35,58,.32)}
-.cta:disabled{opacity:.5;cursor:default;box-shadow:none}
-.ghost{background:var(--card2);box-shadow:none;border:1px solid var(--line)}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.lock{overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+img{display:block}
+.ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.disp{font-family:'Archivo',sans-serif;font-weight:900;font-stretch:68%;text-transform:uppercase;letter-spacing:.005em;line-height:.92}
+.pad{padding:0 16px}
+@media(min-width:768px){.pad{padding:0 28px}}
+@media(min-width:1200px){.pad{padding:0 48px}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 26px;border:1px solid var(--ink);border-radius:4px;background:var(--ink);color:#fff;font-weight:600;font-size:14px;white-space:nowrap}
+.btn.w{background:#fff;color:#000;border-color:#fff}
+.btn.o{background:transparent;color:#fff;border-color:#fff}
+.btn.l{background:#fff;color:#000;border-color:#000}
+.btn:disabled{opacity:.35;cursor:default}
 
-/* top */
-.top{position:sticky;top:0;z-index:20;background:rgba(11,11,12,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
-.logo{font-size:22px;text-decoration:none}
-.logo i{color:var(--r);font-style:inherit}
-.cartb{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px 0 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);cursor:pointer;font-weight:800;font-size:14px}
-.cartb b{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--card2);display:grid;place-items:center;font-size:12px}
-.cartb.has b{background:var(--r)}
+/* announcement */
+.ann{position:relative;z-index:41;height:34px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:500;overflow:hidden}
+.ann span{position:absolute;opacity:0;transform:translateY(8px);transition:all .4s;text-decoration:underline;text-underline-offset:3px}
+.ann span.on{opacity:1;transform:none}
 
-/* product */
-.prod{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:16px 0 8px}
-@media(min-width:880px){.prod{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:44px;padding-top:36px;align-items:start}.prod>.gal{position:sticky;top:82px}}
-.gal{position:relative;border-radius:24px;overflow:hidden;background:#111;aspect-ratio:1/1.08}
-@media(min-width:880px){.gal{aspect-ratio:3/4}}
-.gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:0;transition:opacity .35s}
-.gal img.on{opacity:1}
-.gal .tag{position:absolute;left:12px;top:12px;z-index:2;padding:7px 12px;border-radius:999px;background:var(--r);font-weight:800;font-size:13px}
-.kick{font-size:12.5px;font-weight:800;letter-spacing:.16em;color:var(--r2);text-transform:uppercase}
-h1{margin:8px 0 14px;font-size:clamp(34px,9.6vw,58px)}
-.price{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.price .now{font-size:32px;font-weight:800;line-height:1}
-.price .per{color:var(--ink2);font-size:14px;font-weight:600}
-.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;font-size:13px;font-weight:800}
-.pill.r{background:rgba(229,35,58,.15);color:#FF8592;border:1px solid rgba(229,35,58,.45)}
-.pick{display:flex;align-items:center;gap:10px;margin-top:14px;padding:11px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:700}
-.pick .ic{color:var(--r2)}
-.pick small{display:block;color:var(--ink2);font-weight:600;font-size:12.5px}
+/* header */
+.hd{position:sticky;top:0;z-index:40;height:64px;margin-bottom:-64px;color:#fff;transition:background .25s,color .25s,box-shadow .25s}
+.hd.solid{background:#fff;color:#000;box-shadow:0 1px 0 var(--line)}
+.hd .pad{height:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.nav{display:flex;gap:26px;font-size:14px;font-weight:500}
+.nav a{padding:6px 0;border-bottom:2px solid transparent}
+.nav a:hover{border-color:currentColor}
+.brand{display:flex;flex-direction:column;align-items:center;line-height:1}
+.brand b{font-size:25px;letter-spacing:.02em}
+.brand small{font-family:'Inter',sans-serif;font-size:8.5px;font-weight:700;letter-spacing:.42em;margin-top:3px;padding-left:.42em}
+.acts{display:flex;justify-content:flex-end;gap:6px}
+.ib{position:relative;width:40px;height:40px;border:0;background:none;display:grid;place-items:center;border-radius:20px}
+.ib:hover{background:rgba(127,127,127,.12)}
+.ib i{position:absolute;top:4px;right:3px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--r);color:#fff;font:700 10.5px/17px 'Inter',sans-serif;font-style:normal;text-align:center;display:none}
+.ib i.on{display:block}
+.mb{display:none}
+@media(max-width:899px){.nav{display:none}.mb{display:grid}.acts .wa{display:none}}
 
-.lbl{display:flex;justify-content:space-between;gap:10px;margin:24px 0 10px;font-weight:800;font-size:14px}
-.lbl span{color:var(--ink2);font-weight:600;text-align:right}
-.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.col{border:2px solid var(--line);border-radius:16px;background:var(--card);padding:5px 5px 9px;cursor:pointer;text-align:center}
-.col img{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 38%;border-radius:11px}
-.col span{display:block;margin-top:7px;font-size:12px;font-weight:800;line-height:1.2}
-.col.on{border-color:var(--r)}
-.sizes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.sz{height:48px;border:2px solid var(--line);border-radius:13px;background:var(--card);font-weight:800;font-size:15px;cursor:pointer}
-.sz.on{border-color:var(--r);background:rgba(229,35,58,.14)}
-.chart{margin-top:10px;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:0 14px}
-.chart summary{cursor:pointer;padding:13px 0;font-weight:800;font-size:14px;list-style:none;display:flex;align-items:center;gap:8px}
-.chart summary::-webkit-details-marker{display:none}
-.chart summary .ic{color:var(--ink2)}
-.chart summary span{color:var(--ink2);font-weight:600}
-.chart summary::after{content:'+';margin-left:auto;color:var(--r2);font-size:20px;line-height:1}
-.chart[open] summary::after{content:'−'}
-.chart table{width:100%;border-collapse:collapse;font-size:14px;text-align:center}
-.chart th{background:var(--card2);color:var(--ink2);padding:8px 4px;font-size:12px;font-weight:800}
-.chart th:first-child{border-radius:10px 0 0 10px}.chart th:last-child{border-radius:0 10px 10px 0}
+/* menu (mobile) */
+.menu{position:fixed;inset:0;z-index:60;pointer-events:none}
+.menu .bk,.drw .bk{position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:0;transition:opacity .25s}
+.menu .in{position:absolute;left:0;top:0;bottom:0;width:min(86vw,380px);background:#fff;transform:translateX(-100%);transition:transform .3s;padding:14px 20px;display:flex;flex-direction:column}
+.menu.on{pointer-events:auto}.menu.on .bk{opacity:1}.menu.on .in{transform:none}
+.menu .in a{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line);font-weight:600;font-size:16px}
+.menu .in a:after{content:'›';color:var(--ink3);font-size:20px;line-height:1}
+
+/* hero */
+.hero{position:relative;height:min(92vh,860px);min-height:560px;background:#000;color:#fff;overflow:hidden}
+.hero .pics{position:absolute;inset:0;display:grid;grid-template-columns:repeat(2,1fr)}
+@media(min-width:900px){.hero .pics{grid-template-columns:repeat(4,1fr)}}
+.hero .pics img{width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+@media(max-width:899px){.hero .pics img:nth-child(n+3){display:none}}
+.hero:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 45%,rgba(0,0,0,.78) 100%)}
+.hero .tx{position:absolute;left:0;right:0;bottom:44px;z-index:2}
+@media(min-width:900px){.hero .tx{bottom:64px}}
+.hero h1{margin:0 0 10px;font-size:clamp(52px,12vw,112px)}
+.hero p{margin:0 0 22px;font-size:15px;max-width:440px;color:rgba(255,255,255,.9)}
+.hero .row{display:flex;gap:10px;flex-wrap:wrap}
+
+/* section heads */
+.sec{padding-top:56px}
+@media(min-width:900px){.sec{padding-top:80px}}
+.sh2{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px}
+.sh2 h2{margin:0;font-size:clamp(28px,6vw,40px)}
+.sh2 a{font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tabs button{height:36px;padding:0 14px;border:1px solid var(--line);border-radius:4px;background:#fff;color:var(--ink3);font-size:13px;font-weight:600}
+.tabs button.on{border-color:#000;color:#000}
+
+/* product rail */
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:72%;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+@media(min-width:768px) and (max-width:899px){.rail{margin:0 -28px;padding:0 28px;scroll-padding:0 28px}}
+.rail::-webkit-scrollbar{display:none}
+@media(min-width:600px){.rail{grid-auto-columns:42%}}
+@media(min-width:900px){.rail{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);overflow:visible;margin:0;padding:0;gap:8px}}
+.card{scroll-snap-align:start;text-align:left;border:0;background:none;padding:0;display:block}
+.card .im{position:relative;aspect-ratio:4/5;background:var(--soft);overflow:hidden}
+.card .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;transition:transform .5s}
+.card:hover .im img{transform:scale(1.04)}
+.badge{position:absolute;left:10px;bottom:10px;z-index:2;padding:4px 8px;background:#fff;color:#000;font-size:12px;font-weight:600;border-radius:2px}
+.badge.r{background:var(--r);color:#fff}
+.qa{position:absolute;right:10px;bottom:10px;z-index:2;width:36px;height:36px;border-radius:18px;background:#fff;display:grid;place-items:center;opacity:0;transition:opacity .2s}
+.card:hover .qa{opacity:1}
+@media(hover:none){.qa{opacity:1}}
+.card .mt{padding:10px 2px 0}
+.card .nm{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:14px}
+.card .nm span{font-weight:500;white-space:nowrap}
+.card .sub{color:var(--ink2);font-size:13.5px;margin-top:2px}
+.card .pr{margin-top:8px;font-size:14px;font-weight:600}
+.card .pr s{color:var(--ink3);font-weight:500;margin-left:6px}
+.dots{display:flex;gap:5px;margin-top:8px}
+.dots i{width:12px;height:12px;border-radius:6px;border:1px solid rgba(0,0,0,.18)}
+
+/* banner */
+.ban{position:relative;height:min(78vh,680px);min-height:460px;background:#000;color:#fff;overflow:hidden}
+.ban .pics{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr}
+.ban .pics img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.ban:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.8))}
+.ban .tx{position:absolute;left:0;right:0;bottom:40px;z-index:2}
+.ban h2{margin:0 0 8px;font-size:clamp(40px,9vw,80px)}
+.ban p{margin:0 0 20px;font-size:15px;color:rgba(255,255,255,.9)}
+.ban .row{display:flex;gap:10px;flex-wrap:wrap}
+
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+@media(min-width:900px){.tiles{grid-template-columns:repeat(4,1fr);gap:8px}}
+.tile .im{aspect-ratio:3/4;overflow:hidden;background:#111}
+.tile .im img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;transition:transform .5s}
+.tile:hover .im img{transform:scale(1.04)}
+.tile b{display:block;margin-top:10px;font-size:14px;font-weight:600}
+.tile p{margin:2px 0 0;color:var(--ink2);font-size:13.5px}
+
+/* bulk pricing */
+.tiers{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+@media(min-width:700px){.tiers{grid-template-columns:repeat(5,1fr);gap:8px}}
+.tier{background:var(--soft);padding:18px 16px}
+.tier .n{font-size:34px}
+.tier .u{color:var(--ink2);font-size:13px;margin-top:4px}
+.tier .t{font-weight:700;font-size:17px;margin-top:12px}
+.tier em{display:inline-block;margin-top:6px;font-style:normal;font-size:12px;font-weight:700;color:#fff;background:var(--r);padding:3px 7px;border-radius:2px}
+.tier.hot{background:#000;color:#fff}
+.tier.hot .u{color:rgba(255,255,255,.7)}
+@media(max-width:699px){.tier:first-child{grid-column:1/-1}}
+.note{margin:12px 0 0;color:var(--ink2);font-size:13.5px}
+
+/* value props */
+.vp{display:grid;grid-template-columns:1fr;gap:1px;background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+@media(min-width:760px){.vp{grid-template-columns:repeat(3,1fr)}}
+.vp>div{background:#fff;padding:26px 4px;display:flex;gap:14px;align-items:flex-start}
+@media(min-width:760px){.vp>div{padding:30px 24px}}
+.vp .ic{width:28px;height:28px}
+.vp b{display:block;font-size:15px;margin-bottom:3px}
+.vp p{margin:0;color:var(--ink2);font-size:13.5px}
+
+/* store */
+.store{display:grid;gap:0;background:#000;color:#fff}
+@media(min-width:900px){.store{grid-template-columns:1fr 1fr}}
+.store .im{min-height:320px;background:#111 url(img/hitam-neon.jpg) 50% 40%/cover}
+.store .tx{padding:40px 24px}
+@media(min-width:900px){.store .tx{padding:64px 56px;display:flex;flex-direction:column;justify-content:center}}
+.store h2{margin:0 0 12px;font-size:clamp(34px,7vw,56px)}
+.store p{margin:0 0 22px;color:rgba(255,255,255,.8);max-width:420px}
+.store .row{display:flex;gap:10px;flex-wrap:wrap}
+
+/* footer */
+.ft{margin-top:0;background:var(--soft);padding:48px 0 28px;font-size:13.5px}
+.ft .cols{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 16px}
+@media(min-width:900px){.ft .cols{grid-template-columns:repeat(4,1fr)}}
+.ft h4{margin:0 0 12px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.ft a,.ft span{display:block;color:var(--ink2);padding:4px 0}
+.ft a:hover{color:#000}
+.ft .bt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:var(--ink2);font-size:12.5px}
+.ft .bt a{display:inline;padding:0;margin-left:16px}
+
+/* product page (full screen) */
+.pdp{position:fixed;inset:0;z-index:50;background:#fff;overflow-y:auto;transform:translateY(24px);opacity:0;pointer-events:none;transition:all .28s}
+.pdp.on{transform:none;opacity:1;pointer-events:auto}
+.pdp-hd{position:sticky;top:0;z-index:3;height:60px;background:#fff;border-bottom:1px solid var(--line)}
+.pdp-hd .pad{height:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.pdp-hd .brand b{font-size:21px}
+.back{display:flex;align-items:center;gap:6px;border:0;background:none;font-size:14px;font-weight:600;padding:8px 0}
+.crumb{color:var(--ink2);font-size:12.5px;padding:14px 0}
+.crumb b{color:#000;font-weight:500}
+.pg{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding-bottom:60px}
+@media(min-width:960px){.pg{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:48px;align-items:start}}
+.gal{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px}
+.gal::-webkit-scrollbar{display:none}
+.gal img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 38%;scroll-snap-align:start;background:var(--soft)}
+@media(min-width:960px){.gal{grid-auto-flow:row;grid-template-columns:1fr 1fr;gap:6px;overflow:visible;margin:0}}
+.gdots{display:flex;justify-content:center;gap:6px;margin-top:-6px}
+.gdots i{width:6px;height:6px;border-radius:3px;background:var(--line)}
+.gdots i.on{background:#000;width:18px}
+@media(min-width:960px){.gdots{display:none}}
+.info{position:relative}
+@media(min-width:960px){.info{position:sticky;top:84px}}
+.info .tag{display:inline-block;padding:4px 8px;background:var(--soft);font-size:12px;font-weight:600;border-radius:2px;margin-bottom:10px}
+.info h1{margin:0;font-size:22px;font-weight:600;line-height:1.25}
+.info .fit{color:var(--ink2);font-size:14px;margin-top:4px}
+.info .price{display:flex;align-items:baseline;gap:10px;margin-top:12px;font-size:18px;font-weight:600}
+.info .price small{font-size:13px;font-weight:600;color:var(--r)}
+.lbl{display:flex;justify-content:space-between;gap:10px;margin:24px 0 10px;font-size:13.5px;font-weight:600}
+.lbl span{color:var(--ink2);font-weight:500}
+.lbl a{font-weight:600;text-decoration:underline;text-underline-offset:3px;color:#000}
+.sw{display:flex;gap:6px;flex-wrap:wrap}
+.sw button{width:64px;padding:0;border:1px solid transparent;border-radius:4px;background:none;overflow:hidden}
+.sw button img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 38%}
+.sw button.on{border-color:#000;box-shadow:inset 0 0 0 1px #000}
+.sizes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.sz{height:46px;border:1px solid var(--line);border-radius:4px;background:#fff;font-size:14px;font-weight:500}
+.sz:hover{border-color:#000}
+.sz.on{background:#000;color:#fff;border-color:#000}
+.add{display:grid;grid-template-columns:112px minmax(0,1fr);gap:8px;margin-top:20px}
+.step{display:flex;align-items:center;justify-content:space-between;height:52px;border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.step button{width:36px;height:36px;border:0;background:none;font-size:20px}
+.step b{font-size:15px;font-weight:600}
+.add .btn{height:52px;font-size:15px;text-transform:uppercase;letter-spacing:.04em;font-weight:700}
+.err{min-height:20px;margin-top:8px;color:var(--r);font-size:13px;font-weight:600}
+.perk{display:flex;gap:12px;align-items:flex-start;padding:14px;background:var(--soft);font-size:13.5px}
+.perk .ic{width:20px;height:20px}
+.perk b{display:block}
+.perk span{color:var(--ink2)}
+.acc{border-top:1px solid var(--line);margin-top:22px}
+.acc details{border-bottom:1px solid var(--line)}
+.acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:18px 0;font-weight:600;font-size:14.5px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary:after{content:'+';font-size:22px;font-weight:300;line-height:1}
+.acc details[open] summary:after{content:'−'}
+.acc .bd{padding:0 0 18px;color:var(--ink2);font-size:14px}
+.acc .bd ul{margin:0;padding-left:18px}
+.acc .bd li{margin:3px 0}
+.chart{width:100%;border-collapse:collapse;font-size:13.5px;text-align:center;color:#000}
+.chart th{padding:8px 4px;font-size:12px;font-weight:600;color:var(--ink2);border-bottom:1px solid #000}
 .chart td{padding:8px 4px;border-bottom:1px solid var(--line)}
-.chart tr:last-child td{border-bottom:0}
-.chart td:first-child{font-weight:800}
-.chart tr.on td{background:rgba(229,35,58,.16)}
-.chart p{color:var(--ink2);font-size:12.5px;margin:10px 0 14px}
+.chart td:first-child{font-weight:600}
+.chart tr.on td{background:var(--soft)}
 .hint{margin-top:10px;font-size:13px;color:var(--ink2)}
-.hint a{color:var(--ink);font-weight:700}
-.add{display:grid;grid-template-columns:124px minmax(0,1fr);gap:10px;margin-top:24px}
-.step{display:flex;align-items:center;justify-content:space-between;height:56px;border:2px solid var(--line);border-radius:16px;background:var(--card);padding:0 6px}
-.step button{width:40px;height:40px;border:0;border-radius:11px;background:var(--card2);font-size:22px;font-weight:800;cursor:pointer}
-.step b{font-size:18px}
-.err{min-height:20px;margin-top:8px;color:var(--r2);font-size:13.5px;font-weight:700}
+.hint a{color:#000;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 
-/* sections below */
-.sec{margin:40px 0 0}
-.sec h2{margin:0 0 14px;font-size:clamp(26px,7vw,36px)}
-.tiers{border:1px solid var(--line);border-radius:20px;background:var(--card);overflow:hidden}
-.tiers>div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);font-size:15px}
-.tiers>div:last-child{border-bottom:0}
-.tiers b{font-size:17px}
-.tiers em{font-style:normal;color:var(--ok);font-weight:800;font-size:13px;margin-left:6px}
-.tiers .hot{background:linear-gradient(90deg,rgba(229,35,58,.14),transparent)}
-.tiers small{display:block;color:var(--ink2);font-size:12.5px;font-weight:600}
-.note{margin:10px 2px 0;color:var(--ink2);font-size:13.5px}
-.steps{display:grid;gap:10px}
-@media(min-width:760px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.steps>div{display:flex;gap:14px;align-items:flex-start;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
-.steps i{flex:none;width:34px;height:34px;border-radius:11px;background:var(--r);display:grid;place-items:center;font-style:normal;font-weight:900}
-.steps b{display:block;margin-bottom:2px}
-.steps p{margin:0;color:var(--ink2);font-size:14px}
-.place{display:grid;gap:14px;padding:18px 16px;border:1px solid var(--line);border-radius:20px;background:radial-gradient(120% 90% at 100% 0%,rgba(229,35,58,.18),transparent 60%),var(--card)}
-.place b{font-size:17px}
-.place p{margin:4px 0 0;color:var(--ink2);font-size:14.5px}
-.place .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.place .cta{height:50px;font-size:15px;padding:0 12px}
-.foot{margin-top:44px;padding:22px 0 30px;border-top:1px solid var(--line);color:var(--ink2);font-size:13px;text-align:center}
-.foot b{color:var(--ink)}
-
-/* bottom bar */
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 0 calc(10px + env(safe-area-inset-bottom));background:rgba(11,11,12,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .3s}
-.dock.on{transform:none}
-.dock .wrap{display:flex;align-items:center;gap:12px}
-.dock .m{flex:1;min-width:0}
-.dock .m b{display:block;font-size:18px;line-height:1.2}
-.dock .m small{color:var(--ink2);font-size:12.5px;font-weight:700}
-.dock .cta{height:50px}
-
-/* sheets: cart, then checkout */
-.sh{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.62);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s}
-.sh.on{opacity:1;pointer-events:auto}
-.sh-in{width:100%;max-width:520px;max-height:92vh;overflow:auto;background:var(--card);border-radius:24px 24px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));transform:translateY(30px);transition:transform .25s}
-.sh.on .sh-in{transform:none}
-@media(min-width:620px){.sh{align-items:center}.sh-in{border-radius:24px}}
-.sh-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
-.sh-hd b{font-size:19px}
-.x{width:36px;height:36px;border:0;border-radius:18px;background:var(--card2);cursor:pointer;display:grid;place-items:center}
-.empty{color:var(--ink2);font-size:14.5px;margin:8px 0 4px}
-.ln{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
-.ln img{width:56px;height:56px;border-radius:12px;object-fit:cover;object-position:50% 38%}
-.ln .t{font-weight:800;font-size:14.5px}
-.ln .t small{display:block;color:var(--ink2);font-weight:600;font-size:13px}
-.ln .q{display:flex;align-items:center;gap:6px}
-.ln .q button{width:32px;height:32px;border:1px solid var(--line);border-radius:10px;background:var(--card2);font-weight:800;cursor:pointer}
-.ln .q b{min-width:18px;text-align:center}
-.nudge{margin:14px 0 4px;padding:12px 14px;border-radius:14px;background:rgba(229,35,58,.12);border:1px dashed rgba(229,35,58,.7);font-size:14px;font-weight:700}
-.nudge.ok{background:rgba(46,212,122,.09);border-color:rgba(46,212,122,.7)}
+/* drawer: bag, then checkout */
+.drw{position:fixed;inset:0;z-index:70;pointer-events:none}
+.drw .in{position:absolute;right:0;top:0;bottom:0;width:min(100vw,440px);background:#fff;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column}
+.drw.on{pointer-events:auto}.drw.on .bk{opacity:1}.drw.on .in{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;height:60px;padding:0 20px;border-bottom:1px solid var(--line);flex:none}
+.dh b{font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.db{flex:1;overflow-y:auto;padding:4px 20px 20px}
+.df{flex:none;padding:16px 20px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff}
+.df .btn{width:100%;height:52px;text-transform:uppercase;letter-spacing:.04em;font-weight:700}
+.empty{padding:40px 0;text-align:center;color:var(--ink2)}
+.empty b{display:block;color:#000;font-size:18px;margin-bottom:6px}
+.empty .btn{margin-top:18px}
+.ln{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.ln img{width:84px;aspect-ratio:4/5;object-fit:cover;object-position:50% 38%;background:var(--soft)}
+.ln .t{font-weight:600;font-size:14px;display:flex;justify-content:space-between;gap:8px}
+.ln .t span{white-space:nowrap}
+.ln small{display:block;color:var(--ink2);font-size:13px;margin-top:2px}
+.ln .q{display:inline-flex;align-items:center;gap:4px;margin-top:12px;border:1px solid var(--line);border-radius:4px}
+.ln .q button{width:32px;height:32px;border:0;background:none;font-size:17px}
+.ln .q b{min-width:18px;text-align:center;font-size:13.5px}
+.nudge{margin:16px 0 0;padding:12px 14px;background:var(--soft);font-size:13.5px}
+.bar{height:4px;background:#ddd;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:#000;transition:width .3s}
 .nudge.ok b{color:var(--ok)}
-.bar{height:6px;border-radius:3px;background:var(--card2);margin-top:9px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--r);border-radius:3px;transition:width .3s}
 .nudge.ok .bar i{background:var(--ok)}
-.sum{margin-top:12px;font-size:14.5px}
-.sum div{display:flex;justify-content:space-between;padding:3px 0}
-.sum .tot{font-size:19px;font-weight:800;padding-top:10px;border-top:1px solid var(--line);margin-top:6px}
-.sum s{color:var(--ink2);font-weight:600;margin-right:6px;font-size:15px}
-.sh .cta{width:100%;margin-top:14px}
-.more{display:block;width:100%;margin-top:8px;height:44px;border:0;background:none;color:var(--ink2);font-weight:700;cursor:pointer}
-.ck-sum{margin:6px 0 4px;padding:12px 14px;border-radius:14px;background:var(--card2);font-size:14px}
+.sum{font-size:14px;margin-bottom:12px}
+.sum div{display:flex;justify-content:space-between;padding:2px 0}
+.sum .tot{font-weight:700;font-size:16px;padding-top:6px}
+.sum s{color:var(--ink3);font-weight:500;margin-right:6px}
+.ck-sum{margin:16px 0 4px;padding:14px;background:var(--soft);font-size:13.5px}
 .ck-sum div{display:flex;justify-content:space-between;gap:10px;padding:2px 0}
-.ck-sum .tot{font-weight:800;font-size:17px;border-top:1px solid var(--line);margin-top:6px;padding-top:8px}
-.sh label{display:block;margin-top:14px;font-size:13px;font-weight:800}
-.sh input{width:100%;height:50px;margin-top:6px;padding:0 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:16px 'Plus Jakarta Sans',sans-serif}
-.sh input:focus{outline:0;border-color:var(--r)}
-.getrow{display:flex;gap:10px;align-items:center;margin-top:6px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--bg);font-size:14px;font-weight:700}
-.getrow .ic{color:var(--r2)}
-.getrow small{display:block;color:var(--ink2);font-weight:600;font-size:12.5px}
+.ck-sum .tot{font-weight:700;font-size:15px;border-top:1px solid #ddd;margin-top:8px;padding-top:8px}
+.db label{display:block;margin-top:16px;font-size:13px;font-weight:600}
+.db input{width:100%;height:48px;margin-top:6px;padding:0 14px;border:1px solid #cfcfcf;border-radius:4px;background:#fff;color:#000;font:15px 'Inter',sans-serif}
+.db input:focus{outline:0;border-color:#000}
+.getrow{display:flex;gap:10px;align-items:center;margin-top:6px;padding:12px 14px;border:1px solid #000;border-radius:4px;font-size:13.5px;font-weight:600}
+.getrow small{display:block;color:var(--ink2);font-weight:500;font-size:12.5px}
 .opt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
-.opt button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;min-height:62px;padding:10px 14px;border:2px solid var(--line);border-radius:15px;background:var(--bg);cursor:pointer;text-align:left}
-.opt button b{font-size:15px}
-.opt button small{color:var(--ink2);font-size:12.5px;font-weight:600}
-.opt button.on{border-color:var(--r);background:rgba(229,35,58,.12)}
+.opt button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;min-height:60px;padding:10px 14px;border:1px solid #cfcfcf;border-radius:4px;background:#fff;text-align:left}
+.opt button b{font-size:14.5px}
+.opt button small{color:var(--ink2);font-size:12.5px}
+.opt button.on{border-color:#000;box-shadow:inset 0 0 0 1px #000}
 .ck-note{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;color:var(--ink2);font-size:12.5px}
 .ck-note .ic{width:14px;height:14px}
-.ck-help{display:block;margin-top:8px;text-align:center;font-size:13px;font-weight:700}
-.toast{position:fixed;left:50%;top:70px;z-index:60;transform:translate(-50%,-20px);opacity:0;padding:10px 16px;border-radius:999px;background:var(--ok);color:#06210f;font-weight:800;font-size:14px;transition:all .25s;pointer-events:none;white-space:nowrap}
+.ck-help{display:block;margin-top:6px;text-align:center;font-size:12.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+.toast{position:fixed;left:50%;bottom:24px;z-index:90;transform:translate(-50%,20px);opacity:0;padding:12px 18px;border-radius:4px;background:#000;color:#fff;font-weight:600;font-size:13.5px;transition:all .25s;pointer-events:none;white-space:nowrap}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
-  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></symbol>
-  <symbol id="i-ruler" viewBox="0 0 24 24"><path d="M3 17 17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.5 8h13l-1 12.5h-11z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5z"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></symbol>
+  <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 10v10h16V10"/><path d="M3 10l2-6h14l2 6z"/><path d="M10 20v-5h4v5"/></symbol>
 </svg>
 
-<header class="top"><div class="wrap">
-  <a class="logo disp" href="/shop/">HIT<i>FAT</i></a>
-  <button class="cartb" type="button" id="go-cart" aria-label="Lihat cart"><svg class="ic"><use href="#i-bag"/></svg>Cart <b id="cart-n">0</b></button>
+<div class="ann" id="ann">
+  <span class="on">Buy 3 or more · RM59 each</span>
+  <span>Free collection at HITFAT Kota Bharu</span>
+  <span>Sizes XS to 6XL</span>
+</div>
+
+<header class="hd" id="hd"><div class="pad">
+  <div style="display:flex;align-items:center">
+    <button class="ib mb" type="button" id="menu-b" aria-label="Menu"><svg class="ic"><use href="#i-menu"/></svg></button>
+    <nav class="nav">
+      <a href="#baru">New</a>
+      <a href="#" data-open="hitam-merah">Performance Tee</a>
+      <a href="#harga">Bulk Pricing</a>
+      <a href="#kedai">Store</a>
+    </nav>
+  </div>
+  <a class="brand" href="/shop/" aria-label="Hitfat Athletic"><b class="disp">HITFAT</b><small>ATHLETIC</small></a>
+  <div class="acts">
+    <a class="ib wa" href="#" data-wa aria-label="WhatsApp"><svg class="ic"><use href="#i-chat"/></svg></a>
+    <button class="ib" type="button" id="go-cart" aria-label="View bag"><svg class="ic"><use href="#i-bag"/></svg><i id="cart-n">0</i></button>
+  </div>
 </div></header>
 
-<main class="wrap">
-  <section class="prod">
-    <div class="gal" id="gal">
-      <div class="tag">Beli 3 · RM59 sehelai</div>
-      <img class="on" data-c="hitam-merah" src="img/hitam-merah.jpg" alt="Baju HITFAT Performance warna hitam merah">
-      <img data-c="merah-putih" src="img/merah-putih.jpg" alt="Baju HITFAT Performance warna merah putih" loading="lazy">
-      <img data-c="hitam-teal" src="img/hitam-teal.jpg" alt="Baju HITFAT Performance warna hitam teal" loading="lazy">
-      <img data-c="hitam-neon" src="img/hitam-neon.jpg" alt="Baju HITFAT Performance warna hitam neon" loading="lazy">
+<div class="menu" id="menu">
+  <div class="bk" data-close></div>
+  <div class="in">
+    <div style="display:flex;justify-content:space-between;align-items:center;height:44px;margin-bottom:8px">
+      <span class="brand" style="align-items:flex-start"><b class="disp">HITFAT</b><small>ATHLETIC</small></span>
+      <button class="ib" type="button" data-close aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
     </div>
+    <a href="#baru" data-close>New</a>
+    <a href="#" data-open="hitam-merah" data-close>Performance Tee</a>
+    <a href="#harga" data-close>Bulk Pricing</a>
+    <a href="#kedai" data-close>Store</a>
+    <a href="#" data-wa>WhatsApp Us</a>
+  </div>
+</div>
 
-    <div>
-      <div class="kick">HITFAT Performance</div>
-      <h1 class="disp">Performance Tee</h1>
-      <div class="price"><span class="now">RM69</span><span class="per">sehelai</span><span class="pill r">3 helai+ · RM59 sehelai</span></div>
-      <div class="pick"><svg class="ic"><use href="#i-pin"/></svg><div>Ambil di HITFAT Kota Bharu<small>Tiada caj pos. Kami WhatsApp bila baju sedia.</small></div></div>
-
-      <div class="lbl">Warna <span id="col-name">Hitam Merah</span></div>
-      <div class="cols" id="cols"></div>
-
-      <div class="lbl">Saiz <span id="sz-name">Pilih saiz</span></div>
-      <div class="sizes" id="sizes"></div>
-      <details class="chart" id="chart">
-        <summary><svg class="ic"><use href="#i-ruler"/></svg>Carta saiz <span>(inci)</span></summary>
-        <table><thead><tr><th>Saiz</th><th>Dada</th><th>Panjang</th><th>Bahu</th><th>Lengan</th></tr></thead><tbody id="chart-b"></tbody></table>
-        <p>Dada: ukur lilit dada (keliling). Panjang: dari bahu ke hujung baju. Bahu: hujung ke hujung. Lengan: panjang lengan pendek. Toleransi ±0.5 inci.</p>
-      </details>
-      <div class="hint">Masih tak pasti saiz? <a href="#" data-wa>WhatsApp kami</a></div>
-
-      <div class="add">
-        <div class="step"><button type="button" id="q-" aria-label="Kurang">−</button><b id="q">1</b><button type="button" id="q+" aria-label="Tambah">+</button></div>
-        <button class="cta" type="button" id="add">Tambah ke cart</button>
-      </div>
-      <div class="err" id="add-err"></div>
+<main>
+  <section class="hero">
+    <div class="pics">
+      <img src="img/hitam-merah.jpg" alt="">
+      <img src="img/hitam-teal.jpg" alt="">
+      <img src="img/merah-putih.jpg" alt="">
+      <img src="img/hitam-neon.jpg" alt="">
     </div>
-  </section>
-
-  <section class="sec">
-    <h2 class="disp">Lebih banyak, lebih jimat</h2>
-    <div class="tiers" id="tiers"></div>
-    <p class="note">Campur warna dan saiz pun boleh. Harga RM59 dikira untuk semua baju dalam cart bila cukup 3 helai.</p>
-  </section>
-
-  <section class="sec">
-    <h2 class="disp">Cara beli</h2>
-    <div class="steps">
-      <div><i>1</i><div><b>Pilih warna &amp; saiz</b><p>Tambah ke cart. Satu cart boleh campur warna dan saiz.</p></div></div>
-      <div><i>2</i><div><b>Bayar FPX atau DuitNow QR</b><p>Melalui Bayarcash. Resit terus ke emel anda.</p></div></div>
-      <div><i>3</i><div><b>Ambil di HITFAT</b><p>Kami WhatsApp anda bila baju sedia untuk diambil.</p></div></div>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="place">
-      <div><b>HITFAT Functional Gym</b><p>Lot 154, Seksyen 48, Jalan Sultan Yahya Petra, 15200 Kota Bharu, Kelantan</p></div>
+    <div class="tx pad">
+      <h1 class="disp">Built to<br>sweat</h1>
+      <p>The new Performance Tee. Four colourways, sizes XS to 6XL. Buy 3 and every tee drops to RM59.</p>
       <div class="row">
-        <a class="cta ghost" id="map" href="https://www.google.com/maps/search/?api=1&amp;query=HITFAT+Functional+Gym+Kota+Bharu" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg>Peta</a>
-        <a class="cta ghost" href="#" data-wa>WhatsApp</a>
+        <a class="btn w" href="#baru">Shop Performance</a>
+        <a class="btn o" href="#harga">Bulk Pricing</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec pad" id="baru">
+    <div class="sh2"><h2 class="disp">New Releases</h2><a href="#" data-open="hitam-merah">View all</a></div>
+    <div class="rail" id="rail"></div>
+  </section>
+
+  <section class="sec">
+    <div class="ban">
+      <div class="pics"><img src="img/hitam-teal.jpg" alt="" loading="lazy"><img src="img/merah-putih.jpg" alt="" loading="lazy"></div>
+      <div class="tx pad">
+        <h2 class="disp">Performance<br>Collection</h2>
+        <p>Lightweight, quick-drying, made for your hardest sessions.</p>
+        <div class="row">
+          <a class="btn w" href="#" data-open="hitam-teal">Shop Black Teal</a>
+          <a class="btn o" href="#" data-open="merah-putih">Shop Red White</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec pad">
+    <div class="sh2"><h2 class="disp">Shop by Colour</h2></div>
+    <div class="tiles" id="tiles"></div>
+  </section>
+
+  <section class="sec pad" id="harga">
+    <div class="sh2"><h2 class="disp">Buy More, Save More</h2></div>
+    <div class="tiers" id="tiers"></div>
+    <p class="note">Mix and match colours and sizes. Once your bag has 3 tees, every tee in it is RM59.</p>
+  </section>
+
+  <section class="sec pad">
+    <div class="vp">
+      <div><svg class="ic"><use href="#i-tag"/></svg><div><b>Pick your colour &amp; size</b><p>Mix colours and sizes in one bag.</p></div></div>
+      <div><svg class="ic"><use href="#i-card"/></svg><div><b>Pay by FPX or DuitNow QR</b><p>Secured by Bayarcash. Receipt sent to your email.</p></div></div>
+      <div><svg class="ic"><use href="#i-store"/></svg><div><b>Collect at HITFAT</b><p>We'll WhatsApp you when your order is ready.</p></div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="kedai">
+    <div class="store">
+      <div class="im" role="img" aria-label="Performance Tee Black Neon"></div>
+      <div class="tx">
+        <h2 class="disp">Collect at<br>HITFAT Kota Bharu</h2>
+        <p>HITFAT Functional Gym, Lot 154, Seksyen 48, Jalan Sultan Yahya Petra, 15200 Kota Bharu, Kelantan. No shipping fees.</p>
+        <div class="row">
+          <a class="btn w" href="https://www.google.com/maps/search/?api=1&amp;query=HITFAT+Functional+Gym+Kota+Bharu" target="_blank" rel="noopener">Open Map</a>
+          <a class="btn o" href="#" data-wa>WhatsApp</a>
+        </div>
       </div>
     </div>
   </section>
 </main>
-<footer class="foot"><b>HITFAT</b> Functional Gym · Kota Bharu, Kelantan</footer>
 
-<div class="dock" id="dock"><div class="wrap">
-  <div class="m"><b id="dock-t">RM0</b><small id="dock-s">0 helai</small></div>
-  <button class="cta" type="button" id="dock-go">Lihat cart</button>
-</div></div>
+<footer class="ft"><div class="pad">
+  <div class="cols">
+    <div><h4>Help</h4><a href="#" data-wa>WhatsApp us</a><a href="#" data-open="hitam-merah">Size guide</a><a href="/refund">Refund policy</a></div>
+    <div><h4>Shop</h4><a href="#" data-open="hitam-merah">Performance Tee</a><a href="#harga">Bulk pricing</a><a href="#kedai">Collection point</a></div>
+    <div><h4>HITFAT</h4><a href="/">HITFAT+ App</a><a href="/trial/">Try a class</a></div>
+    <div><h4>Payment</h4><span>FPX</span><span>DuitNow QR</span><span>Secured by Bayarcash</span></div>
+  </div>
+  <div class="bt"><span>© <span id="yr" style="display:inline;padding:0">2026</span> Hitfat Athletic · HITFAT Functional Gym, Kota Bharu</span><span><a href="/terms">Terms</a><a href="/privacy">Privacy</a></span></div>
+</div></footer>
 
-<div class="toast" id="toast">Ditambah ke cart</div>
+<!-- product page -->
+<div class="pdp" id="pdp" role="dialog" aria-modal="true" aria-label="Performance Tee">
+  <div class="pdp-hd"><div class="pad">
+    <div><button class="back" type="button" id="pdp-x"><svg class="ic" style="width:18px;height:18px"><use href="#i-back"/></svg>Back</button></div>
+    <span class="brand"><b class="disp">HITFAT</b><small>ATHLETIC</small></span>
+    <div class="acts"><button class="ib" type="button" id="go-cart2" aria-label="View bag"><svg class="ic"><use href="#i-bag"/></svg><i id="cart-n2">0</i></button></div>
+  </div></div>
+  <div class="pad">
+    <div class="crumb">Shop / Performance / <b id="crumb-c">Black Red</b></div>
+    <div class="pg">
+      <div>
+        <div class="gal" id="gal"></div>
+        <div class="gdots" id="gdots"></div>
+      </div>
+      <div class="info">
+        <span class="tag">New</span>
+        <h1>Hitfat Athletic Performance Tee</h1>
+        <div class="fit">Regular Fit · <span id="col-name">Black Red</span></div>
+        <div class="price">RM69 <small>3+ tees · RM59 each</small></div>
 
-<!-- the cart -->
-<div class="sh" id="cart" role="dialog" aria-modal="true" aria-labelledby="cart-t">
-  <div class="sh-in">
-    <div class="sh-hd"><b id="cart-t">Cart anda</b><button type="button" class="x" data-close aria-label="Tutup"><svg class="ic"><use href="#i-x"/></svg></button></div>
-    <div id="lines"></div>
-    <div id="nudge"></div>
-    <div class="sum" id="sum"></div>
-    <button class="cta" type="button" id="checkout">Teruskan</button>
-    <button class="more" type="button" data-close>Tambah baju lain</button>
+        <div class="lbl">Colour <span id="col-name2">Black Red</span></div>
+        <div class="sw" id="cols"></div>
+
+        <div class="lbl">Size <span id="sz-name">Select a size</span></div>
+        <div class="sizes" id="sizes"></div>
+        <div class="hint">Not sure about your size? <a href="#" id="open-chart">Size guide</a> or <a href="#" data-wa>WhatsApp us</a></div>
+
+        <div class="add">
+          <div class="step"><button type="button" id="q-" aria-label="Decrease">−</button><b id="q">1</b><button type="button" id="q+" aria-label="Increase">+</button></div>
+          <button class="btn" type="button" id="add">Add to bag</button>
+        </div>
+        <div class="err" id="add-err"></div>
+
+        <div class="perk"><svg class="ic"><use href="#i-pin"/></svg><div><b>Collect at HITFAT Kota Bharu</b><span>No shipping fees. We'll WhatsApp you when it's ready.</span></div></div>
+
+        <div class="acc">
+          <details id="chart">
+            <summary>Size guide (inches)</summary>
+            <div class="bd">
+              <table class="chart"><thead><tr><th>Size</th><th>Chest</th><th>Length</th><th>Shoulder</th><th>Sleeve</th></tr></thead><tbody id="chart-b"></tbody></table>
+              <p style="margin:10px 0 0;font-size:12.5px">Chest: measured all the way round. Length: from shoulder to hem. Shoulder: seam to seam. Sleeve: short sleeve length. Tolerance ±0.5 inch.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Bulk pricing</summary>
+            <div class="bd"><ul><li>1 – 2 tees: RM69 each</li><li>3 or more tees: RM59 each</li><li>Mixed colours and sizes count too</li><li>More than 30 tees? WhatsApp us for a bulk order</li></ul></div>
+          </details>
+          <details>
+            <summary>Collection &amp; payment</summary>
+            <div class="bd"><ul><li>Pay by FPX or DuitNow QR, secured by Bayarcash</li><li>Receipt sent to your email</li><li>Collect at HITFAT Functional Gym, Kota Bharu</li><li>We'll WhatsApp you when your order is ready</li></ul></div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- bag + checkout drawer -->
+<div class="drw" id="cart" role="dialog" aria-modal="true" aria-labelledby="cart-t">
+  <div class="bk" data-close></div>
+  <div class="in">
+    <div class="dh"><b id="cart-t">Your Bag</b><button type="button" class="ib" data-close aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button></div>
+    <div class="db"><div id="lines"></div><div id="nudge"></div></div>
+    <div class="df" id="cart-f">
+      <div class="sum" id="sum"></div>
+      <button class="btn" type="button" id="checkout">Teruskan</button>
+    </div>
   </div>
 </div>
 
 <!-- checkout: who, then how they pay, then Bayarcash -->
-<div class="sh" id="ck" role="dialog" aria-modal="true" aria-labelledby="ck-t">
-  <form class="sh-in" id="ck-f" novalidate>
-    <div class="sh-hd"><b id="ck-t">Bayar</b><button type="button" class="x" data-close aria-label="Tutup"><svg class="ic"><use href="#i-x"/></svg></button></div>
-    <div class="ck-sum" id="ck-sum"></div>
-    <label for="ck-n">Nama</label><input id="ck-n" autocomplete="name" placeholder="Nama penuh">
-    <label for="ck-ph">No. telefon (WhatsApp)</label><input id="ck-ph" type="tel" autocomplete="tel" inputmode="tel" placeholder="012-345 6789">
-    <label for="ck-e">Emel (untuk resit)</label><input id="ck-e" type="email" autocomplete="email" inputmode="email" placeholder="nama@contoh.com">
-    <label>Cara terima</label>
-    <div class="getrow"><svg class="ic"><use href="#i-pin"/></svg><div>Ambil di HITFAT Kota Bharu<small>Tiada caj pos · kami WhatsApp bila sedia</small></div></div>
-    <label>Cara bayar</label>
-    <div class="opt" id="ck-ch">
-      <button type="button" class="on" data-ch="1"><b>FPX</b><small>Online banking</small></button>
-      <button type="button" data-ch="6"><b>DuitNow QR</b><small>Imbas dengan app bank</small></button>
+<div class="drw" id="ck" role="dialog" aria-modal="true" aria-labelledby="ck-t">
+  <div class="bk" data-close></div>
+  <form class="in" id="ck-f" novalidate>
+    <div class="dh"><b id="ck-t">Checkout</b><button type="button" class="ib" data-close aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button></div>
+    <div class="db">
+      <div class="ck-sum" id="ck-sum"></div>
+      <label for="ck-n">Name</label><input id="ck-n" autocomplete="name" placeholder="Full name">
+      <label for="ck-ph">Phone number (WhatsApp)</label><input id="ck-ph" type="tel" autocomplete="tel" inputmode="tel" placeholder="012-345 6789">
+      <label for="ck-e">Email (for your receipt)</label><input id="ck-e" type="email" autocomplete="email" inputmode="email" placeholder="name@example.com">
+      <label>Delivery</label>
+      <div class="getrow"><svg class="ic" style="width:20px;height:20px"><use href="#i-pin"/></svg><div>Collect at HITFAT Kota Bharu<small>No shipping fees · we'll WhatsApp you when ready</small></div></div>
+      <label>Payment method</label>
+      <div class="opt" id="ck-ch">
+        <button type="button" class="on" data-ch="1"><b>FPX</b><small>Online banking</small></button>
+        <button type="button" data-ch="6"><b>DuitNow QR</b><small>Scan with your banking app</small></button>
+      </div>
+      <div class="err" id="ck-err"></div>
     </div>
-    <div class="err" id="ck-err"></div>
-    <button class="cta" id="ck-go" type="submit">Bayar</button>
-    <div class="ck-note"><svg class="ic"><use href="#i-lock"/></svg>Pembayaran selamat melalui Bayarcash</div>
-    <a class="ck-help" href="#" data-wa>Masalah bayaran? WhatsApp kami</a>
+    <div class="df">
+      <button class="btn" id="ck-go" type="submit">Pay</button>
+      <div class="ck-note"><svg class="ic"><use href="#i-lock"/></svg>Secure payment by Bayarcash</div>
+      <a class="ck-help" href="#" data-wa>Payment problem? WhatsApp us</a>
+    </div>
   </form>
 </div>
+
+<div class="toast" id="toast">Added to bag</div>
 
 <script>
 /* ── CONFIG (prices here are for show only: shop-pay works out the real total) ── */
 var PAY_FN = 'https://ercvaagznsndvrewlvgt.supabase.co/functions/v1/shop-pay';
 var PRICE_ONE = 69, PRICE_BULK = 59, BULK_FROM = 3, MAX_QTY = 30;
 var COLOURS = [
-  {id:'hitam-merah', name:'Hitam Merah'},
-  {id:'merah-putih', name:'Merah Putih'},
-  {id:'hitam-teal',  name:'Hitam Teal'},
-  {id:'hitam-neon',  name:'Hitam Neon'}
+  {id:'hitam-merah', name:'Black Red', dot:'linear-gradient(135deg,#111 50%,#E5233A 50%)', badge:'New'},
+  {id:'merah-putih', name:'Red White', dot:'linear-gradient(135deg,#E5233A 50%,#fff 50%)', badge:'Buy 3 · RM59'},
+  {id:'hitam-teal',  name:'Black Teal',  dot:'linear-gradient(135deg,#111 50%,#14B8A6 50%)', badge:'New'},
+  {id:'hitam-neon',  name:'Black Neon',  dot:'linear-gradient(135deg,#111 50%,#C6F432 50%)', badge:'Buy 3 · RM59'}
 ];
 var SIZES = ['XS','S','M','L','XL','2XL','3XL','4XL','5XL','6XL'];
 /* Seth's size chart (26 Nov 2026), inches: chest, length, shoulder, short sleeve */
@@ -309,70 +537,128 @@ var CHART = {XS:[36,25,15,8], S:[38,26,16,8.5], M:[40,27,17,9], L:[42,28,18,9.5]
    checkout ('Cara terima'), send delivery:'pos' + address, and set DELIVERY.pos.fee in shop-pay. */
 var DELIVERY = 'ambil';
 var WA = '60189174656';
-var WA_TEXT = 'Hai HITFAT, saya nak tanya tentang baju HITFAT Performance.';
+var WA_TEXT = 'Hi HITFAT, I have a question about the Hitfat Athletic Performance Tee.';
 
 /* ── state ── */
 var sel = {c:'hitam-merah', s:'', q:1}, cart = [], ch = 1;
 try{ cart = JSON.parse(localStorage.getItem('hf_shop_cart')||'[]') || []; }catch(e){ cart = []; }
 function save(){ try{ localStorage.setItem('hf_shop_cart', JSON.stringify(cart)); }catch(e){} }
 function $(id){ return document.getElementById(id); }
+function each(list, fn){ [].forEach.call(list, fn); }
 function colName(id){ for(var i=0;i<COLOURS.length;i++) if(COLOURS[i].id===id) return COLOURS[i].name; return id; }
 function qty(){ var n=0; for(var i=0;i<cart.length;i++) n+=cart[i].q; return n; }
 function unit(n){ return n>=BULK_FROM ? PRICE_BULK : PRICE_ONE; }
 function total(){ var n=qty(); return n*unit(n); }
 function rm(x){ return 'RM' + (x%1 ? x.toFixed(2) : x); }
+function lock(){ document.body.classList.toggle('lock', !!document.querySelector('.pdp.on,.drw.on,.menu.on')); }
 
-/* ── price tiers, worked out from the prices above ── */
+/* ── announcement bar + header ── */
 (function(){
+  var s=$('ann').children, i=0;
+  setInterval(function(){ s[i].classList.remove('on'); i=(i+1)%s.length; s[i].classList.add('on'); }, 3500);
+  var hd=$('hd'); function f(){ hd.classList.toggle('solid', window.scrollY > 40); }
+  window.addEventListener('scroll', f, {passive:true}); f();
+  $('yr').textContent = new Date().getFullYear();
+})();
+
+/* ── home: product rail, colour tiles, price tiers ── */
+(function(){
+  var dots=''; COLOURS.forEach(function(c){ dots+='<i style="background:'+c.dot+'"></i>'; });
+  var rail=$('rail'), tiles=$('tiles');
+  COLOURS.forEach(function(c){
+    var b=document.createElement('button'); b.type='button'; b.className='card'; b.setAttribute('data-open', c.id);
+    b.innerHTML='<div class="im"><img src="img/'+c.id+'.jpg" alt="Performance Tee '+c.name+'" loading="lazy">'+
+      '<span class="badge'+(c.badge==='New'?'':' r')+'">'+c.badge+'</span><span class="qa"><svg class="ic" style="width:18px;height:18px"><use href="#i-plus"/></svg></span></div>'+
+      '<div class="mt"><div class="nm">Performance Tee</div><div class="sub">Regular Fit · '+c.name+'</div>'+
+      '<div class="pr">'+rm(PRICE_ONE)+'</div><div class="dots">'+dots+'</div></div>';
+    rail.appendChild(b);
+    var t=document.createElement('a'); t.href='#'; t.className='tile'; t.setAttribute('data-open', c.id);
+    t.innerHTML='<div class="im"><img src="img/'+c.id+'.jpg" alt="" loading="lazy"></div><b>'+c.name+'</b><p>Performance Tee · XS to 6XL</p>';
+    tiles.appendChild(t);
+  });
   var h='';
   [1,2,3,4,5].forEach(function(n){
-    var u=unit(n), save=n*(PRICE_ONE-u);
-    h+='<div'+(n>=BULK_FROM?' class="hot"':'')+'><span>'+n+' helai<small>'+rm(u)+' sehelai</small></span><span><b>'+rm(n*u)+'</b>'+(save?'<em>jimat '+rm(save)+'</em>':'')+'</span></div>';
+    var u=unit(n), sv=n*(PRICE_ONE-u);
+    h+='<div class="tier'+(n===BULK_FROM?' hot':'')+'"><div class="n disp">'+n+(n>1?' tees':' tee')+'</div><div class="u">'+rm(u)+' each</div>'+
+      '<div class="t">'+rm(n*u)+'</div>'+(sv?'<em>Save '+rm(sv)+'</em>':'')+'</div>';
   });
   $('tiers').innerHTML=h;
 })();
 
-/* ── picker ── */
-var colsEl = $('cols');
+/* ── product page ── */
+var pdp=$('pdp');
+function setColour(id){
+  sel.c=id; var nm=colName(id);
+  $('col-name').textContent=nm; $('col-name2').textContent=nm; $('crumb-c').textContent=nm;
+  each($('cols').children, function(x){ x.classList.toggle('on', x.getAttribute('data-c')===id); });
+  /* the chosen colour first, the other three after it */
+  var order=[id]; COLOURS.forEach(function(c){ if(c.id!==id) order.push(c.id); });
+  var g=$('gal'), d=$('gdots'); g.innerHTML=''; d.innerHTML='';
+  order.forEach(function(cid, i){
+    var im=document.createElement('img'); im.src='img/'+cid+'.jpg'; im.alt='Performance Tee '+colName(cid); g.appendChild(im);
+    var dot=document.createElement('i'); if(!i) dot.className='on'; d.appendChild(dot);
+  });
+  g.scrollLeft=0;
+}
+$('gal').addEventListener('scroll', function(){
+  var g=$('gal'), i=Math.round(g.scrollLeft/Math.max(1,g.clientWidth));
+  each($('gdots').children, function(x, k){ x.classList.toggle('on', k===i); });
+}, {passive:true});
+function openPdp(id){
+  setColour(id||sel.c); closeAll(); pdp.classList.add('on'); pdp.scrollTop=0; lock();
+  if(location.hash!=='#tee') history.pushState({tee:1}, '', '#tee');
+}
+function closePdp(){ pdp.classList.remove('on'); lock(); }
+$('pdp-x').onclick=function(){ if(location.hash==='#tee') history.back(); else closePdp(); };
+window.addEventListener('popstate', function(){ if(location.hash!=='#tee') closePdp(); else if(!pdp.classList.contains('on')) openPdp(sel.c); });
+document.addEventListener('click', function(e){
+  var a=e.target.closest('[data-open]'); if(!a) return;
+  e.preventDefault(); openPdp(a.getAttribute('data-open'));
+});
+$('open-chart').onclick=function(e){ e.preventDefault(); var c=$('chart'); c.open=true; c.scrollIntoView({block:'center',behavior:'smooth'}); };
+
+var colsEl=$('cols');
 COLOURS.forEach(function(c){
-  var b = document.createElement('button'); b.type='button'; b.className='col'+(c.id===sel.c?' on':'');
-  b.innerHTML = '<img src="img/'+c.id+'.jpg" alt="" loading="lazy"><span>'+c.name+'</span>';
-  b.onclick = function(){ sel.c=c.id; [].forEach.call(colsEl.children,function(x){ x.classList.toggle('on', x===b); });
-    $('col-name').textContent=c.name; [].forEach.call($('gal').querySelectorAll('img'),function(im){ im.classList.toggle('on', im.getAttribute('data-c')===c.id); }); };
+  var b=document.createElement('button'); b.type='button'; b.setAttribute('data-c', c.id); b.setAttribute('aria-label', c.name);
+  b.innerHTML='<img src="img/'+c.id+'.jpg" alt="" loading="lazy">';
+  b.onclick=function(){ setColour(c.id); };
   colsEl.appendChild(b);
 });
-var szEl = $('sizes'), cb = $('chart-b');
+var szEl=$('sizes'), cb=$('chart-b');
 SIZES.forEach(function(s){
-  var r = CHART[s], tr = document.createElement('tr');
-  tr.innerHTML = '<td>'+s+'</td><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td>';
+  var r=CHART[s], tr=document.createElement('tr');
+  tr.innerHTML='<td>'+s+'</td><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td>';
   cb.appendChild(tr);
-  var b = document.createElement('button'); b.type='button'; b.className='sz'; b.textContent=s;
-  b.onclick = function(){ sel.s=s; [].forEach.call(szEl.children,function(x){ x.classList.toggle('on', x===b); });
-    [].forEach.call(cb.children,function(x){ x.classList.toggle('on', x===tr); });
-    $('sz-name').textContent=s+' · dada '+r[0]+'"'; $('add-err').textContent=''; };
+  var b=document.createElement('button'); b.type='button'; b.className='sz'; b.textContent=s;
+  b.onclick=function(){ sel.s=s; each(szEl.children, function(x){ x.classList.toggle('on', x===b); });
+    each(cb.children, function(x){ x.classList.toggle('on', x===tr); });
+    $('sz-name').textContent=s+' · chest '+r[0]+'"'; $('add-err').textContent=''; };
   szEl.appendChild(b);
 });
-$('q-').onclick = function(){ if(sel.q>1){ sel.q--; $('q').textContent=sel.q; } };
-$('q+').onclick = function(){ if(sel.q<MAX_QTY){ sel.q++; $('q').textContent=sel.q; } };
-$('add').onclick = function(){
-  if(!sel.s){ $('add-err').textContent='Pilih saiz dulu.'; szEl.scrollIntoView({block:'center',behavior:'smooth'}); return; }
-  if(qty()+sel.q>MAX_QTY){ $('add-err').textContent='Lebih '+MAX_QTY+' helai? WhatsApp kami untuk tempahan pukal.'; return; }
+$('q-').onclick=function(){ if(sel.q>1){ sel.q--; $('q').textContent=sel.q; } };
+$('q+').onclick=function(){ if(sel.q<MAX_QTY){ sel.q++; $('q').textContent=sel.q; } };
+$('add').onclick=function(){
+  if(!sel.s){ $('add-err').textContent='Please select a size.'; szEl.scrollIntoView({block:'center',behavior:'smooth'}); return; }
+  if(qty()+sel.q>MAX_QTY){ $('add-err').textContent='More than '+MAX_QTY+' tees? WhatsApp us for a bulk order.'; return; }
   var hit=null; for(var i=0;i<cart.length;i++) if(cart[i].c===sel.c && cart[i].s===sel.s) hit=cart[i];
   if(hit) hit.q+=sel.q; else cart.push({c:sel.c, s:sel.s, q:sel.q});
-  var t=$('toast'); t.textContent=sel.q+' × '+colName(sel.c)+' · '+sel.s+' ditambah'; t.classList.add('on'); setTimeout(function(){ t.classList.remove('on'); },1600);
+  toast(sel.q+' × '+colName(sel.c)+' · '+sel.s+' added to bag');
   save(); render(); sel.q=1; $('q').textContent=1;
+  setTimeout(function(){ shOpen($('cart')); }, 350);
 };
+function toast(t){ var el=$('toast'); el.textContent=t; el.classList.add('on'); setTimeout(function(){ el.classList.remove('on'); },1800); }
 
-/* ── cart ── */
+/* ── bag ── */
 function render(){
   var n=qty(), u=unit(n), L=$('lines');
-  $('cart-n').textContent=n; $('go-cart').classList.toggle('has', n>0);
+  [$('cart-n'), $('cart-n2')].forEach(function(b){ b.textContent=n; b.classList.toggle('on', n>0); });
   L.innerHTML='';
-  if(!n) L.innerHTML='<p class="empty">Cart kosong. Pilih warna dan saiz dulu.</p>';
+  if(!n) L.innerHTML='<div class="empty"><b>Your bag is empty</b>Pick a colour and size to get started.<br><button class="btn" type="button" data-open="hitam-merah">Shop Performance Tee</button></div>';
   cart.forEach(function(it, i){
     var d=document.createElement('div'); d.className='ln';
-    d.innerHTML='<img src="img/'+it.c+'.jpg" alt=""><div class="t">'+colName(it.c)+'<small>Saiz '+it.s+' · '+rm(u)+' sehelai</small></div>'+
-      '<div class="q"><button type="button" aria-label="Kurang">−</button><b>'+it.q+'</b><button type="button" aria-label="Tambah">+</button></div>';
+    d.innerHTML='<img src="img/'+it.c+'.jpg" alt=""><div><div class="t">Performance Tee<span>'+rm(it.q*u)+'</span></div>'+
+      '<small>'+colName(it.c)+' · Size '+it.s+'</small><small>'+rm(u)+' each</small>'+
+      '<div class="q"><button type="button" aria-label="Decrease">−</button><b>'+it.q+'</b><button type="button" aria-label="Increase">+</button></div></div>';
     var bs=d.querySelectorAll('button');
     bs[0].onclick=function(){ it.q--; if(it.q<1) cart.splice(i,1); save(); render(); };
     bs[1].onclick=function(){ if(qty()<MAX_QTY){ it.q++; save(); render(); } };
@@ -380,58 +666,67 @@ function render(){
   });
   var N=$('nudge');
   if(n>0 && n<BULK_FROM){ var need=BULK_FROM-n;
-    N.innerHTML='<div class="nudge">Tambah <b>'+need+' helai lagi</b> (apa-apa warna), semua jadi <b>RM59 sehelai</b>.<div class="bar"><i style="width:'+(n/BULK_FROM*100)+'%"></i></div></div>';
+    N.innerHTML='<div class="nudge">Add <b>'+need+' more tee'+(need>1?'s':'')+'</b> (any colour) and every tee drops to <b>RM59</b>.<div class="bar"><i style="width:'+(n/BULK_FROM*100)+'%"></i></div></div>';
   } else if(n>=BULK_FROM){
-    N.innerHTML='<div class="nudge ok">Harga 3 helai aktif: <b>RM59 sehelai</b>. Anda jimat <b>'+rm(n*(PRICE_ONE-PRICE_BULK))+'</b>.<div class="bar"><i style="width:100%"></i></div></div>';
+    N.innerHTML='<div class="nudge ok">Bulk price unlocked: <b>RM59 each</b>. You save <b>'+rm(n*(PRICE_ONE-PRICE_BULK))+'</b>.<div class="bar"><i style="width:100%"></i></div></div>';
   } else N.innerHTML='';
-  $('sum').innerHTML = n ? '<div><span>'+n+' helai × '+rm(u)+'</span><span>'+rm(n*u)+'</span></div>'+
-    '<div class="tot"><span>Jumlah</span><span>'+(n>=BULK_FROM?'<s>'+rm(n*PRICE_ONE)+'</s>':'')+rm(n*u)+'</span></div>' : '';
-  $('checkout').disabled = !n; $('checkout').textContent = n ? 'Teruskan · '+rm(n*u) : 'Teruskan';
-  $('dock-t').textContent = rm(n*u); $('dock-s').textContent = n+' helai'+(n>=BULK_FROM?' · RM59 sehelai':'');
-  $('dock').classList.toggle('on', n>0); document.body.classList.toggle('has-cart', n>0);
+  $('cart-f').style.display = n ? '' : 'none';
+  $('sum').innerHTML = n ? '<div><span>'+n+' × '+rm(u)+'</span><span>'+rm(n*u)+'</span></div>'+
+    '<div><span>Collection at HITFAT</span><span>Free</span></div>'+
+    '<div class="tot"><span>Total</span><span>'+(n>=BULK_FROM?'<s>'+rm(n*PRICE_ONE)+'</s>':'')+rm(n*u)+'</span></div>' : '';
+  $('checkout').disabled = !n; $('checkout').textContent = n ? 'Checkout · '+rm(n*u) : 'Checkout';
+  $('cart-t').textContent = 'Your Bag'+(n?' ('+n+')':'');
   if(!n && $('ck').classList.contains('on')) shClose($('ck'));
 }
 
-/* ── sheets ── */
-function shOpen(el){ document.querySelectorAll('.sh.on').forEach(function(x){ x.classList.remove('on'); }); el.classList.add('on'); }
-function shClose(el){ el.classList.remove('on'); }
-document.querySelectorAll('.sh').forEach(function(sh){
-  sh.addEventListener('click', function(e){ if(e.target===sh) shClose(sh); });
-  sh.querySelectorAll('[data-close]').forEach(function(b){ b.onclick=function(){ shClose(sh); }; });
+/* ── drawers ── */
+function closeAll(){ each(document.querySelectorAll('.drw.on,.menu.on'), function(x){ x.classList.remove('on'); }); }
+function shOpen(el){ closeAll(); el.classList.add('on'); lock(); }
+function shClose(el){ el.classList.remove('on'); lock(); }
+each(document.querySelectorAll('.drw,.menu'), function(sh){
+  each(sh.querySelectorAll('[data-close]'), function(b){ b.addEventListener('click', function(){ shClose(sh); }); });
 });
-$('go-cart').onclick = function(){ shOpen($('cart')); };
-$('dock-go').onclick = function(){ shOpen($('cart')); };
-$('checkout').onclick = function(){ if(!qty()) return; ckSum(); shOpen($('ck')); setTimeout(function(){ try{ $('ck-n').focus(); }catch(e){} },200); };
-[].forEach.call($('ck-ch').children, function(b){
-  b.onclick=function(){ ch=+b.getAttribute('data-ch'); [].forEach.call($('ck-ch').children,function(x){ x.classList.toggle('on', x===b); }); };
+document.addEventListener('keydown', function(e){
+  if(e.key!=='Escape') return;
+  var o=document.querySelector('.drw.on,.menu.on'); if(o) return shClose(o);
+  if(pdp.classList.contains('on')) $('pdp-x').onclick();
+});
+$('menu-b').onclick=function(){ shOpen($('menu')); };
+$('go-cart').onclick=function(){ shOpen($('cart')); };
+$('go-cart2').onclick=function(){ shOpen($('cart')); };
+$('checkout').onclick=function(){ if(!qty()) return; ckSum(); shOpen($('ck')); setTimeout(function(){ try{ $('ck-n').focus(); }catch(e){} },300); };
+each($('ck-ch').children, function(b){
+  b.onclick=function(){ ch=+b.getAttribute('data-ch'); each($('ck-ch').children, function(x){ x.classList.toggle('on', x===b); }); };
 });
 function ckSum(){
   var n=qty(), u=unit(n), rows='';
   cart.forEach(function(it){ rows+='<div><span>'+it.q+' × '+colName(it.c)+' · '+it.s+'</span><span>'+rm(it.q*u)+'</span></div>'; });
-  $('ck-sum').innerHTML = rows + '<div class="tot"><span>Jumlah</span><span>'+rm(total())+'</span></div>';
-  $('ck-go').textContent='Bayar '+rm(total()); $('ck-t').textContent='Bayar · '+n+' helai';
+  $('ck-sum').innerHTML = rows + '<div class="tot"><span>Total</span><span>'+rm(total())+'</span></div>';
+  $('ck-go').textContent='Pay '+rm(total()); $('ck-t').textContent='Checkout · '+n+(n>1?' tees':' tee');
 }
 $('ck-f').addEventListener('submit', function(e){
   e.preventDefault();
   var n=$('ck-n').value.trim(), ph=$('ck-ph').value.trim(), em=$('ck-e').value.trim(), er=$('ck-err'), go=$('ck-go');
-  if(n.length<2){ er.textContent='Masukkan nama anda.'; return; }
-  if(ph.replace(/\D/g,'').length<9){ er.textContent='Masukkan no. telefon penuh.'; return; }
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){ er.textContent='Semak emel anda.'; return; }
-  er.textContent=''; go.disabled=true; go.textContent='Membuka halaman bayaran…';
+  if(n.length<2){ er.textContent='Please enter your name.'; return; }
+  if(ph.replace(/\D/g,'').length<9){ er.textContent='Please enter your full phone number.'; return; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){ er.textContent='Please check your email address.'; return; }
+  er.textContent=''; go.disabled=true; go.textContent='Opening payment page…';
   fetch(PAY_FN+'?action=create',{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({items:cart, name:n, phone:ph, email:em, channel:ch, delivery:DELIVERY})})
     .then(function(r){ return r.json().then(function(d){ return {ok:r.ok,d:d}; }); })
     .then(function(x){
       if(x.ok && x.d && x.d.url){ try{ localStorage.setItem('hf_shop_last', x.d.order_number); }catch(e){} location.href=x.d.url; return; }
-      er.textContent=(x.d&&x.d.error)||'Tidak dapat membuka halaman bayaran. Cuba lagi.'; go.disabled=false; ckSum();
-    })['catch'](function(){ er.textContent='Sambungan terputus. Cuba lagi.'; go.disabled=false; ckSum(); });
+      er.textContent=(x.d&&x.d.error)||'Could not open the payment page. Please try again.'; go.disabled=false; ckSum();
+    })['catch'](function(){ er.textContent='Connection lost. Please try again.'; go.disabled=false; ckSum(); });
 });
 
-document.querySelectorAll('[data-wa]').forEach(function(a){
+each(document.querySelectorAll('[data-wa]'), function(a){
   a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(WA_TEXT);
   if(!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){ a.target='_blank'; a.rel='noopener'; }
 });
+setColour(sel.c);
 render();
+if(location.hash==='#tee') openPdp(sel.c);
 </script>
 </body>
 </html>
