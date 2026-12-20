@@ -132,8 +132,6 @@ img{display:block}
 .tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
 @media(min-width:900px){.tiles{grid-template-columns:repeat(4,1fr);gap:8px}}
 /* the shop has five colours across two tees: one row of five on a wide screen */
-@media(min-width:900px){#rail,#tiles{grid-template-columns:repeat(3,1fr)}}
-@media(min-width:1200px){#rail,#tiles{grid-template-columns:repeat(6,1fr)}}
 .tile .im{aspect-ratio:3/4;overflow:hidden;background:#111}
 .tile .im img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;transition:transform .5s}
 .tile:hover .im img{transform:scale(1.04)}
@@ -353,7 +351,7 @@ img{display:block}
 <div class="ann" id="ann">
   <span class="on">New: Hybrid Performance Tee · RM69</span>
   <span>New: Washed Oversized Tee · RM69</span>
-  <span>New: Dri-Fit Training Tee · RM59</span>
+  <span>New: Dri-Fit Training Tee in Navy, Black and Red · RM59</span>
   <span>Performance Tee: buy 3 or more · RM59 each</span>
   <span>Free collection at HITFAT Kota Bharu</span>
   <span>Sizes XS to 6XL</span>
@@ -645,6 +643,7 @@ var CHART = {XS:[36,25,15,8], S:[38,26,16,8.5], M:[40,27,17,9], L:[42,28,18,9.5]
   '3XL':[48,30,21,11], '4XL':[50,31,22,11.5], '5XL':[52,32,23,12], '6XL':[54,33,24,12.5]};
 /* Each product. Only the Performance Tee has the buy-3 price, counted over Performance Tees alone.
    (20 Dec 2026, Seth) Dri-Fit Training Tee: navy, RM59, XS to 3XL, no promo; no size chart yet.
+   (20 Dec 2026, Seth) Dri-Fit adds black and red, same price and sizes.
    (20 Dec 2026, Seth) the red tee (id merah-putih, kept so old orders still read) is now the Hybrid
    Performance Tee: RM69, no promo, same sizes and chart; quick-dry, mesh side panels.
    (20 Dec 2026, Seth) Washed Oversized Tee: washed black, RM69 every size, no promo; sizes XS to 3XL
@@ -658,11 +657,11 @@ var PRODUCTS = {
       ['i-ruler','XS to 6XL',"Ten sizes. Check the size guide or WhatsApp us if you're unsure."],
       ['i-drop','Three Colourways','Black Red, Black Teal and Black Neon.']]},
   drifit: {name:'Dri-Fit Training Tee', fit:'Dri-Fit', price:59, bulk:false, sizes:['XS','S','M','L','XL','2XL','3XL'], chart:null,
-    desc:'A Dri-Fit training tee in navy, with the HF emblem in white across the chest. Seven sizes, from XS to 3XL.',
-    big:'Designed for training. A navy Dri-Fit tee with the HF emblem, in sizes from XS to 3XL.',
+    desc:'A Dri-Fit training tee in navy, black or red, with the HF emblem in white across the chest and HITFAT. NEVER GIVE UP on the back. Seven sizes, from XS to 3XL.',
+    big:'Designed for training. A Dri-Fit tee with the HF emblem, in three colours and sizes from XS to 3XL.',
     feats:[['i-drop','Dri-Fit','A Dri-Fit fabric tee for your training sessions.'],
       ['i-ruler','XS to 3XL',"Seven sizes. WhatsApp us if you're unsure which one."],
-      ['i-shirt','HF Emblem','The HF emblem in white on navy.']]},
+      ['i-shirt','Three Colours','Navy, Black and Red, each with the HF emblem in white.']]},
   hybrid: {name:'Hybrid Performance Tee', fit:'Regular Fit', price:69, bulk:false, sizes:SIZES, chart:CHART,
     desc:'Designed for hybrid training. A regular-fit tee in red, quick-drying, with mesh panels down the sides. HITFAT across the chest and down the back.',
     big:'Designed for hybrid training. One tee for the run, the stations and everything in between.',
@@ -680,6 +679,8 @@ var PRODUCTS = {
 var COLOURS = [
   {id:'oversized-black', p:'over', name:'Washed Black', dot:'#2B2B2B', badge:'New', imgs:['oversized-black-1','oversized-black-2','oversized-black-3','oversized-black-4']},
   {id:'drifit-navy', p:'drifit', name:'Navy', dot:'#1B2A4A', badge:'New', imgs:['drifit-navy-1','drifit-navy-2']},
+  {id:'drifit-black', p:'drifit', name:'Black', dot:'#111', badge:'New', imgs:['drifit-black-1','drifit-black-2']},
+  {id:'drifit-red', p:'drifit', name:'Red', dot:'#B3121F', badge:'New', imgs:['drifit-red-1','drifit-red-2']},
   {id:'hitam-merah', p:'perf', name:'Black Red', dot:'linear-gradient(135deg,#111 50%,#E5233A 50%)', badge:'New', imgs:['hitam-merah']},
   {id:'merah-putih', p:'hybrid', name:'Red', dot:'linear-gradient(135deg,#B3121F 50%,#fff 50%)', badge:'Hybrid', imgs:['merah-putih-1','merah-putih-2','merah-putih-3']},
   {id:'hitam-teal',  p:'perf', name:'Black Teal',  dot:'linear-gradient(135deg,#111 50%,#14B8A6 50%)', badge:'New', imgs:['hitam-teal']},

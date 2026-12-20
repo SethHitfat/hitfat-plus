@@ -48,6 +48,8 @@ const COLOURS: Record<string, { p: string; warna: string }> = {
   'hitam-merah': { p: 'perf', warna: 'Hitam Merah' },
   'hitam-neon': { p: 'perf', warna: 'Hitam Neon' },
   'drifit-navy': { p: 'drifit', warna: 'Dri-Fit Navy' },
+  'drifit-black': { p: 'drifit', warna: 'Dri-Fit Black' },
+  'drifit-red': { p: 'drifit', warna: 'Dri-Fit Red' },
   'oversized-black': { p: 'over', warna: 'Oversized Washed Black' },
 };
 /* How it reaches the buyer. Postage is null until Seth gives the rate, and an
