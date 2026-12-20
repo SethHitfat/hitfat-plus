@@ -66,10 +66,10 @@ img{display:block}
 
 /* hero */
 .hero{position:relative;height:min(92vh,860px);min-height:560px;background:#000;color:#fff;overflow:hidden}
-/* one race-day photo, graded dark (20 Dec 2026, Seth: "letak dekat home … biar nampak lagi mahal") */
+/* a studio campaign shot, the headline in its empty left side (20 Dec 2026, Seth: "kau pilih lah") */
 .hero .pics{position:absolute;inset:0}
 .hero .pics picture{display:block;width:100%;height:100%}
-.hero .pics img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hero .pics img{display:block;width:100%;height:100%;object-fit:cover;object-position:70% 30%}
 .hero:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 45%,rgba(0,0,0,.78) 100%)}
 .hero .tx{position:absolute;left:0;right:0;bottom:44px;z-index:2}
 @media(min-width:900px){.hero .tx{bottom:64px}}
@@ -78,7 +78,7 @@ img{display:block}
 /* phones: the photo at its own shape, the headline under it on black */
 @media(max-width:899px){
   .hero{height:auto;min-height:0}
-  .hero .pics{position:relative;inset:auto;aspect-ratio:900/650;margin-top:76px}
+  .hero .pics{position:relative;inset:auto;aspect-ratio:792/941;margin-top:76px}
   .hero .tx{position:relative;bottom:auto;margin-top:-64px;padding-bottom:40px}
 }
 
@@ -164,7 +164,8 @@ img{display:block}
 /* store */
 .store{display:grid;gap:0;background:#000;color:#fff}
 @media(min-width:900px){.store{grid-template-columns:1fr 1fr}}
-.store .im{min-height:320px;background:#111 url(img/hitam-neon.jpg) 50% 40%/cover}
+.store .im{min-height:320px;background:#111 url(img/race-day.jpg) 50% 40%/cover}
+@media(min-width:900px){.store .im{min-height:520px}}
 .store .tx{padding:40px 24px}
 @media(min-width:900px){.store .tx{padding:64px 56px;display:flex;flex-direction:column;justify-content:center}}
 .store h2{margin:0 0 12px;font-size:41.76px}
@@ -392,8 +393,8 @@ img{display:block}
   <section class="hero">
     <div class="pics">
       <picture>
-        <source media="(max-width:899px)" srcset="img/hero-race-m.jpg">
-        <img src="img/hero-race.jpg" alt="Two HITFAT athletes in HITFAT jerseys celebrating on race day" fetchpriority="high">
+        <source media="(max-width:899px)" srcset="img/hero-studio-m.jpg">
+        <img src="img/hero-studio.jpg" alt="Athlete in a black HITFAT tee, hands on hips after a set" fetchpriority="high">
       </picture>
     </div>
     <div class="tx pad">
@@ -446,7 +447,7 @@ img{display:block}
 
   <section class="sec" id="kedai">
     <div class="store">
-      <div class="im" role="img" aria-label="Performance Tee Black Neon"></div>
+      <div class="im" role="img" aria-label="Two HITFAT athletes in HITFAT jerseys on race day"></div>
       <div class="tx">
         <h2 class="disp">Collect at<br>HITFAT Kota Bharu</h2>
         <p>HITFAT Functional Gym, Lot 154, Seksyen 48, Jalan Sultan Yahya Petra, 15200 Kota Bharu, Kelantan. No shipping fees.</p>
