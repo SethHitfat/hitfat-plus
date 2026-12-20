@@ -172,69 +172,101 @@ img{display:block}
 .ft .bt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:var(--ink2);font-size:12.5px}
 .ft .bt a{display:inline;padding:0;margin-left:16px}
 
-/* product page (full screen) */
+/* product page (full screen, laid out like the reference store's product page) */
 .pdp{position:fixed;inset:0;z-index:50;background:#fff;overflow-y:auto;transform:translateY(24px);opacity:0;pointer-events:none;transition:all .28s}
 .pdp.on{transform:none;opacity:1;pointer-events:auto}
-.pdp-hd{position:sticky;top:0;z-index:3;height:60px;background:#fff;border-bottom:1px solid var(--line)}
+.pdp .ann span{position:static;opacity:1;transform:none}
+.pdp-hd{position:sticky;top:0;z-index:5;height:76px;background:#fff;border-bottom:1px solid var(--line)}
 .pdp-hd .pad{height:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
-.pdp-hd .brand b{font-size:21px}
-.back{display:flex;align-items:center;gap:6px;border:0;background:none;font-size:14px;font-weight:600;padding:8px 0}
-.crumb{color:var(--ink2);font-size:12.5px;padding:14px 0}
-.crumb b{color:#000;font-weight:500}
-.pg{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding-bottom:60px}
-@media(min-width:960px){.pg{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:48px;align-items:start}}
-.gal{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px}
+.back{display:none;align-items:center;gap:4px;border:0;background:none;font-size:14px;padding:8px 0}
+@media(max-width:899px){.back{display:flex}.pdp-hd .nav{display:none}}
+.pg{display:grid;grid-template-columns:minmax(0,1fr)}
+@media(min-width:960px){.pg{grid-template-columns:50% 50%;align-items:start}}
+/* gallery: two small, one large, repeat; flush to the left edge */
+.gwrap{position:relative}
+.gal{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:#fff}
 .gal::-webkit-scrollbar{display:none}
-.gal img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 38%;scroll-snap-align:start;background:var(--soft)}
-@media(min-width:960px){.gal{grid-auto-flow:row;grid-template-columns:1fr 1fr;gap:6px;overflow:visible;margin:0}}
-.gdots{display:flex;justify-content:center;gap:6px;margin-top:-6px}
+.gal .gi{position:relative;overflow:hidden;background:var(--soft);aspect-ratio:4/5;scroll-snap-align:start}
+.gal .gi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+.gal .gi.zm img{transform:scale(1.9);transform-origin:50% 30%}
+@media(min-width:960px){
+  .gal{grid-auto-flow:row;grid-template-columns:1fr 1fr;gap:4px;overflow:visible}
+  .gal .gi.lg{grid-column:1/-1}
+}
+.gprog{display:none}
+@media(min-width:960px){
+  .gprog{display:flex;flex-direction:column;align-items:center;gap:10px;position:absolute;left:58px;top:0;bottom:0;pointer-events:none}
+  .gprog .in{position:sticky;top:calc(50vh - 40px);display:flex;flex-direction:column;align-items:center;gap:12px}
+  .gprog .tr{width:5px;height:150px;background:rgba(255,255,255,.55);position:relative;overflow:hidden}
+  .gprog .th{position:absolute;left:0;right:0;top:0;background:var(--ink);transition:top .1s}
+}
+.gdots{display:flex;justify-content:center;gap:6px;padding:12px 0 0}
 .gdots i{width:6px;height:6px;border-radius:3px;background:var(--line)}
-.gdots i.on{background:#000;width:18px}
+.gdots i.on{background:var(--ink);width:18px}
 @media(min-width:960px){.gdots{display:none}}
-.info{position:relative}
-@media(min-width:960px){.info{position:sticky;top:84px}}
-.info .tag{display:inline-block;padding:4px 8px;background:var(--soft);font-size:12px;font-weight:400;border-radius:0;margin-bottom:10px}
-.info h1{margin:0;font-size:19.25px;font-weight:600;line-height:1.1;font-family:'Barlow Condensed',sans-serif;text-transform:uppercase}
-.info .fit{color:var(--ink2);font-size:14px;margin-top:4px}
-.info .price{display:flex;align-items:baseline;gap:10px;margin-top:12px;font-size:16px;font-weight:400}
-.info .price small{font-size:13px;font-weight:600;color:var(--r)}
-.lbl{display:flex;justify-content:space-between;gap:10px;margin:24px 0 10px;font-size:13.5px;font-weight:600}
-.lbl span{color:var(--ink2);font-weight:500}
-.lbl a{font-weight:600;text-decoration:underline;text-underline-offset:3px;color:#000}
-.sw{display:flex;gap:6px;flex-wrap:wrap}
-.sw button{width:64px;padding:0;border:1px solid transparent;border-radius:0;background:none;overflow:hidden}
-.sw button img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 38%}
-.sw button.on{border-color:#000;box-shadow:inset 0 0 0 1px #000}
-.sizes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-.sz{height:46px;border:1px solid var(--line);border-radius:0;background:#fff;font-size:14px;font-weight:400}
-.sz:hover{border-color:#000}
-.sz.on{background:#000;color:#fff;border-color:#000}
-.add{display:grid;grid-template-columns:112px minmax(0,1fr);gap:8px;margin-top:20px}
-.step{display:flex;align-items:center;justify-content:space-between;height:52px;border:1px solid var(--line);border-radius:0;padding:0 4px}
-.step button{width:36px;height:36px;border:0;background:none;font-size:20px}
-.step b{font-size:15px;font-weight:600}
-.add .btn{height:52px;font-size:15px;text-transform:uppercase;letter-spacing:.04em;font-weight:700}
-.err{min-height:20px;margin-top:8px;color:var(--r);font-size:13px;font-weight:600}
-.perk{display:flex;gap:12px;align-items:flex-start;padding:14px;background:var(--soft);font-size:13.5px}
-.perk .ic{width:20px;height:20px}
-.perk b{display:block}
-.perk span{color:var(--ink2)}
-.acc{border-top:1px solid var(--line);margin-top:22px}
-.acc details{border-bottom:1px solid var(--line)}
-.acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:18px 0;font-weight:600;font-size:14.5px}
-.acc summary::-webkit-details-marker{display:none}
-.acc summary:after{content:'+';font-size:22px;font-weight:300;line-height:1}
-.acc details[open] summary:after{content:'−'}
-.acc .bd{padding:0 0 18px;color:var(--ink2);font-size:14px}
-.acc .bd ul{margin:0;padding-left:18px}
-.acc .bd li{margin:3px 0}
-.chart{width:100%;border-collapse:collapse;font-size:13.5px;text-align:center;color:#000}
-.chart th{padding:8px 4px;font-size:12px;font-weight:600;color:var(--ink2);border-bottom:1px solid #000}
-.chart td{padding:8px 4px;border-bottom:1px solid var(--line)}
-.chart td:first-child{font-weight:600}
+.info{padding:24px 16px 0}
+@media(min-width:960px){.info{position:sticky;top:76px;padding:72px 60px 40px;max-width:606px}}
+.info .tag{display:inline-block;padding:6px 9px;background:var(--soft);font-size:12px;line-height:1.3}
+.info h1{margin:16px 0 0;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:28.88px;line-height:.9;text-transform:uppercase;letter-spacing:0}
+.info .fit{color:var(--ink3);font-size:14px;margin-top:10px}
+.info .prow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px;font-size:14px}
+.info .prow b{font-weight:700}
+.info .prow a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.info .desc{margin:40px 0 0;color:var(--ink2);font-size:14px;line-height:1.4}
+.info .more{display:inline-block;margin-top:12px;border:0;background:none;padding:0;font-size:14px;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.sw{display:flex;gap:8px;flex-wrap:wrap;margin-top:40px}
+.sw button{width:46px;height:46px;padding:0;border:1px solid var(--line);background:none;overflow:hidden}
+.sw button img{width:100%;height:100%;object-fit:cover;object-position:50% 36%}
+.sw button.on{border:2px solid var(--ink)}
+.swn{margin-top:10px;font-size:14px}
+.swn span{color:var(--ink3);font-size:12px;margin-left:8px}
+.szh{display:flex;justify-content:space-between;align-items:baseline;margin:40px 0 12px;font-size:14px}
+.szh button{border:0;background:none;padding:0;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.sizes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.sz{position:relative;height:60px;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff;font-size:14px;text-align:left;padding:0 10px 9px;display:flex;align-items:flex-end}
+.sz:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.sz.on{box-shadow:inset 0 0 0 2px var(--ink)}
+.fitnote{display:flex;align-items:center;gap:6px;margin-top:14px;font-size:14px}
+.fitnote .ic{width:16px;height:16px}
+.fitnote a{text-decoration:underline;text-underline-offset:3px}
+.add{display:grid;grid-template-columns:minmax(0,1fr) 68px;gap:10px;margin-top:40px}
+.add .btn{height:54px;font-size:14px;font-weight:400}
+.add .sq{height:54px;border:1px solid var(--line);background:#fff;display:grid;place-items:center}
+.err{min-height:20px;margin-top:8px;color:var(--r);font-size:13px}
+.ibox{border:1px solid var(--line);padding:18px 20px;display:grid;gap:14px;margin-top:8px;font-size:14px}
+.ibox div{display:flex;gap:12px;align-items:flex-start}
+.ibox .ic{width:18px;height:18px;margin-top:1px}
+.ibox small{display:block;color:var(--ink2);font-size:12.5px;margin-top:2px}
+.ibox a{text-decoration:underline;text-underline-offset:3px}
+/* below the fold */
+.pd-tabs{display:flex;gap:28px;border:0;margin:0 0 40px}
+.pd-tabs button{border:0;border-bottom:2px solid transparent;background:none;padding:6px 4px;font-size:14px;color:#BEC2C6}
+.pd-tabs button.on{color:var(--ink);border-color:var(--ink)}
+.pd-dn{display:grid;gap:40px;padding-top:72px}
+@media(min-width:960px){.pd-dn{grid-template-columns:1fr 1fr;gap:48px;align-items:start;padding-top:100px}}
+.pd-dn .big{margin:0;font-size:30px;line-height:1.3;font-weight:500;letter-spacing:-.01em}
+.feats{display:grid;gap:30px;margin-top:56px}
+.feats div{display:grid;grid-template-columns:24px 1fr;gap:6px 16px}
+.feats .ic{width:24px;height:24px;stroke-width:1.4}
+.feats h3{margin:0;font-size:18px;font-weight:400}
+.feats p{grid-column:2;margin:0;color:var(--ink2);font-size:14px}
+.pd-dn .media{aspect-ratio:4/5;overflow:hidden;background:var(--soft)}
+.pd-dn .media img{width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+.chart{width:100%;border-collapse:collapse;font-size:14px;text-align:left;color:var(--ink)}
+.chart th{padding:10px 8px;font-size:12px;font-weight:400;color:var(--ink2);border-bottom:1px solid var(--ink)}
+.chart td{padding:12px 8px;border-bottom:1px solid var(--line)}
 .chart tr.on td{background:var(--soft)}
-.hint{margin-top:10px;font-size:13px;color:var(--ink2)}
-.hint a{color:#000;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.pd-pane{display:none}.pd-pane.on{display:block}
+.pd-promo{margin-top:100px}
+.pd-promo .ph{height:min(56vw,520px);background:#111 center 30%/cover}
+.pd-promo a{display:flex;justify-content:space-between;align-items:center;height:80px;padding:0 28px;background:var(--ink);color:#fff}
+.pd-promo b{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:19.25px;text-transform:uppercase;letter-spacing:.01em}
+.pd-also{padding-top:100px;padding-bottom:80px}
+.pd-also h2{margin:0 0 16px;font-size:19.25px;font-weight:600}
+.pd-ft{border-top:1px solid var(--line);padding-top:22px;padding-bottom:30px;color:var(--ink2);font-size:12.5px}
+/* size guide drawer */
+#sg .db p{color:var(--ink2);font-size:13.5px}
+#sg .db h3{margin:22px 0 6px;font-size:14px;font-weight:600}
 
 /* drawer: bag, then checkout */
 .drw{position:fixed;inset:0;z-index:70;pointer-events:none}
@@ -299,6 +331,11 @@ img{display:block}
   <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></symbol>
   <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></symbol>
   <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 10v10h16V10"/><path d="M3 10l2-6h14l2 6z"/><path d="M10 20v-5h4v5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-ruler" viewBox="0 0 24 24"><path d="M3 17 17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></symbol>
+  <symbol id="i-shirt" viewBox="0 0 24 24"><path d="M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3c-.5 1.5-2 2.5-4 2.5S8.5 4.5 8 3z"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><circle cx="8" cy="9" r="4"/><circle cx="16" cy="9" r="4"/><circle cx="12" cy="16" r="4"/></symbol>
 </svg>
 
 <div class="ann" id="ann">
@@ -367,7 +404,7 @@ img{display:block}
       <div class="pics"><img src="img/hitam-teal.jpg" alt="" loading="lazy"><img src="img/merah-putih.jpg" alt="" loading="lazy"></div>
       <div class="tx pad">
         <h2 class="disp">Performance<br>Collection</h2>
-        <p>Lightweight, quick-drying, made for your hardest sessions.</p>
+        <p>Four colourways, made for your hardest sessions.</p>
         <div class="row">
           <a class="btn w" href="#" data-open="hitam-teal">Shop Black Teal</a>
           <a class="btn o" href="#" data-open="merah-putih">Shop Red White</a>
@@ -422,57 +459,116 @@ img{display:block}
 
 <!-- product page -->
 <div class="pdp" id="pdp" role="dialog" aria-modal="true" aria-label="Performance Tee">
+  <div class="ann"><span>Buy 3 or more · RM59 each</span></div>
   <div class="pdp-hd"><div class="pad">
-    <div><button class="back" type="button" id="pdp-x"><svg class="ic" style="width:18px;height:18px"><use href="#i-back"/></svg>Back</button></div>
-    <span class="brand"><b class="disp">HITFAT</b><small>ATHLETIC</small></span>
-    <div class="acts"><button class="ib" type="button" id="go-cart2" aria-label="View bag"><svg class="ic"><use href="#i-bag"/></svg><i id="cart-n2">0</i></button></div>
+    <div style="display:flex;align-items:center">
+      <button class="back" type="button" id="pdp-x"><svg class="ic" style="width:18px;height:18px"><use href="#i-back"/></svg>Back</button>
+      <nav class="nav">
+        <a href="#baru" data-home>New</a>
+        <a href="#" data-open="hitam-merah">Performance Tee</a>
+        <a href="#harga" data-home>Bulk Pricing</a>
+        <a href="#kedai" data-home>Store</a>
+      </nav>
+    </div>
+    <a class="brand" href="#" data-home aria-label="Hitfat Athletic"><b class="disp">HITFAT</b><small>ATHLETIC</small></a>
+    <div class="acts">
+      <a class="ib wa" href="#" data-wa aria-label="WhatsApp"><svg class="ic"><use href="#i-chat"/></svg></a>
+      <button class="ib" type="button" id="go-cart2" aria-label="View bag"><svg class="ic"><use href="#i-bag"/></svg><i id="cart-n2">0</i></button>
+    </div>
   </div></div>
+
+  <div class="pg">
+    <div class="gwrap">
+      <div class="gal" id="gal"></div>
+      <div class="gprog" aria-hidden="true"><div class="in"><div class="tr"><div class="th" id="gth"></div></div></div></div>
+      <div class="gdots" id="gdots"></div>
+    </div>
+    <div class="info">
+      <span class="tag">New</span>
+      <h1>Performance Tee</h1>
+      <div class="fit">Regular Fit</div>
+      <div class="prow"><b>RM69</b><a href="#" id="go-bulk">Buy 3 · RM59 each</a></div>
+      <p class="desc">Built for training. The Hitfat Athletic Performance Tee comes in four colourways and ten sizes, from XS to 6XL.</p>
+      <button class="more" type="button" id="learn">Learn more</button>
+
+      <div class="sw" id="cols"></div>
+      <div class="swn"><span id="col-name" style="color:inherit;font-size:14px;margin:0">Black Red</span></div>
+
+      <div class="szh"><span id="sz-name">Select a size</span><button type="button" id="open-chart">Size Guide</button></div>
+      <div class="sizes" id="sizes"></div>
+      <div class="fitnote"><svg class="ic"><use href="#i-check"/></svg><span>Not sure? <a href="#" data-wa>Ask us about sizing</a></span></div>
+
+      <div class="add">
+        <button class="btn" type="button" id="add">Add to bag</button>
+        <a class="sq" href="#" data-wa aria-label="WhatsApp us"><svg class="ic"><use href="#i-chat"/></svg></a>
+      </div>
+      <div class="err" id="add-err"></div>
+
+      <div class="ibox">
+        <div><svg class="ic"><use href="#i-check"/></svg><span><a href="#" id="go-bulk2">Buy 3 or more, every tee is RM59</a><small>Mix colours and sizes in one bag</small></span></div>
+        <div><svg class="ic"><use href="#i-pin"/></svg><span>Free collection at HITFAT Kota Bharu<small>We'll WhatsApp you when your order is ready</small></span></div>
+        <div><svg class="ic"><use href="#i-card"/></svg><span>Pay by FPX or DuitNow QR, secured by Bayarcash</span></div>
+      </div>
+    </div>
+  </div>
+
   <div class="pad">
-    <div class="crumb">Shop / Performance / <b id="crumb-c">Black Red</b></div>
-    <div class="pg">
+    <section class="pd-dn" id="pd-dn">
       <div>
-        <div class="gal" id="gal"></div>
-        <div class="gdots" id="gdots"></div>
-      </div>
-      <div class="info">
-        <span class="tag">New</span>
-        <h1>Hitfat Athletic Performance Tee</h1>
-        <div class="fit">Regular Fit · <span id="col-name">Black Red</span></div>
-        <div class="price">RM69 <small>3+ tees · RM59 each</small></div>
-
-        <div class="lbl">Colour <span id="col-name2">Black Red</span></div>
-        <div class="sw" id="cols"></div>
-
-        <div class="lbl">Size <span id="sz-name">Select a size</span></div>
-        <div class="sizes" id="sizes"></div>
-        <div class="hint">Not sure about your size? <a href="#" id="open-chart">Size guide</a> or <a href="#" data-wa>WhatsApp us</a></div>
-
-        <div class="add">
-          <div class="step"><button type="button" id="q-" aria-label="Decrease">−</button><b id="q">1</b><button type="button" id="q+" aria-label="Increase">+</button></div>
-          <button class="btn" type="button" id="add">Add to bag</button>
+        <div class="pd-tabs" id="pd-tabs">
+          <button type="button" class="on" data-t="0">Designed For</button>
+          <button type="button" data-t="1">Size Guide</button>
+          <button type="button" data-t="2">Collection</button>
         </div>
-        <div class="err" id="add-err"></div>
-
-        <div class="perk"><svg class="ic"><use href="#i-pin"/></svg><div><b>Collect at HITFAT Kota Bharu</b><span>No shipping fees. We'll WhatsApp you when it's ready.</span></div></div>
-
-        <div class="acc">
-          <details id="chart">
-            <summary>Size guide (inches)</summary>
-            <div class="bd">
-              <table class="chart"><thead><tr><th>Size</th><th>Chest</th><th>Length</th><th>Shoulder</th><th>Sleeve</th></tr></thead><tbody id="chart-b"></tbody></table>
-              <p style="margin:10px 0 0;font-size:12.5px">Chest: measured all the way round. Length: from shoulder to hem. Shoulder: seam to seam. Sleeve: short sleeve length. Tolerance ±0.5 inch.</p>
-            </div>
-          </details>
-          <details>
-            <summary>Bulk pricing</summary>
-            <div class="bd"><ul><li>1 – 2 tees: RM69 each</li><li>3 or more tees: RM59 each</li><li>Mixed colours and sizes count too</li><li>More than 30 tees? WhatsApp us for a bulk order</li></ul></div>
-          </details>
-          <details>
-            <summary>Collection &amp; payment</summary>
-            <div class="bd"><ul><li>Pay by FPX or DuitNow QR, secured by Bayarcash</li><li>Receipt sent to your email</li><li>Collect at HITFAT Functional Gym, Kota Bharu</li><li>We'll WhatsApp you when your order is ready</li></ul></div>
-          </details>
+        <div class="pd-pane on">
+          <p class="big">Designed for training. A performance tee for every session, in sizes from XS to 6XL.</p>
+          <div class="feats">
+            <div><svg class="ic"><use href="#i-shirt"/></svg><h3>Regular Fit</h3><p>A classic cut that sits comfortably on every body.</p></div>
+            <div><svg class="ic"><use href="#i-ruler"/></svg><h3>XS to 6XL</h3><p>Ten sizes. Check the size guide or WhatsApp us if you're unsure.</p></div>
+            <div><svg class="ic"><use href="#i-drop"/></svg><h3>Four Colourways</h3><p>Black Red, Red White, Black Teal and Black Neon.</p></div>
+          </div>
+        </div>
+        <div class="pd-pane">
+          <table class="chart"><thead><tr><th>Size</th><th>Chest</th><th>Length</th><th>Shoulder</th><th>Sleeve</th></tr></thead><tbody id="chart-b"></tbody></table>
+          <p style="margin:14px 0 0;color:var(--ink2);font-size:13.5px">Inches. Chest is measured all the way round. Length from shoulder to hem. Shoulder seam to seam. Short sleeve length. Tolerance ±0.5 inch.</p>
+        </div>
+        <div class="pd-pane">
+          <p class="big">Order online, collect at HITFAT Functional Gym in Kota Bharu.</p>
+          <div class="feats">
+            <div><svg class="ic"><use href="#i-card"/></svg><h3>Pay Online</h3><p>FPX or DuitNow QR, secured by Bayarcash. Your receipt goes to your email.</p></div>
+            <div><svg class="ic"><use href="#i-chat"/></svg><h3>We'll WhatsApp You</h3><p>We message you as soon as your order is ready to collect.</p></div>
+            <div><svg class="ic"><use href="#i-pin"/></svg><h3>No Shipping Fees</h3><p>Lot 154, Seksyen 48, Jalan Sultan Yahya Petra, 15200 Kota Bharu.</p></div>
+          </div>
         </div>
       </div>
+      <div class="media"><img id="pd-media" src="img/hitam-merah.jpg" alt="" loading="lazy"></div>
+    </section>
+  </div>
+
+  <div class="pad"><div class="pd-promo">
+    <div class="ph" style="background-image:url(img/hitam-teal.jpg)"></div>
+    <a href="#" id="promo"><b>Buy 3, every tee is RM59.</b><svg class="ic"><use href="#i-next"/></svg></a>
+  </div></div>
+
+  <div class="pad pd-also">
+    <h2 class="disp">You May Also Like</h2>
+    <div class="rail" id="also"></div>
+  </div>
+  <div class="pad pd-ft">© Hitfat Athletic · HITFAT Functional Gym, Kota Bharu</div>
+</div>
+
+<!-- size guide drawer -->
+<div class="drw" id="sg" role="dialog" aria-modal="true" aria-labelledby="sg-t">
+  <div class="bk" data-close></div>
+  <div class="in">
+    <div class="dh"><b id="sg-t">Size Guide</b><button type="button" class="ib" data-close aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button></div>
+    <div class="db">
+      <p style="margin-top:16px">Performance Tee · Regular Fit · inches</p>
+      <table class="chart"><thead><tr><th>Size</th><th>Chest</th><th>Length</th><th>Shoulder</th><th>Sleeve</th></tr></thead><tbody id="chart-b2"></tbody></table>
+      <h3>How to measure</h3>
+      <p>Chest: measured all the way round. Length: from shoulder to hem. Shoulder: seam to seam. Sleeve: short sleeve length. Tolerance ±0.5 inch.</p>
+      <h3>Still not sure?</h3>
+      <p><a href="#" data-wa style="color:var(--ink);text-decoration:underline">WhatsApp us</a> and we'll help you pick.</p>
     </div>
   </div>
 </div>
@@ -561,17 +657,22 @@ function lock(){ document.body.classList.toggle('lock', !!document.querySelector
   $('yr').textContent = new Date().getFullYear();
 })();
 
+/* ── a product card, as on the shop page and under "You May Also Like" ── */
+function card(c){
+  var dots=''; COLOURS.forEach(function(x){ dots+='<i style="background:'+x.dot+'"></i>'; });
+  var b=document.createElement('button'); b.type='button'; b.className='card'; b.setAttribute('data-open', c.id);
+  b.innerHTML='<div class="im"><img src="img/'+c.id+'.jpg" alt="Performance Tee '+c.name+'" loading="lazy">'+
+    '<span class="badge'+(c.badge==='New'?'':' r')+'">'+c.badge+'</span><span class="qa"><svg class="ic" style="width:18px;height:18px"><use href="#i-plus"/></svg></span></div>'+
+    '<div class="mt"><div class="nm">Performance Tee</div><div class="sub">Regular Fit · '+c.name+'</div>'+
+    '<div class="pr">'+rm(PRICE_ONE)+'</div><div class="dots">'+dots+'</div></div>';
+  return b;
+}
+
 /* ── home: product rail, colour tiles, price tiers ── */
 (function(){
-  var dots=''; COLOURS.forEach(function(c){ dots+='<i style="background:'+c.dot+'"></i>'; });
   var rail=$('rail'), tiles=$('tiles');
   COLOURS.forEach(function(c){
-    var b=document.createElement('button'); b.type='button'; b.className='card'; b.setAttribute('data-open', c.id);
-    b.innerHTML='<div class="im"><img src="img/'+c.id+'.jpg" alt="Performance Tee '+c.name+'" loading="lazy">'+
-      '<span class="badge'+(c.badge==='New'?'':' r')+'">'+c.badge+'</span><span class="qa"><svg class="ic" style="width:18px;height:18px"><use href="#i-plus"/></svg></span></div>'+
-      '<div class="mt"><div class="nm">Performance Tee</div><div class="sub">Regular Fit · '+c.name+'</div>'+
-      '<div class="pr">'+rm(PRICE_ONE)+'</div><div class="dots">'+dots+'</div></div>';
-    rail.appendChild(b);
+    rail.appendChild(card(c));
     var t=document.createElement('a'); t.href='#'; t.className='tile'; t.setAttribute('data-open', c.id);
     t.innerHTML='<div class="im"><img src="img/'+c.id+'.jpg" alt="" loading="lazy"></div><b>'+c.name+'</b><p>Performance Tee · XS to 6XL</p>';
     tiles.appendChild(t);
@@ -587,25 +688,34 @@ function lock(){ document.body.classList.toggle('lock', !!document.querySelector
 
 /* ── product page ── */
 var pdp=$('pdp');
+function gi(cid, cls){ return '<div class="gi'+(cls?' '+cls:'')+'"><img src="img/'+cid+'.jpg" alt="Performance Tee '+colName(cid)+'"'+(cls==='zm'?'':'')+'></div>'; }
 function setColour(id){
   sel.c=id; var nm=colName(id);
-  $('col-name').textContent=nm; $('col-name2').textContent=nm; $('crumb-c').textContent=nm;
+  $('col-name').textContent=nm; $('pd-media').src='img/'+id+'.jpg';
   each($('cols').children, function(x){ x.classList.toggle('on', x.getAttribute('data-c')===id); });
-  /* the chosen colour first, the other three after it */
-  var order=[id]; COLOURS.forEach(function(c){ if(c.id!==id) order.push(c.id); });
-  var g=$('gal'), d=$('gdots'); g.innerHTML=''; d.innerHTML='';
-  order.forEach(function(cid, i){
-    var im=document.createElement('img'); im.src='img/'+cid+'.jpg'; im.alt='Performance Tee '+colName(cid); g.appendChild(im);
-    var dot=document.createElement('i'); if(!i) dot.className='on'; d.appendChild(dot);
-  });
-  g.scrollLeft=0;
+  /* two small, one large, two small, one large: the chosen colour (full and a close-up), then the other three */
+  var others=[]; COLOURS.forEach(function(c){ if(c.id!==id) others.push(c.id); });
+  $('gal').innerHTML = gi(id) + gi(id,'zm') + gi(id,'lg') + gi(others[0]) + gi(others[1]) + gi(others[2],'lg');
+  var d=$('gdots'); d.innerHTML=''; for(var i=0;i<6;i++){ var dot=document.createElement('i'); if(!i) dot.className='on'; d.appendChild(dot); }
+  $('gal').scrollLeft=0;
+  var a=$('also'); a.innerHTML='';
+  others.forEach(function(cid){ a.appendChild(card(COLOURS.filter(function(c){ return c.id===cid; })[0])); });
+  gprog();
 }
 $('gal').addEventListener('scroll', function(){
   var g=$('gal'), i=Math.round(g.scrollLeft/Math.max(1,g.clientWidth));
   each($('gdots').children, function(x, k){ x.classList.toggle('on', k===i); });
 }, {passive:true});
+/* the thin bar beside the gallery shows how far down the photos you are */
+function gprog(){
+  var g=$('gal'), r=g.getBoundingClientRect(), vh=pdp.clientHeight, h=g.offsetHeight;
+  var vis=Math.min(1, vh/Math.max(1,h)), done=Math.min(1, Math.max(0, -r.top/Math.max(1,h-vh)));
+  var th=$('gth'); th.style.height=(vis*100)+'%'; th.style.top=(done*(1-vis)*100)+'%';
+}
+pdp.addEventListener('scroll', gprog, {passive:true});
+window.addEventListener('resize', gprog);
 function openPdp(id){
-  setColour(id||sel.c); closeAll(); pdp.classList.add('on'); pdp.scrollTop=0; lock();
+  setColour(id||sel.c); closeAll(); pdp.classList.add('on'); pdp.scrollTop=0; lock(); gprog();
   if(location.hash!=='#tee') history.pushState({tee:1}, '', '#tee');
 }
 function closePdp(){ pdp.classList.remove('on'); lock(); }
@@ -615,35 +725,47 @@ document.addEventListener('click', function(e){
   var a=e.target.closest('[data-open]'); if(!a) return;
   e.preventDefault(); openPdp(a.getAttribute('data-open'));
 });
-$('open-chart').onclick=function(e){ e.preventDefault(); var c=$('chart'); c.open=true; c.scrollIntoView({block:'center',behavior:'smooth'}); };
+/* links in the product page header go back to the shop, then to their section */
+function home(hash){
+  closePdp(); if(location.hash==='#tee') history.replaceState(null, '', location.pathname);
+  if(hash && hash!=='#'){ var t=document.querySelector(hash); if(t) setTimeout(function(){ t.scrollIntoView({behavior:'smooth'}); }, 60); }
+  else window.scrollTo({top:0, behavior:'smooth'});
+}
+each(pdp.querySelectorAll('[data-home]'), function(a){ a.addEventListener('click', function(e){ e.preventDefault(); home(a.getAttribute('href')); }); });
+['go-bulk','go-bulk2','promo'].forEach(function(id){ $(id).onclick=function(e){ e.preventDefault(); home('#harga'); }; });
+$('open-chart').onclick=function(){ shOpen($('sg')); };
+function showTab(i){
+  each($('pd-tabs').children, function(b, k){ b.classList.toggle('on', k===i); });
+  each(document.querySelectorAll('.pd-pane'), function(p, k){ p.classList.toggle('on', k===i); });
+}
+each($('pd-tabs').children, function(b){ b.onclick=function(){ showTab(+b.getAttribute('data-t')); }; });
+$('learn').onclick=function(){ showTab(0); $('pd-dn').scrollIntoView({behavior:'smooth'}); };
 
 var colsEl=$('cols');
 COLOURS.forEach(function(c){
-  var b=document.createElement('button'); b.type='button'; b.setAttribute('data-c', c.id); b.setAttribute('aria-label', c.name);
+  var b=document.createElement('button'); b.type='button'; b.setAttribute('data-c', c.id); b.setAttribute('aria-label', c.name); b.title=c.name;
   b.innerHTML='<img src="img/'+c.id+'.jpg" alt="" loading="lazy">';
   b.onclick=function(){ setColour(c.id); };
   colsEl.appendChild(b);
 });
-var szEl=$('sizes'), cb=$('chart-b');
+var szEl=$('sizes'), cb=$('chart-b'), cb2=$('chart-b2');
 SIZES.forEach(function(s){
-  var r=CHART[s], tr=document.createElement('tr');
-  tr.innerHTML='<td>'+s+'</td><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td>';
-  cb.appendChild(tr);
+  var r=CHART[s], row='<td>'+s+'</td><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td>';
+  var tr=document.createElement('tr'); tr.innerHTML=row; cb.appendChild(tr);
+  var tr2=document.createElement('tr'); tr2.innerHTML=row; cb2.appendChild(tr2);
   var b=document.createElement('button'); b.type='button'; b.className='sz'; b.textContent=s;
   b.onclick=function(){ sel.s=s; each(szEl.children, function(x){ x.classList.toggle('on', x===b); });
-    each(cb.children, function(x){ x.classList.toggle('on', x===tr); });
-    $('sz-name').textContent=s+' · chest '+r[0]+'"'; $('add-err').textContent=''; };
+    each(cb.children, function(x){ x.classList.toggle('on', x===tr); }); each(cb2.children, function(x){ x.classList.toggle('on', x===tr2); });
+    $('sz-name').textContent='Size: '+s+' · chest '+r[0]+'"'; $('add-err').textContent=''; };
   szEl.appendChild(b);
 });
-$('q-').onclick=function(){ if(sel.q>1){ sel.q--; $('q').textContent=sel.q; } };
-$('q+').onclick=function(){ if(sel.q<MAX_QTY){ sel.q++; $('q').textContent=sel.q; } };
 $('add').onclick=function(){
   if(!sel.s){ $('add-err').textContent='Please select a size.'; szEl.scrollIntoView({block:'center',behavior:'smooth'}); return; }
   if(qty()+sel.q>MAX_QTY){ $('add-err').textContent='More than '+MAX_QTY+' tees? WhatsApp us for a bulk order.'; return; }
   var hit=null; for(var i=0;i<cart.length;i++) if(cart[i].c===sel.c && cart[i].s===sel.s) hit=cart[i];
   if(hit) hit.q+=sel.q; else cart.push({c:sel.c, s:sel.s, q:sel.q});
   toast(sel.q+' × '+colName(sel.c)+' · '+sel.s+' added to bag');
-  save(); render(); sel.q=1; $('q').textContent=1;
+  save(); render(); sel.q=1;
   setTimeout(function(){ shOpen($('cart')); }, 350);
 };
 function toast(t){ var el=$('toast'); el.textContent=t; el.classList.add('on'); setTimeout(function(){ el.classList.remove('on'); },1800); }
