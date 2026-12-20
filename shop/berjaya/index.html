@@ -48,7 +48,7 @@ function q(k){ var m=location.search.match(new RegExp('[?&]'+k+'=([^&]+)')); ret
 var order=q('order_number')||q('order')||'';
 if(!order){ try{ order=localStorage.getItem('hf_shop_last')||''; }catch(e){} }
 function rm(x){ x=Number(x); return 'RM'+(x%1?x.toFixed(2):x); }
-var COL={'hitam-merah':'Black Red','merah-putih':'Hybrid Performance Tee · Red','hitam-teal':'Black Teal','hitam-neon':'Black Neon','drifit-navy':'Dri-Fit Training Tee · Navy','drifit-black':'Dri-Fit Training Tee · Black','drifit-red':'Dri-Fit Training Tee · Red','malaysia-navy':'Malaysia Training Tee · Navy','cotton-charcoal':'Varsity Cotton Tee · Charcoal','velocity-black':'Velocity Training Tee · Black','racecard-black':'Hybrid Tee · Black','oversized-black':'Washed Oversized Tee · Washed Black'};
+var COL={'hitam-merah':'Black Red','merah-putih':'Hybrid Performance Tee · Red','hitam-teal':'Black Teal','hitam-neon':'Black Neon','drifit-navy':'Dri-Fit Training Tee · Navy','drifit-black':'Dri-Fit Training Tee · Black','drifit-red':'Dri-Fit Training Tee · Red','malaysia-navy':'Malaysia Training Tee · Navy','cotton-charcoal':'Varsity Cotton Tee · Charcoal','velocity-black':'Velocity Training Tee · Black','racecard-black':'Hybrid Tee · Black','engine-black':'Engine Training Tank · Black','oversized-black':'Washed Oversized Tee · Washed Black'};
 function lines(d){
   if(!d.items) return '';
   var u=Number(d.unit), h='';

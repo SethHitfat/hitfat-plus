@@ -180,6 +180,8 @@ const PRODUCTS: Record<string, { name: string; sizes: string[]; price: number | 
   cotton: { name: 'Varsity Cotton Tee', sizes: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL'], price: 65 },
   // 21 Dec 2026, Seth: Hybrid Tee, RM69, XS–3XL, no promo
   race: { name: 'Hybrid Tee', sizes: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL'], price: 69 },
+  // 21 Dec 2026, Seth: Engine Training Tank, RM49, S–3XL, no promo
+  tank: { name: 'Engine Training Tank', sizes: ['S', 'M', 'L', 'XL', '2XL', '3XL'], price: 49 },
   // 21 Dec 2026, Seth: Velocity Training Tee, RM69, XS–6XL, no promo
   velo: { name: 'Velocity Training Tee', sizes: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL', '6XL'], price: 69 },
   over: { name: 'Washed Oversized Tee', sizes: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL'], price: 69 },
@@ -195,6 +197,7 @@ const COLOURS: Record<string, { p: string; warna: string }> = {
   'malaysia-navy': { p: 'msia', warna: 'Malaysia Navy' },
   'cotton-charcoal': { p: 'cotton', warna: 'Varsity Cotton Charcoal' },
   'racecard-black': { p: 'race', warna: 'Hybrid Tee Black' },
+  'engine-black': { p: 'tank', warna: 'Engine Tank Black' },
   'velocity-black': { p: 'velo', warna: 'Velocity Black' },
   'oversized-black': { p: 'over', warna: 'Oversized Washed Black' },
 };
