@@ -42,6 +42,7 @@ const PRODUCTS: Record<string, { name: string; sizes: string[]; price: number | 
   // 20 Dec 2026, Seth: oversized tee, "rm 69 semua", no promo; XS–3XL until the size chart comes
   // 20 Dec 2026, Seth: new design, "kualiti sama" as the Dri-Fit tee: RM59, XS–3XL, no promo
   msia: { name: 'Malaysia Training Tee', sizes: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL'], price: 59 },
+  cotton: { name: 'Varsity Cotton Tee', sizes: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL'], price: 65 },
   over: { name: 'Washed Oversized Tee', sizes: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL'], price: 69 },
 };
 const COLOURS: Record<string, { p: string; warna: string }> = {
@@ -53,6 +54,7 @@ const COLOURS: Record<string, { p: string; warna: string }> = {
   'drifit-black': { p: 'drifit', warna: 'Dri-Fit Black' },
   'drifit-red': { p: 'drifit', warna: 'Dri-Fit Red' },
   'malaysia-navy': { p: 'msia', warna: 'Malaysia Navy' },
+  'cotton-charcoal': { p: 'cotton', warna: 'Varsity Cotton Charcoal' },
   'oversized-black': { p: 'over', warna: 'Oversized Washed Black' },
 };
 /* How it reaches the buyer. Postage is null until Seth gives the rate, and an
