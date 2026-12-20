@@ -259,7 +259,7 @@ function syRender(top){
       '<div class="sy-lvs">'+hesc(lv.s)+'</div>'+
     '</div>'+
     '<div class="sy-body">';
-  h+=syNewRelease()+syCkCard();
+  h+=syNewRelease()+syCkCard()+syTodayCard();
   /* up next: the featured card, its clip playing */
   h+='<div class="sy-h2">'+(n?'Up next':'Start here')+'</div>'+
     '<div class="sy-ft"><button class="sy-ft-v" aria-label="Open day '+nxt+'" onclick="syDay('+nxt+')">'+syPrev(nsn,nxt)+
@@ -380,9 +380,9 @@ function syCkDue(){ const n=syDone(), c=syCk();
   if(!c[1]) return 1; if(n>=14 && !c[15]) return 15; if(n>=SYNC_N && !c[30]) return 30; return 0; }
 function syPhKey(m){ return 'hf_sync_photo_'+(HF.userId||'me')+'_'+m; }
 function syPhoto(m){ try{ return localStorage.getItem(syPhKey(m))||''; }catch(e){ return ''; } }
-function syCkHas(m){ const x=syCk()[m]; return !!((x && (x.kg||x.waist)) || syPhoto(m)); }
-const SY_CKT={1:'Before you start: your weight, waist and a photo. On Day 30 you will see the change.',
-  15:'Halfway there. The same three, about a minute, to see how far you have come.',
+function syCkHas(m){ const x=syCk()[m]; return !!((x && (x.kg||x.waist||x.sq)) || syPhoto(m)); }
+const SY_CKT={1:'Before you start: weight, waist, a photo and squats in 60 seconds. On Day 30 you will see the change.',
+  15:'Halfway there. The same four, about two minutes, to see how far you have come.',
   30:'You finished all 30 days. Your last check-in shows the difference.'};
 function syCkCard(){
   const m=syCkDue(); if(!m) return '';
@@ -395,30 +395,49 @@ function syCkSheet(m){
   return '<div class="sy-np sy-xp'+(_syXIn?' in':'')+'" id="sy-xp" style="--c:'+SYNC_COL[0]+'">'+
     '<div class="sy-npb" id="sy-xpb"><button class="sy-np-x" aria-label="Back" onclick="syCkShut()">'+SY_I.back+'</button><b>Day '+m+' check-in</b><span></span></div>'+
     '<div class="sy-np-t">Day '+m+' check-in</div>'+
-    '<div class="sy-np-m">About a minute. Same time of day each time, before you eat. Waist: around the belly button.</div>'+
+    '<div class="sy-np-m">About two minutes. Same time of day each time, before you eat. Waist: around the belly button.</div>'+
     '<div class="sy-ckfs">'+f('syck-kg','Weight','kg',x.kg,'e.g. 72.5')+f('syck-w','Waist','cm',x.waist,'e.g. 85')+'</div>'+
+    /* 21 Dec 2026: the squat test, so Day 30 shows a number that got better, not only one that went down */
+    '<div class="sy-cksq"><label class="sy-ckf"><span>Squats in 60 s</span><input id="syck-sq" class="inp" inputmode="numeric" placeholder="e.g. 20" value="'+(x.sq||'')+'"><em>reps</em></label>'+
+      '<button class="sy-cktm" id="syck-tm" onclick="syCkTimer()">'+glyph('clock')+'<span>Start 60 s timer</span></button></div>'+
+    '<div class="sy-ckfine">As many full squats as you can in 60 seconds: thighs to parallel, stand all the way up. Rest when you need to, the clock keeps going.</div>'+
     '<label class="sy-ckph'+(ph?' has':'')+'"'+(ph?' style="background-image:url(\''+ph+'\')"':'')+'>'+
       '<input type="file" accept="image/*" onchange="syCkPhoto('+m+',this)">'+(ph?'':glyph('photo'))+'<span>'+(ph?'Change photo':'Front photo · Day '+m)+'</span></label>'+
     '<div class="sy-ckfine">The photo stays on this phone only. Weight and waist also show in Progress.</div>'+
     '<button class="sy-go" onclick="syCkSave('+m+')">Save check-in</button>'+
     (syCk()[m]?'':'<button class="sy-ckskip" onclick="syCkSkip('+m+')">Skip for now</button>')+'</div>';
 }
-function syCkShut(){ _syCkD=null; syXShut(); }
+function syCkShut(){ syCkTimerStop(); _syCkD=null; syXShut(); }
+let _syCkT=null;
+function syCkTimerStop(){ if(_syCkT){ clearInterval(_syCkT); _syCkT=null; } }
+function syCkTimer(){
+  if(_syCkT){ syCkTimerStop(); const b=$('syck-tm'); if(b) b.querySelector('span').textContent='Start 60 s timer'; return; }
+  let s=63;   /* 3, 2, 1, then 60 seconds */
+  const show=()=>{ const b=$('syck-tm'); if(!b) return; b.classList.toggle('on', s>0);
+    b.querySelector('span').textContent= s>60 ? 'Get ready… '+(s-60) : s>0 ? s+' s · go!' : 'Start 60 s timer'; };
+  show();
+  _syCkT=setInterval(()=>{ s--; show();
+    if(s===60 && navigator.vibrate) try{ navigator.vibrate(150); }catch(e){}
+    if(s<=0){ syCkTimerStop(); try{ navigator.vibrate&&navigator.vibrate([300,100,300]); }catch(e){}
+      toast('Stop! Type how many squats you did'); const i=$('syck-sq'); if(i) i.focus(); } },1000);
+}
 function syCkRead(m){
   const g=id=>{ const e=$(id); return e?parseFloat(String(e.value).replace(',','.')):NaN; };
-  return {m:m, kg:g('syck-kg'), waist:g('syck-w')};
+  return {m:m, kg:g('syck-kg'), waist:g('syck-w'), sq:g('syck-sq')};
 }
 function syCkSave(m){
-  const r=syCkRead(m), kg=r.kg>0?r.kg:0, w=r.waist>0?r.waist:0;
+  const r=syCkRead(m), kg=r.kg>0?r.kg:0, w=r.waist>0?r.waist:0, sq=r.sq>0?Math.round(r.sq):0;
   if(kg && (kg<20||kg>300)){ toast('Enter a weight between 20 and 300 kg'); return; }
   if(w && (w<40||w>200)){ toast('Enter a waist between 40 and 200 cm'); return; }
-  if(!kg && !w && !syPhoto(m)){ toast('Add your weight, waist or a photo'); return; }
-  const c=syCk(); c[m]={kg:kg?Math.round(kg*10)/10:0, waist:w?Math.round(w*10)/10:0, at:iso(0)};
+  if(sq>150){ toast('Enter squats between 1 and 150'); return; }
+  if(!kg && !w && !sq && !syPhoto(m)){ toast('Add your weight, waist, squats or a photo'); return; }
+  syCkTimerStop();
+  const c=syCk(); c[m]={kg:kg?Math.round(kg*10)/10:0, waist:w?Math.round(w*10)/10:0, sq:sq, at:iso(0)};
   if(kg && typeof logWeight==='function') logWeight(c[m].kg);
   if(w && typeof logBody==='function') logBody({waist:c[m].waist});
   HF.save(); _syCkD=null; syXShut(); toast('Day '+m+' check-in saved');
 }
-function syCkSkip(m){ syCk()[m]={skip:1, at:iso(0)}; HF.save(); _syCkD=null; syXShut(); }
+function syCkSkip(m){ syCkTimerStop(); syCk()[m]={skip:1, at:iso(0)}; HF.save(); _syCkD=null; syXShut(); }
 function syCkPhoto(m,input){
   const f=input&&input.files&&input.files[0]; if(!f) return;
   _syCkD=syCkRead(m);
@@ -438,11 +457,13 @@ function syCkProgress(){
   const c=syCk(), have=SY_CK.filter(syCkHas); if(!have.length) return '';
   const a=c[have[0]]||{}, z=c[have[have.length-1]]||{}, dl=(k,u)=>{ if(have.length<2||!a[k]||!z[k]) return '';
     const v=Math.round((z[k]-a[k])*10)/10; return (v>0?'+':v<0?'−':'±')+Math.abs(v)+' '+u; };
-  const ch=[dl('kg','kg'),dl('waist','cm')].filter(Boolean).join(' · ');
+  const sqa=have.find(m=>(c[m]||{}).sq), sqz=[...have].reverse().find(m=>(c[m]||{}).sq);
+  const sq=sqa && sqz && sqa!==sqz ? 'Squats '+c[sqa].sq+' → '+c[sqz].sq : '';
+  const ch=[dl('kg','kg'),dl('waist','cm'),sq].filter(Boolean).join(' · ');
   return '<div class="sy-ckh"><b>Check-ins</b>'+(ch?'<span>'+ch+' since Day '+have[0]+'</span>':'')+'</div><div class="sy-ckg">'+SY_CK.map(m=>{
     const x=c[m]||{}, ph=syPhoto(m), on=syCkHas(m);
     return '<button class="sy-ckc'+(on?'':' off')+'" onclick="syX(\'ck:'+m+'\')"><span class="sy-ckc-p"'+(ph?' style="background-image:url(\''+ph+'\')"':'')+'>'+(ph?'':glyph('photo'))+'</span>'+
-      '<b>Day '+m+'</b><small>'+(on?[x.kg?x.kg+' kg':'',x.waist?x.waist+' cm':''].filter(Boolean).join(' · ')||'Photo':'Not yet')+'</small></button>';
+      '<b>Day '+m+'</b><small>'+(on?[x.kg?x.kg+' kg':'',x.waist?x.waist+' cm':'',x.sq?x.sq+' squats':''].filter(Boolean).join(' · ')||'Photo':'Not yet')+'</small></button>';
   }).join('')+'</div>';
 }
 /* after a session: into Eat, with today's protein when a target is set */
@@ -451,6 +472,72 @@ function syFuelLine(){
   return pt&&t ? 'Protein today: '+Math.round(t.p||0)+' / '+pt+' g · log your next meal' : 'Log your next meal in Eat';
 }
 function syFuel(){ _syS=0; syStop(true); syClose(); if(typeof switchTab==='function') switchTab('eat'); }
+/* ── 21 Dec 2026, Seth: "tiru konsep MAK2FIT, tapi jadikan style workout cara SYNC … workout untuk orang yang
+   malas". Today, three ticks: the workout, one food mission for a man who eats out (in Malay: what to order, not
+   what to cook) and a walk that climbs from 4,000 to 8,000 steps. A day keeps the streak when the workout is done,
+   or when the walk and the mission both are, so one tired day does not break it. ── */
+const SY_STEPS=[4000,4000,4000,4500,4500,4500,5000,5000,5000,5000,5500,5500,5500,6000,6000,
+                6000,6500,6500,6500,7000,7000,7000,7000,7500,7500,7500,8000,8000,8000,8000];
+const SY_MISI=[
+  'Tukar satu air manis hari ni kepada air kosong. Satu je.',
+  'Order teh atau kopi "kurang manis" hari ni. Setiap kali.',
+  'Nasi campur: nasi segenggam je, bukan sepinggan penuh.',
+  'Sarapan ada protein: telur atau ayam. Bukan roti dan kuih je.',
+  'Segelas air kosong sebelum setiap makan utama.',
+  'Satu je makanan bergoreng hari ni. Yang lain bakar, rebus atau berkuah.',
+  'Ke mamak? Pilih roti telur atau capati, bukan roti planta atau roti bom.',
+  'Tiada air manis lepas pukul 5 petang.',
+  'Setiap kali makan, ambil lauk protein sebesar tapak tangan.',
+  'Snek petang: tukar kerepek atau kuih kepada buah atau kacang.',
+  'Makan perlahan. Berhenti bila rasa 80% kenyang, bukan sendat.',
+  'Nasi campur: tambah sekurang-kurangnya satu senduk sayur.',
+  'Hari ni air kosong je. Kopi O kosong atau teh O kosong boleh.',
+  'Tiada makan lepas pukul 10 malam. Lapar? Air dan sebiji buah.',
+  'Separuh jalan! Minta "kuah sikit". Kuah kari dan gulai banyak minyak.',
+  'Nasi lemak? Ambil telur, skip ayam goreng.',
+  'Tukar air tin atau minuman 3 dalam 1 kepada kopi O atau teh O kurang manis.',
+  'Sarapan sebelum pukul 10 pagi. Skip sarapan buat kau makan lebih tengah hari.',
+  'Pilih nasi putih dan lauk, bukan nasi goreng atau mee goreng.',
+  'Bawa botol air 1 liter. Habiskan sebelum balik kerja.',
+  'Ayam atau ikan bakar, bukan goreng bersalut tepung.',
+  'Tiada kuih atau kek hari ni. Nak manis? Buah.',
+  'Makan malam ringan: nasi separuh, lauk dan sayur penuh.',
+  'Teh tarik paling banyak satu gelas hari ni, kurang manis.',
+  'Snek di kedai serbaneka: telur rebus, kacang atau susu kotak, bukan roti krim.',
+  'Order "nasi separuh" setiap kali makan nasi hari ni.',
+  'Segelas air kosong sebaik bangun tidur, sebelum kopi.',
+  'Makan di kenduri atau buffet: lauk dulu, nasi sikit, skip air sirap.',
+  'Satu hari penuh tanpa air manis, dan satu hidangan sayur.',
+  'Pilih satu misi paling senang dalam 30 hari ni. Teruskan selepas Day 30.'
+];
+function syTk(){ const d=syData(); return d.tk||(d.tk={}); }
+function syTrainedOn(t){ const dd=syData().days; return Object.keys(dd).some(k=>syLocalDay((dd[k]||{}).at)===t); }
+/* the program day today belongs to: the one finished today, else the next one */
+function syTodayDay(){ const dd=syData().days, t=iso(0); let b=0;
+  Object.keys(dd).forEach(k=>{ if(syLocalDay((dd[k]||{}).at)===t && +k>b) b=+k; }); return b||syNext(); }
+function syActive(t){ const x=syTk()[t]||{}; return syTrainedOn(t) || !!(x.m && x.s); }
+function syStreak(){ let n=0; for(let i=syActive(iso(0))?0:1; i<400; i++){ if(syActive(iso(-i))) n++; else break; } return n; }
+function syTodayN(){ const x=syTk()[iso(0)]||{}; return (syTrainedOn(iso(0))?1:0)+(x.m?1:0)+(x.s?1:0); }
+function syTickDo(k){ const t=iso(0), tk=syTk(), x=tk[t]||(tk[t]={}); x[k]=x[k]?0:1; HF.save(); syRender();
+  if(x[k] && syTodayN()===3) toast('3 / 3 today. See you tomorrow 🔥'); }
+function syTodayCard(){
+  const t=iso(0), x=syTk()[t]||{}, day=syTodayDay(), gi=Math.min(day,SYNC_N)-1, sn=sySession(day), lv=syLevel(syData().level);
+  const w=syTrainedOn(t), n=syTodayN(), st=syStreak();
+  const ck=(on,ic)=>'<span class="sy-td-ck'+(on?' on':'')+'">'+(on?SY_I.ok:glyph(ic))+'</span>';
+  return '<div class="sy-h2">Today<span>'+(st?'<i class="sy-fl">'+glyph('flame')+st+'-day streak</i> · ':'')+n+' / 3 done</span></div>'+
+    '<div class="sy-td">'+
+      '<button class="sy-td-r'+(w?' on':'')+'" onclick="'+(w?'syDay('+day+')':'syDayPlay('+day+')')+'">'+ck(w,'play')+
+        '<span class="sy-td-tx"><em>Workout</em><b>Day '+day+' · '+hesc(SYNC_S[sn-1].n)+'</b><small>'+SYNC_MIN+' min · '+lv.n+(w?' · done':'')+'</small></span>'+
+        (w?'':'<span class="sy-td-p">'+SY_I.play+'</span>')+'</button>'+
+      '<button class="sy-td-r'+(x.m?' on':'')+'" onclick="syTickDo(\'m\')">'+ck(x.m,'food')+
+        '<span class="sy-td-tx"><em>Food mission</em><b>'+hesc(SY_MISI[gi])+'</b></span></button>'+
+      '<button class="sy-td-r'+(x.s?' on':'')+'" onclick="syTickDo(\'s\')">'+ck(x.s,'steps')+
+        '<span class="sy-td-tx"><em>Walk</em><b>'+SY_STEPS[gi].toLocaleString('en')+' steps</b><small>Any time today. Tap when done.</small></span></button>'+
+    '</div>'+
+    (n===3?'<div class="sy-td-f">All 3 done today. That is how 30 days are won.</div>'
+      :!w&&x.m&&x.s?'<div class="sy-td-f">Streak kept for today, even without the workout. Train when you are ready.</div>'
+      :!w?'<div class="sy-td-f">No energy to train today? The walk and the food mission still keep your streak.</div>':'');
+}
 /* ── 24 Nov, Seth: a share card like Spotify Wrapped. A 1080×1920 story image drawn on a canvas from what was
    really done: days, minutes, the reps the coach counted, the best streak, the session done most. Weight is
    never on it. Shared with the phone's own sheet, or saved when sharing files is not there. ── */
@@ -883,8 +970,10 @@ function syFinish(){
       '<div class="sy-s">'+SYNC_MIN+' minutes, on the beat. Added to your streak.</div>'+
       '<div class="sy-done-bar"><i style="width:'+(Object.keys(d.days).length/SYNC_N*100).toFixed(1)+'%"></i></div>'+
       '<div class="sy-done-n">'+Object.keys(d.days).length+' / '+SYNC_N+' days done'+(more?' · Up next: Day '+nx+' · '+hesc(SYNC_S[sySession(nx)-1].n):' · Program complete')+'</div>'+
+      (syTodayN()<3?'<button class="sy-fuel sy-tdb" onclick="_syS=0;syStop()"><span>'+glyph('check')+'</span><span><b>Today · '+syTodayN()+' / 3</b><small>'+
+        [(syTk()[iso(0)]||{}).m?'':'Food mission',(syTk()[iso(0)]||{}).s?'':'a '+SY_STEPS[Math.min(p.day,SYNC_N)-1].toLocaleString('en')+'-step walk'].filter(Boolean).join(' and ')+' left</small></span><i>›</i></button>':'')+
       '<button class="sy-fuel" onclick="syFuel()"><span>'+glyph('food')+'</span><span><b>Refuel</b><small>'+syFuelLine()+'</small></span><i>›</i></button>'+
-      (syCkDue()>1?'<button class="sy-fuel ck" onclick="_syS=0;syStop();syX(\'ck:'+syCkDue()+'\')"><span>'+glyph('scale')+'</span><span><b>Day '+syCkDue()+' check-in</b><small>Weight, waist and a photo · about a minute</small></span><i>›</i></button>':'')+
+      (syCkDue()>1?'<button class="sy-fuel ck" onclick="_syS=0;syStop();syX(\'ck:'+syCkDue()+'\')"><span>'+glyph('scale')+'</span><span><b>Day '+syCkDue()+' check-in</b><small>Weight, waist, squats and a photo · about two minutes</small></span><i>›</i></button>':'')+
       '<button class="sy-fuel sh" onclick="syShare()"><span>'+glyph('share')+'</span><span><b>Share my SYNC</b><small>A card for your story, like Spotify Wrapped</small></span><i>›</i></button>'+
       '<button class="sy-go" onclick="_syS=0;syStop()">Close</button>';
     o.appendChild(el);
