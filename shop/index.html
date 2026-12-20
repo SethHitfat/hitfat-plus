@@ -124,6 +124,8 @@ img{display:block}
 /* tiles */
 .tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
 @media(min-width:900px){.tiles{grid-template-columns:repeat(4,1fr);gap:8px}}
+/* the shop has five colours across two tees: one row of five on a wide screen */
+@media(min-width:900px){#rail,#tiles{grid-template-columns:repeat(5,1fr)}}
 .tile .im{aspect-ratio:3/4;overflow:hidden;background:#111}
 .tile .im img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;transition:transform .5s}
 .tile:hover .im img{transform:scale(1.04)}
@@ -339,7 +341,8 @@ img{display:block}
 </svg>
 
 <div class="ann" id="ann">
-  <span class="on">Buy 3 or more · RM59 each</span>
+  <span class="on">New: Dri-Fit Training Tee · RM59</span>
+  <span>Performance Tee: buy 3 or more · RM59 each</span>
   <span>Free collection at HITFAT Kota Bharu</span>
   <span>Sizes XS to 6XL</span>
 </div>
@@ -350,6 +353,7 @@ img{display:block}
     <nav class="nav">
       <a href="#baru">New</a>
       <a href="#" data-open="hitam-merah">Performance Tee</a>
+      <a href="#" data-open="drifit-navy">Dri-Fit Tee</a>
       <a href="#harga">Bulk Pricing</a>
       <a href="#kedai">Store</a>
     </nav>
@@ -370,6 +374,7 @@ img{display:block}
     </div>
     <a href="#baru" data-close>New</a>
     <a href="#" data-open="hitam-merah" data-close>Performance Tee</a>
+    <a href="#" data-open="drifit-navy" data-close>Dri-Fit Training Tee</a>
     <a href="#harga" data-close>Bulk Pricing</a>
     <a href="#kedai" data-close>Store</a>
     <a href="#" data-wa>WhatsApp Us</a>
@@ -421,7 +426,7 @@ img{display:block}
   <section class="sec pad" id="harga">
     <div class="sh2"><h2 class="disp">Buy More, Save More</h2></div>
     <div class="tiers" id="tiers"></div>
-    <p class="note">Mix and match colours and sizes. Once your bag has 3 tees, every tee in it is RM59.</p>
+    <p class="note">Performance Tee only. Mix colours and sizes: once your bag has 3 Performance Tees, every one of them is RM59. The Dri-Fit Training Tee is RM59 on its own.</p>
   </section>
 
   <section class="sec pad">
@@ -450,7 +455,7 @@ img{display:block}
 <footer class="ft"><div class="pad">
   <div class="cols">
     <div><h4>Help</h4><a href="#" data-wa>WhatsApp us</a><a href="#" data-open="hitam-merah">Size guide</a><a href="/refund">Refund policy</a></div>
-    <div><h4>Shop</h4><a href="#" data-open="hitam-merah">Performance Tee</a><a href="#harga">Bulk pricing</a><a href="#kedai">Collection point</a></div>
+    <div><h4>Shop</h4><a href="#" data-open="hitam-merah">Performance Tee</a><a href="#" data-open="drifit-navy">Dri-Fit Training Tee</a><a href="#harga">Bulk pricing</a><a href="#kedai">Collection point</a></div>
     <div><h4>HITFAT</h4><a href="/">HITFAT+ App</a><a href="/trial/">Try a class</a></div>
     <div><h4>Payment</h4><span>FPX</span><span>DuitNow QR</span><span>Secured by Bayarcash</span></div>
   </div>
@@ -459,13 +464,14 @@ img{display:block}
 
 <!-- product page -->
 <div class="pdp" id="pdp" role="dialog" aria-modal="true" aria-label="Performance Tee">
-  <div class="ann"><span>Buy 3 or more · RM59 each</span></div>
+  <div class="ann"><span id="pd-ann">Buy 3 or more · RM59 each</span></div>
   <div class="pdp-hd"><div class="pad">
     <div style="display:flex;align-items:center">
       <button class="back" type="button" id="pdp-x"><svg class="ic" style="width:18px;height:18px"><use href="#i-back"/></svg>Back</button>
       <nav class="nav">
         <a href="#baru" data-home>New</a>
         <a href="#" data-open="hitam-merah">Performance Tee</a>
+        <a href="#" data-open="drifit-navy">Dri-Fit Tee</a>
         <a href="#harga" data-home>Bulk Pricing</a>
         <a href="#kedai" data-home>Store</a>
       </nav>
@@ -484,11 +490,11 @@ img{display:block}
       <div class="gdots" id="gdots"></div>
     </div>
     <div class="info">
-      <span class="tag">New</span>
-      <h1>Performance Tee</h1>
-      <div class="fit">Regular Fit</div>
-      <div class="prow"><b>RM69</b><a href="#" id="go-bulk">Buy 3 · RM59 each</a></div>
-      <p class="desc">Built for training. The Hitfat Athletic Performance Tee comes in four colourways and ten sizes, from XS to 6XL.</p>
+      <span class="tag" id="pd-tag">New</span>
+      <h1 id="pd-h1">Performance Tee</h1>
+      <div class="fit" id="pd-fit">Regular Fit</div>
+      <div class="prow"><b id="pd-price">RM69</b><a href="#" id="go-bulk">Buy 3 · RM59 each</a></div>
+      <p class="desc" id="pd-desc"></p>
       <button class="more" type="button" id="learn">Learn more</button>
 
       <div class="sw" id="cols"></div>
@@ -505,7 +511,7 @@ img{display:block}
       <div class="err" id="add-err"></div>
 
       <div class="ibox">
-        <div><svg class="ic"><use href="#i-check"/></svg><span><a href="#" id="go-bulk2">Buy 3 or more, every tee is RM59</a><small>Mix colours and sizes in one bag</small></span></div>
+        <div id="pd-bulkrow"><svg class="ic"><use href="#i-check"/></svg><span><a href="#" id="go-bulk2">Buy 3 or more Performance Tees, RM59 each</a><small>Mix colours and sizes in one bag</small></span></div>
         <div><svg class="ic"><use href="#i-pin"/></svg><span>Free collection at HITFAT Kota Bharu<small>We'll WhatsApp you when your order is ready</small></span></div>
         <div><svg class="ic"><use href="#i-card"/></svg><span>Pay by FPX or DuitNow QR, secured by Bayarcash</span></div>
       </div>
@@ -521,16 +527,13 @@ img{display:block}
           <button type="button" data-t="2">Collection</button>
         </div>
         <div class="pd-pane on">
-          <p class="big">Designed for training. A performance tee for every session, in sizes from XS to 6XL.</p>
-          <div class="feats">
-            <div><svg class="ic"><use href="#i-shirt"/></svg><h3>Regular Fit</h3><p>A classic cut that sits comfortably on every body.</p></div>
-            <div><svg class="ic"><use href="#i-ruler"/></svg><h3>XS to 6XL</h3><p>Ten sizes. Check the size guide or WhatsApp us if you're unsure.</p></div>
-            <div><svg class="ic"><use href="#i-drop"/></svg><h3>Four Colourways</h3><p>Black Red, Red White, Black Teal and Black Neon.</p></div>
-          </div>
+          <p class="big" id="pd-big"></p>
+          <div class="feats" id="pd-feats"></div>
         </div>
         <div class="pd-pane">
-          <table class="chart"><thead><tr><th>Size</th><th>Chest</th><th>Length</th><th>Shoulder</th><th>Sleeve</th></tr></thead><tbody id="chart-b"></tbody></table>
-          <p style="margin:14px 0 0;color:var(--ink2);font-size:13.5px">Inches. Chest is measured all the way round. Length from shoulder to hem. Shoulder seam to seam. Short sleeve length. Tolerance ±0.5 inch.</p>
+          <div class="haschart"><table class="chart"><thead><tr><th>Size</th><th>Chest</th><th>Length</th><th>Shoulder</th><th>Sleeve</th></tr></thead><tbody id="chart-b"></tbody></table>
+          <p style="margin:14px 0 0;color:var(--ink2);font-size:13.5px">Inches. Chest is measured all the way round. Length from shoulder to hem. Shoulder seam to seam. Short sleeve length. Tolerance ±0.5 inch.</p></div>
+          <p class="nochart" style="display:none;margin:14px 0 0;font-size:14px">Measurements for this tee are coming soon. <a href="#" data-wa style="color:var(--ink);text-decoration:underline">WhatsApp us</a> and we'll help you pick a size.</p>
         </div>
         <div class="pd-pane">
           <p class="big">Order online, collect at HITFAT Functional Gym in Kota Bharu.</p>
@@ -547,7 +550,7 @@ img{display:block}
 
   <div class="pad"><div class="pd-promo">
     <div class="ph" style="background-image:url(img/hitam-teal.jpg)"></div>
-    <a href="#" id="promo"><b>Buy 3, every tee is RM59.</b><svg class="ic"><use href="#i-next"/></svg></a>
+    <a href="#" id="promo"><b>Buy 3 Performance Tees, RM59 each.</b><svg class="ic"><use href="#i-next"/></svg></a>
   </div></div>
 
   <div class="pad pd-also">
@@ -563,10 +566,11 @@ img{display:block}
   <div class="in">
     <div class="dh"><b id="sg-t">Size Guide</b><button type="button" class="ib" data-close aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button></div>
     <div class="db">
-      <p style="margin-top:16px">Performance Tee · Regular Fit · inches</p>
-      <table class="chart"><thead><tr><th>Size</th><th>Chest</th><th>Length</th><th>Shoulder</th><th>Sleeve</th></tr></thead><tbody id="chart-b2"></tbody></table>
+      <p style="margin-top:16px" id="sg-sub">Performance Tee · Regular Fit · inches</p>
+      <div class="haschart"><table class="chart"><thead><tr><th>Size</th><th>Chest</th><th>Length</th><th>Shoulder</th><th>Sleeve</th></tr></thead><tbody id="chart-b2"></tbody></table>
       <h3>How to measure</h3>
-      <p>Chest: measured all the way round. Length: from shoulder to hem. Shoulder: seam to seam. Sleeve: short sleeve length. Tolerance ±0.5 inch.</p>
+      <p>Chest: measured all the way round. Length: from shoulder to hem. Shoulder: seam to seam. Sleeve: short sleeve length. Tolerance ±0.5 inch.</p></div>
+      <p class="nochart" style="display:none;margin:14px 0 0;font-size:14px">Measurements for this tee are coming soon. <a href="#" data-wa style="color:var(--ink);text-decoration:underline">WhatsApp us</a> and we'll help you pick a size.</p>
       <h3>Still not sure?</h3>
       <p><a href="#" data-wa style="color:var(--ink);text-decoration:underline">WhatsApp us</a> and we'll help you pick.</p>
     </div>
@@ -619,32 +623,57 @@ img{display:block}
 /* ── CONFIG (prices here are for show only: shop-pay works out the real total) ── */
 var PAY_FN = 'https://ercvaagznsndvrewlvgt.supabase.co/functions/v1/shop-pay';
 var PRICE_ONE = 69, PRICE_BULK = 59, BULK_FROM = 3, MAX_QTY = 30;
-var COLOURS = [
-  {id:'hitam-merah', name:'Black Red', dot:'linear-gradient(135deg,#111 50%,#E5233A 50%)', badge:'New'},
-  {id:'merah-putih', name:'Red White', dot:'linear-gradient(135deg,#E5233A 50%,#fff 50%)', badge:'Buy 3 · RM59'},
-  {id:'hitam-teal',  name:'Black Teal',  dot:'linear-gradient(135deg,#111 50%,#14B8A6 50%)', badge:'New'},
-  {id:'hitam-neon',  name:'Black Neon',  dot:'linear-gradient(135deg,#111 50%,#C6F432 50%)', badge:'Buy 3 · RM59'}
-];
 var SIZES = ['XS','S','M','L','XL','2XL','3XL','4XL','5XL','6XL'];
 /* Seth's size chart (26 Nov 2026), inches: chest, length, shoulder, short sleeve */
 var CHART = {XS:[36,25,15,8], S:[38,26,16,8.5], M:[40,27,17,9], L:[42,28,18,9.5], XL:[44,29,19,10], '2XL':[46,29,20,10.5],
   '3XL':[48,30,21,11], '4XL':[50,31,22,11.5], '5XL':[52,32,23,12], '6XL':[54,33,24,12.5]};
+/* Each product. Only the Performance Tee has the buy-3 price, counted over Performance Tees alone.
+   (20 Dec 2026, Seth) Dri-Fit Training Tee: navy, RM59, XS to 3XL, no promo; no size chart yet.
+   shop-pay holds the same list and works out the real price. */
+var PRODUCTS = {
+  perf: {name:'Performance Tee', fit:'Regular Fit', price:PRICE_ONE, bulk:true, sizes:SIZES, chart:CHART,
+    desc:'Built for training. The Hitfat Athletic Performance Tee comes in four colourways and ten sizes, from XS to 6XL.',
+    big:'Designed for training. A performance tee for every session, in sizes from XS to 6XL.',
+    feats:[['i-shirt','Regular Fit','A classic cut that sits comfortably on every body.'],
+      ['i-ruler','XS to 6XL',"Ten sizes. Check the size guide or WhatsApp us if you're unsure."],
+      ['i-drop','Four Colourways','Black Red, Red White, Black Teal and Black Neon.']]},
+  drifit: {name:'Dri-Fit Training Tee', fit:'Dri-Fit', price:59, bulk:false, sizes:['XS','S','M','L','XL','2XL','3XL'], chart:null,
+    desc:'A Dri-Fit training tee in navy, with the HF emblem in white across the chest. Seven sizes, from XS to 3XL.',
+    big:'Designed for training. A navy Dri-Fit tee with the HF emblem, in sizes from XS to 3XL.',
+    feats:[['i-drop','Dri-Fit','A Dri-Fit fabric tee for your training sessions.'],
+      ['i-ruler','XS to 3XL',"Seven sizes. WhatsApp us if you're unsure which one."],
+      ['i-shirt','HF Emblem','The HF emblem in white on navy.']]}
+};
+/* each colour: its product, its photos (img/<name>.jpg, the first is the main one) */
+var COLOURS = [
+  {id:'drifit-navy', p:'drifit', name:'Navy', dot:'#1B2A4A', badge:'New', imgs:['drifit-navy-1','drifit-navy-2','drifit-navy-3','drifit-navy-4','drifit-navy-5']},
+  {id:'hitam-merah', p:'perf', name:'Black Red', dot:'linear-gradient(135deg,#111 50%,#E5233A 50%)', badge:'New', imgs:['hitam-merah']},
+  {id:'merah-putih', p:'perf', name:'Red White', dot:'linear-gradient(135deg,#E5233A 50%,#fff 50%)', badge:'Buy 3 · RM59', imgs:['merah-putih']},
+  {id:'hitam-teal',  p:'perf', name:'Black Teal',  dot:'linear-gradient(135deg,#111 50%,#14B8A6 50%)', badge:'New', imgs:['hitam-teal']},
+  {id:'hitam-neon',  p:'perf', name:'Black Neon',  dot:'linear-gradient(135deg,#111 50%,#C6F432 50%)', badge:'Buy 3 · RM59', imgs:['hitam-neon']}
+];
 /* (26 Nov 2026, Seth) collect at HITFAT only. Postage later: add a choice in the
    checkout ('Cara terima'), send delivery:'pos' + address, and set DELIVERY.pos.fee in shop-pay. */
 var DELIVERY = 'ambil';
 var WA = '60189174656';
-var WA_TEXT = 'Hi HITFAT, I have a question about the Hitfat Athletic Performance Tee.';
+var WA_TEXT = 'Hi HITFAT, I have a question about the Hitfat Athletic tees.';
 
 /* ── state ── */
 var sel = {c:'hitam-merah', s:'', q:1}, cart = [], ch = 1;
 try{ cart = JSON.parse(localStorage.getItem('hf_shop_cart')||'[]') || []; }catch(e){ cart = []; }
+cart = cart.filter(function(it){ return it && colOf(it.c) && prodOf(it.c).sizes.indexOf(it.s) > -1 && it.q > 0; });
 function save(){ try{ localStorage.setItem('hf_shop_cart', JSON.stringify(cart)); }catch(e){} }
 function $(id){ return document.getElementById(id); }
 function each(list, fn){ [].forEach.call(list, fn); }
-function colName(id){ for(var i=0;i<COLOURS.length;i++) if(COLOURS[i].id===id) return COLOURS[i].name; return id; }
+function colOf(id){ for(var i=0;i<COLOURS.length;i++) if(COLOURS[i].id===id) return COLOURS[i]; return null; }
+function prodOf(id){ var c=colOf(id); return PRODUCTS[c ? c.p : 'perf']; }
+function colName(id){ var c=colOf(id); return c ? c.name : id; }
+function img(id, k){ var c=colOf(id); return 'img/'+(c ? c.imgs[k||0] : id)+'.jpg'; }
 function qty(){ var n=0; for(var i=0;i<cart.length;i++) n+=cart[i].q; return n; }
+function perfQty(){ var n=0; for(var i=0;i<cart.length;i++) if(prodOf(cart[i].c).bulk) n+=cart[i].q; return n; }
 function unit(n){ return n>=BULK_FROM ? PRICE_BULK : PRICE_ONE; }
-function total(){ var n=qty(); return n*unit(n); }
+function lineUnit(it){ var p=prodOf(it.c); return p.bulk ? unit(perfQty()) : p.price; }
+function total(){ var t=0; cart.forEach(function(it){ t+=it.q*lineUnit(it); }); return t; }
 function rm(x){ return 'RM' + (x%1 ? x.toFixed(2) : x); }
 function lock(){ document.body.classList.toggle('lock', !!document.querySelector('.pdp.on,.drw.on,.menu.on')); }
 
@@ -659,12 +688,12 @@ function lock(){ document.body.classList.toggle('lock', !!document.querySelector
 
 /* ── a product card, as on the shop page and under "You May Also Like" ── */
 function card(c){
-  var dots=''; COLOURS.forEach(function(x){ dots+='<i style="background:'+x.dot+'"></i>'; });
+  var p=PRODUCTS[c.p], dots=''; COLOURS.forEach(function(x){ if(x.p===c.p) dots+='<i style="background:'+x.dot+'"></i>'; });
   var b=document.createElement('button'); b.type='button'; b.className='card'; b.setAttribute('data-open', c.id);
-  b.innerHTML='<div class="im"><img src="img/'+c.id+'.jpg" alt="Performance Tee '+c.name+'" loading="lazy">'+
+  b.innerHTML='<div class="im"><img src="'+img(c.id)+'" alt="'+p.name+' '+c.name+'" loading="lazy">'+
     '<span class="badge'+(c.badge==='New'?'':' r')+'">'+c.badge+'</span><span class="qa"><svg class="ic" style="width:18px;height:18px"><use href="#i-plus"/></svg></span></div>'+
-    '<div class="mt"><div class="nm">Performance Tee</div><div class="sub">Regular Fit · '+c.name+'</div>'+
-    '<div class="pr">'+rm(PRICE_ONE)+'</div><div class="dots">'+dots+'</div></div>';
+    '<div class="mt"><div class="nm">'+p.name+'</div><div class="sub">'+p.fit+' · '+c.name+'</div>'+
+    '<div class="pr">'+rm(p.price)+'</div><div class="dots">'+dots+'</div></div>';
   return b;
 }
 
@@ -674,7 +703,8 @@ function card(c){
   COLOURS.forEach(function(c){
     rail.appendChild(card(c));
     var t=document.createElement('a'); t.href='#'; t.className='tile'; t.setAttribute('data-open', c.id);
-    t.innerHTML='<div class="im"><img src="img/'+c.id+'.jpg" alt="" loading="lazy"></div><b>'+c.name+'</b><p>Performance Tee · XS to 6XL</p>';
+    var p=PRODUCTS[c.p];
+    t.innerHTML='<div class="im"><img src="'+img(c.id)+'" alt="" loading="lazy"></div><b>'+c.name+'</b><p>'+p.name+' · '+p.sizes[0]+' to '+p.sizes[p.sizes.length-1]+'</p>';
     tiles.appendChild(t);
   });
   var h='';
@@ -688,18 +718,45 @@ function card(c){
 
 /* ── product page ── */
 var pdp=$('pdp');
-function gi(cid, cls){ return '<div class="gi'+(cls?' '+cls:'')+'"><img src="img/'+cid+'.jpg" alt="Performance Tee '+colName(cid)+'"'+(cls==='zm'?'':'')+'></div>'; }
+function gi(cid, cls, k){ return '<div class="gi'+(cls?' '+cls:'')+'"><img src="'+img(cid,k)+'" alt="'+prodOf(cid).name+' '+colName(cid)+'"></div>'; }
+var curP='';
+/* the product's own name, price, words, colours, sizes and size chart */
+function setProduct(pid){
+  var p=PRODUCTS[pid]; curP=pid; sel.s='';
+  $('pd-h1').textContent=p.name; $('pd-fit').textContent=p.fit; $('pd-price').textContent=rm(p.price);
+  $('pd-desc').textContent=p.desc; $('pd-big').textContent=p.big; pdp.setAttribute('aria-label', p.name);
+  $('go-bulk').style.display=$('pd-bulkrow').style.display = p.bulk ? '' : 'none';
+  $('pd-ann').textContent = p.bulk ? 'Buy 3 or more · RM59 each' : 'Free collection at HITFAT Kota Bharu';
+  $('sg-sub').textContent = p.name+(p.chart ? ' · '+p.fit+' · inches' : ' · '+p.sizes[0]+' to '+p.sizes[p.sizes.length-1]);
+  var f=''; p.feats.forEach(function(x){ f+='<div><svg class="ic"><use href="#'+x[0]+'"/></svg><h3>'+x[1]+'</h3><p>'+x[2]+'</p></div>'; });
+  $('pd-feats').innerHTML=f;
+  each(document.querySelectorAll('.haschart'), function(x){ x.style.display = p.chart ? '' : 'none'; });
+  each(document.querySelectorAll('.nochart'), function(x){ x.style.display = p.chart ? 'none' : ''; });
+  colsEl.innerHTML='';
+  COLOURS.forEach(function(c){ if(c.p!==pid) return;
+    var b=document.createElement('button'); b.type='button'; b.setAttribute('data-c', c.id); b.setAttribute('aria-label', c.name); b.title=c.name;
+    b.innerHTML='<img src="'+img(c.id)+'" alt="" loading="lazy">';
+    b.onclick=function(){ setColour(c.id); };
+    colsEl.appendChild(b);
+  });
+  buildSizes(p);
+}
 function setColour(id){
-  sel.c=id; var nm=colName(id);
-  $('col-name').textContent=nm; $('pd-media').src='img/'+id+'.jpg';
-  each($('cols').children, function(x){ x.classList.toggle('on', x.getAttribute('data-c')===id); });
-  /* two small, one large, two small, one large: the chosen colour (full and a close-up), then the other three */
-  var others=[]; COLOURS.forEach(function(c){ if(c.id!==id) others.push(c.id); });
-  $('gal').innerHTML = gi(id) + gi(id,'zm') + gi(id,'lg') + gi(others[0]) + gi(others[1]) + gi(others[2],'lg');
-  var d=$('gdots'); d.innerHTML=''; for(var i=0;i<6;i++){ var dot=document.createElement('i'); if(!i) dot.className='on'; d.appendChild(dot); }
+  var c=colOf(id)||colOf('hitam-merah'); id=c.id;
+  if(curP!==c.p) setProduct(c.p);
+  sel.c=id; $('col-name').textContent=c.name; $('pd-media').src=img(id, c.imgs.length>2 ? 2 : 0);
+  each(colsEl.children, function(x){ x.classList.toggle('on', x.getAttribute('data-c')===id); });
+  /* two small, one large, two small, one large. A colour with its own photos shows them;
+     one with a single photo shows it (full and a close-up), then the product's other colours */
+  var same=[], rest=[], g='', n=0, pat=['','','lg','','','lg'];
+  COLOURS.forEach(function(x){ if(x.id!==id) (x.p===c.p ? same : rest).push(x); });
+  if(c.imgs.length>1){ c.imgs.forEach(function(_, k){ if(n<6) g+=gi(id, pat[n++], k); }); }
+  else { g=gi(id)+gi(id,'zm')+gi(id,'lg'); n=3; same.forEach(function(x){ if(n<6) g+=gi(x.id, pat[n++]); }); }
+  $('gal').innerHTML=g;
+  var d=$('gdots'); d.innerHTML=''; for(var i=0;i<n;i++){ var dot=document.createElement('i'); if(!i) dot.className='on'; d.appendChild(dot); }
   $('gal').scrollLeft=0;
   var a=$('also'); a.innerHTML='';
-  others.forEach(function(cid){ a.appendChild(card(COLOURS.filter(function(c){ return c.id===cid; })[0])); });
+  same.concat(rest).slice(0,4).forEach(function(x){ a.appendChild(card(x)); });
   gprog();
 }
 $('gal').addEventListener('scroll', function(){
@@ -741,24 +798,20 @@ function showTab(i){
 each($('pd-tabs').children, function(b){ b.onclick=function(){ showTab(+b.getAttribute('data-t')); }; });
 $('learn').onclick=function(){ showTab(0); $('pd-dn').scrollIntoView({behavior:'smooth'}); };
 
-var colsEl=$('cols');
-COLOURS.forEach(function(c){
-  var b=document.createElement('button'); b.type='button'; b.setAttribute('data-c', c.id); b.setAttribute('aria-label', c.name); b.title=c.name;
-  b.innerHTML='<img src="img/'+c.id+'.jpg" alt="" loading="lazy">';
-  b.onclick=function(){ setColour(c.id); };
-  colsEl.appendChild(b);
-});
-var szEl=$('sizes'), cb=$('chart-b'), cb2=$('chart-b2');
-SIZES.forEach(function(s){
-  var r=CHART[s], row='<td>'+s+'</td><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td>';
-  var tr=document.createElement('tr'); tr.innerHTML=row; cb.appendChild(tr);
-  var tr2=document.createElement('tr'); tr2.innerHTML=row; cb2.appendChild(tr2);
-  var b=document.createElement('button'); b.type='button'; b.className='sz'; b.textContent=s;
-  b.onclick=function(){ sel.s=s; each(szEl.children, function(x){ x.classList.toggle('on', x===b); });
-    each(cb.children, function(x){ x.classList.toggle('on', x===tr); }); each(cb2.children, function(x){ x.classList.toggle('on', x===tr2); });
-    $('sz-name').textContent='Size: '+s+' · chest '+r[0]+'"'; $('add-err').textContent=''; };
-  szEl.appendChild(b);
-});
+var colsEl=$('cols'), szEl=$('sizes'), cb=$('chart-b'), cb2=$('chart-b2');
+function buildSizes(p){
+  szEl.innerHTML=cb.innerHTML=cb2.innerHTML=''; $('sz-name').textContent='Select a size'; $('add-err').textContent='';
+  p.sizes.forEach(function(s){
+    var r=p.chart && p.chart[s], tr=document.createElement('tr'), tr2=document.createElement('tr');
+    if(r){ tr.innerHTML=tr2.innerHTML='<td>'+s+'</td><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td>';
+      cb.appendChild(tr); cb2.appendChild(tr2); }
+    var b=document.createElement('button'); b.type='button'; b.className='sz'; b.textContent=s;
+    b.onclick=function(){ sel.s=s; each(szEl.children, function(x){ x.classList.toggle('on', x===b); });
+      each(cb.children, function(x){ x.classList.toggle('on', x===tr); }); each(cb2.children, function(x){ x.classList.toggle('on', x===tr2); });
+      $('sz-name').textContent='Size: '+s+(r ? ' · chest '+r[0]+'"' : ''); $('add-err').textContent=''; };
+    szEl.appendChild(b);
+  });
+}
 $('add').onclick=function(){
   if(!sel.s){ $('add-err').textContent='Please select a size.'; szEl.scrollIntoView({block:'center',behavior:'smooth'}); return; }
   if(qty()+sel.q>MAX_QTY){ $('add-err').textContent='More than '+MAX_QTY+' tees? WhatsApp us for a bulk order.'; return; }
@@ -772,13 +825,14 @@ function toast(t){ var el=$('toast'); el.textContent=t; el.classList.add('on'); 
 
 /* ── bag ── */
 function render(){
-  var n=qty(), u=unit(n), L=$('lines');
+  var n=qty(), pq=perfQty(), t=total(), L=$('lines');
   [$('cart-n'), $('cart-n2')].forEach(function(b){ b.textContent=n; b.classList.toggle('on', n>0); });
   L.innerHTML='';
   if(!n) L.innerHTML='<div class="empty"><b>Your bag is empty</b>Pick a colour and size to get started.<br><button class="btn" type="button" data-open="hitam-merah">Shop Performance Tee</button></div>';
   cart.forEach(function(it, i){
     var d=document.createElement('div'); d.className='ln';
-    d.innerHTML='<img src="img/'+it.c+'.jpg" alt=""><div><div class="t">Performance Tee<span>'+rm(it.q*u)+'</span></div>'+
+    var u=lineUnit(it);
+    d.innerHTML='<img src="'+img(it.c)+'" alt=""><div><div class="t">'+prodOf(it.c).name+'<span>'+rm(it.q*u)+'</span></div>'+
       '<small>'+colName(it.c)+' · Size '+it.s+'</small><small>'+rm(u)+' each</small>'+
       '<div class="q"><button type="button" aria-label="Decrease">−</button><b>'+it.q+'</b><button type="button" aria-label="Increase">+</button></div></div>';
     var bs=d.querySelectorAll('button');
@@ -787,16 +841,16 @@ function render(){
     L.appendChild(d);
   });
   var N=$('nudge');
-  if(n>0 && n<BULK_FROM){ var need=BULK_FROM-n;
-    N.innerHTML='<div class="nudge">Add <b>'+need+' more tee'+(need>1?'s':'')+'</b> (any colour) and every tee drops to <b>RM59</b>.<div class="bar"><i style="width:'+(n/BULK_FROM*100)+'%"></i></div></div>';
-  } else if(n>=BULK_FROM){
-    N.innerHTML='<div class="nudge ok">Bulk price unlocked: <b>RM59 each</b>. You save <b>'+rm(n*(PRICE_ONE-PRICE_BULK))+'</b>.<div class="bar"><i style="width:100%"></i></div></div>';
+  if(pq>0 && pq<BULK_FROM){ var need=BULK_FROM-pq;
+    N.innerHTML='<div class="nudge">Add <b>'+need+' more Performance Tee'+(need>1?'s':'')+'</b> (any colour) and every Performance Tee drops to <b>RM59</b>.<div class="bar"><i style="width:'+(pq/BULK_FROM*100)+'%"></i></div></div>';
+  } else if(pq>=BULK_FROM){
+    N.innerHTML='<div class="nudge ok">Bulk price unlocked: <b>RM59 each</b> Performance Tee. You save <b>'+rm(pq*(PRICE_ONE-PRICE_BULK))+'</b>.<div class="bar"><i style="width:100%"></i></div></div>';
   } else N.innerHTML='';
   $('cart-f').style.display = n ? '' : 'none';
-  $('sum').innerHTML = n ? '<div><span>'+n+' × '+rm(u)+'</span><span>'+rm(n*u)+'</span></div>'+
+  $('sum').innerHTML = n ? '<div><span>'+n+(n>1?' tees':' tee')+'</span><span>'+rm(t)+'</span></div>'+
     '<div><span>Collection at HITFAT</span><span>Free</span></div>'+
-    '<div class="tot"><span>Total</span><span>'+(n>=BULK_FROM?'<s>'+rm(n*PRICE_ONE)+'</s>':'')+rm(n*u)+'</span></div>' : '';
-  $('checkout').disabled = !n; $('checkout').textContent = n ? 'Checkout · '+rm(n*u) : 'Checkout';
+    '<div class="tot"><span>Total</span><span>'+(pq>=BULK_FROM?'<s>'+rm(t+pq*(PRICE_ONE-PRICE_BULK))+'</s>':'')+rm(t)+'</span></div>' : '';
+  $('checkout').disabled = !n; $('checkout').textContent = n ? 'Checkout · '+rm(t) : 'Checkout';
   $('cart-t').textContent = 'Your Bag'+(n?' ('+n+')':'');
   if(!n && $('ck').classList.contains('on')) shClose($('ck'));
 }
@@ -821,8 +875,8 @@ each($('ck-ch').children, function(b){
   b.onclick=function(){ ch=+b.getAttribute('data-ch'); each($('ck-ch').children, function(x){ x.classList.toggle('on', x===b); }); };
 });
 function ckSum(){
-  var n=qty(), u=unit(n), rows='';
-  cart.forEach(function(it){ rows+='<div><span>'+it.q+' × '+colName(it.c)+' · '+it.s+'</span><span>'+rm(it.q*u)+'</span></div>'; });
+  var n=qty(), rows='';
+  cart.forEach(function(it){ rows+='<div><span>'+it.q+' × '+prodOf(it.c).name+' · '+colName(it.c)+' · '+it.s+'</span><span>'+rm(it.q*lineUnit(it))+'</span></div>'; });
   $('ck-sum').innerHTML = rows + '<div class="tot"><span>Total</span><span>'+rm(total())+'</span></div>';
   $('ck-go').textContent='Pay '+rm(total()); $('ck-t').textContent='Checkout · '+n+(n>1?' tees':' tee');
 }

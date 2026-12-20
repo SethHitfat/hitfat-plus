@@ -48,11 +48,11 @@ function q(k){ var m=location.search.match(new RegExp('[?&]'+k+'=([^&]+)')); ret
 var order=q('order_number')||q('order')||'';
 if(!order){ try{ order=localStorage.getItem('hf_shop_last')||''; }catch(e){} }
 function rm(x){ x=Number(x); return 'RM'+(x%1?x.toFixed(2):x); }
-var COL={'hitam-merah':'Black Red','merah-putih':'Red White','hitam-teal':'Black Teal','hitam-neon':'Black Neon'};
+var COL={'hitam-merah':'Black Red','merah-putih':'Red White','hitam-teal':'Black Teal','hitam-neon':'Black Neon','drifit-navy':'Dri-Fit Training Tee · Navy'};
 function lines(d){
   if(!d.items) return '';
   var u=Number(d.unit), h='';
-  d.items.forEach(function(it){ h+='<div><span>'+it.q+' × '+(COL[it.c]||it.warna||it.c)+' · '+it.s+'</span><span>'+rm(it.q*u)+'</span></div>'; });
+  d.items.forEach(function(it){ h+='<div><span>'+it.q+' × '+(COL[it.c]||it.warna||it.c)+' · '+it.s+'</span><span>'+rm(it.q*(it.u!=null ? Number(it.u) : u))+'</span></div>'; });
   return h+'<div class="tot"><span>Amount paid</span><span>'+rm(d.amount)+'</span></div><div><span>Order no.</span><span>'+order+'</span></div>';
 }
 function wa(text){ var a=$('wa'); a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(text); a.classList.remove('on-hide'); }
@@ -62,7 +62,7 @@ function show(kind, d){
     $('ic').textContent='✓'; $('h').textContent='Thank you!';
     $('p').textContent='Payment successful. We\'ll WhatsApp you when your order is ready to collect at HITFAT Kota Bharu. Your Bayarcash receipt is in your email.';
     try{ localStorage.removeItem('hf_shop_cart'); }catch(e){}
-    wa('Hi HITFAT, I\'ve paid for my Hitfat Athletic Performance Tee. Order no.: '+order);
+    wa('Hi HITFAT, I\'ve paid for my Hitfat Athletic order. Order no.: '+order);
   } else if(kind==='no'){
     $('ic').textContent='!'; $('h').textContent='Payment unsuccessful';
     $('p').textContent='You have not been charged for this order. Your bag is still saved, so please try again.';

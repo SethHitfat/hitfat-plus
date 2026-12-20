@@ -147,7 +147,7 @@ function isFailedStatus(s: unknown) {
    touched by the shop. The page sends what is in the cart (colour, size,
    how many) and who is paying, never a price: the price is worked out here.
 
-   POST ?action=create    {items:[{c,s,q}], name, email, phone, channel, delivery, address}
+   POST ?action=create    {items:[{c,s,q}] (c names the product too: see COLOURS), name, email, phone, channel, delivery, address}
         → records the order (shop_orders), opens a Bayarcash payment intent,
           returns {url}. Back to SITE/shop/berjaya/?order_number=…
    POST ?action=callback  Bayarcash, server to server, signed (as landing-pay).
@@ -165,13 +165,21 @@ const PRICE_ONE = 69;          // RM, one or two tees
 const PRICE_BULK = 59;         // RM each, 3 tees or more (any colours, any sizes)
 const BULK_FROM = 3;
 const MAX_QTY = 30;            // one order; more than this, WhatsApp us
-const COLOURS: Record<string, string> = {
-  'merah-putih': 'Merah Putih',
-  'hitam-teal': 'Hitam Teal',
-  'hitam-merah': 'Hitam Merah',
-  'hitam-neon': 'Hitam Neon',
+/* Each product, and the colours it comes in. The page sends a colour id, which
+   names the product too. The Performance Tee drops to PRICE_BULK at 3 or more
+   Performance Tees; the Dri-Fit Training Tee is one flat price and is not
+   counted towards that (20 Dec 2026, Seth: Dri-Fit RM59, "Tiada promo", XS–3XL). */
+const PRODUCTS: Record<string, { name: string; sizes: string[]; price: number | null }> = {
+  perf: { name: 'Performance Tee', sizes: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL', '6XL'], price: null },
+  drifit: { name: 'Dri-Fit Training Tee', sizes: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL'], price: 59 },
 };
-const SIZES = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL', '6XL'];
+const COLOURS: Record<string, { p: string; warna: string }> = {
+  'merah-putih': { p: 'perf', warna: 'Merah Putih' },
+  'hitam-teal': { p: 'perf', warna: 'Hitam Teal' },
+  'hitam-merah': { p: 'perf', warna: 'Hitam Merah' },
+  'hitam-neon': { p: 'perf', warna: 'Hitam Neon' },
+  'drifit-navy': { p: 'drifit', warna: 'Dri-Fit Navy' },
+};
 /* How it reaches the buyer. Postage is null until Seth gives the rate, and an
    option with a null price is refused, so nobody is charged a made-up fee. */
 const DELIVERY: Record<string, { label: string; fee: number | null }> = {
@@ -216,7 +224,7 @@ function cleanItems(raw: unknown): { c: string; s: string; q: number }[] | null 
   const m: Record<string, number> = {};
   for (const it of raw) {
     const c = String((it as any)?.c || ''), s = String((it as any)?.s || ''), q = Math.floor(Number((it as any)?.q));
-    if (!COLOURS[c] || SIZES.indexOf(s) < 0 || !(q >= 1 && q <= MAX_QTY)) return null;
+    if (!COLOURS[c] || PRODUCTS[COLOURS[c].p].sizes.indexOf(s) < 0 || !(q >= 1 && q <= MAX_QTY)) return null;
     m[c + '|' + s] = (m[c + '|' + s] || 0) + q;
   }
   return Object.keys(m).map((k) => ({ c: k.split('|')[0], s: k.split('|')[1], q: m[k] }));
@@ -269,8 +277,13 @@ Deno.serve(async (req: Request) => {
           return json({ error: 'Lengkapkan alamat penghantaran.' }, 400);
       }
       const channel = CHANNELS.indexOf(Number(b?.channel)) > -1 ? Number(b.channel) : 1;
-      const unit = priceOf(qty), amountN = unit * qty + Number(dv.fee);
-      const lines = items.map((x) => ({ ...x, warna: COLOURS[x.c] }));
+      /* each line's price: the Performance Tee by how many Performance Tees, the rest flat */
+      const perfQty = items.reduce((n, x) => n + (COLOURS[x.c].p === 'perf' ? x.q : 0), 0);
+      const unitOf = (c: string) => { const pr = PRODUCTS[COLOURS[c].p]; return pr.price === null ? priceOf(perfQty) : pr.price; };
+      const lines = items.map((x) => ({ ...x, warna: COLOURS[x.c].warna, produk: PRODUCTS[COLOURS[x.c].p].name, u: unitOf(x.c) }));
+      const amountN = lines.reduce((n, x) => n + x.q * x.u, 0) + Number(dv.fee);
+      /* unit_price stays for the readers that predate mixed carts: the Performance Tee's when there is one */
+      const unit = perfQty ? priceOf(perfQty) : lines[0].u;
 
       const rnd = crypto.getRandomValues(new Uint8Array(6)), tail = Array.from(rnd, (x) => (x % 36).toString(36)).join('').toUpperCase();
       const order_number = 'HS' + Date.now().toString(36).toUpperCase() + tail;
