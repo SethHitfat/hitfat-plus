@@ -66,15 +66,22 @@ img{display:block}
 
 /* hero */
 .hero{position:relative;height:min(92vh,860px);min-height:560px;background:#000;color:#fff;overflow:hidden}
-.hero .pics{position:absolute;inset:0;display:grid;grid-template-columns:repeat(2,1fr)}
-@media(min-width:900px){.hero .pics{grid-template-columns:repeat(4,1fr)}}
-.hero .pics img{width:100%;height:100%;object-fit:cover;object-position:50% 35%}
-@media(max-width:899px){.hero .pics img:nth-child(n+3){display:none}}
+/* one race-day photo, graded dark (20 Dec 2026, Seth: "letak dekat home … biar nampak lagi mahal") */
+.hero .pics{position:absolute;inset:0}
+.hero .pics picture{display:block;width:100%;height:100%}
+.hero .pics img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
 .hero:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 45%,rgba(0,0,0,.78) 100%)}
 .hero .tx{position:absolute;left:0;right:0;bottom:44px;z-index:2}
 @media(min-width:900px){.hero .tx{bottom:64px}}
 .hero h1{margin:0 0 8px;font-size:41.76px}
 .hero p{margin:0 0 20px;font-size:14px;max-width:440px;color:#fff}
+/* phones: the photo at its own shape, the headline under it on black */
+@media(max-width:899px){
+  .hero{height:auto;min-height:0}
+  .hero .pics{position:relative;inset:auto;aspect-ratio:900/650;margin-top:76px}
+  .hero .tx{position:relative;bottom:auto;margin-top:-64px;padding-bottom:40px}
+}
+
 .hero .row{display:flex;gap:10px;flex-wrap:wrap}
 
 /* section heads */
@@ -384,14 +391,14 @@ img{display:block}
 <main>
   <section class="hero">
     <div class="pics">
-      <img src="img/hitam-merah.jpg" alt="">
-      <img src="img/hitam-teal.jpg" alt="">
-      <img src="img/merah-putih.jpg" alt="">
-      <img src="img/hitam-neon.jpg" alt="">
+      <picture>
+        <source media="(max-width:899px)" srcset="img/hero-race-m.jpg">
+        <img src="img/hero-race.jpg" alt="Two HITFAT athletes in HITFAT jerseys celebrating on race day" fetchpriority="high">
+      </picture>
     </div>
     <div class="tx pad">
       <h1 class="disp">Built to<br>sweat</h1>
-      <p>The new Performance Tee. Four colourways, sizes XS to 6XL. Buy 3 and every tee drops to RM59.</p>
+      <p>Made for race day and every session before it. Shop the Performance Tee and the new Dri-Fit Training Tee.</p>
       <div class="row">
         <a class="btn w" href="#baru">Shop Performance</a>
         <a class="btn o" href="#harga">Bulk Pricing</a>
