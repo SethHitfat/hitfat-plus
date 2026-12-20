@@ -37,13 +37,18 @@ const MAX_QTY = 30;            // one order; more than this, WhatsApp us
 const PRODUCTS: Record<string, { name: string; sizes: string[]; price: number | null }> = {
   perf: { name: 'Performance Tee', sizes: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL', '6XL'], price: null },
   drifit: { name: 'Dri-Fit Training Tee', sizes: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL'], price: 59 },
+  // 20 Dec 2026, Seth: the red tee (merah-putih) is now its own Hybrid Performance Tee, RM69, "tiada promo"
+  hybrid: { name: 'Hybrid Performance Tee', sizes: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL', '6XL'], price: 69 },
+  // 20 Dec 2026, Seth: oversized tee, "rm 69 semua", no promo; XS–3XL until the size chart comes
+  over: { name: 'Washed Oversized Tee', sizes: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL'], price: 69 },
 };
 const COLOURS: Record<string, { p: string; warna: string }> = {
-  'merah-putih': { p: 'perf', warna: 'Merah Putih' },
+  'merah-putih': { p: 'hybrid', warna: 'Hybrid Merah' },
   'hitam-teal': { p: 'perf', warna: 'Hitam Teal' },
   'hitam-merah': { p: 'perf', warna: 'Hitam Merah' },
   'hitam-neon': { p: 'perf', warna: 'Hitam Neon' },
   'drifit-navy': { p: 'drifit', warna: 'Dri-Fit Navy' },
+  'oversized-black': { p: 'over', warna: 'Oversized Washed Black' },
 };
 /* How it reaches the buyer. Postage is null until Seth gives the rate, and an
    option with a null price is refused, so nobody is charged a made-up fee. */

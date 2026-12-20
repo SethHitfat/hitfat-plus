@@ -43,7 +43,7 @@ img{display:block}
 .hd.solid{background:#fff;color:#000;box-shadow:0 1px 0 var(--line)}
 .hd .pad{height:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
 .nav{display:flex;gap:26px;font-size:14px;font-weight:400}
-.nav a{padding:6px 0;border-bottom:2px solid transparent}
+.nav a{padding:6px 0;border-bottom:2px solid transparent;white-space:nowrap}
 .nav a:hover{border-color:currentColor}
 .brand{display:flex;flex-direction:column;align-items:center;line-height:1}
 .brand b{font-size:25px;letter-spacing:.02em}
@@ -54,7 +54,7 @@ img{display:block}
 .ib i{position:absolute;top:4px;right:3px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--r);color:#fff;font:600 10.5px/17px 'Figtree',sans-serif;font-style:normal;text-align:center;display:none}
 .ib i.on{display:block}
 .mb{display:none}
-@media(max-width:899px){.nav{display:none}.mb{display:grid}.acts .wa{display:none}}
+@media(max-width:999px){.nav{display:none}.mb{display:grid}.acts .wa{display:none}}
 
 /* menu (mobile) */
 .menu{position:fixed;inset:0;z-index:60;pointer-events:none}
@@ -132,7 +132,8 @@ img{display:block}
 .tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
 @media(min-width:900px){.tiles{grid-template-columns:repeat(4,1fr);gap:8px}}
 /* the shop has five colours across two tees: one row of five on a wide screen */
-@media(min-width:900px){#rail,#tiles{grid-template-columns:repeat(5,1fr)}}
+@media(min-width:900px){#rail,#tiles{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1200px){#rail,#tiles{grid-template-columns:repeat(6,1fr)}}
 .tile .im{aspect-ratio:3/4;overflow:hidden;background:#111}
 .tile .im img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;transition:transform .5s}
 .tile:hover .im img{transform:scale(1.04)}
@@ -189,7 +190,8 @@ img{display:block}
 .pdp-hd{position:sticky;top:0;z-index:5;height:76px;background:#fff;border-bottom:1px solid var(--line)}
 .pdp-hd .pad{height:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
 .back{display:none;align-items:center;gap:4px;border:0;background:none;font-size:14px;padding:8px 0}
-@media(max-width:899px){.back{display:flex}.pdp-hd .nav{display:none}}
+@media(max-width:999px){.back{display:flex}}
+@media(max-width:999px){.pdp-hd .nav{display:none}}
 .pg{display:grid;grid-template-columns:minmax(0,1fr)}
 @media(min-width:960px){.pg{grid-template-columns:50% 50%;align-items:start}}
 /* gallery: two small, one large, repeat; flush to the left edge */
@@ -349,7 +351,9 @@ img{display:block}
 </svg>
 
 <div class="ann" id="ann">
-  <span class="on">New: Dri-Fit Training Tee · RM59</span>
+  <span class="on">New: Hybrid Performance Tee · RM69</span>
+  <span>New: Washed Oversized Tee · RM69</span>
+  <span>New: Dri-Fit Training Tee · RM59</span>
   <span>Performance Tee: buy 3 or more · RM59 each</span>
   <span>Free collection at HITFAT Kota Bharu</span>
   <span>Sizes XS to 6XL</span>
@@ -360,9 +364,10 @@ img{display:block}
     <button class="ib mb" type="button" id="menu-b" aria-label="Menu"><svg class="ic"><use href="#i-menu"/></svg></button>
     <nav class="nav">
       <a href="#baru">New</a>
-      <a href="#" data-open="hitam-merah">Performance Tee</a>
-      <a href="#" data-open="drifit-navy">Dri-Fit Tee</a>
-      <a href="#harga">Bulk Pricing</a>
+      <a href="#" data-open="merah-putih">Hybrid</a>
+      <a href="#" data-open="hitam-merah">Performance</a>
+      <a href="#" data-open="drifit-navy">Dri-Fit</a>
+      <a href="#" data-open="oversized-black">Oversized</a>
       <a href="#kedai">Store</a>
     </nav>
   </div>
@@ -381,8 +386,10 @@ img{display:block}
       <button class="ib" type="button" data-close aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
     </div>
     <a href="#baru" data-close>New</a>
+    <a href="#" data-open="merah-putih" data-close>Hybrid Performance Tee</a>
     <a href="#" data-open="hitam-merah" data-close>Performance Tee</a>
     <a href="#" data-open="drifit-navy" data-close>Dri-Fit Training Tee</a>
+    <a href="#" data-open="oversized-black" data-close>Washed Oversized Tee</a>
     <a href="#harga" data-close>Bulk Pricing</a>
     <a href="#kedai" data-close>Store</a>
     <a href="#" data-wa>WhatsApp Us</a>
@@ -399,7 +406,7 @@ img{display:block}
     </div>
     <div class="tx pad">
       <h1 class="disp">Built to<br>sweat</h1>
-      <p>Made for race day and every session before it. Shop the Performance Tee and the new Dri-Fit Training Tee.</p>
+      <p>Made for race day and every session before it. Shop the new Hybrid Performance Tee, the Performance Tee, the Dri-Fit Training Tee and the Washed Oversized Tee.</p>
       <div class="row">
         <a class="btn w" href="#baru">Shop Performance</a>
         <a class="btn o" href="#harga">Bulk Pricing</a>
@@ -414,13 +421,13 @@ img{display:block}
 
   <section class="sec">
     <div class="ban">
-      <div class="pics"><img src="img/hitam-teal.jpg" alt="" loading="lazy"><img src="img/merah-putih.jpg" alt="" loading="lazy"></div>
+      <div class="pics"><img src="img/merah-putih-1.jpg" alt="" loading="lazy"><img src="img/merah-putih-3.jpg" alt="" loading="lazy"></div>
       <div class="tx pad">
-        <h2 class="disp">Performance<br>Collection</h2>
-        <p>Four colourways, made for your hardest sessions.</p>
+        <h2 class="disp">Built for<br>Hybrid</h2>
+        <p>The Hybrid Performance Tee. Quick-dry, with mesh down the sides, for running and stations in one session.</p>
         <div class="row">
-          <a class="btn w" href="#" data-open="hitam-teal">Shop Black Teal</a>
-          <a class="btn o" href="#" data-open="merah-putih">Shop Red White</a>
+          <a class="btn w" href="#" data-open="merah-putih">Shop Hybrid</a>
+          <a class="btn o" href="#" data-open="hitam-merah">Shop Performance</a>
         </div>
       </div>
     </div>
@@ -434,7 +441,7 @@ img{display:block}
   <section class="sec pad" id="harga">
     <div class="sh2"><h2 class="disp">Buy More, Save More</h2></div>
     <div class="tiers" id="tiers"></div>
-    <p class="note">Performance Tee only. Mix colours and sizes: once your bag has 3 Performance Tees, every one of them is RM59. The Dri-Fit Training Tee is RM59 on its own.</p>
+    <p class="note">Performance Tee only. Mix colours and sizes: once your bag has 3 Performance Tees, every one of them is RM59. The Hybrid Performance Tee and the Washed Oversized Tee are RM69 and the Dri-Fit Training Tee RM59, on their own.</p>
   </section>
 
   <section class="sec pad">
@@ -463,7 +470,7 @@ img{display:block}
 <footer class="ft"><div class="pad">
   <div class="cols">
     <div><h4>Help</h4><a href="#" data-wa>WhatsApp us</a><a href="#" data-open="hitam-merah">Size guide</a><a href="/refund">Refund policy</a></div>
-    <div><h4>Shop</h4><a href="#" data-open="hitam-merah">Performance Tee</a><a href="#" data-open="drifit-navy">Dri-Fit Training Tee</a><a href="#harga">Bulk pricing</a><a href="#kedai">Collection point</a></div>
+    <div><h4>Shop</h4><a href="#" data-open="merah-putih">Hybrid Performance Tee</a><a href="#" data-open="hitam-merah">Performance Tee</a><a href="#" data-open="drifit-navy">Dri-Fit Training Tee</a><a href="#" data-open="oversized-black">Washed Oversized Tee</a><a href="#harga">Bulk pricing</a><a href="#kedai">Collection point</a></div>
     <div><h4>HITFAT</h4><a href="/">HITFAT+ App</a><a href="/trial/">Try a class</a></div>
     <div><h4>Payment</h4><span>FPX</span><span>DuitNow QR</span><span>Secured by Bayarcash</span></div>
   </div>
@@ -478,9 +485,10 @@ img{display:block}
       <button class="back" type="button" id="pdp-x"><svg class="ic" style="width:18px;height:18px"><use href="#i-back"/></svg>Back</button>
       <nav class="nav">
         <a href="#baru" data-home>New</a>
-        <a href="#" data-open="hitam-merah">Performance Tee</a>
-        <a href="#" data-open="drifit-navy">Dri-Fit Tee</a>
-        <a href="#harga" data-home>Bulk Pricing</a>
+        <a href="#" data-open="merah-putih">Hybrid</a>
+        <a href="#" data-open="hitam-merah">Performance</a>
+        <a href="#" data-open="drifit-navy">Dri-Fit</a>
+        <a href="#" data-open="oversized-black">Oversized</a>
         <a href="#kedai" data-home>Store</a>
       </nav>
     </div>
@@ -637,26 +645,43 @@ var CHART = {XS:[36,25,15,8], S:[38,26,16,8.5], M:[40,27,17,9], L:[42,28,18,9.5]
   '3XL':[48,30,21,11], '4XL':[50,31,22,11.5], '5XL':[52,32,23,12], '6XL':[54,33,24,12.5]};
 /* Each product. Only the Performance Tee has the buy-3 price, counted over Performance Tees alone.
    (20 Dec 2026, Seth) Dri-Fit Training Tee: navy, RM59, XS to 3XL, no promo; no size chart yet.
+   (20 Dec 2026, Seth) the red tee (id merah-putih, kept so old orders still read) is now the Hybrid
+   Performance Tee: RM69, no promo, same sizes and chart; quick-dry, mesh side panels.
+   (20 Dec 2026, Seth) Washed Oversized Tee: washed black, RM69 every size, no promo; sizes XS to 3XL
+   for now and no size chart yet ("sizing nanti").
    shop-pay holds the same list and works out the real price. */
 var PRODUCTS = {
   perf: {name:'Performance Tee', fit:'Regular Fit', price:PRICE_ONE, bulk:true, sizes:SIZES, chart:CHART,
-    desc:'Built for training. The Hitfat Athletic Performance Tee comes in four colourways and ten sizes, from XS to 6XL.',
+    desc:'Built for training. The Hitfat Athletic Performance Tee comes in three colourways and ten sizes, from XS to 6XL.',
     big:'Designed for training. A performance tee for every session, in sizes from XS to 6XL.',
     feats:[['i-shirt','Regular Fit','A classic cut that sits comfortably on every body.'],
       ['i-ruler','XS to 6XL',"Ten sizes. Check the size guide or WhatsApp us if you're unsure."],
-      ['i-drop','Four Colourways','Black Red, Red White, Black Teal and Black Neon.']]},
+      ['i-drop','Three Colourways','Black Red, Black Teal and Black Neon.']]},
   drifit: {name:'Dri-Fit Training Tee', fit:'Dri-Fit', price:59, bulk:false, sizes:['XS','S','M','L','XL','2XL','3XL'], chart:null,
     desc:'A Dri-Fit training tee in navy, with the HF emblem in white across the chest. Seven sizes, from XS to 3XL.',
     big:'Designed for training. A navy Dri-Fit tee with the HF emblem, in sizes from XS to 3XL.',
     feats:[['i-drop','Dri-Fit','A Dri-Fit fabric tee for your training sessions.'],
       ['i-ruler','XS to 3XL',"Seven sizes. WhatsApp us if you're unsure which one."],
-      ['i-shirt','HF Emblem','The HF emblem in white on navy.']]}
+      ['i-shirt','HF Emblem','The HF emblem in white on navy.']]},
+  hybrid: {name:'Hybrid Performance Tee', fit:'Regular Fit', price:69, bulk:false, sizes:SIZES, chart:CHART,
+    desc:'Designed for hybrid training. A regular-fit tee in red, quick-drying, with mesh panels down the sides. HITFAT across the chest and down the back.',
+    big:'Designed for hybrid training. One tee for the run, the stations and everything in between.',
+    feats:[['i-drop','Quick-Dry','Dries fast, from the first run to the last station.'],
+      ['i-shirt','Mesh Side Panels','Mesh down both sides to let the air through.'],
+      ['i-ruler','XS to 6XL',"Ten sizes. Check the size guide or WhatsApp us if you're unsure."]]},
+  over: {name:'Washed Oversized Tee', fit:'Oversized Fit', price:69, bulk:false, sizes:['XS','S','M','L','XL','2XL','3XL'], chart:null,
+    desc:'An oversized tee in washed black, with HITFAT across the chest and a tall HITFAT print down the back.',
+    big:'Made for after the session. A washed black oversized tee with HITFAT front and back.',
+    feats:[['i-shirt','Oversized Fit','Dropped shoulders and a loose, boxy cut.'],
+      ['i-drop','Washed Black','A washed finish, so every tee looks a little different.'],
+      ['i-ruler','XS to 3XL',"Seven sizes. WhatsApp us if you're unsure which one."]]}
 };
 /* each colour: its product, its photos (img/<name>.jpg, the first is the main one) */
 var COLOURS = [
+  {id:'oversized-black', p:'over', name:'Washed Black', dot:'#2B2B2B', badge:'New', imgs:['oversized-black-1','oversized-black-2','oversized-black-3','oversized-black-4']},
   {id:'drifit-navy', p:'drifit', name:'Navy', dot:'#1B2A4A', badge:'New', imgs:['drifit-navy-1','drifit-navy-2','drifit-navy-3','drifit-navy-4','drifit-navy-5']},
   {id:'hitam-merah', p:'perf', name:'Black Red', dot:'linear-gradient(135deg,#111 50%,#E5233A 50%)', badge:'New', imgs:['hitam-merah']},
-  {id:'merah-putih', p:'perf', name:'Red White', dot:'linear-gradient(135deg,#E5233A 50%,#fff 50%)', badge:'Buy 3 · RM59', imgs:['merah-putih']},
+  {id:'merah-putih', p:'hybrid', name:'Red', dot:'linear-gradient(135deg,#B3121F 50%,#fff 50%)', badge:'Hybrid', imgs:['merah-putih-1','merah-putih-2','merah-putih-3']},
   {id:'hitam-teal',  p:'perf', name:'Black Teal',  dot:'linear-gradient(135deg,#111 50%,#14B8A6 50%)', badge:'New', imgs:['hitam-teal']},
   {id:'hitam-neon',  p:'perf', name:'Black Neon',  dot:'linear-gradient(135deg,#111 50%,#C6F432 50%)', badge:'Buy 3 · RM59', imgs:['hitam-neon']}
 ];
