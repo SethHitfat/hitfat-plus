@@ -554,7 +554,7 @@ img{display:block}
         </div>
         <div class="pd-pane">
           <div class="haschart"><table class="chart"><thead><tr><th>Size</th><th>Chest</th><th>Length</th><th>Shoulder</th><th>Sleeve</th></tr></thead><tbody id="chart-b"></tbody></table>
-          <p style="margin:14px 0 0;color:var(--ink2);font-size:13.5px">Inches. Chest is measured all the way round. Length from shoulder to hem. Shoulder seam to seam. Short sleeve length. Tolerance ±0.5 inch.</p></div>
+          <p style="margin:14px 0 0;color:var(--ink2);font-size:13.5px">Inches. Chest is measured all the way round. Length from shoulder to hem. Shoulder seam to seam. Short sleeve length. Sizes may vary by up to 5%.</p></div>
           <p class="nochart" style="display:none;margin:14px 0 0;font-size:14px">Measurements for this tee are coming soon. <a href="#" data-wa style="color:var(--ink);text-decoration:underline">WhatsApp us</a> and we'll help you pick a size.</p>
         </div>
         <div class="pd-pane">
@@ -591,7 +591,7 @@ img{display:block}
       <p style="margin-top:16px" id="sg-sub">Performance Tee · Regular Fit · inches</p>
       <div class="haschart"><table class="chart"><thead><tr><th>Size</th><th>Chest</th><th>Length</th><th>Shoulder</th><th>Sleeve</th></tr></thead><tbody id="chart-b2"></tbody></table>
       <h3>How to measure</h3>
-      <p>Chest: measured all the way round. Length: from shoulder to hem. Shoulder: seam to seam. Sleeve: short sleeve length. Tolerance ±0.5 inch.</p></div>
+      <p>Chest: measured all the way round. Length: from shoulder to hem. Shoulder: seam to seam. Sleeve: short sleeve length. Sizes may vary by up to 5%.</p></div>
       <p class="nochart" style="display:none;margin:14px 0 0;font-size:14px">Measurements for this tee are coming soon. <a href="#" data-wa style="color:var(--ink);text-decoration:underline">WhatsApp us</a> and we'll help you pick a size.</p>
       <h3>Still not sure?</h3>
       <p><a href="#" data-wa style="color:var(--ink);text-decoration:underline">WhatsApp us</a> and we'll help you pick.</p>
@@ -646,9 +646,11 @@ img{display:block}
 var PAY_FN = 'https://ercvaagznsndvrewlvgt.supabase.co/functions/v1/shop-pay';
 var PRICE_ONE = 69, PRICE_BULK = 59, BULK_FROM = 3, MAX_QTY = 30;
 var SIZES = ['XS','S','M','L','XL','2XL','3XL','4XL','5XL','6XL'];
-/* Seth's size chart (26 Nov 2026), inches: chest, length, shoulder, short sleeve */
-var CHART = {XS:[36,25,15,8], S:[38,26,16,8.5], M:[40,27,17,9], L:[42,28,18,9.5], XL:[44,29,19,10], '2XL':[46,29,20,10.5],
-  '3XL':[48,30,21,11], '4XL':[50,31,22,11.5], '5XL':[52,32,23,12], '6XL':[54,33,24,12.5]};
+/* Seth's size chart (21 Dec 2026, replaces the 26 Nov one), inches: chest, length, shoulder, short sleeve.
+   For every tee except the Washed Oversized Tee and the Varsity Cotton Tee. The chart gives no 4XL or 6XL:
+   those sizes show "Ask us" instead of numbers. */
+var CHART = {XS:[36,25,16,7.5], S:[38,26,17,8], M:[40,27,18,8.5], L:[42,28,19,9], XL:[44,29,20,9.5], '2XL':[46,30,21,10],
+  '3XL':[48,31,22,10.5], '5XL':[52,33,24,11.5]};
 /* Each product. Only the Performance Tee has the buy-3 price, counted over Performance Tees alone.
    (20 Dec 2026, Seth) Dri-Fit Training Tee: navy, RM59, XS to 3XL, no promo; no size chart yet.
    (20 Dec 2026, Seth) Dri-Fit adds black and red, same price and sizes.
@@ -674,7 +676,7 @@ var PRODUCTS = {
     feats:[['i-shirt','Regular Fit','A classic cut that sits comfortably on every body.'],
       ['i-ruler','XS to 6XL',"Ten sizes. Check the size guide or WhatsApp us if you're unsure."],
       ['i-drop','Three Colourways','Black Red, Black Teal and Black Neon.']]},
-  drifit: {name:'Dri-Fit Training Tee', fit:'Dri-Fit', price:59, bulk:false, sizes:['XS','S','M','L','XL','2XL','3XL'], chart:null,
+  drifit: {name:'Dri-Fit Training Tee', fit:'Dri-Fit', price:59, bulk:false, sizes:['XS','S','M','L','XL','2XL','3XL'], chart:CHART,
     desc:'A Dri-Fit training tee in navy, black or red, with the HF emblem in white across the chest and HITFAT. NEVER GIVE UP on the back. Seven sizes, from XS to 3XL.',
     big:'Designed for training. A Dri-Fit tee with the HF emblem, in three colours and sizes from XS to 3XL.',
     feats:[['i-drop','Dri-Fit','A Dri-Fit fabric tee for your training sessions.'],
@@ -686,7 +688,7 @@ var PRODUCTS = {
     feats:[['i-drop','Quick-Dry','Dries fast, from the first run to the last station.'],
       ['i-shirt','Mesh Side Panels','Mesh down both sides to let the air through.'],
       ['i-ruler','XS to 6XL',"Ten sizes. Check the size guide or WhatsApp us if you're unsure."]]},
-  msia: {name:'Malaysia Training Tee', fit:'Dri-Fit', price:59, bulk:false, sizes:['XS','S','M','L','XL','2XL','3XL'], chart:null,
+  msia: {name:'Malaysia Training Tee', fit:'Dri-Fit', price:59, bulk:false, sizes:['XS','S','M','L','XL','2XL','3XL'], chart:CHART,
     desc:'A navy Dri-Fit training tee with the crescent and star on the chest, a red and white stripe over the shoulder, the HF emblem on the sleeve and a tall HITFAT print down the back. Seven sizes, from XS to 3XL.',
     big:'Designed for training, made for Malaysia. The same Dri-Fit tee, with the crescent and star on the chest.',
     feats:[['i-drop','Dri-Fit','The same Dri-Fit fabric as the Dri-Fit Training Tee.'],
@@ -698,13 +700,13 @@ var PRODUCTS = {
     feats:[['i-drop','Cotton','Soft cotton that stays comfortable all day.'],
       ['i-shirt','Back Print','A tall HITFAT print down the back, the HF emblem and stripes on the chest.'],
       ['i-ruler','XS to 3XL',"Seven sizes. WhatsApp us if you're unsure which one."]]},
-  race: {name:'Hybrid Tee', fit:'Regular Fit', price:69, bulk:false, sizes:['XS','S','M','L','XL','2XL','3XL'], chart:null,
+  race: {name:'Hybrid Tee', fit:'Regular Fit', price:69, bulk:false, sizes:['XS','S','M','L','XL','2XL','3XL'], chart:CHART,
     desc:'A black training tee with three stripes over the shoulders, the crescent and star, the HF emblem and the Malaysian flag across the chest, your stations listed on the chest and sleeves, and a tall HITFAT print down the back. Seven sizes, from XS to 3XL.',
     big:'Every station, on you. A tee for the athlete who trains for all of it.',
     feats:[['i-shirt','Station Print','Sled Push, Rowing, Burpees, Lunges, Wall Ball and more across the chest.'],
       ['i-drop','Malaysia on the Chest','The crescent and star, the HF emblem and the Malaysian flag.'],
       ['i-ruler','XS to 3XL',"Seven sizes. WhatsApp us if you're unsure which one."]]},
-  velo: {name:'Velocity Training Tee', fit:'Regular Fit', price:69, bulk:false, sizes:['XS','S','M','L','XL','2XL','3XL','4XL','5XL','6XL'], chart:null,
+  velo: {name:'Velocity Training Tee', fit:'Regular Fit', price:69, bulk:false, sizes:['XS','S','M','L','XL','2XL','3XL','4XL','5XL','6XL'], chart:CHART,
     desc:'A black training tee with blurred streaks of red, green and white, the HF emblem on the chest and HITFAT at the back hem. Ten sizes, from XS to 6XL.',
     big:'Built to move. A training tee with a print that looks fast standing still.',
     feats:[['i-shirt','All-Over Print','Red, green and white streaks across a black tee, front and back.'],
@@ -884,6 +886,8 @@ function buildSizes(p){
   p.sizes.forEach(function(s){
     var r=p.chart && p.chart[s], tr=document.createElement('tr'), tr2=document.createElement('tr');
     if(r){ tr.innerHTML=tr2.innerHTML='<td>'+s+'</td><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td>';
+      cb.appendChild(tr); cb2.appendChild(tr2); }
+    else if(p.chart){ tr.innerHTML=tr2.innerHTML='<td>'+s+'</td><td colspan="4" style="color:var(--ink2)">Ask us on WhatsApp</td>';
       cb.appendChild(tr); cb2.appendChild(tr2); }
     var b=document.createElement('button'); b.type='button'; b.className='sz'; b.textContent=s;
     b.onclick=function(){ sel.s=s; each(szEl.children, function(x){ x.classList.toggle('on', x===b); });
