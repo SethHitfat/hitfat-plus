@@ -35,7 +35,7 @@ const MAX_QTY = 30;            // one order; more than this, WhatsApp us
    Performance Tees; the Dri-Fit Training Tee is one flat price and is not
    counted towards that (20 Dec 2026, Seth: Dri-Fit RM59, "Tiada promo", XS–3XL). */
 const PRODUCTS: Record<string, { name: string; sizes: string[]; price: number | null }> = {
-  perf: { name: 'Performance Tee', sizes: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL', '6XL'], price: null },
+  // 21 Dec 2026, Seth: "buang semua performance tee": perf and its three colours are no longer sold
   drifit: { name: 'Dri-Fit Training Tee', sizes: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL'], price: 59 },
   // 20 Dec 2026, Seth: the red tee (merah-putih) is now its own Hybrid Performance Tee, RM69, "tiada promo"
   hybrid: { name: 'Hybrid Performance Tee', sizes: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', '4XL', '5XL', '6XL'], price: 69 },
@@ -53,9 +53,6 @@ const PRODUCTS: Record<string, { name: string; sizes: string[]; price: number | 
 };
 const COLOURS: Record<string, { p: string; warna: string }> = {
   'merah-putih': { p: 'hybrid', warna: 'Hybrid Merah' },
-  'hitam-teal': { p: 'perf', warna: 'Hitam Teal' },
-  'hitam-merah': { p: 'perf', warna: 'Hitam Merah' },
-  'hitam-neon': { p: 'perf', warna: 'Hitam Neon' },
   'drifit-navy': { p: 'drifit', warna: 'Dri-Fit Navy' },
   'drifit-black': { p: 'drifit', warna: 'Dri-Fit Black' },
   'drifit-red': { p: 'drifit', warna: 'Dri-Fit Red' },
