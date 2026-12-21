@@ -171,6 +171,15 @@ img{display:block}
 .store h2{margin:0 0 12px;font-size:41.76px}
 .store p{margin:0 0 22px;color:rgba(255,255,255,.8);max-width:420px}
 .store .row{display:flex;gap:10px;flex-wrap:wrap}
+/* coming soon (21 Dec 2026): the Hybrid Headband, shown but not sold yet */
+.soon{display:grid;background:#f4f4f4}
+@media(min-width:900px){.soon{grid-template-columns:1fr 1fr}}
+.soon .im{aspect-ratio:1/1;background:#ddd url(img/headband-black.jpg) 50% 30%/cover}
+.soon .tx{padding:40px 24px}
+@media(min-width:900px){.soon .tx{padding:64px 56px;display:flex;flex-direction:column;justify-content:center}}
+.soon .tag{display:inline-block;align-self:flex-start;margin:0 0 14px;padding:5px 10px;background:#000;color:#fff;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.soon h2{margin:0 0 12px;font-size:41.76px}
+.soon p{margin:0 0 22px;color:var(--ink2);max-width:420px}
 
 /* footer */
 .ft{margin-top:0;background:var(--soft);padding:48px 0 28px;font-size:13.5px}
@@ -358,6 +367,7 @@ img{display:block}
   <span>New: Hybrid Performance Tee · RM69</span>
   <span>New: Washed Oversized Tee · RM69</span>
   <span>New: Dri-Fit Training Tee in Navy, Black and Red · RM59</span>
+  <span>Coming soon: Hybrid Headband</span>
   <span>Free collection at HITFAT Kota Bharu</span>
   <span>Sizes XS to 6XL</span>
 </div>
@@ -435,6 +445,18 @@ img{display:block}
           <a class="btn w" href="#" data-open="merah-putih">Shop Hybrid</a>
           <a class="btn o" href="#" data-open="racecard-black">Shop Hybrid Tee</a>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="soon">
+    <div class="soon">
+      <div class="im" role="img" aria-label="Athlete wearing a black HITFAT headband"></div>
+      <div class="tx">
+        <span class="tag">Coming Soon</span>
+        <h2 class="disp">Hybrid<br>Headband</h2>
+        <p>A black HITFAT headband for hybrid training and running. Keeps your hair back and the sweat out of your eyes, so you stay neat from the first run to the last station.</p>
+        <div class="row"><a class="btn" href="#" data-wa>Ask us on WhatsApp</a></div>
       </div>
     </div>
   </section>
