@@ -260,13 +260,8 @@ function syRender(top){
     '</div>'+
     '<div class="sy-body">';
   h+=syNewRelease()+syCkCard()+syTodayCard();
-  /* up next: the featured card, its clip playing */
-  h+='<div class="sy-h2">'+(n?'Up next':'Start here')+'</div>'+
-    '<div class="sy-ft"><button class="sy-ft-v" aria-label="Open day '+nxt+'" onclick="syDay('+nxt+')">'+syPrev(nsn,nxt)+
-      (np?'<span class="sy-np-vt">'+syLeft(np)+'</span>'+syPbar(np):'')+'</button>'+
-    '<div class="sy-ft-i">'+syCover(nsn,'xs')+'<button class="sy-ft-t" onclick="syDay('+nxt+')"><b>Day '+nxt+' · '+hesc(SYNC_S[nsn-1].n)+'</b>'+
-      '<small>'+syPhase(nxt).n+' · '+syPhase(nxt).t+' · '+lv.n+'</small></button>'+
-      '<button class="sy-ep-p'+(syReady(nsn,lv.k)?'':' off')+'" aria-label="Play day '+nxt+'" onclick="syDayPlay('+nxt+')">'+SY_I.play+'</button></div></div>';
+  /* 21 Dec, Seth "ya, kemaskan": the "Up next" card is gone. The Today card's workout row, the hero's play button
+     and the mini player already open the same day, so it was the same button four or five times. */
   /* 24 Nov, Seth "ya, kemaskan": the 30 days as a grid (instead of the bar and the long list of days), and the
      check-ins under it; one "Explore" for sessions and mixes; the six quick tiles are gone (all said twice) */
   h+='<div class="sy-h2">Your 30 days<span>'+n+' / '+SYNC_N+' done'+(n?' · <button class="sy-h2-l" onclick="syShare()">Share</button>':'')+'</span></div>'+syCal(nxt)+syCkProgress();
@@ -287,8 +282,8 @@ function syRender(top){
       '<button class="sy-mini-p" aria-label="Play" onclick="event.stopPropagation();syDayPlay('+nxt+')">'+SY_I.play+'</button>'+
       '<i class="sy-mini-bar" style="width:'+(np?(np.t/np.dur*100).toFixed(1):pc)+'%"></i></div>';
   /* a bar that slides in once the header has scrolled away */
-  h+='<div class="sy-tb" id="sy-tb" style="--c:'+SYNC_COL[0]+'"><b>HITFAT SYNC 30</b>'+
-    '<button class="sy-tb-p" aria-label="Play day '+nxt+'" onclick="syDayPlay('+nxt+')">'+SY_I.play+'</button></div>';
+  /* no play button here any more (21 Dec): the mini player at the bottom is always on screen */
+  h+='<div class="sy-tb" id="sy-tb" style="--c:'+SYNC_COL[0]+'"><b>HITFAT SYNC 30</b></div>';
   if(_syX) h+=syXSheet();
   if(_syS) h+=sySheet(_syS);
   const old=$('sy-np'), keepNp=old && !_syIn ? old.scrollTop : 0, keep=top?0:o.scrollTop;
