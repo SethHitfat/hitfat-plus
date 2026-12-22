@@ -45,6 +45,8 @@ const PRODUCTS: Record<string, { name: string; sizes: string[]; price: number | 
   cotton: { name: 'Varsity Cotton Tee', sizes: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL'], price: 65 },
   // 21 Dec 2026, Seth: Hybrid Tee, RM69, XS–3XL, no promo
   race: { name: 'Hybrid Tee', sizes: ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL'], price: 69 },
+  // 22 Dec 2026, Seth: Hybrid Athlete Oversized Tee, RM79, S–3XL, no promo
+  era: { name: 'Hybrid Athlete Oversized Tee', sizes: ['S', 'M', 'L', 'XL', '2XL', '3XL'], price: 79 },
   // 21 Dec 2026, Seth: Engine Training Tank, RM49, S–3XL, no promo
   tank: { name: 'Engine Training Tank', sizes: ['S', 'M', 'L', 'XL', '2XL', '3XL'], price: 49 },
   // 21 Dec 2026, Seth: Velocity Training Tee, RM69, XS–6XL, no promo
@@ -60,6 +62,7 @@ const COLOURS: Record<string, { p: string; warna: string }> = {
   'cotton-charcoal': { p: 'cotton', warna: 'Varsity Cotton Charcoal' },
   'racecard-black': { p: 'race', warna: 'Hybrid Tee Black' },
   'engine-black': { p: 'tank', warna: 'Engine Tank Black' },
+  'athlete-black': { p: 'era', warna: 'Hybrid Athlete Black' },
   'velocity-black': { p: 'velo', warna: 'Velocity Black' },
   'oversized-black': { p: 'over', warna: 'Oversized Washed Black' },
 };
