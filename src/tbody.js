@@ -5824,5 +5824,95 @@ print("\n── RAMADHAN HITFAT 2027 ──");
   HF.email=keepEmail; HF.data.ram=keepRam||{}; HF.data.daily=keepDaily; startWorkout=keepSW; if(neg) HF.data.ram.neg=neg;
 })();
 
+/* ── Bara, the VIP coach (bara.js) ── */
+(function(){
+  print("\n-- Bara VIP --");
+  var keep=HF.data, keepMail=HF.email, keepCall=baraCall, keepSW=startWorkout, keepPrompt=typeof prompt!=='undefined'?prompt:null, played=null, L=baraLib(), i, r;
+  function fresh(){ HF.apply(null); HF.email='hitfat91@gmail.com'; _ba.uid='x'; _ba.srv=null; _ba.view=''; _ba.busy=false; _ba.err=''; _ba.quick=[]; _ba.tab='coach'; HF.userId='x'; }
+  var B=function(){ return $('bara').innerHTML; };
+  startWorkout=function(e,m){ played={e:e,m:m}; };
+  baraCall=function(){ return {then:function(){ return this; }}; };
+
+  ok("every tagged movement is a filmed one in the library", L.list.length===BARA_EX.length && BARA_EX.length===310, L.list.length);
+  ok("every program Bara may name exists", BARA_PROG.every(function(p){ return !!findProg(p[0]); }), BARA_PROG.filter(function(p){ return !findProg(p[0]); }).join());
+  var lib=readFile('deploy/bara/library.ts');
+  ok("the function knows the same ids", L.list.every(function(e){ return lib.indexOf(e.id+'|')>=0; }) && lib.split('LIB = `')[1].split('`')[0].split('\n').length===310);
+  ok("the phases are the same in the function", readFile('deploy/bara/brain.ts').indexOf('Pra-Ramadan 11 Jan hingga 7 Feb')>0 && baraNice(BARA_PHASES[0].a)==='11 Jan' && baraNice(BARA_PHASES[2].z)==='7 Apr');
+  ok("...and the packages", BARA_PKGS.every(function(p){ return readFile('deploy/bara/index.ts').indexOf("'"+p.id+"'")>0 && p.id.indexOf('sub_')<0; }));
+
+  fresh(); HF.email='ahli@x.my';
+  ok("hidden from everyone else", !baraVisible() && baraHomeCard()==='' && baraMeRow()==='');
+  $('bara').innerHTML=''; openBara(); ok("...and cannot be opened", B()==='');
+  HF.email='HITFAT91@gmail.com'; ok("a listed account sees it", baraVisible() && baraHomeCard().indexOf('openBara()')>0 && baraMeRow().indexOf('Admin')>0);
+
+  fresh(); openBara();
+  ok("first the VIP page: three packages", B().split('class="ba-pkg').length-1===4 && B().indexOf('RM249')>0 && B().indexOf('belum muktamad')>0, B().split('class="ba-pkg').length);
+  baraPkg('vip_12m'); ok("picking 12 months", B().indexOf('Langgan 12 bulan · RM399')>0);
+  _ba.srv={allowed:false}; baraShow(); ok("the server says no: no way in", B().indexOf('baraEnter')<0); baraEnter(); ok("...even if asked", !baraS().in);
+  _ba.srv=null; baraEnter(); ok("then four questions", B().indexOf('Apa matlamat kau?')>0);
+  baraOnbNext(); $('ba-obkg').value=''; $('ba-obgoal').value=''; baraOnbNext(); ok("weight is needed", B().indexOf('Isi berat sekarang')>0 && _ba.ob.step===1);
+  $('ba-obkg').value='78,4'; $('ba-obgoal').value='80'; baraOnbNext(); ok("a target above the weight is refused", _ba.ob.step===1);
+  HF.data.nutrition={h:165}; $('ba-obgoal').value='45'; baraOnbNext(); ok("...so is one too low for her height", _ba.ob.step===1 && B().indexOf('51 kg')>0);
+  $('ba-obgoal').value='68'; baraOnbNext(); baraOb('days',5); baraOnbNext(); $('ba-obname').value='Aina<b>'; baraOb('lim','knee'); baraOnbNext();
+  ok("then the coach, by name", _ba.view==='main' && baraS().onb && baraMe().name==='Aina<b>' && baraMe().limits[0]==='knee');
+  ok("...her name is not markup", $('ba-chat').innerHTML.indexOf('Aina&lt;b&gt;')>0 && $('ba-chat').innerHTML.indexOf('Aina<b>')<0);
+  ok("the weight went to the app's own log", weightLog().length===1 && weightLog()[0].kg===78.4 && HF.data.goalKg===68);
+  ok("kept by HF.apply", (function(){ var c=JSON.parse(JSON.stringify(HF.data)); HF.apply(c); return HF.data.bara.me.goalKg===68 && HF.data.bara.week.length===7; })());
+
+  /* every mix of limits, days, level and equipment gets a full, safe week */
+  var bad=[], mins=[]; ['beginner','intermediate'].forEach(function(lv){ [['Bodyweight','Chair'],['Bodyweight','Chair','Dumbbell','Kettlebell']].forEach(function(eq){
+    [[],['knee'],['back'],['shoulder'],['knee','back'],['knee','shoulder'],['back','shoulder'],['knee','back','shoulder']].forEach(function(lim){ [3,4,5].forEach(function(d){ for(var wk=0;wk<4;wk++){
+      var w=baraBuild(iso(-((new Date().getDay()+6)%7)+7*wk),{level:lv,equipment:eq,limits:lim,days:d}), n=0;
+      w.forEach(function(s){ if(!s) return; n++; if(s.kind!=='walk'){ mins.push(s.min); if(s.ex.length<4) bad.push('few '+lim+' '+s.t+' '+s.ex.length);
+        s.ex.forEach(function(id){ var e=L.ex[id]; if(!e||e.impact==='high'||e.level==='advanced'||lim.some(function(x){ return e.avoid.indexOf(x)>=0; })||eq.indexOf(e.eq)<0) bad.push(id); }); } });
+      if(n!==d) bad.push('days '+n+'/'+d);
+    } }); }); }); });
+  ok("every week is full, gentle and inside her limits", !bad.length, bad.slice(0,4).join(' | '));
+  ok("the minutes are the minutes the player runs", Math.min.apply(null,mins)>=12 && Math.max.apply(null,mins)<=22, Math.min.apply(null,mins)+'-'+Math.max.apply(null,mins));
+
+  /* a fixed Tuesday, so the moves do not depend on the day the tests run */
+  var keepToday=baraToday; baraToday=function(){ return 1; };
+  var S=baraS(); S.week=baraBuild(S.wk,{level:'beginner',equipment:['Bodyweight','Chair'],limits:[],days:4});
+  var rab=S.week[2].t;
+  ok("Wednesday to Thursday is allowed", baraCanSwap(2,3)); ok("nothing moves into yesterday", !baraCanSwap(2,0)===true && !baraCanSwap(1,0));
+  ok("a missed Monday may come forward", baraCanSwap(0,3));
+  S.week[4].done=true; ok("a finished session stays", !baraCanSwap(4,5)); S.week[4].done=false;
+  var sent=null, answer=null; baraCall=function(b){ sent=b; return {then:function(y,n){ answer.err?n(answer.err):y(answer); return this; }}; };
+  answer={reply:{mode:'fit',safety:'none',text:'Okay, dah alih <i>.',cards:[{kind:'exercise',id:'chair-squat--chair',why:'Ringan'},{kind:'exercise',id:'tiada--chair',why:''},{kind:'action',id:'scan_food',why:''}],moves:[{from:2,to:3}],review:null,show_plan:true,quick:['A"b']},used:4};
+  _ba.busy=false; baraSend('Rabu outstation');
+  var C=$('ba-chat').innerHTML;
+  ok("asked to move: the week moves", S.week[3].t===rab && !S.week[2] && C.indexOf('Jadual minggu ni dikemas kini')>0);
+  ok("...the function got the week and the words", sent.action==='chat' && sent.text==='Rabu outstation' && sent.week.length===7 && sent.member.weightKg===78.4);
+  ok("...real cards only, and nothing as markup", C.split('class="ba-card ').length-1===2 && C.indexOf('&lt;i&gt;')>0);
+  ok("...the plan card, the quick replies, the count", C.indexOf('Simpan pelan')>0 && $('ba-quick').innerHTML.indexOf('A&quot;b')>0 && $('ba-use').textContent==='16 mesej lagi', $('ba-use').textContent);
+  baraUndo(); ok("Batal puts it back", S.week[2].t===rab && !S.week[3] && $('ba-chat').innerHTML.indexOf('macam asal')>0);
+  answer={reply:{mode:'fit',safety:'none',text:'x',cards:[],moves:[{from:2,to:0}],review:null,show_plan:false,quick:[]},used:5}; baraSend('b');
+  ok("a move that cannot be is said, not hidden", $('ba-chat').innerHTML.indexOf('Jadual tak berubah')>0 && S.week[2].t===rab);
+  var n=S.hist.length; answer={err:{msg:'Tiada sambungan'}}; $('ba-msg').value=''; baraSend('hilang?');
+  ok("no signal: the words go back in the box, nothing counted", $('ba-msg').value==='hilang?' && S.hist.length===n && baraUsed()===5 && $('ba-chat').innerHTML.indexOf('Tiada sambungan')>0);
+  answer={err:{msg:'Had',code:'cap',used:20}}; baraSend('x'); sent=null; baraSend('y');
+  ok("20 used: not even sent", baraUsed()===20 && sent===null && $('ba-chat').innerHTML.indexOf('Had 20 mesej')>0);
+  baraCiOpen(); $('ba-kg').value=''; $('ba-note').value=''; baraCiSend(); ok("a check-in needs both answers", $('ba-cierr').textContent.indexOf('Pilih')===0 && !baraChecked());
+  baraCiSet('w','siap'); baraCiSet('f','ikut'); $('ba-kg').value='77.9'; answer={err:{msg:'Tiada sambungan'}}; baraCiSend();
+  ok("the check-in is kept even when Bara cannot answer", baraChecked() && baraStreak()===1 && weightLog().slice(-1)[0].kg===77.9 && $('ba-chat').innerHTML.indexOf('dah disimpan')>0);
+  ok("...yesterday's session is ticked, and it went past the 20", S.week[0].done===true && sent.action==='checkin' && sent.check.kg===77.9);
+  answer={reply:{mode:'rec',safety:'none',text:'Ok',cards:[],moves:[],review:{headline:'Padu',good:'g',fix:'',tomorrow:'Rehat'},show_plan:false,quick:[]},used:null}; baraSend('',{w:'siap',f:'ikut',kg:null,note:''});
+  ok("the review card", $('ba-chat').innerHTML.indexOf('class="ba-review"')>0 && baraUsed()===20);
+
+  baraDay(1); ok("a walk has no player", $('ba-detail').innerHTML.indexOf('Tanda siap')>0 && $('ba-detail').innerHTML.indexOf('Mula sesi')<0);
+  baraStart(2); ok("a session plays in the app's own player", played.m.bara===1 && played.m.rounds===3 && played.m.key===S.week[2].k && played.e.every(function(e){ return !!e.v; }));
+  HF.markDone(S.week[2].k,{name:'x',mins:18}); ok("...and finishing it ticks the day", baraCount().done===2 && baraJadual().indexOf('✓ ')>0);
+  baraShift(4,5); ok("moved by hand, free", !S.week[4] && !!S.week[5] && baraUsed()===20);
+  baraPlan(1); ok("the Ramadan plan kept", S.plan===true && baraMe().plan===true);
+  var rm=baraBuild('2027-02-15',{level:'beginner',equipment:['Bodyweight','Chair'],limits:[],days:5}); ok("...Ramadan weeks: four sessions, after iftar", rm.filter(Boolean).length===4 && rm[0].puasa===1);
+  ok("...and after Syawal the week is hers again", baraBuild('2027-04-12',{level:'beginner',equipment:['Bodyweight','Chair'],limits:[],days:5}).filter(Boolean).length===5);
+  _ba.srv={allowed:true,admin:true}; _ba.usage={rows:[{email:'a@b.c',chats:3,checkins:1,failed:0,tokens_in:9000,tokens_out:400,cost_usd:0.01}]}; baraTab('prog');
+  ok("Progres: weight, check-ins, cost for admins", B().indexOf('77.9 kg')>0 && B().indexOf('US$0.010')>0 && B().split('class="ba-chart"').length===2 && B().indexOf('NaN')<0);
+  _ba.srv={allowed:true,admin:false,vip:{until:'2027-06-23T00:00:00Z'}}; baraTab('prog'); ok("...not for a member", B().indexOf('Kos token')<0 && B().indexOf('VIP · aktif hingga')>0);
+  baraToday=keepToday;
+  ok("strict ES5: no arrows, templates, let or const", !/=>|`|\b(let|const|async|await)\s/.test(readFile('bara.js').replace(/\/\*[\s\S]*?\*\//g,'')));
+  closeBara(); startWorkout=keepSW; baraCall=keepCall; HF.data=keep; HF.email=keepMail; HF.userId=null; _ba.uid=null; _ba.srv=null;
+})();
+
 print("\n"+pass+" passed, "+fail+" failed");
 if(fail) throw new Error(fail+" failed");

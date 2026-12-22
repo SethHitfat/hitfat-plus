@@ -625,6 +625,7 @@ function plCloseNow(){
   if(pl0&&pl0.ay && typeof ayAfterSession==='function') return ayAfterSession(pl0.ay);
   if(pl0&&pl0.mf && typeof mfAfterSession==='function') return mfAfterSession(pl0.mf);
   if(pl0&&pl0.wl && typeof wlAfterSession==='function') return wlAfterSession(pl0.wl);
+  if(pl0&&pl0.bara && typeof baraAfterSession==='function') return baraAfterSession();
   if(pl0&&pl0.kp && typeof kpAfterSession==='function') return kpAfterSession();
   const d6=pl0&&pl0.d6;
   if(d6 && typeof d6AfterSession==='function') return d6AfterSession(d6);

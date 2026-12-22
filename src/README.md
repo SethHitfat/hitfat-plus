@@ -31,6 +31,23 @@ cd .. && git commit -am "..." && git push               # Netlify deploys from m
 | `deploy/` | Supabase edge functions and SQL — deployed separately, not by this build |
 | `run_plus.js`, `stubp.js`, `tbody.js` | the test harness |
 
+## Bara, the VIP coach
+
+`bara.js`, `parts/bara.css` and `parts/baradata.js` are the pages; `deploy/bara/`
+is the edge function and `deploy/64-plus-bara.sql` its table. Hidden
+(`BARA_LIVE=false` in both `bara.js` and `deploy/bara/index.ts`): only the
+listed accounts see it, and only the ids in `plus_settings.bara_admin_ids` may
+use it. No payment is wired; the three prices are samples.
+
+To put it live for the admins, in this order: run `64-plus-bara.sql`, deploy
+the `bara` function (it uses the `ANTHROPIC_API_KEY` already set), then publish
+the app. After changing the tags in `parts/baradata.js`, run
+`python3 baralib.py` and deploy the function again. The function's own tests:
+`deno test deploy/bara/test.ts`.
+
+The daily cap and the token log are held by the database, not the app. What
+each member costs is in Progres (admins), or `select * from plus_bara_usage(30)`.
+
 ## HITFAT Club
 
 `club.js` is the gym layer: overview, classes, check-in, body and rewards.
