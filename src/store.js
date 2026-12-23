@@ -106,7 +106,7 @@ function fmtRM(n){ return 'RM'+(Math.round(n*100)/100).toFixed(2).replace(/\.00$
 const FREE_PLAN_DAYS=3, FREE_PLAN_SAVED=1;
 
 /* ── what the user owns ───────────────────────────────────  */
-let _ent={skus:{}, credits:0, passUntil:null, plusUntil:null, coachUntil:null, vipUntil:null, vipEnded:null, scanDaily:0, scanPlanUntil:null, loaded:false};
+let _ent={skus:{}, credits:0, passUntil:null, plusUntil:null, coachUntil:null, scanDaily:0, scanPlanUntil:null, loaded:false};
 
 /* ── the membership ──
    Prices are the server's too (deploy/_shared/catalogue.ts); build.py
@@ -210,7 +210,7 @@ function entCacheGet(){ try{ const o=JSON.parse(localStorage.getItem(entCacheKey
 function entCacheSet(o){ try{ localStorage.setItem(entCacheKey(), JSON.stringify(o)); }catch(e){} }
 async function loadEntitlement(){
   /* built aside and swapped in whole, so a screen drawn meanwhile never sees an empty pass */
-  const ne={skus:{}, credits:0, passUntil:null, plusUntil:null, coachUntil:null, vipUntil:null, vipEnded:null, scanDaily:0, scanPlanUntil:null, ladiesFrom:null, welcomeName:null, loaded:true};
+  const ne={skus:{}, credits:0, passUntil:null, plusUntil:null, coachUntil:null, scanDaily:0, scanPlanUntil:null, ladiesFrom:null, welcomeName:null, loaded:true};
   if(!sb || !HF.userId){ _ent=ne; return _ent; }
   /* once a session: anything bought on a landing page under this email */
   if(_claimedFor!==HF.userId){ _claimedFor=HF.userId; await claimLandingPurchases(); }
@@ -222,12 +222,6 @@ async function loadEntitlement(){
     (r&&r.data||[]).forEach(e=>{
       const live = !e.expires_at || new Date(e.expires_at)>new Date();
       if(e.kind==='credits'){ ne.credits += (e.credits_left||0); return; }
-      /* VIP opens Bara (bara.js) and nothing else: not a program, not a scan */
-      if(String(e.sku).indexOf('vip_')===0){
-        const vk=live?'vipUntil':'vipEnded';
-        if(e.expires_at && (!ne[vk] || new Date(e.expires_at)>new Date(ne[vk]))) ne[vk]=e.expires_at;
-        return;
-      }
       if(!live) return;
       if(e.kind==='pass'){
         if(!ne.passUntil || new Date(e.expires_at)>new Date(ne.passUntil)) ne.passUntil=e.expires_at;
@@ -548,26 +542,25 @@ function startCheckout(sku){
 
 async function payNow(){
   const sku=_paySku; if(!sku) return;
-  const vip=sku.indexOf('vip_')===0;                 /* Bara speaks Malay, so its checkout does too */
   const btn=$('pay-go'), label=btn?btn.textContent:'Pay';
-  if(btn){ btn.disabled=true; btn.textContent=vip?'Membuka halaman bayaran…':'Opening secure payment…'; }
+  if(btn){ btn.disabled=true; btn.textContent='Opening secure payment…'; }
   try{
     const tk=await scanToken();
-    if(!tk){ toast(vip?'Log masuk dulu.':'Sign in first.'); if(btn){ btn.disabled=false; btn.textContent=label; } return; }
+    if(!tk){ toast('Sign in first.'); if(btn){ btn.disabled=false; btn.textContent=label; } return; }
     const r=await fetch(PAY_CREATE,{method:'POST',
       headers:{'Content-Type':'application/json','Authorization':'Bearer '+tk,'apikey':SUPA_KEY},
       body:JSON.stringify({sku, channel:payChannel, name:(HF.data.prefs&&HF.data.prefs.name)||'', ref:affRef()})});
     const d=await r.json();
-    if(r.ok && d && d.url){ if(vip) localStorage.setItem('hf_vip_from', _ent.vipUntil||''); localStorage.setItem('hf_plus_pending', sku); location.href=d.url; return; }
+    if(r.ok && d && d.url){ localStorage.setItem('hf_plus_pending', sku); location.href=d.url; return; }
     if(d && d.code==='already_owned'){ toast('You already own this.'); await refreshPurchases(); closeProduct(); return; }
-    toast((d&&d.error)||(vip?'Bayaran tak dapat dibuka. Cuba lagi.':'Could not start payment. Try again.'));
-  }catch(e){ toast(vip?'Bayaran tak dapat dibuka. Semak internet kau.':'Could not start payment — check your connection.'); }
+    toast((d&&d.error)||'Could not start payment. Try again.');
+  }catch(e){ toast('Could not start payment — check your connection.'); }
   if(btn){ btn.disabled=false; btn.textContent=label; }
 }
 
 /* Ask the server what actually settled. The browser never grants itself
    anything — a hand-typed ?paid= in the URL unlocks nothing. */
-function entSig(){ return JSON.stringify([Object.keys(_ent.skus).sort(), _ent.credits, _ent.passUntil, _ent.plusUntil, _ent.coachUntil, _ent.scanDaily, _ent.vipUntil]); }
+function entSig(){ return JSON.stringify([Object.keys(_ent.skus).sort(), _ent.credits, _ent.passUntil, _ent.plusUntil, _ent.coachUntil, _ent.scanDaily]); }
 async function refreshPurchases(){
   if(!sb || !HF.userId) return 0;
   const before=entSig();
@@ -583,7 +576,6 @@ async function refreshPurchases(){
 /* Coming back from the gateway, the callback can take a few seconds. Poll
    briefly rather than telling the buyer it failed. */
 function awaitPayment(){
-  if(String(_paySku||'').indexOf('vip_')===0 && typeof baraAwaitPay==='function') return baraAwaitPay();
   let tries=0;
   coConfirm('wait');
   const t=setInterval(async ()=>{

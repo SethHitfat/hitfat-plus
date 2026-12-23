@@ -8,9 +8,8 @@
      action 'usage'    tokens and cost for each member (admins only)
 
    Who may call it: while BARA_LIVE is false, only the ids in plus_settings
-   'bara_admin_ids'. After that anyone signed in: a live VIP pass (vip_3m,
-   vip_6m, vip_12m) has the full coach, and without one there are 5 messages
-   a month to try it. An admin sends as:'free' to see what a member sees. The app hiding the door is a courtesy; this is what says no.
+   'bara_admin_ids'. After that, a live VIP pass (vip_3m, vip_6m, vip_12m)
+   as well. The app hiding the door is a courtesy; this is what says no.
 
    20 messages and 3 check-ins a Malaysian day. A failed answer is not
    counted against the member, but its tokens are still logged.
@@ -27,7 +26,6 @@ import { ask, check, clean, cost, redFlag, SCHEMA, SYSTEM, type Reply } from './
 const BARA_LIVE = false;
 const VIP = ['vip_3m', 'vip_6m', 'vip_12m'];
 const CAP = { chat: 20, checkin: 3 }, TRIES = 60;
-const FREE = 5, FREE_TRIES = 15;                                 // messages a month without VIP
 const MODEL = Deno.env.get('BARA_MODEL') || 'claude-sonnet-5-5';   // as scan-food and ai-coach
 
 const CORS = {
@@ -69,16 +67,14 @@ Deno.serve(async (req: Request) => {
     if (ids.error || ent.error) throw new Error('access: ' + (ids.error || ent.error)!.message);
     const admin = String(ids.data?.value || '').split(/[\s,]+/).includes(uid);
     const vip = ent.data ? { sku: ent.data.sku, until: ent.data.expires_at } : null;
-    const open = BARA_LIVE || admin;
-    const mode = !open ? null : vip ? 'vip' : admin && body.as !== 'free' ? 'admin' : 'free';
-    const free = mode === 'free', cap = free ? FREE : CAP.chat;
+    const allowed = admin || (BARA_LIVE && !!vip);
 
     if (action === 'status') {
       const { data: d, error } = await db.rpc('plus_bara_today', { p_user: uid });
       if (error) throw new Error('today: ' + error.message);
-      return json({ ok: true, live: BARA_LIVE, allowed: open, mode, admin, vip, used: free ? d.month : d.chat, cap });
+      return json({ ok: true, live: BARA_LIVE, allowed, admin, vip, used: d.chat, cap: CAP.chat });
     }
-    if (!open) return json({ error: 'Bara untuk ahli HITFAT+ VIP.', code: 'vip' }, 403);
+    if (!allowed) return json({ error: 'Bara untuk ahli HITFAT+ VIP.', code: 'vip' }, 403);
 
     if (action === 'usage') {
       if (!admin) return json({ error: 'Admin sahaja.' }, 403);
@@ -96,19 +92,17 @@ Deno.serve(async (req: Request) => {
     const flag = redFlag(ci ? ci.note : text);
     if (flag) {
       const { data: d } = await db.rpc('plus_bara_today', { p_user: uid });
-      return json({ ok: true, reply: flag, used: (free ? d?.month : d?.chat) ?? null, cap });
+      return json({ ok: true, reply: flag, used: d?.chat ?? null, cap: CAP.chat });
     }
-    if (free && action === 'checkin') return json({ error: 'Ulasan check-in untuk ahli VIP.', code: 'vip' }, 403);
 
     const { data: took, error: te } = await db.rpc('plus_bara_take',
-      { p_user: uid, p_kind: action, p_cap: free ? FREE : CAP[action], p_tries: free ? FREE_TRIES : TRIES, p_month: free });
+      { p_user: uid, p_kind: action, p_cap: CAP[action], p_tries: TRIES });
     if (te) throw new Error('take: ' + te.message);
     if (!took.ok) {
-      const full = took.why === 'cap';
+      const cap = took.why === 'cap';
       return json({
-        code: full && free ? 'free' : 'cap', used: action === 'chat' && full ? cap : null, cap,
-        error: !full ? 'Terlalu banyak cubaan hari ni. Cuba lagi esok.'
-          : free ? `${FREE} mesej percuma bulan ni dah habis. Langgan VIP untuk terus sembang dengan Bara.`
+        code: 'cap', used: action === 'chat' && cap ? CAP.chat : null, cap: CAP.chat,
+        error: !cap ? 'Terlalu banyak cubaan hari ni. Cuba lagi esok.'
           : action === 'chat' ? `Had ${CAP.chat} mesej hari ni dah habis. Esok had baru. Check-in harian masih boleh, tak dikira dalam had.`
           : 'Check-in hari ni dah cukup. Jumpa esok pagi.',
       }, 429);
@@ -144,7 +138,7 @@ Deno.serve(async (req: Request) => {
     if (le) console.error('bara: log', le.message);
 
     if (!reply) return json({ error: 'Bara tak dapat jawab sekarang. Cuba lagi sekejap. Mesej ni tak dikira.', code: 'busy' }, 502);
-    return json({ ok: true, reply, used: action === 'chat' ? took.used : null, cap });
+    return json({ ok: true, reply, used: action === 'chat' ? took.used : null, cap: CAP.chat });
   } catch (e) {
     console.error('bara', e instanceof Error ? e.message : e);
     return json({ error: 'Bara tak dapat dihubungi sekarang. Cuba lagi sekejap.' }, 500);

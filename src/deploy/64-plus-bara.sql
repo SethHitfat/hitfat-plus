@@ -25,8 +25,6 @@
 --  A VIP membership is a row in plus_entitlements with sku vip_3m, vip_6m or
 --  vip_12m, kind 'pass' and an expires_at. The names do not begin with
 --  sub_, which means HITFAT+ and its scans everywhere else.
---
---  Without VIP a member may try Bara: 5 messages a month (p_month).
 -- ═══════════════════════════════════════════════════════════════
 
 create table if not exists public.plus_bara_log (
@@ -57,20 +55,19 @@ grant select on public.plus_bara_log to authenticated;
 -- A failed answer gives the message back. A row still 'open' after three
 -- minutes belongs to a call that died, so it stops counting as well. p_tries
 -- bounds every attempt in a day, failed ones included.
-create or replace function public.plus_bara_take(p_user uuid, p_kind text, p_cap int, p_tries int, p_month boolean default false)
+create or replace function public.plus_bara_take(p_user uuid, p_kind text, p_cap int, p_tries int)
 returns jsonb language plpgsql security definer set search_path = public as $$
 declare
   v_day  date := (now() at time zone 'Asia/Kuala_Lumpur')::date;
-  v_from date := case when p_month then date_trunc('month', v_day)::date else v_day end;
   v_used int; v_all int; v_id bigint;
 begin
   if p_kind not in ('chat','checkin') then raise exception 'bad kind'; end if;
   perform pg_advisory_xact_lock(hashtextextended('bara:' || p_user::text, 0));
   select count(*) filter (where kind = p_kind and (status = 'ok'
                             or (status = 'open' and created_at > now() - interval '3 minutes'))),
-         count(*) filter (where day = v_day)
+         count(*)
     into v_used, v_all
-    from public.plus_bara_log where user_id = p_user and day between v_from and v_day;
+    from public.plus_bara_log where user_id = p_user and day = v_day;
   if v_used >= p_cap then return jsonb_build_object('ok', false, 'why', 'cap', 'used', v_used); end if;
   if v_all >= p_tries then return jsonb_build_object('ok', false, 'why', 'tries', 'used', v_used); end if;
   insert into public.plus_bara_log (user_id, kind, day) values (p_user, p_kind, v_day) returning id into v_id;
@@ -80,11 +77,10 @@ end $$;
 create or replace function public.plus_bara_today(p_user uuid)
 returns jsonb language sql stable security definer set search_path = public as $$
   select jsonb_build_object(
-    'chat',    count(*) filter (where kind = 'chat' and day = d.d),
-    'checkin', count(*) filter (where kind = 'checkin' and day = d.d),
-    'month',   count(*) filter (where kind = 'chat'))
-  from public.plus_bara_log, (select (now() at time zone 'Asia/Kuala_Lumpur')::date as d) d
-  where user_id = p_user and day between date_trunc('month', d.d)::date and d.d
+    'chat',    count(*) filter (where kind = 'chat'),
+    'checkin', count(*) filter (where kind = 'checkin'))
+  from public.plus_bara_log
+  where user_id = p_user and day = (now() at time zone 'Asia/Kuala_Lumpur')::date
     and (status = 'ok' or (status = 'open' and created_at > now() - interval '3 minutes'));
 $$;
 
@@ -103,10 +99,10 @@ language sql stable security definer set search_path = public as $$
   group by l.user_id, u.email order by sum(l.cost_usd) desc limit 200;
 $$;
 
-revoke all on function public.plus_bara_take(uuid, text, int, int, boolean) from public, anon, authenticated;
+revoke all on function public.plus_bara_take(uuid, text, int, int) from public, anon, authenticated;
 revoke all on function public.plus_bara_today(uuid)                from public, anon, authenticated;
 revoke all on function public.plus_bara_usage(int)                 from public, anon, authenticated;
-grant execute on function public.plus_bara_take(uuid, text, int, int, boolean) to service_role;
+grant execute on function public.plus_bara_take(uuid, text, int, int) to service_role;
 grant execute on function public.plus_bara_today(uuid)                to service_role;
 grant execute on function public.plus_bara_usage(int)                 to service_role;
 
@@ -116,27 +112,3 @@ select 'bara_admin_ids', string_agg(id::text, ',' order by created_at)
   from auth.users where lower(email) in ('sethnasser1991@gmail.com', 'hitfat91@gmail.com')
 having count(*) > 0
 on conflict (key) do nothing;
-
--- the sale push names what was sold: 59-plus-sync.sql's list, and VIP
-create or replace function public.plus_sku_label(p text)
-returns text language sql immutable as $$
-  select case p
-    when 'prog_lad4'     then 'MAK2FIT 30'
-    when 'prog_mula'     then 'THE START'
-    when 'prog_sync30'   then 'HITFAT SYNC 30'
-    when 'prog_ay30'     then 'AYAH2FIT 30'
-    when 'prog_wl30'     then 'BURN30'
-    when 'prog_d6'       then 'DIET 6 MINGGU 6KG'
-    when 'bundle_all'    then 'All programs bundle'
-    when 'sub_plus_6m'   then 'HITFAT+ 6 bulan'
-    when 'sub_plus_12m'  then 'HITFAT+ 12 bulan'
-    when 'sub_coach_6m'  then 'HITFAT+ Coach 6 bulan'
-    when 'sub_coach_12m' then 'HITFAT+ Coach 12 bulan'
-    when 'scan_d3'       then 'Meal Scan 3/hari'
-    when 'scan_d6'       then 'Meal Scan 6/hari'
-    when 'scan_dx'       then 'Meal Scan Unlimited'
-    when 'vip_3m'        then 'HITFAT+ VIP 3 bulan'
-    when 'vip_6m'        then 'HITFAT+ VIP 6 bulan'
-    when 'vip_12m'       then 'HITFAT+ VIP 12 bulan'
-    else p end
-$$;

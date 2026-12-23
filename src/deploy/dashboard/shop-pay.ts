@@ -29,7 +29,6 @@ type Sku = {
   kind: 'program' | 'credits' | 'pass' | 'bar';
   credits?: number;                                // credits packs
   days?: number;                                   // passes
-  hold?: boolean;                                  // not on sale yet: only plus_settings.bara_admin_ids may buy
 };
 
 const CATALOGUE: Record<string, Sku> = {
@@ -80,11 +79,6 @@ const CATALOGUE: Record<string, Sku> = {
   "sub_plus_12m":  { price: 249, kind: "pass", days: 365 },
   "sub_coach_6m":  { price: 349, kind: "pass", days: 183 },
   "sub_coach_12m": { price: 599, kind: "pass", days: 365 },
-  /* HITFAT+ VIP: Bara, the AI coach (23 Dec 2026). SAMPLE PRICES. Take the
-     holds off together with BARA_LIVE in bara.js and deploy/bara. */
-  "vip_3m":  { price: 149, kind: "pass", days: 92, hold: true },
-  "vip_6m":  { price: 249, kind: "pass", days: 183, hold: true },
-  "vip_12m": { price: 399, kind: "pass", days: 365, hold: true },
 };
 
 /* 1 = FPX Online Banking · 6 = DuitNow QR — the two the portal offers */
