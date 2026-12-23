@@ -10,6 +10,8 @@ out['prog_'+AY30_ID] = String(programPrice(AY30));
 out['prog_'+MF_ID] = String(programPrice(MF));
 /* HITFAT SYNC 30 is sold on its own page, not among PROGRAMS */
 if (typeof SYNC_PRICE !== 'undefined') out['prog_'+SYNC_ID] = String(SYNC_PRICE);
+/* RAMADHAN FIT 30 is a page of its own too */
+if (RF_PRICE) out['prog_'+RF_ID] = String(RF_PRICE);
 /* a course sold on its own is not among PROGRAMS (it is not a training plan) */
 if (typeof D6 !== 'undefined') out['prog_'+D6.id] = String(D6.price);
 SCAN_PRODUCTS.forEach(function(s){ out[s.sku] = String(s.price); });

@@ -10540,11 +10540,6 @@ button.kl-tile.kl-tgo{display:block;width:100%;border:0;font:inherit;text-align:
 .rf-sess button{display:flex;align-items:center;gap:6px;border:0;border-radius:999px;background:#fff;color:#E30613;font:700 13px 'Inter',sans-serif;padding:9px 14px;cursor:pointer}
 .rf-sess button svg{width:14px;height:14px}
 .rf-sess em{font-style:normal;font-weight:700;font-size:13px}
-.rf-hero{position:relative;overflow:hidden;border-radius:22px;padding:22px 18px;color:#fff;background:linear-gradient(160deg,#F0392B,#8E0B14);margin:6px 0 12px}
-.rf-hero-k{font-size:11px;letter-spacing:1.4px;font-weight:700;opacity:.9;text-transform:uppercase}
-.rf-hero-t{font-family:'Oswald',sans-serif;font-size:34px;font-weight:700;letter-spacing:.5px;margin:4px 0}
-.rf-hero-s{font-size:13.5px;line-height:1.45;opacity:.95}
-.rf-has .ram-li{cursor:default}
 /* RAMADHAN FIT 30 laid out like a streaming program page (27 Nov 2026) */
 .rf-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 14px}
 .rf-tabs::-webkit-scrollbar{display:none}
@@ -11108,6 +11103,23 @@ html body #ramp :is(.ram-h,.rf-day-t,.rc-blk-h b,.ram-lvl-n,.ram-timer,.ram-ring
 .rk-post .ph span{position:absolute;left:12px;bottom:11px;padding:4px 10px;border-radius:7px;background:var(--lx);color:#0B0B0C;font:800 14px/1.3 var(--font)}
 html body #ramp .rk-post h3{margin:20px 0 13px;font-size:22px;line-height:1.13;letter-spacing:-.4px}html body #ramp .rk-post h4{margin:18px 0 10px;font-size:15.5px;letter-spacing:-.2px;color:var(--lxt)}.rk-post p{margin:0}.rk-post ul{list-style:none;margin:0;padding:0}.rk-post li{position:relative;padding-left:32px}.rk-post li:before{content:'→';position:absolute;left:4px;color:var(--dim)}
 .rk-ask{display:flex;align-items:center;gap:11px;width:100%;min-height:56px;padding:0 16px;border:0;border-radius:18px;background:var(--lx);color:#0B0B0C;font:700 15px var(--font);text-align:left;cursor:pointer}.rk-ask svg:last-child{margin-left:auto}
+
+/* RAMADHAN FIT 30 on sale (ramshop.js, 24 Dec 2026) */
+.rs-hero{position:relative;display:flex;gap:3px;height:min(112vw,480px);margin:0 -18px;background:#0B0B0C;overflow:hidden;color:#fff}
+.rs-hero>i{flex:1;background:center top/cover no-repeat}.rs-hero>i.m{background-position:51% 0}
+.rs-hero:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 46%,rgba(11,11,12,.78) 74%,#0B0B0C)}
+.rs-hero>div{position:absolute;z-index:1;left:20px;right:20px;bottom:14px}.rs-hero .lx-w{display:block;font-size:clamp(33px,10vw,40px);text-wrap:balance}.rs-hero p{margin:9px 0 0;font-size:15px;line-height:1.4;color:#D5D5DA;text-wrap:balance}
+.rs-price{display:flex;align-items:center;gap:12px;margin:18px 0 6px}.rs-price b{font-size:46px;font-weight:800;letter-spacing:-2px;line-height:1;color:var(--lxt)}.rs-price s{font-size:21px;font-weight:600;color:var(--dim)}.rs-price span{margin-left:auto;text-align:right;font-size:13px;line-height:1.4;color:var(--dim)}
+.rs-facts{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin:16px 0 20px;padding:15px 0;border:solid var(--line);border-width:1px 0}.rs-facts b{display:block;font-size:24px;font-weight:700}.rs-facts span{font-size:13px;color:var(--dim)}
+.rs-has{position:relative;height:216px;border-radius:20px;overflow:hidden;margin-bottom:12px;background:#0B0B0C;color:#fff}.rs-has i{position:absolute;inset:0;background:center 22%/cover}.rs-has:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 22%,rgba(8,8,10,.86) 78%)}
+.rs-has>div{position:absolute;z-index:1;left:17px;right:17px;bottom:15px}.rs-has b{display:block;font-size:21px;font-weight:700;letter-spacing:-.4px}.rs-has span{display:block;margin-top:4px;font-size:14.5px;line-height:1.4;color:#DEDEE2}
+.rs-h{font-size:21px;font-weight:700;letter-spacing:-.4px;margin:26px 0 12px}
+.rs-lv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.rs-lv div{background:var(--surface);border-radius:16px;padding:15px 6px;text-align:center}.rs-lv b{display:block;font-size:15.5px}.rs-lv span{font-size:13px;color:var(--dim)}
+.rs-bonus{margin-top:12px;border-radius:16px;padding:15px 17px;background:var(--x-tint);color:var(--x-ontint)}.rs-bonus b{display:block;font-size:16px}.rs-bonus span{display:block;margin-top:3px;font-size:14.5px;line-height:1.42}
+.rs-qa{background:var(--surface);border-radius:18px;padding:0 16px}.rs-qa details+details{border-top:1px solid var(--line)}.rs-qa summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:54px;font-size:15.5px;font-weight:600;cursor:pointer;list-style:none}.rs-qa summary::-webkit-details-marker{display:none}
+.rs-qa svg{width:18px;height:18px;fill:none;stroke:var(--dim);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.rs-qa details[open] svg{transform:rotate(180deg)}.rs-qa p{margin:0 0 15px;font-size:14.5px;line-height:1.5;color:var(--dim)}
+.rs-fine{margin:16px 0 0;font-size:13px;line-height:1.45;color:var(--dim)}
+#ramp.is-jual{padding-bottom:calc(122px + env(safe-area-inset-bottom,0px))!important}
 
 /* The HITFAT ONE look, over the design layer. Delete this marker to go back. */
 /* ═══════════════════════════════════════════════════════════════
@@ -26100,7 +26112,7 @@ function ifHomeCard(){
 /* ═══════════════ RAMADHAN FIT 30 (Ramadhan 2027) ═══════════════
    27 Nov 2026, Seth: "ni buat progrm baru bukan features". A program of its
    own: sold on its own only (a HITFAT+ membership does not open it: only
-   the purchase prog_ramfit does), price to be set later, 30 days of
+   the purchase prog_ramfit does), RM79 at launch, 30 days of
    Ramadhan with 14 days of Prep as a bonus, each day a lesson and a mission.
    Built 26 Nov as features (Seth: "aku nak buat features untuk ramadhan
    nanti", the lakaran in HITFAT-Buddy-teaser/_projek/ramadhan/lakaran, then
@@ -26126,8 +26138,7 @@ function ifHomeCard(){
    Subuh), within a minute or two of the e-Solat timetable, and the app says
    "anggaran". Ramadhan's dates are the estimate in score2.js (SC_RAMADAN).
 
-   Not here yet: the price and the payment (prog_ramfit in pay-create,
-   pay-callback, pay-status), Bara's push reminders (plus-push), the share
+   Not here yet: Bara's push reminders (plus-push), the share
    card, a 30-day menu, its own videos and photos. Hidden (RAM_LIVE=false):
    only the listed accounts see it, they get it as if bought, and they can
    preview any day with the demo buttons. ES5. */
@@ -26135,8 +26146,8 @@ function ifHomeCard(){
 var RAM_LIVE=false, RAM_TESTERS=['sethnasser1991@gmail.com','hitfat91@gmail.com'];
 var RAM_DAY1=(typeof SC_RAMADAN!=='undefined' && SC_RAMADAN[0][0]) || '2027-02-08';
 var RAM_PREP=14, RAM_DAYS=30, RAM_SYAWAL=30, RAM_STEPS=6000;
-/* the program. RF_PRICE 0 = not on sale yet (Seth, 27 Nov: "Tentukan kemudian") */
-var RF_ID='ramfit', RF_NAME='RAMADHAN FIT 30', RF_SUB='30 hari kekal aktif dan sihat masa puasa', RF_PRICE=0;
+/* the program. RM79 now, RM99 after the launch (Seth, 24 Dec); 0 = not on sale. ramshop.js sells it */
+var RF_ID='ramfit', RF_NAME='RAMADHAN FIT 30', RF_SUB='30 hari kekal aktif dan sihat masa puasa', RF_SKU='prog_'+RF_ID, RF_PRICE=79, RF_WAS=99;
 
 /* one lesson and one mission a day: [title, lesson, mission]. Plain advice, no health claims */
 var RF_LESSON=[
@@ -26251,10 +26262,6 @@ function ramTester(){ return RAM_TESTERS.indexOf(String(HF.email||'').toLowerCas
 /* sold on its own: only the purchase opens it, never HITFAT+; a tester has it as if bought */
 function rfOwned(){ return ramTester() || (typeof owns==='function' && owns('prog_'+RF_ID)); }
 function rfPriceLabel(){ return RF_PRICE ? 'RM'+RF_PRICE : 'Harga akan diumumkan'; }
-function rfBuy(){
-  if(!RF_PRICE){ toast(RF_NAME+': harga akan diumumkan tidak lama lagi 🌙'); return; }
-  if(typeof startCheckout==='function') startCheckout('prog_'+RF_ID);   /* needs prog_ramfit in the pay edge functions first */
-}
 function ramData(){ var r=HF.data.ram||(HF.data.ram={}); if(!r.days) r.days={}; if(!r.six) r.six=[]; return r; }
 
 /* ── dates: "k" is the day since the 1st of Ramadhan (Prep below 0, Syawal from 30) ── */
@@ -26428,7 +26435,7 @@ function ramNextWater(){ var w=ramDay().w||0, i; for(i=0;i<RAM_WATER.length;i++)
 var ramSeg='hari', ramPick=null, _ramTick=null;
 function openRam(seg){
   if(!ramLive()) return;
-  hidePanels(); $('ramp').style.display='block';
+  hidePanels(); rfPeek=false; $('ramp').style.display='block';
   ramSeg=seg||(ramTier()?'hari':'mula'); ramPick=null; rrStep=0; rlQ=0; rfVidOn=false;
   renderRam(); $('screen').scrollTop=0;
 }
@@ -26441,8 +26448,8 @@ function ramRefresh(){
 function renderRam(){
   var el=$('ramp-body'); if(!el) return;
   _ruOn=true; ruPaintTheme(true);
-  $('ramp').className='pad'+(rfOwned()&&rcSex()?' lx-in is-'+(ramSeg.indexOf(':')>0?ramSeg.split(':')[0]:ramSeg):'');
-  if(!rfOwned()){ el.innerHTML=rfSalesHTML(); ruNav(''); return; }
+  $('ramp').className='pad'+(rfShopOn()?' lx-in is-jual':rcSex()?' lx-in is-'+(ramSeg.indexOf(':')>0?ramSeg.split(':')[0]:ramSeg):'');
+  if(rfShopOn()){ el.innerHTML=rfSalesHTML(); rfShopNav(); return; }
   if(!rcSex()){ el.innerHTML=rcGateHTML(); ruNav(''); return; }
   var h=ruHead(ramSeg);
   var sg=ramSeg;
@@ -26533,7 +26540,7 @@ function ramSettingsHTML(){
   if(ramTester()){
     var dm=ramData().demo;
     h+='<div class="ram-sec">Demo (testers only)</div><div class="ram-demo">'+[['Off',null],['Prep D5',-10],['Day 1',0],['Build',9],['Day 12',11],['Shape',16],['Shine',23],['Day 30',29],['Raya',30],['Syawal D8',37]].map(function(x){
-      return '<button class="'+(dm===x[1]||(x[1]===null&&typeof dm!=='number')?'on':'')+'" onclick="delete ramData().st;ramSetDemo('+(x[1]===null?'null':x[1])+')">'+x[0]+'</button>'; }).join('')+'</div>';
+      return '<button class="'+(dm===x[1]||(x[1]===null&&typeof dm!=='number')?'on':'')+'" onclick="delete ramData().st;ramSetDemo('+(x[1]===null?'null':x[1])+')">'+x[0]+'</button>'; }).join('')+'<button onclick="rfPeekGo()">Sales page</button></div>';
   }
   return h+'</div>';
 }
@@ -26711,25 +26718,7 @@ function rfMatHTML(){
 }
 /* the calendar to print: ramprint.js */
 
-/* ── RAMADHAN FIT 30: for someone who has not bought it ── */
-function rfSalesHTML(){
-  var h='<div class="rf-hero"><div class="ramb-moon"></div><div class="rf-hero-k">Program baru · Ramadhan 2027</div><div class="rf-hero-t">'+RF_NAME+'</div>'+
-    '<div class="rf-hero-s">'+hesc(RF_SUB)+'. Untuk lelaki dan wanita, di rumah.</div></div>';
-  h+='<div class="rf-wks rf-wks-s">'+['r0','a1','s-core'].map(function(id){ var w=rfWk(id); return '<div class="rf-wk"><span class="ph" style="background-image:url(\''+rfWkPic(w)+'\')"></span><b>'+hesc(RAM_SESS[w.key].n)+'</b><span>'+ramMinutes(w.key,w.v)+' min</span></div>'; }).join('')+'</div>';
-  h+='<div class="ram-card rf-has">'+[
-    ['▶️','Start Here','Video, pilih tahap dan waktu, terus mula'],
-    ['🗓️','30 hari, satu pelajaran dan satu misi sehari','Ditambah Prep 2 minggu sebelum puasa (bonus)'],
-    ['✨','Raya Countdown: 30 · 21 · 14 · 7','Start, Build, Shape dan Shine. Setiap peringkat dibuka ikut tarikh, dengan workout baru'],
-    ['🏃',RF_WK.length+' sesi video, 3 tahap','Beginner, Regular dan Fit. Tiga soalan pilihkan tahap awak. Latihan berat tak dibuat masa berpuasa'],
-    ['🍽️','Menu 30 hari makanan Malaysia','Berbuka 2 langkah, air 6 titik, Sahur Kilat, porsi, bazar dan moreh'],
-    ['📘','Program Materials','Kalendar cetak, senarai barang dapur, panduan keselamatan'],
-    ['🕌','Waktu imsak dan berbuka ikut negeri','Kira detik terus di Home (anggaran)'],
-    ['🌙','Raya Mode','Rumah terbuka dan puasa enam dalam Syawal']].map(function(x){
-      return '<div class="ram-li"><span class="ram-ico">'+x[0]+'</span><div class="ram-li-b"><b>'+x[1]+'</b><span>'+x[2]+'</span></div></div>'; }).join('')+'</div>';
-  h+='<button class="ram-go" onclick="rfBuy()">'+glyph('lock')+(RF_PRICE?'Dapatkan · RM'+RF_PRICE:rfPriceLabel())+'</button>';
-  h+='<div class="ram-note">Dijual berasingan. Tidak termasuk dalam langganan HITFAT+.</div>';
-  return h+ramBaraHTML('walk','Jom sedia untuk Ramadhan sama-sama!');
-}
+/* the page for someone who has not bought it: ramshop.js */
 /* ═══════════════ RAMADHAN FIT 30: THE COACH ═══════════════
    23 Dec 2026, Seth: "aku nak betul2 dia ajar orang faham dan rasa ada coach
    jaga … jika peserta tu wanita, dia akan dapat coach wanita, jika lelaki akan
@@ -28788,6 +28777,57 @@ function rkDmFoot(){
   if(st==='q'){ Q=rcLearnOf(ramK()); return '<div class="rk-an">'+[Q[2],Q[3]].map(function(t,i){ return '<button onclick="rcAnswer('+ramK()+','+i+')">'+hesc(t)+'</button>'; }).join('')+'</div>'; }
   return '<div class="rk-an two"><button onclick="rkPriv()">Ask Privately</button><button class="go" onclick="ramSet(\'chat\')">Ask in Team Chat</button></div>';
 }
+/* ═══════════════ RAMADHAN FIT 30 · on sale ═══════════════
+   24 Dec 2026, Seth: "harga asal rm 99, sekarang rm 79". RM79 is the launch
+   price and RM99 the price after it: what is struck through here must become
+   the real price, on a date Seth chooses (as SYNC's RM59 did). The server's
+   price is in deploy/_shared/catalogue.ts; build.py refuses a difference.
+
+   Sold on its own, one payment, through the app's own checkout (store.js →
+   pay-create → Bayarcash). This page is what someone who has not bought it
+   sees; a tester opens it from Edit Plan → Demo → Sales page. ES5. */
+var rfPeek=false;
+function rfShopOn(){ return !rfOwned() || rfPeek; }
+function rfPeekGo(){ rfPeek=true; renderRam(); try{ $('screen').scrollTop=0; }catch(e){} }
+function rfShopX(){ if(rfPeek){ rfPeek=false; ramSet('latih'); } else ramBack(); }
+function rfPriceHTML(){ return RF_PRICE ? '<b>RM'+RF_PRICE+'</b>'+(RF_WAS>RF_PRICE?'<s aria-label="Harga biasa RM'+RF_WAS+'">RM'+RF_WAS+'</s>':'') : ''; }
+
+/* [picture, title, one line]: pictures first, few words ("mcm kene baca je", 24 Dec) */
+function rfShopHas(){ return [
+  ['/img/p/ram/m-after-a.jpg','Train around your fast','Ringan sebelum berbuka. Yang berat hanya waktu malam, selepas makan turun.','center 62%'],
+  ['/ladies/img/menu/'+RN_D.suptempe.i+'.jpg','30 days of meals','Sahur, berbuka dan malam. Makanan kita, porsi ikut tahap awak.'],
+  ['/img/p/ram/w-stand.jpg','A coach every day','Satu pelajaran pendek dan satu misi sehari. Ada soalan? Tanya dalam Team Chat.'],
+  ['/img/p/ram/m-raya.jpg','Ready for Raya','Kiraan 30 · 21 · 14 · 7. Workout baru dibuka ikut tarikh.']]; }
+function rfShopQA(){ return [
+  ['Bila mula?','Prep 2 minggu mula '+ramNice(ramAdd(RAM_DAY1,-RAM_PREP))+'. Ramadhan dijangka '+ramNice(RAM_DAY1)+', ikut pengumuman rasmi.'],
+  ['Tak pernah bersenam. Boleh?','Boleh. Pilih Beginner: 10–12 minit, tiada lompat, coach tunjuk satu-satu.'],
+  ['Perlu gym atau alat?','Tak perlu gym. Sesetengah sesi guna barang rumah: kerusi, beg galas atau botol air.'],
+  ['Dah ada HITFAT+?','Program ini dijual berasingan. Tidak termasuk dalam langganan HITFAT+ atau All Access.'],
+  ['Ada bayaran bulanan?','Tiada. Bayar sekali sahaja.'],
+  ['Ada penyakit, hamil atau menyusu?','Tanya doktor dulu sebelum mula atau berpuasa.']]; }
+function rfSalesHTML(){
+  var lv=RAM_TIERS.slice(0,3).map(function(t){ return '<div><b>'+t.n+'</b><span>'+t.m[0]+'</span></div>'; }).join('');
+  return '<div class="lx-hd lx-over"><button class="lx-ic" aria-label="Close" onclick="rfShopX()">'+ruI('x')+'</button></div>'+
+    '<div class="rs-hero"><i style="background-image:url(\'/img/p/ram/w-hero.jpg\')"></i><i class="m" style="background-image:url(\'/img/p/ram/m-hero.jpg\')"></i>'+
+      '<div><span class="lx-w">'+RF_NAME+'</span><p>'+hesc(RF_SUB)+'. Di rumah, untuk lelaki dan wanita.</p></div></div>'+
+    (RF_PRICE?'<div class="rs-price">'+rfPriceHTML()+'<span>Harga pelancaran<br>Bayar sekali sahaja</span></div>':'')+
+    '<div class="rs-facts"><div><b>30</b><span>days</span></div><div><b>'+RF_WK.length+'</b><span>workouts</span></div><div><b>3</b><span>levels</span></div></div>'+
+    rfShopHas().map(function(x){ return '<div class="rs-has"><i style="background-image:url(\''+x[0]+'\')'+(x[3]?';background-position:'+x[3]:'')+'"></i><div><b>'+x[1]+'</b><span>'+x[2]+'</span></div></div>'; }).join('')+
+    '<h2 class="rs-h">Pick your level</h2><div class="rs-lv">'+lv+'</div>'+
+    '<div class="rs-bonus"><b>Bonus: 2-week Prep</b><span>Sesi 5 minit sebelum puasa bermula, supaya badan dah sedia pada hari pertama.</span></div>'+
+    '<h2 class="rs-h">Questions</h2><div class="rs-qa">'+rfShopQA().map(function(q){ return '<details><summary>'+q[0]+ruI('down')+'</summary><p>'+q[1]+'</p></details>'; }).join('')+'</div>'+
+    '<p class="rs-fine">Bayaran selamat melalui Bayarcash: FPX atau DuitNow QR. Semua bayaran muktamad.</p>';
+}
+/* the button that stays at the bottom */
+function rfShopNav(){
+  var el=$('ramnav'); if(!el) return;
+  el.innerHTML='<button class="lx-start rs-buy" onclick="rfBuy()">'+(RF_PRICE?'Join now · RM'+RF_PRICE:rfPriceLabel())+'</button>';
+}
+function rfBuy(){
+  if(!ramLive()) return;
+  if(!RF_PRICE){ toast(RF_NAME+': harga akan diumumkan tidak lama lagi 🌙'); return; }
+  startCheckout(RF_SKU);
+}
 /* ═══════════════ MONTHLY CHALLENGE ═══════════════
    FitON keeps people coming back by having something new every month. The
    cheapest honest way to do that is a calendar rotation: twelve challenges,
@@ -30280,6 +30320,7 @@ function checkoutItem(sku){
   const sc=SCAN_PRODUCTS.filter(x=>x.sku===sku)[0];
   if(sc) return {name:'Meal '+sc.name, line:sc.note+' · no auto-renew', price:sc.price};
   if(sku===BUNDLE_SKU) return {name:'All Access', line:'Every program, yours for good', price:BUNDLE_PRICE};
+  if(sku===RF_SKU) return RF_PRICE ? {name:RF_NAME, line:'30 days · one payment', price:RF_PRICE} : null;
   const p=PROGRAMS.filter(x=>'prog_'+x.id===sku)[0];
   if(p && p.oneTime) return {name:p.name, line:p.sub+' · yours for good', price:programPrice(p)};
   return p ? {name:p.name, line:wks(p.weeks.length)+' program', price:programPrice(p)} : null;
@@ -30411,6 +30452,11 @@ function coConfirm(state){
   if(state==='ok' && typeof LB30_ID!=='undefined' && _paySku==='prog_'+LB30_ID)
     v=lbFirst()==='plan' ? ['co-ok','Pembayaran berjaya 🎉','MAK2FIT 30 dah terbuka. Jom bina pelan anda dulu, 2 minit, lepas tu terus Hari 1.','Bina Pelan Saya','closeProduct();openProgram(LB30_ID);lbGo()']
       : ['co-ok','Pembayaran berjaya 🎉','MAK2FIT 30 dah terbuka. Jom mula Hari 1.','Mula Hari 1','closeProduct();openProgram(LB30_ID);lbGo()'];
+  /* RAMADHAN FIT 30 (24 Dec 2026): labels English, the words Malay, as in the program */
+  if(_paySku===RF_SKU) v={
+    wait:['co-wait','Confirming your payment','Sekejap ya, biasanya beberapa saat. Biarkan skrin ini terbuka.','',''],
+    ok:['co-ok','You’re in 🌙',RF_NAME+' dah terbuka. Jom jumpa coach awak.','Start Here','closeProduct();openRam()'],
+    late:['co-late','Not confirmed yet','Bank belum sahkan. Program terbuka sendiri sebaik sahaja disahkan, tak perlu bayar lagi.','OK','closeProduct()']}[state];
   if(!v || !$('pw-body')) return;
   $('pw-body').innerHTML='<div class="co co-done">'+
     (state==='wait'?'':'<div class="pwtop cotop"><span></span><button class="pwx" aria-label="Close" onclick="closeProduct()">✕</button></div>')+
@@ -30434,6 +30480,8 @@ const BUY_GO={lad4:function(){ openProgram(LB30_ID); if(typeof lbBuy==='function
               tebus_mula:function(){ if(typeof mfTebus==='function') mfTebus(0); },
               /* HITFAT SYNC 30 (24 Nov 2026): app.hitfat.io/sync, paid there (?tebus=sync30, sync30.js syTebus) */
               tebus_sync30:function(){ if(typeof syTebus==='function') syTebus(0); },
+              /* RAMADHAN FIT 30 (24 Dec 2026): ?beli=ramfit opens its page, or the program if she has it */
+              ramfit:function(){ openRam(); },
               /* ?beli=affiliate (26 Oct 2026): the /affiliate page's Mohon button. Me, and
                  the ask if she is not one yet (her status and links are on Me otherwise) */
               affiliate:function(){ switchTab('me'); _aff=undefined; affLoad();

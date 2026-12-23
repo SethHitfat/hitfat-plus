@@ -45,6 +45,7 @@ const CATALOGUE: Record<string, Sku> = {
   "prog_ay30": { price: 39, kind: "program" },      // AYAH2FIT 30
   "prog_mula": { price: 59, kind: "program" },      // THE START (RM59 since 12 Nov 2026; RM49 on 11 Nov)
   "prog_sync30": { price: 59, kind: "program" },    // HITFAT SYNC 30, on its own page app.hitfat.io/sync (24 Nov 2026)
+  "prog_ramfit": { price: 79, kind: "program" },    // RAMADHAN FIT 30, launch price; RM99 after it (Seth, 24 Dec 2026)
   "prog_men6": { price: 39, kind: "program" },      // Men's Body Reset
   "prog_f40": { price: 39, kind: "program" },       // Fit After 40
   "prog_bws8": { price: 39, kind: "program" },      // Bodyweight Strength

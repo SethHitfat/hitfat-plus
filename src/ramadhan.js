@@ -1,7 +1,7 @@
 /* ═══════════════ RAMADHAN FIT 30 (Ramadhan 2027) ═══════════════
    27 Nov 2026, Seth: "ni buat progrm baru bukan features". A program of its
    own: sold on its own only (a HITFAT+ membership does not open it: only
-   the purchase prog_ramfit does), price to be set later, 30 days of
+   the purchase prog_ramfit does), RM79 at launch, 30 days of
    Ramadhan with 14 days of Prep as a bonus, each day a lesson and a mission.
    Built 26 Nov as features (Seth: "aku nak buat features untuk ramadhan
    nanti", the lakaran in HITFAT-Buddy-teaser/_projek/ramadhan/lakaran, then
@@ -27,8 +27,7 @@
    Subuh), within a minute or two of the e-Solat timetable, and the app says
    "anggaran". Ramadhan's dates are the estimate in score2.js (SC_RAMADAN).
 
-   Not here yet: the price and the payment (prog_ramfit in pay-create,
-   pay-callback, pay-status), Bara's push reminders (plus-push), the share
+   Not here yet: Bara's push reminders (plus-push), the share
    card, a 30-day menu, its own videos and photos. Hidden (RAM_LIVE=false):
    only the listed accounts see it, they get it as if bought, and they can
    preview any day with the demo buttons. ES5. */
@@ -36,8 +35,8 @@
 var RAM_LIVE=false, RAM_TESTERS=['sethnasser1991@gmail.com','hitfat91@gmail.com'];
 var RAM_DAY1=(typeof SC_RAMADAN!=='undefined' && SC_RAMADAN[0][0]) || '2027-02-08';
 var RAM_PREP=14, RAM_DAYS=30, RAM_SYAWAL=30, RAM_STEPS=6000;
-/* the program. RF_PRICE 0 = not on sale yet (Seth, 27 Nov: "Tentukan kemudian") */
-var RF_ID='ramfit', RF_NAME='RAMADHAN FIT 30', RF_SUB='30 hari kekal aktif dan sihat masa puasa', RF_PRICE=0;
+/* the program. RM79 now, RM99 after the launch (Seth, 24 Dec); 0 = not on sale. ramshop.js sells it */
+var RF_ID='ramfit', RF_NAME='RAMADHAN FIT 30', RF_SUB='30 hari kekal aktif dan sihat masa puasa', RF_SKU='prog_'+RF_ID, RF_PRICE=79, RF_WAS=99;
 
 /* one lesson and one mission a day: [title, lesson, mission]. Plain advice, no health claims */
 var RF_LESSON=[
@@ -152,10 +151,6 @@ function ramTester(){ return RAM_TESTERS.indexOf(String(HF.email||'').toLowerCas
 /* sold on its own: only the purchase opens it, never HITFAT+; a tester has it as if bought */
 function rfOwned(){ return ramTester() || (typeof owns==='function' && owns('prog_'+RF_ID)); }
 function rfPriceLabel(){ return RF_PRICE ? 'RM'+RF_PRICE : 'Harga akan diumumkan'; }
-function rfBuy(){
-  if(!RF_PRICE){ toast(RF_NAME+': harga akan diumumkan tidak lama lagi 🌙'); return; }
-  if(typeof startCheckout==='function') startCheckout('prog_'+RF_ID);   /* needs prog_ramfit in the pay edge functions first */
-}
 function ramData(){ var r=HF.data.ram||(HF.data.ram={}); if(!r.days) r.days={}; if(!r.six) r.six=[]; return r; }
 
 /* ── dates: "k" is the day since the 1st of Ramadhan (Prep below 0, Syawal from 30) ── */
@@ -329,7 +324,7 @@ function ramNextWater(){ var w=ramDay().w||0, i; for(i=0;i<RAM_WATER.length;i++)
 var ramSeg='hari', ramPick=null, _ramTick=null;
 function openRam(seg){
   if(!ramLive()) return;
-  hidePanels(); $('ramp').style.display='block';
+  hidePanels(); rfPeek=false; $('ramp').style.display='block';
   ramSeg=seg||(ramTier()?'hari':'mula'); ramPick=null; rrStep=0; rlQ=0; rfVidOn=false;
   renderRam(); $('screen').scrollTop=0;
 }
@@ -342,8 +337,8 @@ function ramRefresh(){
 function renderRam(){
   var el=$('ramp-body'); if(!el) return;
   _ruOn=true; ruPaintTheme(true);
-  $('ramp').className='pad'+(rfOwned()&&rcSex()?' lx-in is-'+(ramSeg.indexOf(':')>0?ramSeg.split(':')[0]:ramSeg):'');
-  if(!rfOwned()){ el.innerHTML=rfSalesHTML(); ruNav(''); return; }
+  $('ramp').className='pad'+(rfShopOn()?' lx-in is-jual':rcSex()?' lx-in is-'+(ramSeg.indexOf(':')>0?ramSeg.split(':')[0]:ramSeg):'');
+  if(rfShopOn()){ el.innerHTML=rfSalesHTML(); rfShopNav(); return; }
   if(!rcSex()){ el.innerHTML=rcGateHTML(); ruNav(''); return; }
   var h=ruHead(ramSeg);
   var sg=ramSeg;
@@ -434,7 +429,7 @@ function ramSettingsHTML(){
   if(ramTester()){
     var dm=ramData().demo;
     h+='<div class="ram-sec">Demo (testers only)</div><div class="ram-demo">'+[['Off',null],['Prep D5',-10],['Day 1',0],['Build',9],['Day 12',11],['Shape',16],['Shine',23],['Day 30',29],['Raya',30],['Syawal D8',37]].map(function(x){
-      return '<button class="'+(dm===x[1]||(x[1]===null&&typeof dm!=='number')?'on':'')+'" onclick="delete ramData().st;ramSetDemo('+(x[1]===null?'null':x[1])+')">'+x[0]+'</button>'; }).join('')+'</div>';
+      return '<button class="'+(dm===x[1]||(x[1]===null&&typeof dm!=='number')?'on':'')+'" onclick="delete ramData().st;ramSetDemo('+(x[1]===null?'null':x[1])+')">'+x[0]+'</button>'; }).join('')+'<button onclick="rfPeekGo()">Sales page</button></div>';
   }
   return h+'</div>';
 }
@@ -612,22 +607,4 @@ function rfMatHTML(){
 }
 /* the calendar to print: ramprint.js */
 
-/* ── RAMADHAN FIT 30: for someone who has not bought it ── */
-function rfSalesHTML(){
-  var h='<div class="rf-hero"><div class="ramb-moon"></div><div class="rf-hero-k">Program baru · Ramadhan 2027</div><div class="rf-hero-t">'+RF_NAME+'</div>'+
-    '<div class="rf-hero-s">'+hesc(RF_SUB)+'. Untuk lelaki dan wanita, di rumah.</div></div>';
-  h+='<div class="rf-wks rf-wks-s">'+['r0','a1','s-core'].map(function(id){ var w=rfWk(id); return '<div class="rf-wk"><span class="ph" style="background-image:url(\''+rfWkPic(w)+'\')"></span><b>'+hesc(RAM_SESS[w.key].n)+'</b><span>'+ramMinutes(w.key,w.v)+' min</span></div>'; }).join('')+'</div>';
-  h+='<div class="ram-card rf-has">'+[
-    ['▶️','Start Here','Video, pilih tahap dan waktu, terus mula'],
-    ['🗓️','30 hari, satu pelajaran dan satu misi sehari','Ditambah Prep 2 minggu sebelum puasa (bonus)'],
-    ['✨','Raya Countdown: 30 · 21 · 14 · 7','Start, Build, Shape dan Shine. Setiap peringkat dibuka ikut tarikh, dengan workout baru'],
-    ['🏃',RF_WK.length+' sesi video, 3 tahap','Beginner, Regular dan Fit. Tiga soalan pilihkan tahap awak. Latihan berat tak dibuat masa berpuasa'],
-    ['🍽️','Menu 30 hari makanan Malaysia','Berbuka 2 langkah, air 6 titik, Sahur Kilat, porsi, bazar dan moreh'],
-    ['📘','Program Materials','Kalendar cetak, senarai barang dapur, panduan keselamatan'],
-    ['🕌','Waktu imsak dan berbuka ikut negeri','Kira detik terus di Home (anggaran)'],
-    ['🌙','Raya Mode','Rumah terbuka dan puasa enam dalam Syawal']].map(function(x){
-      return '<div class="ram-li"><span class="ram-ico">'+x[0]+'</span><div class="ram-li-b"><b>'+x[1]+'</b><span>'+x[2]+'</span></div></div>'; }).join('')+'</div>';
-  h+='<button class="ram-go" onclick="rfBuy()">'+glyph('lock')+(RF_PRICE?'Dapatkan · RM'+RF_PRICE:rfPriceLabel())+'</button>';
-  h+='<div class="ram-note">Dijual berasingan. Tidak termasuk dalam langganan HITFAT+.</div>';
-  return h+ramBaraHTML('walk','Jom sedia untuk Ramadhan sama-sama!');
-}
+/* the page for someone who has not bought it: ramshop.js */
