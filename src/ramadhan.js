@@ -522,9 +522,10 @@ var RF_WK_SEC=[
   ['prep','Ramadhan Prep 5','Bonus · 2 minggu sebelum puasa']];
 function rfWk(id){ for(var i=0;i<RF_WK.length;i++) if(RF_WK[i].id===id) return RF_WK[i]; return null; }
 function rfWkName(w){ return RAM_SESS[w.key].n+' '+'ABC'.charAt(w.v); }
-/* a woman sees MAK2FIT's coach on every tile */
-var RF_WK_W=['lb-w1','hero-rumah','lb-w2','lb-w3','hero','lb-ibu-anak','lb-w2','hero-rumah','lb-w3','lb-w4','lb-w1','lb-w4'];
-function rfWkPic(w){ return rcC()==='w' ? '/ladies/img/'+RF_WK_W[RF_WK.indexOf(w)]+'.jpg' : '/img/p/'+w.pic+'.jpg'; }
+/* a woman sees, on every tile, the coach who is in her videos: stills from the
+   MAK2FIT clips, not the poster's model (Seth, 23 Dec 2026: "guna wanita dalam video") */
+var RF_WK_W=['stand','side','squat','squat','lunge','abs','lunge','side','curtsy','arm','back','abs'];
+function rfWkPic(w){ return rcC()==='w' ? '/img/p/ram/w-'+RF_WK_W[RF_WK.indexOf(w)]+'.jpg' : '/img/p/'+w.pic+'.jpg'; }
 function rfWkTile(w){
   var tk=ramSessKey(), today=(tk===w.key && ((ramK()%3)+3)%3===w.v);
   return '<div class="rf-wk" onclick="ramSet(\'w:'+w.id+'\')"><span class="ph" style="background-image:url(\''+rfWkPic(w)+'\')">'+(today?'<em>Hari ini</em>':'')+'<i>'+glyph('play')+'</i></span>'+

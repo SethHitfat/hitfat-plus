@@ -4,7 +4,7 @@
    dapat lelaki … untuk coach wanita ko guna muka coach yang dalam mak2fit saja".
 
    Whose coach     the member's sex decides: a woman sees MAK2FIT's coach (her
-                   photograph and only her filmed clips, LB30_DEMO); a man sees
+                   face and stills from those clips, and only her clips, LB30_DEMO); a man sees
                    Coach Seth, with the library's clips that show a man. Asked once when unknown.
    The rhythm      explain → do → rest (the idea from Ladder's player, in
                    HITFAT's own words, look and clips). Each block opens with a
@@ -23,7 +23,7 @@
    ES5, like ramadhan.js. */
 
 var RC_COACH={
-  w:{n:'Coach', who:'Coach wanita', face:'/img/p/ram/coach-w.jpg', hero:'/ladies/img/hero-rumah.jpg'},
+  w:{n:'Coach', who:'Coach wanita', face:'/img/p/ram/coach-w.jpg', hero:'/img/p/ram/w-hero.jpg'},
   m:{n:'Coach Seth', who:'Coach lelaki', face:'/ladies/img/coach-seth.jpg', hero:'/ladies/img/coach-seth.jpg'}};
 
 /* ── who the coach is ── */

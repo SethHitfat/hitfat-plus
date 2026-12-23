@@ -5863,7 +5863,7 @@ print("\n── RAMADHAN HITFAT 2027 ──");
   var ids={}; Object.keys(LB30_DEMO).forEach(function(n){ ids[lbEx(n).v]=1; }); var odd=[], notech=[];
   Object.keys(RAM_SESS).forEach(function(k){ [0,1,2].forEach(function(v){ ramExercises(k,v).forEach(function(e){ if(!ids[e.v]) odd.push(e.n); if(!RC_TECH[e.n]) notech.push(e.n); }); }); });
   ok("woman: every clip is the MAK2FIT coach's own", odd.length===0, odd.join(','));
-  ok("woman: her face is MAK2FIT's, on the page and the tiles", rcCoach().face.indexOf('coach-w')>0 && RF_WK.every(function(w){ return rfWkPic(w).indexOf('/ladies/img/')===0; }));
+  ok("woman: the face, the hero and the tiles are the coach in her videos, not the poster's model", rcCoach().face.indexOf('coach-w')>0 && [rcCoach().hero].concat(RF_WK.map(rfWkPic)).every(function(p){ return p.indexOf('/img/p/ram/w-')===0; }));
   ok("woman: same minutes as the man's", ramMinutes('prep',0)===5 && ramMinutes('ready',1)===12 && ramMinutes('after',2)===20 && ramMinutes('stretch',0)===8);
   rcSetSex('m'); var her=[];
   Object.keys(RAM_SESS).forEach(function(k){ [0,1,2].forEach(function(v){ ramExercises(k,v).forEach(function(e){ if(ids[e.v]) her.push(e.n); if(!RC_TECH[e.n]) notech.push(e.n); }); }); });
