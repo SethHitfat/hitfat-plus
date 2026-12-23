@@ -162,24 +162,24 @@ var rnFrom='makan';
 function rnWhen(s){ var T=ramTimes(); return s==='s'?'before '+ramClock(T.imsak):s==='m'?ramClock(T.maghrib):'after terawih'; }
 function rnMin(id){ var d=RN_D[id], r=d.r&&rbRec(d.r[0],d.r[1]); return r?'Recipe · '+r.min+' min':'How to'; }
 function rnBig(k,s,tick,kick){
-  var id=rnMeal(k,s), y=rnWhy(k,s), on; tick=tick&&rnCan(s); on=tick&&rnAte(s);
-  return '<div class="rn-big"><button class="rn-ph" style="'+rnPic(id)+'" onclick="rnOpen(\''+id+'\',\''+s+'\','+k+')"><em>'+kick+'</em><span><b>'+hesc(RN_D[id].n)+'</b><i>'+rnMin(id)+ruI('go')+'</i></span></button><div class="rn-b">'+
+  var z=s==='m'?bzAt(k):null, id=rnMeal(k,s), y=z&&!bzRice(z.m)?'':rnWhy(k,s), on; tick=tick&&rnCan(s); on=tick&&rnAte(s);
+  return '<div class="rn-big"><button class="rn-ph" style="'+(z?bzPic(z.m):rnPic(id))+'" onclick="'+(z?'bzOpen()':'rnOpen(\''+id+'\',\''+s+'\','+k+')')+'"><em>'+kick+'</em><span><b>'+hesc(z?BZ_D[z.m].n:RN_D[id].n)+'</b><i>'+(z?'From the bazar':rnMin(id))+ruI('go')+'</i></span></button><div class="rn-b">'+
     (s==='m'?'<div class="rn-first" onclick="ramSet(\'buka\')"><b>First</b><span>'+hesc(RN_FIRST[k%RN_FIRST.length])+'</span>'+ruI('go')+'</div>':'')+
-    rnPartHTML(id,k,s)+(y?'<div class="rn-why">'+rcFace()+'<span>'+hesc(y)+'</span></div>':'')+
+    (z?bzPartHTML(z.m,k)+bzSideHTML(z):rnPartHTML(id,k,s))+(y?'<div class="rn-why">'+rcFace()+'<span>'+hesc(y)+'</span></div>':'')+
     '<div class="rn-act">'+(tick?'<button class="go'+(on?' on':'')+'" onclick="rnTick(\''+s+'\')">'+ruI('check')+(on?'Eaten':'Ate this')+'</button>':'')+
-    '<button onclick="rnSwapOpen(\''+s+'\','+k+')">'+rnI('swap')+'Swap</button></div></div></div>';
+    '<button onclick="'+(z?'bzOpen()':'rnSwapOpen(\''+s+'\','+k+')')+'">'+rnI('swap')+(z?'Change':'Swap')+'</button></div></div></div>';
 }
 function rnSmall(k,s,tick,kick){
-  var id=rnMeal(k,s), on; tick=tick&&rnCan(s); on=tick&&rnAte(s);
-  return '<div class="rn-sm"><button class="ph" style="'+rnPic(id)+'" aria-label="'+hesc(RN_D[id].n)+'" onclick="rnOpen(\''+id+'\',\''+s+'\','+k+')"></button>'+
+  var z=s==='m'?bzAt(k):null, id=rnMeal(k,s), nm=hesc(z?BZ_D[z.m].n:RN_D[id].n), go=z?'bzOpen()':'rnOpen(\''+id+'\',\''+s+'\','+k+')', on; tick=tick&&rnCan(s); on=tick&&rnAte(s);
+  return '<div class="rn-sm"><button class="ph" style="'+(z?bzPic(z.m):rnPic(id))+'" aria-label="'+nm+'" onclick="'+go+'"></button>'+
     (tick?'<button class="tk'+(on?' on':'')+'" aria-label="'+(on?'Eaten':'Ate this')+'" aria-pressed="'+!!on+'" onclick="rnTick(\''+s+'\')">'+ruI('check')+'</button>':'')+
-    '<div onclick="rnOpen(\''+id+'\',\''+s+'\','+k+')"><i>'+(kick||RN_SLOT[s])+'</i><b>'+hesc(RN_D[id].n)+'</b></div></div>';
+    '<div onclick="'+go+'"><i>'+(kick||RN_SLOT[s])+(z?' · Bazar':'')+'</i><b>'+nm+'</b></div></div>';
 }
 
 /* ── one line from the coach, by the hour. Each opens the guide behind it ── */
 var RN_TIP={
   s:[['Minum segelas air dulu, baru makan.','air'],['Makan telur, ayam atau tempe dulu, nasi kemudian. Kenyang lebih lama.','g:sahur'],['Kurangkan kicap dan ikan masin pagi ini, supaya haus lambat datang.','g:garam'],['Lambat bangun? Telur rebus dan roti pun cukup.','g:sahur']],
-  d:[['Nak ke bazar? 1 kuih, 1 lauk, 1 air.','g:bazar'],['Potong sayur sekarang. Separuh pinggan malam ini dah siap.','g:porsi'],['Tulis senarai sebelum keluar rumah. Masa lapar, semua nampak sedap.','beli'],['Letih? Lelap 15 minit kalau sempat.','g:tidur'],['Kurma dan air dulu nanti. Solat Maghrib, baru makan utama.','buka']],
+  d:[['Nak ke bazar? 1 lauk, 1 kuih, 1 air. Pilih dulu di sini.','bazar'],['Potong sayur sekarang. Separuh pinggan malam ini dah siap.','g:porsi'],['Tulis senarai sebelum keluar rumah. Masa lapar, semua nampak sedap.','beli'],['Letih? Lelap 15 minit kalau sempat.','g:tidur'],['Kurma dan air dulu nanti. Solat Maghrib, baru makan utama.','buka']],
   b:[['Kurma dan air dulu. Solat Maghrib, baru makan utama.','buka'],['Habis satu pinggan? Tunggu 20 minit sebelum tambah.','g:kawal'],['Ambil sayur dulu, kemudian lauk, nasi akhir sekali.','g:porsi'],['Air manis segelas cukup. Lepas itu air kosong.','air']],
   n:[['Rebus telur malam ini. Sahur esok lebih cepat siap.','g:sahur'],['Moreh? Pilih satu, makan perlahan.','g:bazar'],['Letak sebotol air di tepi katil untuk sahur.','air'],['Tidur awal sikit malam ini. Bangun sahur lebih mudah.','g:tidur']],
   p:[['Mula kurangkan manis dari sekarang, sikit-sikit. Ramadhan nanti lebih senang.','g:manis'],['Cuba satu menu sahur ini hujung minggu. Tengok berapa lama awak kenyang.','g:sahur']]};
@@ -197,7 +197,8 @@ function rnTodayHTML(){
   h='<div class="lx-nu rn-nu"><b class="lx-w">Fuel your<br>fast</b><div class="rn-day"><span>'+(live?'Day '+(k+1):'Preview · Day '+(k+1))+' · '+(RL_NAME[ramTier()]||'Beginner')+'</span>'+(live?'<span class="n">'+rnAteN()+' / 3 meals</span>':'')+'</div>'+
     rnBig(bk,s,live&&!tm,tm?'Tomorrow · Sahur':(live?'Next · ':'')+RN_SLOT[s]+(live?' · '+rnWhen(s):''))+
     '<div class="rn-two">'+['s','m','n'].filter(function(x){ return tm?x!=='s':x!==s; }).map(function(x){ return rnSmall(k,x,live); }).join('')+'</div></div>';
-  h+='<div class="rn-tip" onclick="ramSet(\''+tip[1]+'\')">'+rcSays(tip[0])+'</div>';
+  h+=bzRowHTML();
+  h+='<div class="rn-tip" onclick="'+(tip[1]==='bazar'?'bzOpen()':'ramSet(\''+tip[1]+'\')')+'">'+rcSays(tip[0])+'</div>';
   h+='<div class="rn-wg">'+ruWidgets()+'</div>';
   h+='<div class="rn-rows">'+rnRow('cart','Shopping list',left?left+' to buy this week':'All bought for this week','ramSet(\'beli\')')+rnRow('plan','30-day menu','See ahead and swap','rnMenuOpen()')+
     rnRow('book','Guides','Portions, bazar, salt, sleep','ramSet(\'panduan\')')+rnRow('cam','Scan my meal','Check your plate with the camera','openScan(\'meal\')')+'</div>';
@@ -213,7 +214,8 @@ function rnMenuHTML(){
   var now=rnDayOf(), live=ramPhase()==='ram', d=rnPick===null?now:rnPick, i, h='<div class="ram-h">30-day menu</div><div class="rf-chips">';
   for(i=0;i<RAM_DAYS;i++) h+='<button class="'+(i===d?'on':'')+(live&&i===now?' now':'')+'" aria-label="Day '+(i+1)+'" onclick="rnGo('+i+')">'+(i+1)+'</button>';
   h+='</div><div class="rn-dayh"><b>Day '+(d+1)+'</b><span>'+ramNice(ramAdd(ramBase(),d))+'</span></div>';
-  h+=['s','m','n'].map(function(s){ var id=rnMeal(d,s), P=rnPart(id,d,s), x=rnExtra(id,d,s);
+  h+=['s','m','n'].map(function(s){ var z=s==='m'?bzAt(d):null; if(z){ var go=d===now?'bzOpen()':''; return '<div class="rn-ln"><button class="ph" style="'+bzPic(z.m)+'" aria-label="'+BZ_D[z.m].n+'" onclick="'+go+'"></button><div onclick="'+go+'"><i>Iftar · Bazar</i><b>'+BZ_D[z.m].n+'</b><span>'+hesc(bzNames(z).slice(1).join(', '))+'</span></div></div>'; }
+    var id=rnMeal(d,s), P=rnPart(id,d,s), x=rnExtra(id,d,s);
     return '<div class="rn-ln"><button class="ph" style="'+rnPic(id)+'" aria-label="'+hesc(RN_D[id].n)+'" onclick="rnOpen(\''+id+'\',\''+s+'\','+d+')"></button><div onclick="rnOpen(\''+id+'\',\''+s+'\','+d+')"><i>'+RN_SLOT[s]+'</i><b>'+hesc(RN_D[id].n)+'</b><span>'+(P.length?P[0][1]+(RN_D[id].pu==='egg'?'':' protein')+' · '+P[1][1]+' '+P[1][2].toLowerCase():RN_D[id].am)+(x?' + '+x:'')+'</span></div>'+
       '<button class="sw" aria-label="Swap '+RN_SLOT[s]+'" onclick="rnSwapOpen(\''+s+'\','+d+')">'+rnI('swap')+'</button></div>'; }).join('');
   return h+rnNoHTML()+'<div class="ram-note">'+RN_CARE+'</div>';
@@ -257,7 +259,8 @@ function rnBuyList(w){
   var M={}, ppl=rnFor(), k, a=w*7, z=Math.min(RAM_DAYS,a+7);
   function put(c,n,amt,u){ var o=M[n]||(M[n]={c:c,n:n,x:0,a:0,u:u||''}); o.x++; if(amt){ o.a+=amt; o.u=u; } }
   function meal(k,s){
-    var id=rnMeal(k,s), d=RN_D[id], x=rnExtra(id,k,s);
+    var id=rnMeal(k,s), d=RN_D[id], x=rnExtra(id,k,s), z=s==='m'?bzAt(k):null;
+    if(z){ if(bzRice(z.m)) put('D','Beras'); if(BZ_D[z.m].v) put('V','Timun'); return; }   /* a bazar night: only what is added at home */
     d.sh.forEach(function(q){ var n=q.slice(2); put(q.charAt(0),n,n==='Telur'?ppl:0,'egg'); });
     if(d.pu==='egg') put('P','Telur',rnEggs()+(ppl-1)*2,'egg');
     else if(!d.am) put('P',d.sp||RN_BUY[d.pr],(rnPalms()+ppl-1)*120,'g');

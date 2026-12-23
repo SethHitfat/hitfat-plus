@@ -17,6 +17,7 @@ function rfPriceHTML(){ return RF_PRICE ? '<b>RM'+RF_PRICE+'</b>'+(RF_WAS>RF_PRI
 function rfShopHas(){ return [
   ['/img/p/ram/m-after-a.jpg','Train around your fast','Ringan sebelum berbuka. Yang berat hanya waktu malam, selepas makan turun.','center 62%'],
   ['/ladies/img/menu/'+RN_D.suptempe.i+'.jpg','30 days of meals','Sahur, berbuka dan malam. Makanan kita, porsi ikut tahap awak.'],
+  ['/img/p/bazar/percik.jpg','Bazar Mode','Pergi bazar macam biasa. Pilih 1 lauk, 1 kuih, 1 air, dan coach tunjuk cara makannya.'],
   ['/img/p/ram/w-stand.jpg','A coach every day','Satu pelajaran pendek dan satu misi sehari. Ada soalan? Tanya dalam Team Chat.'],
   ['/img/p/ram/m-raya.jpg','Ready for Raya','Kiraan 30 · 21 · 14 · 7. Workout baru dibuka ikut tarikh.']]; }
 function rfShopQA(){ return [

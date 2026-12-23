@@ -340,7 +340,7 @@ function renderRam(){
   var h=ruHead(ramSeg);
   var sg=ramSeg;
   h+= sg==='mula' ? rfStartHTML() : sg==='hari' ? rfTodayHTML() : sg==='coach' ? rkHubHTML() : sg==='chat' || sg.indexOf('t:')===0 ? rkRoomHTML() : sg==='kata' ? rkKataHTML() : sg==='dm' ? rkDmHTML() : sg==='wk' ? rfWorkoutsHTML() : sg.indexOf('w:')===0 ? rfWkHTML(sg.slice(2)) :
-      sg==='kal' ? ramCalHTML() : sg==='makan' ? rnTodayHTML() : sg==='menu' ? rnMenuHTML() : sg==='beli' ? rnBuyHTML() : sg==='panduan' ? rnGuidesHTML() : sg.indexOf('d:')===0 ? rnDishHTML(sg.slice(2)) : sg.indexOf('sw:')===0 ? rnSwapHTML(sg.slice(3)) : sg==='bahan' ? rfMatHTML() : sg==='siapa' ? rcWhoHTML() : sg==='uji' ? rlTestHTML() : sg==='cetak' ? rfPrintHTML() :
+      sg==='kal' ? ramCalHTML() : sg==='makan' ? rnTodayHTML() : sg==='menu' ? rnMenuHTML() : sg==='beli' ? rnBuyHTML() : sg==='panduan' ? rnGuidesHTML() : sg==='bazar' ? bzHTML() : sg.indexOf('d:')===0 ? rnDishHTML(sg.slice(2)) : sg.indexOf('sw:')===0 ? rnSwapHTML(sg.slice(3)) : sg==='bahan' ? rfMatHTML() : sg==='siapa' ? rcWhoHTML() : sg==='uji' ? rlTestHTML() : sg==='cetak' ? rfPrintHTML() :
       sg.indexOf('g:')===0 ? rfGuideHTML(sg.slice(2)) : sg==='air' ? ramWaterHTML() : sg==='buka' ? ramIftarHTML() : ramTrainHTML();
   if(sg==='latih') h+=ramSettingsHTML();
   el.innerHTML=h; ruNav(sg); if(sg==='hari') ruCentre(); rkShown(sg);
@@ -404,7 +404,7 @@ function ramIftarHTML(){
   h+='<div class="ram-plate-row"><div class="ram-plate"></div><div class="ram-legend"><div><i class="g"></i>Half vegetables / ulam</div><div><i class="y"></i>A quarter rice</div><div><i class="r"></i>A quarter protein (chicken, fish, egg)</div></div></div>';
   h+='<button class="ram-go" onclick="openScan(\'meal\')">'+glyph('photo')+'Scan my plate</button>'+(i&2?'<div class="ram-note">Nak tambah? Tunggu 20 minit dulu, rasa kenyang datang lewat. <a onclick="ramSet(\'g:kawal\')">Makan secukupnya</a></div>':'')+'</div>';
   h+='<div class="ram-card">'+
-    '<div class="ram-li"><span class="ram-ico">🛍️</span><div class="ram-li-b"><b>Bazar: Peraturan Satu</b><span>1 kuih, 1 lauk, 1 air. Pilih yang paling awak nak, bukan semua yang ada.</span></div></div>'+
+    '<div class="ram-li" onclick="bzOpen()"><span class="ram-ico">🛍️</span><div class="ram-li-b"><b>Bazar Mode: Peraturan Satu</b><span>1 lauk, 1 kuih, 1 air. Pilih di sini sebelum pergi.</span></div></div>'+
     '<div class="ram-li"><span class="ram-ico">🍵</span><div class="ram-li-b"><b>Moreh lepas terawih</b><span>Ambil satu sahaja · scan supaya dikira</span></div></div>'+
     '<div class="ram-li"><span class="ram-ico">🍳</span><div class="ram-li-b"><b>Sahur kilat (10 minit)</b><span>Telur rebus + roti, oat + kurma, atau nasi semalam + lauk. Air segelas dulu.</span></div></div></div>';
   h+=ramBaraHTML('meal', (i&3)===3?'Berbuka cara HITFAT: siap! Perut selesa untuk terawih.':'Pelan-pelan makan. Bara tunggu awak habis solat dulu.');
@@ -448,7 +448,7 @@ function rfParent(sg){
   if(sg.indexOf('w:')===0) return ruFrom;
   if(sg==='wk') return 'hari';
   if(sg.indexOf('d:')===0 || sg.indexOf('sw:')===0) return rnFrom;
-  if(sg==='air' || sg==='buka' || sg==='menu' || sg==='beli' || sg==='panduan') return 'makan';
+  if(sg==='air' || sg==='buka' || sg==='menu' || sg==='beli' || sg==='panduan' || sg==='bazar') return 'makan';
   if(sg==='cetak' || sg==='uji') return 'kal';
   if(sg==='siapa' || sg==='g:faq' || sg==='chat' || sg==='kata' || sg==='dm') return 'coach';
   if(sg.indexOf('t:')===0) return 'chat';
@@ -591,7 +591,7 @@ function rfFaqHTML(g){
 function rfGuideHTML(id){
   var g=RF_GUIDE[id]; if(!g) return rfMatHTML();
   return '<div class="rf-gh"><span>'+g.ic+'</span><div><div class="ram-h">'+g.t+'</div>'+(g.p?'<div class="ram-p">'+hesc(g.p)+'</div>':'')+'</div></div>'+
-    (g.gr?rfFaqHTML(g):'<div class="ram-card">'+g.L.map(function(x){ return '<div class="ram-li rf-gl"><div class="ram-li-b"><b>'+hesc(x[0])+'</b><span>'+hesc(x[1])+'</span></div></div>'; }).join('')+'</div>');
+    (g.gr?rfFaqHTML(g):'<div class="ram-card">'+g.L.map(function(x){ return '<div class="ram-li rf-gl"><div class="ram-li-b"><b>'+hesc(x[0])+'</b><span>'+hesc(x[1])+'</span></div></div>'; }).join('')+'</div>'+(id==='bazar'?'<button class="ram-go" onclick="bzOpen()">Open Bazar Mode</button>':''));
 }
 
 /* ── Materials ── */
