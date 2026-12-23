@@ -490,7 +490,7 @@ var RF_GUIDE={
   mula:{ic:'📘',t:'Quick Start Guide',p:'Semua yang awak perlu tahu dalam 1 minit.',L:[
     ['Pilih tahap','Beginner (3× seminggu), Regular atau Fit (4× seminggu). Tiga soalan pendek bantu awak pilih. Nak berjalan sahaja? Move Daily. Boleh tukar bila-bila.'],
     ['Pilih waktu','Empat pilihan. Masa berpuasa, ringan sahaja. Sesi kuat hanya lepas berbuka.'],
-    ['Setiap hari','Buka Workout untuk sesi dan air. Buka Coach untuk pelajaran, misi, berbuka 2 langkah dan puasa.'],
+    ['Setiap hari','Buka Workout untuk sesi dan air. Buka Chat untuk pelajaran, misi, berbuka 2 langkah dan puasa.'],
     ['Hari rehat','Hari tanpa sesi: Terawih Reset 8 atau jalan kaki.'],
     ['Terlepas sehari?','Tak apa. Sambung esok. Kalendar kekal.'],
     ['Alat','Ruang kecil, tuala, kerusi, botol air dan beg galas.']]},
@@ -556,7 +556,7 @@ var RF_GUIDE={
     ['Perlahankan','Letak sudu sekejap antara suapan. Berbual, jangan berlumba.'],
     ['Minum ikut giliran','Air kosong dulu, air manis kemudian. Selalunya segelas kecil dah cukup.'],
     ['Terlebih makan?','Satu malam tak rosakkan sebulan. Sahur macam biasa dan sambung esok.']]},
-  faq:{ic:'❓',t:'Soal jawab',p:'20 soalan yang selalu ditanya. Tekan untuk jawapan.',gr:[['Latihan',9],['Makan dan minum',5],['Berat dan badan',3],['Program',3]],L:[
+  faq:{ic:'❓',t:'Soal jawab',p:'Soalan yang selalu ditanya. Tekan untuk jawapan.',gr:[['Latihan',9],['Makan dan minum',5],['Berat dan badan',3],['Program',3]],L:[
     ['Boleh latihan masa puasa?','Ringan sahaja, dalam rumah, 30–45 minit sebelum berbuka. Sesi berat lepas berbuka.'],
     ['Boleh latih lepas sahur?','Kurang sesuai. Air yang keluar sebagai peluh tak boleh diganti sampai Maghrib. Kalau suka waktu awal, latih sebelum sahur.'],
     ['Berapa lama lepas makan baru boleh latih?','Tunggu 1½ hingga 2 jam. Kalau baru ambil kurma dan air sahaja, awak boleh mula lepas solat Maghrib, kemudian baru makan.'],
@@ -577,10 +577,24 @@ var RF_GUIDE={
     ['Saya terlepas beberapa hari.','Sambung dari hari ini. Program ikut tarikh Ramadhan, bukan "hari ke-" awak.'],
     ['Ahli HITFAT+ dapat program ini?','Tidak. RAMADHAN FIT 30 dijual berasingan.'],
     ['Waktu solat tepat?','Anggaran (beza 1–2 minit). Ikut azan masjid atau JAKIM.']]}};
+/* What a woman may not want to ask Seth in the room (24 Dec 2026: he has no
+   woman to answer). First on her page, and not on a man's. General guidance in
+   our own words after NHS, CDC and breastfeeding associations' public advice.
+   Seth still has to read it, and a doctor the lines on birth and nursing. */
+var RF_FAQ_W=[
+  ['Datang haid. Boleh latihan?','Boleh, kalau badan rasa okay. Awak tak berpuasa, jadi makan dan minum macam biasa, dan latih pada waktu yang awak selesa. Senggugut atau letih? Pilih sesi ringan atau rehat, dan sambung bila dah selesa.'],
+  ['Berat naik masa haid?','Biasa. Ramai wanita simpan lebih air sebelum dan pada awal haid. Bandingkan dengan minggu yang sama bulan lepas, bukan dengan semalam.'],
+  ['Bila haid perlu tengok doktor?','Kalau perlu tukar tuala wanita hampir setiap jam, haid lebih 7 hari, atau sakit teruk. Pening, pucat atau rasa nak pitam? Jangan latihan, dapatkan rawatan.'],
+  ['Baru bersalin. Bila boleh mula?','Selepas pemeriksaan doktor, biasanya sekitar 6 minggu. Czer atau ada komplikasi mungkin lebih lama. Mula dengan Beginner. Jangan lompat atau lari sekurang-kurangnya 3 bulan.'],
+  ['Saya menyusu. Boleh ikut?','Tanya doktor dulu tentang puasa dan latihan, terutama kalau bayi bawah 6 bulan dan menyusu badan sepenuhnya. Jangan kurangkan makan. Lampin bayi kurang basah, atau awak pening dan kencing pekat? Berhenti dan dapatkan nasihat segera.'],
+  ['Terkencing sikit masa lompat?','Ramai wanita alaminya, lebih-lebih lagi selepas bersalin. Pilih Beginner, tiada lompat. Fisio kesihatan pelvis boleh bantu, jadi tak perlu tahan sendiri.'],
+  ['Saya hamil.','Program ini tidak dibina untuk ibu hamil. Tanya doktor awak dulu tentang puasa dan senaman yang sesuai.']];
 /* the questions fold up under their headings; every other guide is a plain list */
 function rfFaqHTML(g){
-  var at=0; return g.gr.map(function(x){ var L=g.L.slice(at,at+x[1]); at+=x[1];
-    return '<div class="ram-sec">'+x[0]+'</div><div class="ram-card rf-faq">'+L.map(function(q){ return '<details><summary>'+hesc(q[0])+'</summary><p>'+hesc(q[1])+'</p></details>'; }).join('')+'</div>'; }).join('');
+  var at=0, one=function(q){ return '<details><summary>'+hesc(q[0])+'</summary><p>'+hesc(q[1])+'</p></details>'; };
+  return (rcC()==='w'?'<div class="ram-sec">Untuk wanita</div><div class="ram-card rf-faq">'+RF_FAQ_W.map(one).join('')+'</div><div class="ram-note">Panduan umum, bukan nasihat doktor.</div>':'')+g.gr.map(function(x){ var L=g.L.slice(at,at+x[1]); at+=x[1];
+    return '<div class="ram-sec">'+x[0]+'</div><div class="ram-card rf-faq">'+L.map(one).join('')+'</div>'; }).join('')+
+    '<button class="rk-ask rk-priv" onclick="rkPriv()">'+rkI('talk')+'Not here? Ask Privately'+ruI('go')+'</button>';
 }
 function rfGuideHTML(id){
   var g=RF_GUIDE[id]; if(!g) return rfMatHTML();
@@ -590,7 +604,7 @@ function rfGuideHTML(id){
 
 /* ── Materials ── */
 var RF_MATS=[['g:mula','📘','Quick Start Guide','Cara guna dalam 1 minit'],['cetak','🗓️','Kalendar cetak','Tampal di peti ais'],['beli','🛒','Shopping list','Ikut menu dan porsi awak'],
-  ['g:selamat','🛟','Panduan keselamatan','Bila perlu berhenti'],['menu','🍽️','30-day menu','Sahur, berbuka, malam'],['g:faq','❓','Soal jawab','20 soalan, jawapan ringkas']];
+  ['g:selamat','🛟','Panduan keselamatan','Bila perlu berhenti'],['menu','🍽️','30-day menu','Sahur, berbuka, malam'],['g:faq','❓','Soal jawab','Jawapan ringkas']];
 function rfMatTile(x){ return '<div class="rf-mat" onclick="ramSet(\''+x[0]+'\')"><span>'+x[1]+'</span><b>'+x[2]+'</b><em>'+x[3]+'</em></div>'; }
 function rfMatHTML(){
   return '<div class="ram-h">Program Materials</div><div class="ram-p">Panduan program. Semua boleh dibaca dalam app.</div><div class="rf-mats">'+RF_MATS.map(rfMatTile).join('')+'</div>'+

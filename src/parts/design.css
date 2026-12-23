@@ -8788,7 +8788,7 @@ html body #ramp :is(.ram-h,.rf-day-t,.rc-blk-h b,.ram-lvl-n,.ram-timer,.ram-ring
 #ramp.lx-in:is(.is-chat,.is-t,.is-dm,.is-kata){padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}#ramp.lx-in.is-dm{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))}
 .app:has(#ramp:is(.is-chat,.is-t,.is-dm)[style*="block"]) #ramnav:before{background:linear-gradient(transparent,var(--x-black) 70%)}
 .app:has(#ramp.is-kata[style*="block"]) #ramnav:before{display:none}
-.lx-hd b.lx-name{cursor:default;font-size:24px;font-weight:700;letter-spacing:-.4px}.rk-chips{overflow:visible}.rk-chips .dot{width:8px;height:8px;border-radius:50%;background:var(--lx);margin-left:2px}
+.lx-hd b.lx-name{cursor:default;font-size:24px;font-weight:700;letter-spacing:-.4px}.rk-chips .dot{width:8px;height:8px;border-radius:50%;background:var(--lx);margin-left:2px}
 .rk-hub{padding-top:14px}
 .rk-ban{position:relative;display:flex;align-items:center;width:100%;height:102px;margin:0 0 15px;padding:0 20px;border:1px solid var(--x-hair);border-radius:16px;overflow:hidden;background:#17171A right center/auto 100% no-repeat;color:#fff;text-align:left;cursor:pointer}
 .rk-ban b{position:relative;font-size:18.5px;letter-spacing:-.3px;line-height:1.16;text-shadow:0 1px 8px rgba(0,0,0,.6)}
@@ -8849,6 +8849,7 @@ html body #ramp :is(.ram-h,.rf-day-t,.rc-blk-h b,.ram-lvl-n,.ram-timer,.ram-ring
 .rk-auto{text-align:center;max-width:290px;margin:0 auto 22px;font-size:13px;line-height:1.4;color:var(--dim)}.rk-dm .rk-tk{margin:-10px 0 24px 53px}
 .rk-sh p{margin:0 4px 12px;font-size:15px;line-height:1.45;color:var(--dim)}.rk-sh-t{display:block;font-size:20px;font-weight:700;margin:2px 4px 8px}.rk-sh ul{background:var(--surface2);margin:12px 0}
 .rk-sh .rk-emo{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:4px 0 12px}.rk-sh .rk-emo button{justify-content:center;min-height:50px;padding:0;border:1.5px solid transparent;border-radius:16px;background:var(--surface2);font-size:24px}.rk-sh .rk-emo .on{border-color:var(--lxt)}.rk-sh .red{color:#FF6961}:root[data-ram="light"] .rk-sh .red{color:#C5121B}
+.rk-priv{margin:22px 0 8px}.rk-sh .rk-wa{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;margin:18px 0 8px;border-radius:99px;background:var(--lx);color:#0B0B0C;font:800 16px var(--font);text-decoration:none}
 /* the coach's posts */
 .rk-kata{padding-top:6px}.rk-pd{margin:0 0 11px 2px;font-size:13.5px;color:var(--dim)}.rk-pd b{font-size:16px;font-weight:600;color:var(--txt);margin-right:9px}
 .rk-post{margin:0 -4px 28px;padding:12px 14px 16px;border-radius:18px;border:1px solid var(--x-hair);background:var(--surface);font-size:16px;line-height:1.42}.rk-post .ph{position:relative;height:178px;border-radius:12px;background:#222 center 22%/cover}

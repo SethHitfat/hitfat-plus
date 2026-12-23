@@ -1,7 +1,8 @@
 -- ═══════════════════════════════════════════════════════════════
 --  RAMADHAN FIT 30 · TEAM CHAT (24 Dec 2026)
 --  Run in project ercvaagznsndvrewlvgt (HITFAT+), after 59-plus-sync.sql.
---  Safe to run again.
+--  Safe to run again, until 65-ram-chat-one-room.sql has been run: that one
+--  puts everybody in one room and replaces three of the functions below.
 --
 --  Seth: "aku nak coach tu tukar kepada chat". Two rooms, the women's team
 --  ('w') and the men's ('m'), each with its own coach. A member is put in one
