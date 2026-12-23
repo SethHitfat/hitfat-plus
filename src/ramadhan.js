@@ -641,14 +641,7 @@ function rfMatHTML(){
   return '<div class="ram-h">Program Materials</div><div class="ram-p">Panduan program. Semua boleh dibaca dalam app.</div><div class="rf-mats">'+RF_MATS.map(rfMatTile).join('')+'</div>'+
     ramBaraHTML('walk','Kalendar cetak tu tampal di peti ais. Pangkah setiap hari!');
 }
-function rfPrintHTML(){
-  var b=ramBase(), h='<div class="rf-print"><div class="rf-print-t">'+RF_NAME+' · Calendar</div><div class="ram-p">Cross off each day. Ramadhan starts '+ramNice(b)+' (estimated).</div><table><tr>';
-  for(var i=0;i<RAM_DAYS;i++){ if(i && i%6===0) h+='</tr><tr>';
-    h+='<td><b>'+(i+1)+'</b><span>'+ramNice(ramAdd(b,i))+'</span><i>'+(rfShort(ramSessKey(i))||'Walk')+'</i><em>□ Fast □ Water 6 □ Train</em></td>'; }
-  h+='</tr></table></div><button class="ram-go ram-noprint" onclick="rfPrint()">'+glyph('doc')+'Print / save as PDF</button>';
-  return h;
-}
-function rfPrint(){ try{ document.body.classList.add('ramprint'); window.print(); }catch(e){} setTimeout(function(){ document.body.classList.remove('ramprint'); },800); }
+/* the calendar to print: ramprint.js */
 
 /* ── RAMADHAN FIT 30: for someone who has not bought it ── */
 function rfSalesHTML(){

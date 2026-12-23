@@ -8333,16 +8333,6 @@ button.kl-tile.kl-tgo{display:block;width:100%;border:0;font:inherit;text-align:
 .rf-chips button.now{border-color:#E30613}.rf-chips button.on{background:#E30613;border-color:#E30613;color:#fff}
 .rf-gh{display:flex;gap:12px;align-items:flex-start}.rf-gh>span{font-size:30px;line-height:1.2}
 .rf-gl{cursor:default}
-.rf-print table{width:100%;border-collapse:collapse;margin-top:8px}
-.rf-print td{border:1px solid var(--line);padding:5px 4px;vertical-align:top;width:16.6%}
-.rf-print td b{display:block;font-size:15px}.rf-print td span,.rf-print td i,.rf-print td em{display:block;font-size:9.5px;font-style:normal;color:var(--mut,#8E8E93)}
-.rf-print td em{margin-top:3px;color:var(--txt)}
-.rf-print-t{font-family:'Oswald',sans-serif;font-size:22px;font-weight:600;color:#E30613}
-@media print{
-  body.ramprint *{visibility:hidden}
-  body.ramprint .rf-print,body.ramprint .rf-print *{visibility:visible}
-  body.ramprint .rf-print{position:absolute;left:0;top:0;width:100%}
-}
 
 /* ═══ RAMADHAN FIT 30: the coach (ramcoach.js, 23 Dec 2026) ═══ */
 .rc-face{display:block;width:46px;height:46px;border-radius:50%;flex:none;background:var(--surface2) center/cover;}
@@ -8631,7 +8621,7 @@ html body #ramp :is(.ram-h,.rf-day-t,.rc-blk-h b,.ram-lvl-n,.ram-timer,.ram-ring
 @keyframes lxspl{0%,62%{opacity:1}to{opacity:0;visibility:hidden}}
 /* the older pages in this frame */
 #ramp .rf-mis{background:var(--x-tint);color:var(--x-ontint)}#ramp .ram-ico,#ramp .rf-mv{background:var(--x-tint);color:var(--lxt)}#ramp .ram-ico svg{width:19px;height:19px}
-#ramp :is(.rf-day-k,.rf-mis b,.rf-mis span svg,.ram-bara b,.ram-opt-b em,.ram-note a,.rf-m-r i,.rf-more,.ram-timer,.rf-print-t){color:var(--lxt)}
+#ramp :is(.rf-day-k,.rf-mis b,.rf-mis span svg,.ram-bara b,.ram-opt-b em,.ram-note a,.rf-m-r i,.rf-more,.ram-timer){color:var(--lxt)}
 #ramp :is(.ram-go,.ram-no,.ram-d.x,.ram-d.rx,.ram-chk.on){background:var(--lx);color:var(--on)}#ramp .ram-chk.on{border-color:var(--lx)}#ramp .ram-chk.on:after{border-color:var(--on)}
 #ramp :is(.ram-go,.ram-go2){border-radius:99px;min-height:52px}
 #ramp .rc-chips .on{background:var(--lx);border-color:var(--lx);color:var(--on)}#ramp .rc-chips button{border-radius:99px}#ramp .ram-sec{text-transform:none;letter-spacing:0;font-size:15px;font-weight:600;color:var(--txt)}
@@ -8645,7 +8635,6 @@ html body #ramp :is(.ram-h,.rf-day-t,.rc-blk-h b,.ram-lvl-n,.ram-timer,.ram-ring
 :root:not([data-ram="light"]) #ramp :is(.ram-t-ok,.ram-t-am,.ram-t-red){background:#29292D;color:#fff}
 :root:not([data-ram="light"]) #ramp .ram-d.p{background:#3A4010;color:#EFFBA0}:root:not([data-ram="light"]) #ramp .ram-d.r{background:#15301F;color:#9FE0BC}
 :root:not([data-ram="light"]) #ramp .rc-q .ok{background:#15301F;border-color:#2E9D5B;color:#C9F2DA}:root:not([data-ram="light"]) #ramp .rc-q .no{color:#FF9A9A}
-@media print{html:root body.ramprint #ramp{--txt:#000;--mut:#444;--line:#999;background:#fff}}
 @media (prefers-reduced-motion:no-preference){.lx-find .gl{animation:lxa 4s linear infinite}@keyframes lxa{to{--lxa:360deg}}.lx-sh>div{animation:lxup .24s ease-out}@keyframes lxup{from{transform:translateY(60px)}}.lx-tile .ph,.lx-card{transition:transform .18s}.lx-tile:active .ph,.lx-card:active{transform:scale(.98)}}
 @media (prefers-reduced-motion:reduce){.lx-spl{display:none!important}}
 #ramp .lx-note+.rf-day{margin-top:12px}
@@ -8762,3 +8751,8 @@ html body #ramp :is(.ram-h,.rf-day-t,.rc-blk-h b,.ram-lvl-n,.ram-timer,.ram-ring
 .rl-num{display:flex;gap:8px}.rl-num>*{min-height:52px;border:0;border-radius:14px;background:var(--surface);color:var(--txt);font:600 18px 'Inter',sans-serif}.rl-num button{flex:0 0 52px;cursor:pointer}.rl-num input{flex:1;min-width:0;text-align:center;-moz-appearance:textfield}.rl-num input::-webkit-inner-spin-button{display:none}.rl-num .sv{flex:0 0 84px;background:var(--lx);color:var(--on);font-size:16px}
 #ramp :is(.rl-t,.rl-card,.rl-go) .lx-w{font-family:'Archivo','Inter',sans-serif;font-stretch:125%;font-weight:900;text-transform:uppercase;letter-spacing:-.8px;line-height:1.02}
 @media (max-height:740px){.rl-q>button{min-height:62px}.rl-walk{margin-top:9px;min-height:44px}.rr-pace button.p-beg,.rr-pace button.p-reg,.rr-pace button.p-fit{min-height:100px}}
+/* the calendar to print (ramprint.js) */
+.rp h2{font-size:34px;margin:6px 0 8px}.rp p{color:var(--mut);font-size:15px;margin:0 0 16px}
+.rp-pg{aspect-ratio:210/297;background:#fff;border-radius:10px;overflow:hidden;display:grid;place-items:center;color:#5A5C64;font-size:14px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.rp-pg img{display:block;width:100%;height:100%}.rp-pg .ram-go2{width:auto;padding:0 16px}
+.rp-bar{position:sticky;bottom:calc(96px + env(safe-area-inset-bottom));margin-top:18px;z-index:3}.rp-bar .ram-go{margin:0}.rp-bar .ram-go:disabled{opacity:.55}
