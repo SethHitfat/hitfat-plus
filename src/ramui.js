@@ -132,7 +132,7 @@ function ruHead(sg){
   if(!RU_TOP[sg]){ var up=rfParent(sg);
     return '<div class="lx-hd lx-sub ram-noprint"><button class="lx-ic rf-back" aria-label="Back" onclick="ramSet(\''+up+'\')">'+ruI('back')+'</button><b>'+rfTabName(up)+'</b></div>'; }
   return '<div class="lx-top ram-noprint"><div class="lx-hd"><button class="lx-mark" aria-label="Back to HITFAT+" onclick="ramBack()"><img src="/img/brand/hfplus-duo.png" alt=""></button>'+
-      (sg==='coach'?'<b class="lx-name">Chat</b><button class="lx-ic" aria-label="Write a message" onclick="rkWrite()">'+rkI('write')+'</button></div><div class="lx-chips rk-chips"><button onclick="ramSet(\'dm\')">'+rkI('talk')+'Direct Messages'+(rkStep()?'<i class="dot" aria-label="new"></i>':'')+'</button><button onclick="ramSet(\'g:faq\')">'+rkI('ask')+'Questions</button></div></div>':
+      (sg==='coach'?'<b class="lx-name">Chat</b><button class="lx-ic" aria-label="Write a message" onclick="rkWrite()">'+rkI('write')+'</button></div><div class="lx-chips rk-chips"><button onclick="ramSet(\'dm\')">'+rkI('talk')+'Direct Messages'+(rkStep()?'<i class="dot" aria-label="new"></i>':'')+'</button><button onclick="rkPriv()">'+ruI('lock')+'Ask Privately</button><button onclick="ramSet(\'g:faq\')">'+rkI('ask')+'Questions</button></div></div>':
       '<button class="lx-name" aria-label="'+RF_NAME+': menu" onclick="ruSheet(\'menu\')">Ramadhan'+ruI('down')+'</button>'+
       '<button class="lx-ic" aria-label="Invite a friend" onclick="ruInvite()">'+ruI('add')+'</button></div>'+
     (sg==='hari'?'<div class="lx-chips">'+[['mula','Start Here','up'],['latih','Edit Plan','plan'],['bahan','Guides','book'],['air','Water','drop'],['buka','Iftar','plate']].map(function(x,i){
