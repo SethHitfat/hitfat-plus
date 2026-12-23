@@ -639,7 +639,7 @@ var LB30_INST={
 function lbInstSheet(after){
   var steps=LB30_INST[hfBrowser()]||LB30_INST.safari, ios=hfPhone()==='ios';
   $('pw-body').innerHTML='<div class="pwtop"><span></span><button class="pwx" aria-label="Tutup" onclick="closeProduct()">✕</button></div>'+
-    '<div class="sc-sh"><img class="hi-icon" src="/img/icon/icon-192.png?v=3" alt=""><div class="sc-sh-k">Letak di telefon anda</div>'+
+    '<div class="sc-sh"><img class="hi-icon" src="/img/icon/app-192.png?v=1" alt=""><div class="sc-sh-k">Letak di telefon anda</div>'+
     '<div class="hi-t">Buka sekali tekan, skrin penuh, dan Bara boleh ingatkan anda</div>'+
     '<div class="pu-steps">'+steps.map(function(t,i){ return '<div><b>'+(i+1)+'</b><span>'+t+'</span></div>'; }).join('')+'</div>'+
     '<div class="sc-sh-f">'+(ios?'Pelan anda disimpan dalam akaun, jadi ia tetap ada lepas log masuk semula.':'Tak perlu Play Store. Beberapa saat sahaja.')+'</div>'+

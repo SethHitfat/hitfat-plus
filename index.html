@@ -11191,9 +11191,9 @@ html body #ramp :is(.ram-h,.rf-day-t,.rf-wel-t,.rc-blk-h b,.ram-lvl-n,.ram-timer
 :root[data-theme="light"] #t42 .t42-chip.done{color:#157A35;background:rgba(21,122,53,.10);}
 
 </style>
-<link rel="icon" type="image/png" sizes="32x32" href="/img/icon/favicon-32.png?v=3">
-<link rel="icon" type="image/png" sizes="64x64" href="/img/icon/favicon-64.png?v=3">
-<link rel="apple-touch-icon" href="/img/icon/apple-touch-icon.png?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/icon/app-fav-32.png?v=1">
+<link rel="icon" type="image/png" sizes="64x64" href="/img/icon/app-fav-64.png?v=1">
+<link rel="apple-touch-icon" href="/img/icon/app-apple-180.png?v=1">
 <link rel="manifest" href="/manifest.webmanifest">
 <!-- what an iPhone shows while the app opens: plain black, so the splash sequence starts from nothing -->
 <link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/img/splash/splash-1320x2868.png">
@@ -13866,7 +13866,7 @@ function hfInstallSteps(br){
 function pushInstallHelp(){
   var br=hfBrowser()||'safari', ios=hfPhone()==='ios';
   $('pw-body').innerHTML='<div class="pwtop"><span></span><button class="pwx" aria-label="Tutup" onclick="closeProduct()">✕</button></div>'+
-    '<div class="sc-sh"><img class="hi-icon" src="/img/icon/icon-192.png?v=3" alt=""><div class="sc-sh-k">HITFAT+ on your Home Screen</div>'+
+    '<div class="sc-sh"><img class="hi-icon" src="/img/icon/app-192.png?v=1" alt=""><div class="sc-sh-k">HITFAT+ on your Home Screen</div>'+
     '<div class="hi-t">Opens like an app, full screen, and lets Bara send you reminders</div>'+
     '<div class="pu-steps">'+hfInstallSteps(br).map(function(t,i){ return '<div><b>'+(i+1)+'</b><span>'+t+'</span></div>'; }).join('')+'</div>'+
     '<div class="sc-sh-f">'+(ios?'Apple allows web notifications only for apps added to the Home Screen (iOS 16.4 or later).':'No Play Store needed. It takes a few seconds.')+'</div></div>';
@@ -17803,7 +17803,7 @@ var LB30_INST={
 function lbInstSheet(after){
   var steps=LB30_INST[hfBrowser()]||LB30_INST.safari, ios=hfPhone()==='ios';
   $('pw-body').innerHTML='<div class="pwtop"><span></span><button class="pwx" aria-label="Tutup" onclick="closeProduct()">✕</button></div>'+
-    '<div class="sc-sh"><img class="hi-icon" src="/img/icon/icon-192.png?v=3" alt=""><div class="sc-sh-k">Letak di telefon anda</div>'+
+    '<div class="sc-sh"><img class="hi-icon" src="/img/icon/app-192.png?v=1" alt=""><div class="sc-sh-k">Letak di telefon anda</div>'+
     '<div class="hi-t">Buka sekali tekan, skrin penuh, dan Bara boleh ingatkan anda</div>'+
     '<div class="pu-steps">'+steps.map(function(t,i){ return '<div><b>'+(i+1)+'</b><span>'+t+'</span></div>'; }).join('')+'</div>'+
     '<div class="sc-sh-f">'+(ios?'Pelan anda disimpan dalam akaun, jadi ia tetap ada lepas log masuk semula.':'Tak perlu Play Store. Beberapa saat sahaja.')+'</div>'+
