@@ -341,9 +341,10 @@ function renderRam(){
 function ramTickStart(){
   if(_ramTick) return;
   _ramTick=setInterval(function(){
-    var cd=$('ram-cd'), pr=$('ram-pray'), pc=$('ru-cd');
+    var cd=$('ram-cd'), pr=$('ram-pray'), pc=$('ru-cd'), ub=$('ru-bar');
     if(!cd && !pr && !pc){ clearInterval(_ramTick); _ramTick=null; return; }
     var T=ramTimes(), h=ramNowH();
+    if(ub) ub.style.width=ruBarP(T,h).toFixed(1)+'%';
     if(pc) pc.textContent=ramLeft(T.maghrib-h);
     if(cd) cd.textContent=ramLeft((h<T.imsak?T.imsak:T.maghrib)-h);
     if(pr){ var s=ramPrayLeft(); pr.textContent=Math.floor(s/60)+':'+('0'+s%60).slice(-2); }
@@ -405,7 +406,7 @@ function ramIftarHTML(){
 function ramCalHTML(){
   var b=ramBase(), k=ramK(), all=HF.data.daily||{}, r=ramData(), h='', i, w, d, cls;
   function cell(i,inner,cls,lab){ return '<div class="ram-d '+cls+(i===k?' now':'')+'" onclick="rfOpenDay('+i+')"><b>'+inner+'</b>'+(lab?'<i>'+lab+'</i>':'')+'</div>'; }
-  h+='<div class="ram-h">Calendar</div><div class="ram-p">2 weeks of Prep (bonus) · 30 days · Syawal. Tap a day to open its lesson and session.</div>';
+  h+='<div class="ram-h">Calendar</div><div class="ram-p">2 weeks of Prep (bonus) · 30 days · Syawal. Tap a day to open its lesson and session.</div>'+ruGoalHTML();
   for(w=0;w<2;w++){
     h+='<div class="ram-sec">Prep · Week '+(w+1)+'</div><div class="ram-dots rf-week">';
     for(i=-RAM_PREP+w*7;i<-RAM_PREP+w*7+7;i++){ d=ramAdd(b,i); cls=d>ramToday()?'':ramTrained(d)?'p':''; h+=cell(i,cls==='p'?'✓':(RAM_PREP+i+1),cls,'Prep 5'); }
