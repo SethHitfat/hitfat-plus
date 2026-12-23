@@ -23,8 +23,8 @@ var RR=[
   {k:16, d:14, n:'Shape', m:'after-b', w:'climb', e:'Core and posture',     t:'Dua minggu lagi. Kita kuatkan perut dan postur, supaya awak berdiri lebih tegak.'},
   {k:23, d:7,  n:'Shine', m:'raya',    w:'hero',  e:'Short and full of energy', t:'Seminggu lagi! Sesi paling pendek dan bertenaga. Malam-malam ini, ibadah dan tidur didahulukan.'}];
 /* the seven days of a stage: 2 = the stage's own session, 1 = the level's, 0 = Terawih Reset 8.
-   Still 3 a week for Medium and 4 for Hard */
-var RR_WEEK={medium:[2,0,1,0,0,2,0], hard:[2,0,1,1,0,2,0]};
+   Still 3 a week for Beginner and 4 for Regular and Fit */
+var RR_WEEK={beg:[2,0,1,0,0,2,0], reg:[2,0,1,1,0,2,0], fit:[2,0,1,1,0,2,0]};
 
 /* the six sessions. [key, name, sets, work, rest, blocks, man's moves, woman's moves, block names, why] */
 [['buildL','Build 12',2,40,20,[2,3],['Squat Pause','Incline Push Up (Chair)','Hip Thrust','Bottle Bent Over Row','Bird Dog'],['Squat Pulse','Knee Push Ups','Single Leg Glutes Bridge','Side Lunges','High Plank'],
@@ -61,7 +61,9 @@ function rrN(n,w){ return n+' '+w+(n===1?'':'s'); }
 /* the session of a day of Ramadhan: a stage's own on the day it opens, and five days later */
 function rrSess(k,t,light){
   var i=rrAt(k), W=i ? RR_WEEK[t][k-RR[i].k] : k===RR[1].k-1 ? 0 : RF_WEEK[t][k%7];   /* an easy day before Build opens */
-  return !W ? 'stretch' : W===2 ? RR[i].n.toLowerCase()+(light?'L':'H') : light ? 'ready' : 'after';
+  if(!W) return 'stretch';
+  if(W===2) return RR[i].n.toLowerCase()+(light||t==='beg'?'L':t==='fit'?'X':'H');
+  return t==='beg' ? (i?'ready':'first') : light ? 'ready' : t==='fit' ? 'power' : 'after';   /* a beginner goes from 10 minutes to 12 when Build opens */
 }
 /* a workout whose date has not come */
 function rrSealed(w){ return !!(w && w.st && rrShut(w.st)); }
@@ -83,7 +85,7 @@ function rrSeen(go){
   if(go && w) ramSet('w:'+w.id); else renderRam();
 }
 function rrNewHTML(i){
-  var s=RR[i], L=RF_WK.filter(function(w){ return w.st===i; });
+  var s=RR[i], L=RF_WK.filter(function(w){ return w.st===i && rlFor(w) && (ramTier()!=='beg' || w.when==='pre'); });
   return '<div class="rr-new" role="dialog" aria-label="'+s.n+' is open" style="'+rrPic(i)+'"><button class="lx-ic" aria-label="Close" onclick="rrSeen()">'+ruI('x')+'</button><div><em>'+(i?'Now open':'Day 1')+'</em>'+
     '<p class="rr-big"><b class="lx-w">'+rrLeft()+'</b><span>'+(rrLeft()===1?'day':'days')+'<br>to Raya</span></p><b class="lx-w rr-name">'+s.n+'</b>'+
     (L.length?'<div class="rr-got">'+L.map(function(w){ return '<span>'+ruI('check')+hesc(rfWkName(w))+' · '+(w.when==='post'?'after iftar':'any time')+'</span>'; }).join('')+'</div>':'')+
@@ -113,8 +115,8 @@ function rrBajuHTML(){
 
 /* ── Calendar ── */
 function rrCell(i){
-  var d=ramAdd(ramBase(),i), dt=ramDate(d), key=ramSessKey(i), tr=ruDone(i), o=(HF.data.daily||{})[d], fa=!!(o&&o.ram), c=!key?'walk':/H$|^after$/.test(key)?'hard':key==='stretch'?'rest':'light';
-  return '<button class="ram-d '+(tr?'dn ':'')+(i===ramK()?'now ':'')+(d<ramToday()?'past ':'')+(/[LH]$/.test(key)?'new':'')+'" aria-label="'+(i<0?'Prep day '+(RAM_PREP+i+1):'Day '+(i+1))+', '+ramNice(d)+(tr?', trained':'')+(fa?', fasted':'')+'" onclick="rfOpenDay('+i+')">'+
+  var d=ramAdd(ramBase(),i), dt=ramDate(d), key=ramSessKey(i), tr=ruDone(i), o=(HF.data.daily||{})[d], fa=!!(o&&o.ram), c=!key?'walk':/^(build|shape|shine)[HX]$|^(after|power)$/.test(key)?'hard':key==='stretch'?'rest':'light';
+  return '<button class="ram-d '+(tr?'dn ':'')+(i===ramK()?'now ':'')+(d<ramToday()?'past ':'')+(/^(build|shape|shine)/.test(key)?'new':'')+'" aria-label="'+(i<0?'Prep day '+(RAM_PREP+i+1):'Day '+(i+1))+', '+ramNice(d)+(tr?', trained':'')+(fa?', fasted':'')+'" onclick="rfOpenDay('+i+')">'+
     '<i>'+['S','M','T','W','T','F','S'][dt.getDay()]+'</i><b>'+(tr?ruI('check'):dt.getDate())+'</b><u class="t-'+c+'"></u>'+(fa?'<s>'+ruI('moon')+'</s>':'')+'</button>';
 }
 function rrStage(i){
@@ -122,7 +124,7 @@ function rrStage(i){
   for(j=s.k;j<=end;j++){ L.push(rrCell(j)); if(ruDone(j)) n++; }
   return '<details class="rr-st'+(shut?' shut':'')+(now?' now':'')+'"'+(now||(k<0&&!i)?' open':'')+'><summary style="'+rrPic(i)+'"><span class="rr-d"><b class="lx-w">'+s.d+'</b>days</span><span class="rr-t"><b class="lx-w">'+s.n+'</b>'+s.e+'<i>'+ramNice(rrDay(i))+' – '+ramNice(ramAdd(ramBase(),end))+'</i></span>'+
     '<em>'+(shut?ruI('lock')+rrOpens(i):past?ruI('check')+n+' trained':'Now')+'</em></summary><div class="rr-days">'+L.join('')+'</div>'+
-    (i?'<div class="rr-wks">'+RF_WK.filter(function(w){ return w.st===i; }).map(function(w){ return '<button onclick="ramSet(\'w:'+w.id+'\')"><span class="ph" style="'+ruPic(w)+'">'+(shut?ruI('lock'):'')+'</span><b>'+hesc(rfWkName(w))+'</b><i>'+(w.when==='post'?'After iftar':'Any time')+'</i></button>'; }).join('')+'</div>':'')+'</details>';
+    (i?'<div class="rr-wks">'+RF_WK.filter(function(w){ return w.st===i && rlFor(w); }).map(function(w){ return '<button onclick="ramSet(\'w:'+w.id+'\')"><span class="ph" style="'+ruPic(w)+'">'+(shut?ruI('lock'):'')+'</span><b>'+hesc(rfWkName(w))+'</b><i>'+(w.when==='post'?'After iftar':'Any time')+'</i></button>'; }).join('')+'</div>':'')+'</details>';
 }
 function rrPrep(){
   var k=ramK(), L=[], n=0, j; for(j=-RAM_PREP;j<0;j++){ L.push(rrCell(j)); if(ruDone(j)) n++; }
@@ -139,16 +141,18 @@ function ramCalHTML(){
     '<div class="rr-tot"><div><b>'+tr+' / '+RU_GOAL+'</b><span>trained</span></div><div><b>'+ramFasted()+' / '+RAM_DAYS+'</b><span>fasted</span></div><div><b>'+(raya?r.six.length+' / 6':rrAtOpen()+' / '+RR.length)+'</b><span>'+(raya?'puasa enam':'stages open')+'</span></div></div>'+
     (raya?done:'')+(k<0?rrPrep():'')+RR.map(function(_,j){ return rrStage(j); }).join('')+(k<0?'':rrPrep())+
     '<div class="rr-key"><span><u class="t-light"></u>Light</span><span><u class="t-hard"></u>Strong</span><span><u class="t-rest"></u>Reset</span><span>'+ruI('moon')+'Fasted</span></div>'+
-    rrBajuHTML()+(raya?'':done)+'<button class="ram-go2 ram-noprint" onclick="ramSet(\'cetak\')">Printable calendar</button>';
+    rlTestCard()+rrBajuHTML()+(raya?'':done)+'<button class="ram-go2 ram-noprint" onclick="ramSet(\'cetak\')">Printable calendar</button>';
 }
 function rrAtOpen(){ return RR.filter(function(_,i){ return !rrShut(i); }).length; }
 
-/* ── Start Here: four screens, two taps to answer, then the first session ── */
+/* ── Start Here: hello, three questions, the level, the time, the road ── */
 var rrStep=0;
-function rrSteps(){ return ramTier()==='easy' ? [0,1,3] : [0,1,2,3]; }
+function rrSteps(){ return ramTier()==='walk' ? [0,1,2,4] : [0,1,2,3,4]; }
 function rrGo(d){
   var L=rrSteps(), i=L.indexOf(rrStep)+d;
   if(rfVidOn){ rfVidOn=false; if(d<0) return renderRam(); }
+  if(rrStep===1 && d<0 && rlQ){ rlQ--; return renderRam(); }
+  rlQ=0;
   if(i<0 || i>=L.length) return ramSet('hari');
   rrStep=L[i]; renderRam(); try{ $('screen').scrollTop=0; }catch(e){}
 }
@@ -160,29 +164,30 @@ function rrHead(){
 /* the one button at the bottom */
 function rrNext(){
   var ph=ramPhase(), w=ruOfDay(ramK());
-  if(rrStep===1 && !ramTier()) return '<button class="lx-start off" onclick="toast(\'Pick one first\')">Pick one to go on</button>';
-  if(rrStep<3) return '<button class="lx-start" onclick="rrGo(1)">'+(rrStep?'Next':'Let’s go')+'</button>';
-  return ph==='before' ? '<button class="lx-start" onclick="rfPlayWk(\'p0\')">Try Prep 5 now · 5 min</button>' : '<button class="lx-start" onclick="ramSet(\''+(w?'w:'+w.id:'hari')+'\')">See today’s workout</button>';
+  if(rrStep===1) return '<button class="lx-start off" onclick="rrGo(1)">I know my level</button>';
+  if(rrStep===2 && !ramTier()) return '<button class="lx-start off" onclick="toast(\'Pick one first\')">Pick one to go on</button>';
+  if(rrStep<4) return '<button class="lx-start" onclick="rrGo(1)">'+(rrStep?'Next':'Let’s go')+'</button>';
+  return ph==='before' ? (ramTier()==='fit' ? '<button class="lx-start" onclick="rfPlayWk(\'px\')">Try Prep 10 now · 10 min</button>' : '<button class="lx-start" onclick="rfPlayWk(\'p0\')">Try Prep 5 now · 5 min</button>') : '<button class="lx-start" onclick="ramSet(\''+(w?'w:'+w.id:'hari')+'\')">See today’s workout</button>';
 }
-var RR_TIER={easy:['stand','stand','6,000 steps','Every day'],medium:['ready-a','squat','12 min · light','3× a week'],hard:['after-a','hplank','20 min · strong','4× a week']};
+/* [man's picture, woman's picture, line, how far down the face is in each, %] */
+var RR_TIER={beg:['ready-a','squat','10–12 min · 3× a week',24,24],reg:['after-a','side','20 min · 4× a week',54,17],fit:['raya','hero','26 min · 4× a week + challenge',17,20]};
 function rfStartHTML(){
   var t=ramTier(), T, w=rcC()==='w', pic=function(a,b){ return 'background-image:url(\'/img/p/ram/'+(w?'w-'+b:'m-'+a)+'.jpg\')'; }, h='';
-  if(rrStep===2 && t==='easy') rrStep=1;
+  if(rrStep===3 && t==='walk') rrStep=2;
   if(rfVidOn) return '<div class="rr-pg"><div class="rf-vid"><iframe title="'+RF_VIDEO.t+'" src="'+(typeof acVimeo==='function'?acVimeo(RF_VIDEO.v):'https://player.vimeo.com/video/'+RF_VIDEO.v)+'&autoplay=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div></div>';
-  if(!rrStep) return '<div class="rr-pg rr-p0" style="'+pic('raya','hero')+'"><div><b class="lx-w">Ready<br>for Raya?</b><div class="rr-tags"><span>30 days</span><span>5–20 min</span><span>At home</span></div>'+
-    '<div class="rr-say">'+rcFace()+'<span>Saya bimbing awak setiap hari sampai Raya. Dua soalan cepat, lepas tu kita mula.</span></div>'+
+  if(!rrStep) return '<div class="rr-pg rr-p0" style="'+pic('raya','hero')+'"><div><b class="lx-w">Ready<br>for Raya?</b><div class="rr-tags"><span>30 days</span><span>3 levels</span><span>At home</span></div>'+
+    '<div class="rr-say">'+rcFace()+'<span>Saya bimbing awak setiap hari sampai Raya. Beberapa soalan cepat, lepas tu kita mula.</span></div>'+
     '<button class="rr-watch" onclick="rfVid()">'+glyph('play')+'Watch first · 3 min</button></div></div>';
-  if(rrStep===1) return '<div class="rr-pg"><b class="lx-w">Pick your<br>pace</b><div class="rr-pace">'+RAM_TIERS.map(function(x){ var q=RR_TIER[x.k], on=t===x.k;
-      return '<button class="'+(on?'on':'')+'" aria-pressed="'+on+'" onclick="ramSetTier(\''+x.k+'\')" style="'+pic(q[0],q[1])+'"><span><i>'+x.e.charAt(0)+x.e.slice(1).toLowerCase()+'</i><b>'+x.n+'</b>'+q[2]+' · '+q[3]+'</span>'+(on?'<em>'+ruI('check')+'</em>':'')+'</button>'; }).join('')+'</div>'+
-    '<div class="ram-note">Ada penyakit, hamil atau makan ubat? Tanya doktor dulu. <a onclick="ramSet(\'g:selamat\')">Panduan keselamatan</a></div></div>';
-  if(rrStep===2){
+  if(rrStep===1) return rlQuizHTML();
+  if(rrStep===2) return rlLevelsHTML();
+  if(rrStep===3){
     T=ramTimes(ramPlanDay());
     h='<div class="rr-pg"><b class="lx-w">When will<br>you train?</b><div class="rr-when">'+['sahur','pre','','iftar2h','terawih'].map(function(k){
       if(!k) return '<div class="rr-azan">'+ruI('moon')+'<span>Maghrib <b>'+ramClock(T.maghrib)+'</b> · eat, solat, rest</span></div>';   /* the azan, so the times read as start times */
       var x=RAM_SLOTS.filter(function(s){ return s.k===k; })[0], on=ramSlot().k===k, c=ramClock(ramSlotAt(x)).split(' ');
       return '<button class="'+(on?'on':'')+'" aria-pressed="'+on+'" onclick="ramSetSlot(\''+k+'\')"><b>'+c[0]+'<i>'+c[1]+'</i></b><span>'+x.w+'<em>'+x.y+'</em></span>'+(on?ruI('check'):k===ramSlotBest()?'<u>Best for you</u>':'')+'</button>'; }).join('')+'</div>';
     return h+'<div class="rr-neg"><label>'+(ramPhase()==='ram'?'Today':'Ramadhan Day 1')+'<select aria-label="Your state" onchange="ramSetNeg(this.value)">'+RAM_NEGERI.map(function(n){ return '<option value="'+n[0]+'"'+(n[0]===ramNeg()[0]?' selected':'')+'>'+n[1]+'</option>'; }).join('')+'</select></label></div>'+
-      '<div class="ram-note">'+(t==='hard'&&ramSlot().k==='pre'?'Sebelum berbuka, sesi awak jadi versi ringan. Yang kuat hanya lepas berbuka.':'Waktu mula latihan (anggaran).')+'</div></div>';
+      '<div class="ram-note">'+(t!=='beg'&&ramSlot().k==='pre'?'Sebelum berbuka, sesi awak jadi versi ringan. Yang kuat hanya lepas berbuka.':'Waktu mula latihan (anggaran).')+'</div></div>';
   }
   return '<div class="rr-pg"><b class="lx-w">Your road<br>to Raya</b><div class="rr-road">'+RR.map(function(s,i){ return '<div class="'+(rrShut(i)?'shut':'')+'" style="'+rrPic(i)+'"><em>'+(rrShut(i)?ruI('lock')+ramNice(rrDay(i)):'Open')+'</em><span><b class="lx-w">'+s.d+'</b>days</span><b class="lx-w">'+s.n+'</b></div>'; }).join('')+'</div>'+
     '<div class="rr-say">'+rcFace()+'<span>Setiap peringkat dibuka ikut tarikh, dengan workout baru. Kita sampai ke '+ramNice(rrRaya())+' sama-sama.</span></div></div>';
