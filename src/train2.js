@@ -167,7 +167,11 @@ function fplanCard(p){
    on one side, on a bright gradient; the name big and heavy in the middle,
    how long top left, the level bottom left. The words are live text, not
    baked into a picture, so they stay sharp and can change. Each plan keeps
-   its own colour wherever it shows. */
+   its own colour wherever it shows.
+   (24 Dec 2026, Seth: "buat lagi lawa, lagi nampak canggih", after Ladder) the
+   photo is shown as it was shot now, toned down a little, and the words sit
+   bottom left, off the face; no cut-out and no neon edge. The palette stays
+   for the posters that have no photo. See "Studio posters" in design.css. */
 const HPO_PAL={red:['#FF4A3D','#B3121B','#5E070C','#FFC21A'], orange:['#FF8A2A','#D9480F','#6A2604','#FFE14D'],
   magenta:['#F0509E','#9C1A72','#4A0A36','#3EE6CF'], charcoal:['#4A4A50','#151517','#000000','#E30613'],
   blue:['#4D78FF','#1B2FA8','#0E1A60','#3EE6CF'], purple:['#8A5CFF','#3A1C9C','#1E0F55','#FF4D8D'],
@@ -190,13 +194,10 @@ function hpoLen(p){ return p.len ? p.len : typeof p.days==='number' ? p.days+' d
 function hpoCard(p,o){
   o=o||{};
   const c=hpoPal(p), pic=hpoPic(p), cut=hasPhoto(p) && HPO_MASK.has(pic);
-  const pos=hasPhoto(p)?(imgPos(p,o.wide?1.78:1.6)||'').replace(/;$/,''):'';
-  const mv=(typeof IMG_V!=='undefined'&&IMG_V[pic])?'?v='+IMG_V[pic]:'';
-  const msk=cut?';-webkit-mask-image:url(\'/img/p/mask/'+pic+'.png'+mv+'\');mask-image:url(\'/img/p/mask/'+pic+'.png'+mv+'\')'+
-    (pos?';'+pos.replace(/background-/g,'-webkit-mask-')+';'+pos.replace(/background-/g,'mask-'):''):'';
+  const pos=hasPhoto(p)?(imgPos(p,o.wide?1.78:/hpo-sq/.test(o.cls||'')?.8:1.6,true)||'').replace(/;$/,''):'';
   const tot=typeof p.days==='number'?p.days:(p.weeks||p.oneTime)?progDays(p):0, done=tot?progDone(p.id):0, going=done>0&&done<tot, fin=tot>0&&done>=tot;
   return '<div class="hpo'+(o.wide?' hpo-w':'')+(o.cls?' '+o.cls:'')+(cut?'':' hpo-flat')+'" onclick="openProgram(\''+p.id+'\')" style="--a:'+c[0]+';--b:'+c[1]+';--rim:'+c[3]+'">'+
-    (hasPhoto(p)?'<div class="hpo-fig"><div class="hpo-ph" style="background-image:url(\''+progImg(p)+'\'),linear-gradient('+c[2]+','+c[2]+')'+(pos?';'+pos:'')+msk+'"></div></div>':'')+
+    (hasPhoto(p)?'<div class="hpo-fig"><div class="hpo-ph" style="background-image:url(\''+progImg(p)+'\')'+(pos?';'+pos:'')+'"></div></div>':'')+
     (function(){ const L=o.len!==undefined?o.len:hpoLen(p), k=[o.kick,L].filter(Boolean).join(' · '); return k?'<span class="hpo-len">'+hesc(k)+'</span>':''; })()+lockTag(p)+(o.badge?'<span class="hpo-new">'+o.badge+'</span>':'')+
     '<div class="hpo-t'+(p.name.length>14?' sm':'')+'">'+hesc(p.name)+'</div>'+
     (going?'<div class="hpo-go"><span>'+(o.ms?(o.ms===true?'Hari':o.ms)+' '+(done+1)+' / '+tot:'Day '+(done+1)+' of '+tot)+'</span><i><b style="width:'+Math.round(done/tot*100)+'%"></b></i></div>'
@@ -213,10 +214,7 @@ function hpoArt(p,o){
   o=o||{};
   const c=hpoPal(p), pic=hpoPic(p), cut=hasPhoto(p) && HPO_MASK.has(pic);
   const pos=hasPhoto(p)?(imgPos(p,o.ar||FA.row)||'').replace(/;$/,''):'';
-  const mv=(typeof IMG_V!=='undefined'&&IMG_V[pic])?'?v='+IMG_V[pic]:'';
-  const msk=cut?';-webkit-mask-image:url(\'/img/p/mask/'+pic+'.png'+mv+'\');mask-image:url(\'/img/p/mask/'+pic+'.png'+mv+'\')'+
-    (pos?';'+pos.replace(/background-/g,'-webkit-mask-')+';'+pos.replace(/background-/g,'mask-'):''):'';
-  const fig=cut?'<div class="hpo-fig"><div class="hpo-ph" style="background-image:url(\''+progImg(p)+'\'),linear-gradient('+c[2]+','+c[2]+')'+(pos?';'+pos:'')+msk+'"></div></div>'
+  const fig=cut?'<div class="hpo-fig"><div class="hpo-ph" style="background-image:url(\''+progImg(p)+'\')'+(pos?';'+pos:'')+'"></div></div>'
            :'<span class="hpo-gly">'+glyph(HPO_GLY[p.goal]||'bolt')+'</span>';
   return '<div class="hpo hpo-art'+(o.cls?' '+o.cls:'')+(cut?'':' hpo-flat')+'" style="--a:'+c[0]+';--b:'+c[1]+';--rim:'+c[3]+'">'+fig+'</div>';
 }
@@ -224,8 +222,7 @@ function hpoArt(p,o){
    a palette, and either a photo cut out by its mask or a big faint glyph */
 function hpoTile(o){
   const c=HPO_PAL[o.pal]||HPO_PAL.blue, pos=o.pos||'50% 40%';
-  const ph=o.img?'<div class="hpo-fig"><div class="hpo-ph" style="background-image:url(\''+o.img+'\'),linear-gradient('+c[2]+','+c[2]+');background-position:'+pos+
-      (o.pic?';-webkit-mask-image:url(\'/img/p/mask/'+o.pic+'.png\');mask-image:url(\'/img/p/mask/'+o.pic+'.png\');-webkit-mask-position:'+pos+';mask-position:'+pos:'')+'"></div></div>'
+  const ph=o.img?'<div class="hpo-fig"><div class="hpo-ph" style="background-image:url(\''+o.img+'\');background-position:'+pos+'"></div></div>'
     : (o.glyph?'<span class="hpo-gly">'+glyph(o.glyph)+'</span>':'');
   return '<div class="hpo '+(o.cls||'hpo-sq hpo-br')+(o.img&&!o.pic?' hpo-flat':'')+'" onclick="'+o.go+'" style="--a:'+c[0]+';--b:'+c[1]+';--rim:'+c[3]+'">'+ph+
     (o.kick?'<span class="hpo-len">'+hesc(o.kick)+'</span>':'')+
@@ -240,8 +237,7 @@ function hpoBrowse(a){
   const n=PROGRAMS.filter(p=>activityMatch(a.k,p)).length, c=HPO_PAL[HPO_BR[a.k]||'blue'];
   const pic=String(a.br||'').split('/').pop().replace(/\.\w+$/,''), cut=a.br && HPO_MASK.has(pic);
   return '<div class="hpo hpo-sq hpo-br'+(cut?'':' hpo-flat')+'" onclick="openActivity(\''+a.k+'\')" style="--a:'+c[0]+';--b:'+c[1]+';--rim:'+c[3]+'">'+
-    (a.br?'<div class="hpo-fig"><div class="hpo-ph" style="background-image:url(\''+a.br+'\'),linear-gradient('+c[2]+','+c[2]+');background-position:92% 38%'+
-      (cut?';-webkit-mask-image:url(\'/img/p/mask/'+pic+'.png\');mask-image:url(\'/img/p/mask/'+pic+'.png\');-webkit-mask-position:92% 38%;mask-position:92% 38%':'')+'"></div></div>':'')+
+    (a.br?'<div class="hpo-fig"><div class="hpo-ph" style="background-image:url(\''+a.br+'\');background-position:92% 14%"></div></div>':'')+
     '<span class="hpo-len">'+n+' programs</span><div class="hpo-t">'+hesc(a.n)+'</div><span class="hpo-lv">'+hesc(a.s||'')+'</span></div>';
 }
 function madeForYou(){
@@ -300,9 +296,8 @@ function renderTrain(){
   if(trSeg==='t42'){ trSeg='foryou'; if(typeof openT42==='function') openT42(); return; }
   const segs=(t42InTrain()?[['t42','T42']]:[]).concat(TR_SEGS.filter(s=>RECOVERY_LIVE||s[0]!=='recovery'));
   /* The large title over the pills, as Fitness+ puts its name over For You,
-     Explore, Plans and Library — the date small above it, as every tab has. */
-  const dl=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}).toUpperCase();
-  $('tr-segs').innerHTML='<div class="hsum"><div class="hsum-l"><div class="k">'+dl+'</div><div class="t">Train</div></div></div>'+
+     Explore, Plans and Library. The date is on Home only (24 Dec 2026). */
+  $('tr-segs').innerHTML='<div class="hsum"><div class="hsum-l"><div class="t">Train</div></div></div>'+
     '<div class="segs">'+segs.map(s=>
     '<button class="seg'+(trSeg===s[0]?' on':'')+'" onclick="setTrSeg(\''+s[0]+'\')">'+s[1]+'</button>').join('')+'</div>';
   /* More pills than fit: bring the chosen one into view, so Library (the
@@ -329,8 +324,7 @@ function fqCard(){
      the words big, the button that starts the four questions */
   const c=HPO_PAL.red, n=PROGRAMS.filter(p=>p.weeks).length;
   return '<div class="hpo hpo-w hpo-fq fqcta" onclick="openFinder()" style="--a:'+c[0]+';--b:'+c[1]+';--rim:'+c[3]+'">'+
-    '<div class="hpo-fig"><div class="hpo-ph" style="background-image:url(\'/img/p/br-beginner.jpg\'),linear-gradient('+c[2]+','+c[2]+');background-position:80% 30%;'+
-    '-webkit-mask-image:url(\'/img/p/mask/br-beginner.png\');mask-image:url(\'/img/p/mask/br-beginner.png\');-webkit-mask-position:80% 30%;mask-position:80% 30%"></div></div>'+
+    '<div class="hpo-fig"><div class="hpo-ph" style="background-image:url(\'/img/p/br-beginner.jpg\');background-position:80% 30%"></div></div>'+
     '<span class="hpo-len">4 questions · '+n+' programs</span>'+
     '<div class="hpo-t">Find my program</div>'+
     '<span class="hpo-lv">One match for your goal</span>'+

@@ -66,10 +66,10 @@ function hasPhoto(p){ return !!(p && PHOTO.has(p.id)); }
 const FOCAL={
   am21:[55,17,1], bws8:[55,48,1], c1:[80,25,1.344], c2:[72,57,1.38,1], c3:[78,50,1.344,1],
   ch1:[45,20,1.806,1], ch2:[57,16,0.667], core14:[55,32,1], db1:[45,30,0.593], db2:[50,18,0.593],
-  db3:[47,12,0.593], f40:[45,12,1], fl30:[50,12,1], hiit4:[50,22,1], kb1:[50,15,0.593], hx8:[50,15,0.593], hx12:[50,10,0.593], hxft:[50,10,0.593],
+  db3:[47,12,0.593], f40:[45,12,1], fl30:[50,12,1], hiit4:[50,22,1], kb1:[50,15,0.593], hx8:[50,15,0.593], hx12:[50,19,0.593], hxft:[50,10,0.593],
   kb2:[45,10,0.593], kb3:[50,7,0.593], lad4:[52,15,1], m1:[52,12,1], m2:[40,14,1],
   m3:[55,25,1], m4:[17,55,1.806,1], mch:[57,15,1], mdb:[50,28,1], men6:[50,13,1],
-  min3:[48,15,1], mkb:[50,10,1], p1:[72,31,1.881,1], p10:[50,10,0.593], p11:[50,10,0.593],
+  min3:[48,15,1], mkb:[50,10,1], p1:[72,31,1.881,1], p10:[50,10,0.593], p11:[50,19,0.593],
   p12:[50,18,0.593], p13:[45,24,0.593], p14:[70,28,1.806], p15:[78,40,1.806,1], p16:[55,18,0.593],
   p17:[22,57,1.38,1], p18:[47,12,0.593], p19:[50,12,0.593], p2:[65,37,1.898,1], p20:[76,30,1.798,1],
   p21:[80,52,1.38,1], p22:[45,12,0.593], p23:[55,22,0.593], p24:[50,22,0.593], p25:[50,8,0.593],
@@ -86,20 +86,24 @@ const FA={wide:1.77, row:1.65, poster:1.5, hero:0.87, card:0.75, tall:0.67, join
    zooms in a little — up to 1.6× — until the person is near the middle.
    Positions are in frame units: the picture is W frames wide, H high. */
 const IMG_ZOOM_MAX=1.6;
-function imgPos(p,frame){
+/* poster (24 Dec 2026): the words sit bottom left, so the face goes a little
+   higher, and in a wide one the person a little right of the middle; a tall
+   picture keeps its middle, or the zoom would be all face */
+function imgPos(p,frame,poster){
   const f=hasPhoto(p)&&FOCAL[p.id]; if(!f) return '';
+  const tx=poster&&frame>1.2&&f[2]>=.9?.64:.5, ty=poster?.27:.33;
   const fx=f[0]/100, fy=f[1]/100, ar=f[2], fa=frame||FA.row, zmax=f[3]||IMG_ZOOM_MAX;
   const W0=Math.max(1,ar/fa), H0=Math.max(1,fa/ar);
   const clamp=(x,lo,hi)=>Math.min(Math.max(x,lo),hi);
-  const off=z=>{ const W=W0*z; return Math.abs(fx*W-clamp(fx*W-0.5,0,W-1)-0.5); };
+  const off=z=>{ const W=W0*z; return Math.abs(fx*W-clamp(fx*W-tx,0,W-1)-tx); };
   let z=1; while(z<zmax-1e-9 && off(z)>0.06) z=Math.round((z+0.05)*100)/100;
   /* A fifth number keeps the frame above that fraction of the picture: a
      poster with its own title along the bottom shows only the athlete in a
      card, not the top half of the letters. */
-  const keep=f[4]||1, topAt=z=>clamp(fy*H0*z-0.33,0,H0*z-1);
+  const keep=f[4]||1, topAt=z=>clamp(fy*H0*z-ty,0,H0*z-1);
   while(keep<1 && z<zmax-1e-9 && (topAt(z)+1)/(H0*z)>keep) z=Math.round((z+0.05)*100)/100;
   const W=W0*z, H=H0*z;
-  const left=clamp(fx*W-0.5,0,W-1), top=topAt(z);   // the face a third of the way down
+  const left=clamp(fx*W-tx,0,W-1), top=topAt(z);   // the face a third of the way down
   const px=(W-1)>0.001 ? left/(W-1)*100 : 50, py=(H-1)>0.001 ? top/(H-1)*100 : 50;
   return (z>1?'background-size:'+(W*100).toFixed(1)+'% auto;':'')+
     'background-position:'+px.toFixed(1)+'% '+py.toFixed(1)+'%;';
@@ -782,7 +786,7 @@ function renderMe(){
      strip along the bottom; the streak is the HITFAT Score's, as Progress */
   const tier=memberTier(), until=memberUntil();
   const st=(typeof scStreak==='function')?scStreak().n:streak;
-  let h='<div class="hsum"><div class="hsum-l"><div class="k">ACCOUNT</div><div class="t">Me</div></div></div>'+
+  let h='<div class="hsum"><div class="hsum-l"><div class="t">Me</div></div></div>'+
     '<div class="meprof mecard"><div class="mec-top"><button class="meav" onclick="_mePhoto=!_mePhoto;renderMe()" aria-label="Profile photo">'+avatarHTML(60)+'<span class="meav-cam">'+glyph('photo')+'</span></button>'+
     '<div class="mec-tx"><div class="n">'+hesc((p.name||'').trim()||'Set your name')+'</div>'+
     '<div class="s">'+hesc(HF.email||'Not signed in')+'</div>'+

@@ -249,8 +249,8 @@ function scHTML(){
   return '<div class="sc sc-page" style="--scc:'+scRGB(c)+'">'+
     '<div class="sc-stage"><div class="sc-bub" id="sc-bub">'+hesc(scBubText())+'</div>'+scArc(s)+'<div class="sc-bell '+(st.k?'sc-'+st.k:'sc-lv'+lv)+'" id="sc-bell" onclick="scPoke()" role="button" aria-label="Touch Bara">'+img+'</div></div>'+
     '<div class="sc-hs">'+scHabits().map(scRing).join('')+'</div></div>'+
-    '<div class="sc-tail"></div>'+scCarHTML(slides)+
-    (typeof scPlanHTML==='function'?scPlanHTML():'');
+    /* (24 Dec 2026) today's workout right under Bara, on the first screen; the swipe cards after it */
+    (typeof scPlanHTML==='function'?scPlanHTML():'')+scCarHTML(slides);
 }
 var _scCheered=0;
 /* the swipe cards: their place is kept across a re-render (a tap on a mood

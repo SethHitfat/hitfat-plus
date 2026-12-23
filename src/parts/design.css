@@ -8902,3 +8902,114 @@ html body #ramp .rk-post h3{margin:20px 0 13px;font-size:22px;line-height:1.13;l
 #tv-in{display:block;width:100%;height:66px;box-sizing:border-box;border:1.5px solid #55555C;border-radius:18px;background:#0B0B0C;color:#fff;font:800 28px var(--font);letter-spacing:5px;text-align:center;text-transform:uppercase}#tv-in:focus{outline:0;border-color:#E1FE00}#tv-in::placeholder{color:#6E6E76;font-weight:700}
 .tv-go,.tv-x{display:block;width:100%;min-height:54px;border:0;border-radius:99px;font:800 16px var(--font);cursor:pointer}.tv-go{margin-top:16px;background:#E1FE00;color:#0B0B0C}.tv-x{margin-top:6px;background:none;color:#fff;font-weight:600}
 .tv-go+.tv-s{margin:14px 2px 0!important}.tv-sp{margin:34px auto!important}
+
+/* ── Studio posters (24 Dec 2026) ──
+   Seth: "yang sekarang dah lawa, tapi buat lagi lawa, lagi nampak canggih",
+   after Ladder. The photo as it was shot, toned down so every backdrop sits
+   together on black, the words bottom left and off the face, one white play
+   button. Red is kept for the one thing to press. See hpoCard in train2.js. */
+.hpo:not(.sy-hp){background:linear-gradient(155deg,var(--b),#0D0D0F 130%);border-radius:20px;box-shadow:none;transition:transform .18s cubic-bezier(.2,.7,.3,1);}
+.hpo.fyh,.hpo.fcoll{border-radius:20px;}
+.hpo:not(.hpo-art):active{transform:scale(.975);}
+.hpo:not(.sy-hp)::before{display:none;}
+.hpo:not(.sy-hp)::after{z-index:2;background:linear-gradient(180deg,rgba(0,0,0,.34) 0%,rgba(0,0,0,0) 28%,rgba(0,0,0,0) 40%,rgba(0,0,0,.58) 74%,rgba(0,0,0,.84) 100%);}
+.hpo-fig,.pdx-hero .hpo-hero .hpo-fig{-webkit-filter:none;filter:none;}
+.hpo-ph,.pdx-hero .hpo-hero .hpo-ph{background-blend-mode:normal;-webkit-filter:saturate(.82) brightness(.86) contrast(1.06);filter:saturate(.82) brightness(.86) contrast(1.06);}
+.hpo-flat .hpo-ph{opacity:1;}
+.hpo-len{left:16px;top:14px;font-size:12.5px;font-weight:600;letter-spacing:0;text-transform:none;color:rgba(255,255,255,.94);text-shadow:0 1px 8px rgba(0,0,0,.45);}
+.hpo .lockt{right:12px;top:12px;}
+.hpo-new{right:12px;top:12px;padding:4px 9px;font-size:11px;font-weight:700;letter-spacing:0;text-transform:none;}
+.hpo-t{place-items:end start;text-align:left;padding:0 64px 34px 16px;font-weight:800;font-size:27px;line-height:1;letter-spacing:-.8px;text-transform:none;text-shadow:none;}
+.hpo-t.sm{font-size:23px;}
+.hpo-w .hpo-t{font-size:34px;letter-spacing:-1.1px;padding-bottom:38px;}
+.hpo-w .hpo-t.sm{font-size:28px;}
+.hpo-lv{left:16px;bottom:14px;font-size:13.5px;font-weight:500;letter-spacing:0;text-transform:none;color:rgba(255,255,255,.76);}
+.hpo-w .hpo-lv{bottom:16px;}
+.hpo-go{left:16px;right:16px;bottom:15px;font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;}
+.hpo-go b{background:#FF3B40;}
+.hpo-play{right:12px;bottom:12px;width:42px;height:42px;box-shadow:none;}
+.hpo-w .hpo-play{width:50px;height:50px;right:14px;bottom:14px;}
+/* the small posters, two to a row or in a row to swipe */
+.hpo-sq .hpo-t,.hpo-br .hpo-t,.hrow .hpo-br .hpo-t{font-size:20px;letter-spacing:-.5px;padding:0 12px 32px 14px;}
+.hpo-sq .hpo-t.sm,.hrow .hpo-br .hpo-t.sm{font-size:17.5px;letter-spacing:-.3px;}
+.hpo-sq .hpo-len{left:14px;top:12px;font-size:12px;letter-spacing:0;}
+.hpo-sq .hpo-lv{left:14px;right:12px;bottom:12px;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.hpo-sq .hpo-go{left:14px;right:14px;bottom:13px;font-size:12px;}
+.hrow>.hpo{width:158px;}
+.hpo-br .hpo-ph{-webkit-mask-size:auto;mask-size:auto;}
+.hpo-gly{right:-10px;bottom:auto;top:-6px;width:58%;opacity:.13;}
+.hpo-fq .hpo-t{font-size:31px;}
+/* Eat's tools: the words stay at the top, the plate below them */
+.hpo-tool .hpo-t{max-width:none;padding:0 74px 38px 16px;font-size:31px;}
+.hpo-tool .hpo-ph,.hpo-mp .hpo-ph{background-size:cover;}
+.etools2 .hpo-t{font-size:20px;padding:0 12px 32px 14px;place-items:end start;line-height:1;}
+/* the same photo as a thumbnail, a card and the page's big picture: no dark foot of its own */
+.hpo.hpo-art::after{background:none;}
+.hpo.hpo-art:not(.sy-hp){transition:none;border-radius:inherit;}
+.pdx-hero .hpo.hpo-hero.hpo-art{border-radius:0;}
+.hpo-br .hpo-ph{background-size:138% auto;}
+.hrow .hpo-br .hpo-ph{background-size:cover;}
+
+/* ── today's session, first on Home for someone with a plan: a poster, not a small card ── */
+.wkc{height:212px;width:150px;}
+.wkc.today{width:min(74vw,300px);background-position:50% 22%;box-shadow:none;}
+.wkc.today .wkb{left:16px;right:16px;bottom:16px;}
+.wkc.today .wkb small{font-size:13px;font-weight:500;opacity:.82;}
+.wkc.today .wkb b{font-size:25px;letter-spacing:-.7px;line-height:1.05;margin-top:3px;}
+.wkc.today .wkb button{margin-top:12px;padding:12px 20px;background:#E30613;color:#FFFFFF;font-size:15px;}
+.wkc.today .wkt{left:14px;top:14px;background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:12px;font-weight:600;}
+#mascot-home .scx-plan .fsec{margin-top:26px;}
+#mascot-home .scx-plan+.sc-car{margin-top:26px;}
+
+/* ── the shelves, the membership and the first score, quiet like the posters ── */
+.lib-cat .lib-t{background:var(--surface);color:var(--txt);border-radius:20px;padding:16px;min-height:128px;}
+.lib-cat .lib-t .fw-ic{opacity:1;width:26px;height:26px;right:16px;top:16px;color:#E30613;}
+.lib-cat .lib-t .fw-ic .gly{width:26px;height:26px;stroke:#E30613;}
+.lib-cat .lib-t b{font-size:36px;font-weight:800;letter-spacing:-1.4px;}
+.lib-cat .lib-t .lt{font-weight:600;}
+.lib-cat .lib-t .ls{font-size:13px;color:var(--dim);opacity:1;}
+.pgsk-0{display:flex;flex-direction:column;align-items:center;text-align:center;padding:20px 20px 18px;}
+.pgsk-0 img{width:128px;height:128px;object-fit:contain;}
+.pgsk-0 b{font-size:20px;font-weight:700;letter-spacing:-.4px;color:var(--txt);margin-top:8px;}
+.pgsk-0 span{font-size:15px;line-height:1.45;color:var(--dim);margin:6px 0 16px;max-width:290px;}
+.pgsk-0 .bigbtn{width:100%;margin:0;}
+/* a page comes in softly when its tab is pressed */
+@keyframes hfPage{from{opacity:.001}to{opacity:1}}
+#home,#eat,#train,#progress,#me,#progdetail,#daydetail{animation:hfPage .26s ease-out;}
+@media (prefers-reduced-motion:reduce){#home,#eat,#train,#progress,#me,#progdetail,#daydetail{animation:none}.hpo:not(.sy-hp){transition:none}.hpo:not(.hpo-art):active{transform:none}}
+/* a plan's days: dark tiles with a red mark, so the page's one red thing is Start */
+.fwr .th.pdx-dt,.pdx-dt{background:linear-gradient(155deg,#2A2A2E,#161618);border-radius:16px;}
+.pdx-dt::before{display:none;}
+.pdx-dt .dg{right:10px;top:10px;width:24px;opacity:1;}
+.pdx-dt .dg .gly{stroke:#FF4A4F;stroke-width:1.8;}
+.pdx-dt .k{font-size:12px;font-weight:600;letter-spacing:0;text-transform:capitalize;opacity:.7;}
+.pdx-dt b{font-size:40px;font-weight:800;}
+/* a poster with no photo: near black, a breath of its colour, its mark small */
+.hpo.hpo-flat:not(.sy-hp),.hpo:has(>.hpo-gly){background:linear-gradient(155deg,color-mix(in srgb,var(--b) 46%,#141416),#101012 78%);}
+.hpo:has(>.hpo-gly)::after{background:none;}
+.hpo:not(.hpo-art)>.hpo-gly{right:auto;left:14px;top:44px;width:44px;opacity:1;}
+.hpo:not(.hpo-art)>.hpo-gly .gly{stroke:#FFFFFF;stroke-width:1.5;}
+.hpo.hpo-tool .hpo-t{place-items:end start;}
+/* today in the month's calendar sits straight in its square */
+.pgcal .pgd.today{margin:0;padding:0;border:0;min-height:0;box-sizing:border-box;}
+/* the page's big picture fades to black in both themes, its words white on it */
+:root[data-theme="light"] .pdx-hpo .pdx-ov{background:linear-gradient(180deg,rgba(0,0,0,.30) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,.30) 58%,rgba(0,0,0,.88) 100%);}
+:root[data-theme="light"] .pdx-hpo .pdx-t{color:#FFFFFF;}
+:root[data-theme="light"] .pdx-hpo .pdx-s{color:rgba(255,255,255,.88);}
+:root[data-theme="light"] .pdx-hpo .pdx-m{color:rgba(255,255,255,.72);}
+:root[data-theme="light"] .pdx-hpo .pdx-in{padding-bottom:18px;}
+.pdx-t{letter-spacing:-1px;}
+/* the membership card: black going to the brand red */
+.memem{background:radial-gradient(120% 160% at 100% 0,#C50812 0,#5A070D 42%,#17171A 78%);padding:20px;}
+:root[data-theme="light"] .memem{box-shadow:none;}
+.hpo.fqcta{border:0;}
+.pgw-empty .bigbtn{margin-top:16px;}
+.pgsk-0 span{text-wrap:balance;}
+.etools2 .hpo.hpo-br .hpo-ph{background-size:cover;}
+.wkc.today{background-position:50% 5%;}
+.wkc.today .wkb b{line-height:1.18;}
+:root:not([data-theme="light"]) .wkc:not(.today){background:linear-gradient(160deg,#242427,#161618);color:#FFFFFF;}
+:root:not([data-theme="light"]) .wkc:not(.today) .wkt{background:rgba(255,255,255,.12);color:#FFFFFF;}
+:root:not([data-theme="light"]) .wkc:not(.today) .wkb em{color:#7BE0A0;}
+.pdx-weeks{margin:0 -18px 14px;}
+#eat .eseg{margin-bottom:12px;}
