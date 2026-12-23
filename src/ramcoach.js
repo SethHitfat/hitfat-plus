@@ -249,16 +249,6 @@ function rcCoachSetting(){
     return '<button class="'+(s===x?'on':'')+'" onclick="rcSetSex(\''+x+'\')">'+RC_COACH[x].who+'</button>'; }).join('')+'</div>';
 }
 
-/* ── the top of Today: the coach, the week's theme, the week's seven days ── */
-function rcHeroHTML(k){
-  var w=rcWeek(k), now=ramK(), s=k<0?-RAM_PREP+Math.floor((k+RAM_PREP)/7)*7:Math.floor(k/7)*7, h='', i, d, max=k<0?0:RAM_DAYS;
-  h+='<div class="rc-hero rc-'+rcC()+'"><div class="rc-hero-p" style="background-image:url(\''+rcCoach().hero+'\')"></div><div class="rc-hero-tx"><span>'+
-    (k<0?'Prep':'Week '+(Math.floor(k/7)+1))+'</span><b>'+hesc(w.n)+'</b><em>Focus: '+hesc(w.e)+'</em></div></div>';
-  h+='<div class="rc-strip">';
-  for(i=s;i<Math.min(max,s+7);i++){ d=ramAdd(ramBase(),i);
-    h+='<button class="'+(i===k?'on ':'')+(i===now?'now ':'')+(d<=ramToday()&&ramTrained(d)?'done':'')+'" onclick="rfOpenDay('+i+')"><i>'+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][ramDate(d).getDay()]+'</i><b>'+(i<0?RAM_PREP+i+1:i+1)+'</b></button>'; }
-  return h+'</div>'+(k===now?rcSays(rcNote(k)):'');
-}
 /* a session laid out in its blocks */
 function rcBlocksHTML(key,v,short){
   var s=RAM_SESS[key], M=rcMoves(key,v), at=0, sets=Math.max(1,s.r-(short?1:0)), h='';
