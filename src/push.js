@@ -174,7 +174,7 @@ function hfInstallSteps(br){
 function pushInstallHelp(){
   var br=hfBrowser()||'safari', ios=hfPhone()==='ios';
   $('pw-body').innerHTML='<div class="pwtop"><span></span><button class="pwx" aria-label="Tutup" onclick="closeProduct()">✕</button></div>'+
-    '<div class="sc-sh"><img class="hi-icon" src="/img/icon/icon-192.png?v=3" alt=""><div class="sc-sh-k">HITFAT+ on your Home Screen</div>'+
+    '<div class="sc-sh"><img class="hi-icon" src="/img/icon/app-192.png?v=1" alt=""><div class="sc-sh-k">HITFAT+ on your Home Screen</div>'+
     '<div class="hi-t">Opens like an app, full screen, and lets Bara send you reminders</div>'+
     '<div class="pu-steps">'+hfInstallSteps(br).map(function(t,i){ return '<div><b>'+(i+1)+'</b><span>'+t+'</span></div>'; }).join('')+'</div>'+
     '<div class="sc-sh-f">'+(ios?'Apple allows web notifications only for apps added to the Home Screen (iOS 16.4 or later).':'No Play Store needed. It takes a few seconds.')+'</div></div>';
