@@ -312,7 +312,7 @@ function ramNextWater(){ var w=ramDay().w||0, i; for(i=0;i<RAM_WATER.length;i++)
 var ramSeg='hari', ramPick=null, _ramTick=null;
 function openRam(seg){
   if(!ramLive()) return;
-  hidePanels(); $('ramp').style.display='block'; ruBar(true);
+  hidePanels(); $('ramp').style.display='block';
   ramSeg=seg||(ramTier()?'hari':'mula'); ramPick=null;
   renderRam(); $('screen').scrollTop=0;
 }
@@ -427,11 +427,14 @@ function ramCalHTML(){
 function rfShort(key){ return key==='ready'?'12 min':key==='after'?'20 min':key==='stretch'?'Reset 8':key==='prep'?'Prep 5':ramTier()==='easy'?'Walk':''; }
 
 function ramBaraHTML(pose,txt){ return '<div class="ram-bara"><img src="'+ramImg(pose)+'" alt=""><div><b>Bara</b>'+hesc(txt)+'</div></div>'; }
+/* the app's own Appearance setting (Me), reachable from here; the page stays where it is */
+function ramTheme(t){ var s=$('screen'), y=s?s.scrollTop:0; setTheme(t); renderRam(); if(s) s.scrollTop=y; }
 function ramSettingsHTML(){
   var neg=ramNeg()[0], h='<div class="ram-set"><div class="ram-sec">Prayer times</div>'+
     '<select class="inp" onchange="ramSetNeg(this.value)">'+RAM_NEGERI.map(function(n){ return '<option value="'+n[0]+'"'+(n[0]===neg?' selected':'')+'>'+n[1]+'</option>'; }).join('')+'</select>'+
     '<div class="ram-p" style="margin-top:6px">Waktu dikira di telefon (anggaran, beza 1–2 minit). Ikut azan masjid atau JAKIM untuk waktu tepat. Tarikh Ramadhan juga anggaran sehingga pengumuman rasmi.</div>';
-  h+=rcCoachSetting();
+  h+=rcCoachSetting()+'<div class="ram-sec">Appearance</div><div class="ram-demo">'+[['light','Light'],['dark','Dark']].map(function(x){
+    return '<button class="'+(currentTheme()===x[0]?'on':'')+'" onclick="ramTheme(\''+x[0]+'\')">'+x[1]+'</button>'; }).join('')+'</div>';
   if(ramTester()){
     var dm=ramData().demo;
     h+='<div class="ram-sec">Demo (testers only)</div><div class="ram-demo">'+[['Off',null],['Prep D5',-10],['Day 1',0],['Day 12',11],['Day 30',29],['Raya',30],['Syawal D8',37]].map(function(x){

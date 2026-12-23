@@ -5830,6 +5830,7 @@ print("\n── RAMADHAN HITFAT 2027 ──");
   HF.email='SethNasser1991@gmail.com'; ramSetDemo(11); var B=function(){ return document.getElementById('ramp-body').innerHTML||''; };
   var N=function(){ return document.getElementById('ramnav').innerHTML||''; };
   openRam('hari'); ok("four places at the bottom, the rest as chips", ['Today','Search','Calendar','Nutrition'].every(function(t){ return N().indexOf(t+'</button>')>0; }) && ['Start Here','Edit Plan','Water','Iftar','Guides'].every(function(t){ return B().indexOf('>'+t+'</button>')>0; }));
+  ok("light or dark is the member's choice, from inside the program", B().indexOf("ramTheme('light')")>0 && B().indexOf("ramTheme('dark')")>0 && (function(){ var was=setTheme, got=''; setTheme=function(t){ got+=t; }; ramTheme('dark'); ramTheme('light'); setTheme=was; return got==='darklight'; })());
   openRam('mula');
   ok("Start Here: video, 3 steps, materials, safety", B().indexOf('rf-vcard')>0 && B().split('ram-step').length-1===3 && B().indexOf('rf-mat')>0 && B().indexOf('Panduan keselamatan')>0);
   openRam('wk'); ok("Search: 21 workouts, a search box and four filters", RF_WK.length===21 && B().split('class="lx-li"').length-1===21 && N().indexOf('lx-q')>0 && B().split('aria-expanded').length-1===4);
