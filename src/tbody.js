@@ -875,6 +875,39 @@ delete HF.data.custom; applyCustom();
 ok("delete removes it", !PROGRAMS.some(function(p){return p.id==='custom';}));
 
 print("\n── ONBOARDING ──");
+obClose(); HF.apply(null); startOnboarding();
+(function(){
+  var H=function(){ return document.getElementById('ob-in').innerHTML; };
+  ok("the first run asks one thing at a time: the goal first", H().indexOf("obPick('goal'")>0 && H().indexOf('obdays')<0 && H().indexOf('obtick')<0);
+  obGo(1); ok("...and does not move on without one", _obStep===0);
+  obPick('goal','Lose fat'); obGo(1); ok("...then level and days", H().indexOf("obPick('level'")>0 && H().indexOf('obdays')>0);
+  startOnboarding(); ok("...a second call from sign-in keeps the answers", _obStep===1 && _ob.goal==='Lose fat');
+  obGo(1); ok("...then the equipment", H().indexOf("obPick('equip'")>0);
+  obGo(1); ok("...then the safety note, with the way to finish", H().indexOf('obtick')>0 && H().indexOf('finishOb()')>0);
+  obGo(-1); ok("...and Back goes back", _obStep===2);
+  finishOb(); ok("...unticked, it shows the note", HF.data.onboarded===false && _obStep===3);
+})();
+obClose();
+/* ── Home's plan comes from those answers ── */
+(function(){
+  var kb=scBurnIsPlan, kp=packProg; scBurnIsPlan=function(){ return false; }; packProg=function(){ return null; };
+  HF.apply(null); HF.data.onboarded=true;
+  var P=function(g,l,d,e){ HF.data.prefs={goal:g,level:l,days:d,equip:e,name:'A'}; return fqMatch(); }, bad=[], none=[];
+  ['Lose fat','Get stronger','Move better','Get started'].forEach(function(g){ ['Beginner','Intermediate','Advanced'].forEach(function(l){
+    [2,3,4,5,6].forEach(function(d){ ['Bodyweight only','Home basics','Dumbbell / Kettlebell'].forEach(function(e){
+      var m=P(g,l,d,e); if(!m){ none.push([g,l,d,e].join('/')); return; }
+      if(m.p.hub || /^(lad4|men6|f40)$/.test(m.p.id) || !m.why.length || !fqHasKit(m.p,e) || (l==='Beginner' && m.p.level!=='Beginner')) bad.push([g,l,d,e,m.p.id].join('/')); }); }); }); });
+  ok("every set of answers finds a plan", none.length===0, none.slice(0,5).join(' '));
+  ok("...with a reason, the kit they have, and not made for someone else", bad.length===0, bad.slice(0,5).join(' '));
+  var m=P('Lose fat','Beginner',5,'Bodyweight only'), h=scPlanHTML();
+  ok("Home offers it instead of the four questions", h.indexOf(m.p.name)>0 && h.indexOf("openProgram('"+m.p.id+"')")>0 && h.indexOf('Find your first plan')<0);
+  ok("...with the runners-up a tap away", h.indexOf('fqMore()')>0);
+  fqMore(); ok("...the same plan on top there", document.getElementById('store-body').innerHTML.indexOf('<div class="t">'+m.p.name+'</div>')>0);
+  HF.data.progress={}; HF.data.progress[m.p.id]=progDays(m.p);
+  ok("a plan already finished is not offered again", fqMatch().p.id!==m.p.id);
+  HF.data.prefs={}; ok("no answers saved: the finder, as before", fqMatch()===null && scPlanHTML().indexOf('Find your first plan')>0);
+  scBurnIsPlan=kb; packProg=kp;
+})();
 HF.apply(null);
 _ob={goal:null,level:'Beginner',days:3,equip:'Bodyweight only',ack:false,name:'Seth'};
 finishOb(); ok("blocked without a goal", HF.data.onboarded===false);
@@ -4812,7 +4845,7 @@ print("\n── HOME · SAMBUNG + PROGRAM & KURSUS (10 Nov) ──");
   ok("everything not started is one swipe row, not a stack of big cards", m.indexOf('class="hrow"')>0 && m.indexOf('<div class="ft">Program<')>0);
   ok("...a man does not get MAK2FIT 30 in it, a woman does", m.indexOf(LB30_NAME)<0 && (lbFull()||f.indexOf(LB30_NAME)>0));
   ok("...a woman does not get AYAH2FIT 30", f.indexOf('AYAH2FIT')<0);
-  ok("Sambung: big cards only for a program under way, not the one Today's Plan shows", String(homeGoing).indexOf('scPlanNext')>0 && String(homeGoing).indexOf("fsec('Sambung'")>0);
+  ok("Continue: big cards only for a program under way, not the one Today's Plan shows", String(homeGoing).indexOf('scPlanNext')>0 && String(homeGoing).indexOf("fsec('Continue'")>0);
   ok("someone with one program and no HITFAT+ keeps her Home as it was", String(renderHome).indexOf('pk?homePack(mine)')>0 && String(homePack).indexOf("packStrip('home')")>0);
   ok("a card can say Hari or Sesi, with no length after the kicker", hpoCard(MF,{wide:true,ms:'Sesi',len:'',kick:'Sesi 2'}).indexOf('Sesi 2</span>')>0);
 })();

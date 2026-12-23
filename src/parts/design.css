@@ -1429,6 +1429,13 @@ html body .t42-logo, html body .t42-banner-logo, html body #splash .tg{
   background:linear-gradient(180deg,rgba(28,28,30,0),#1C1C1E 30%);}
 :root[data-theme="light"] .obfoot{background:linear-gradient(180deg,rgba(242,242,247,0),#F2F2F7 30%);}
 .obfoot .bigbtn{max-width:440px;margin:0 auto;display:block;width:100%;border-radius:99px;}
+#ob .cpbar{margin:0 0 14px;}
+#ob .cpstep{margin:0;}
+#ob .obsub{margin-bottom:16px;line-height:1.4;}
+.obfoot-b{display:flex;gap:10px;max-width:440px;margin:0 auto;}
+.obfoot .obfoot-b .bigbtn{flex:2;margin:0;width:auto;}
+.obfoot .obfoot-b .bigbtn.sec{flex:1;}
+.obfoot .bigbtn.obwait{opacity:.45;}
 .obhint{text-align:center;font-size:13px;color:var(--dim);margin-top:8px;}
 
 /* ═══════════════════════════════════════════════════════════════
