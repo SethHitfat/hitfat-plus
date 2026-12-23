@@ -37,7 +37,7 @@
 <meta name="apple-mobile-web-app-title" content="Hitfat+">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&family=Archivo:wdth,wght@125,800&display=swap" rel="stylesheet">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap');
   :root{
@@ -10605,6 +10605,198 @@ button.kl-tile.kl-tgo{display:block;width:100%;border:0;font:inherit;text-align:
   body.ramprint .rf-print{position:absolute;left:0;top:0;width:100%}
 }
 
+/* ═══ RAMADHAN FIT 30: the coach (ramcoach.js, 23 Dec 2026) ═══ */
+.rc-face{display:block;width:46px;height:46px;border-radius:50%;flex:none;background:var(--surface2) center/cover;}
+.rc-face.s{width:34px;height:34px}.rc-face.l{width:64px;height:64px;box-shadow:0 0 0 3px rgba(255,255,255,.9)}
+.rc-says{display:flex;gap:12px;align-items:flex-start;margin:14px 2px;color:var(--txt);font-size:15px;line-height:1.45}
+.rc-says b{display:block;font-size:12.5px;color:var(--dim);font-weight:600;margin-bottom:1px}
+.rc-hero{position:relative;overflow:hidden;border-radius:22px;min-height:210px;margin-top:8px;color:#fff;background:#141416;display:flex;align-items:flex-end}
+.rc-hero-p{position:absolute;inset:0;background:center 18%/cover}
+.rc-m .rc-hero-p{left:32%;background-position:center}
+.rc-hero:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,20,22,0) 20%,rgba(20,20,22,.88) 82%)}
+.rc-m.rc-hero:after{background:linear-gradient(90deg,#141416 32%,rgba(20,20,22,0) 72%),linear-gradient(180deg,rgba(20,20,22,0) 40%,rgba(20,20,22,.8))}
+.rc-hero-tx{position:relative;z-index:1;padding:16px 18px}
+.rc-hero-tx span{display:block;font-size:13px;font-weight:600;opacity:.9}
+.rc-hero-tx b{display:block;font-family:'Oswald',sans-serif;font-size:30px;font-weight:600;line-height:1.1;margin:2px 0 4px}
+.rc-hero-tx em{font-style:normal;font-size:13.5px;opacity:.95}
+.rc-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:12px 0 4px}
+.rc-strip button{border:0;background:none;color:var(--dim);padding:6px 0 8px;border-radius:14px;cursor:pointer;min-height:52px}
+.rc-strip i{display:block;font:500 11px 'Inter',sans-serif}.rc-strip b{display:block;font:700 16px 'Inter',sans-serif;color:var(--txt);margin-top:2px}
+.rc-strip .now b{color:#E30613}.rc-strip .on{background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line)}
+.rc-strip .done:after{content:'';display:block;width:6px;height:6px;border-radius:50%;background:#1B8A57;margin:3px auto 0}
+.rc-chk .rc-says{margin-top:4px}
+.rc-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.rc-chips button{border:1px solid var(--line);background:var(--surface);color:var(--txt);border-radius:12px;padding:11px 2px;font:600 12.5px 'Inter',sans-serif;cursor:pointer;min-height:44px}
+.rc-chips .on{background:var(--txt);color:var(--surface);border-color:var(--txt)}
+.rc-det{margin:10px 0 16px;color:var(--txt)}.rc-det summary{font:600 14px 'Inter',sans-serif;padding:12px 2px;cursor:pointer}
+.rc-blk{margin:6px 0 18px}.rc-blk-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;color:var(--txt)}
+.rc-blk-h b{font-family:'Oswald',sans-serif;font-size:18px;font-weight:600}.rc-blk-h span{font-size:12.5px;color:var(--dim);white-space:nowrap}
+.rc-blk p{font-size:13.5px;line-height:1.45;color:var(--dim);margin:2px 0 4px}
+.rc-why{font-size:13.5px;line-height:1.5;margin-top:10px}.rc-why b{display:block}
+.rf-mis span svg{width:20px;height:20px;color:#E30613}
+.rc-q{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.rc-q>b{font-size:13px;color:var(--dim)}
+.rc-q p{font-size:15px;font-weight:600;margin:2px 0 8px;line-height:1.35}
+.rc-q button{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--txt);border-radius:12px;padding:12px;margin-top:6px;font:500 14px/1.35 'Inter',sans-serif;cursor:pointer}
+.rc-q .ok{border-color:#1B8A57;background:#E3F7EE;color:#0F5A37;font-weight:600}.rc-q .no{border-color:#E30613;color:#B5121B}.rc-q .off{opacity:.6}
+.rc-ans{display:flex;gap:10px;align-items:center;font-size:14px;line-height:1.4;margin-top:12px}
+.rc-gate{padding:24px 0}.rc-gate-t{font-family:'Oswald',sans-serif;font-size:28px;font-weight:600;color:var(--txt)}
+.rc-gate-g{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.rc-gate-g button{border:1px solid var(--line);background:var(--surface);color:var(--txt);border-radius:20px;padding:0 0 14px;overflow:hidden;cursor:pointer}
+.rc-gate-g svg{display:block;width:72px;height:72px;margin:24px auto 14px;fill:none;stroke:#E30613;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.rc-gate-g b{display:block;font:700 16px 'Inter',sans-serif}.rc-gate-g em{font:500 12.5px 'Inter',sans-serif;color:var(--dim)}
+/* the player */
+.rc-bub{display:flex;gap:10px;align-items:flex-start;max-width:350px;padding:10px 14px 10px 10px;border-radius:18px;background:rgba(12,12,14,.78);color:#fff;font:600 15px/1.38 'Inter',system-ui,sans-serif;text-align:left;text-shadow:none}
+#play .rc-bub b,#pl-rest .rtip .rc-bub b{display:block;font-size:11.5px;font-weight:600;letter-spacing:0;text-transform:none;color:rgba(255,255,255,.72);margin:0}
+#play.rmd .pl-head .pl-segs i.rcn{background:linear-gradient(90deg,#fff var(--b,0%),rgba(255,255,255,.3) var(--b,0%))}
+#play.rmd .pl-head .pl-segs i{min-width:0}
+#play.rmd .pl-mv:empty{display:none}
+#play.rmd #pl-ready .rdf .rc-bub{margin-top:14px;background:rgba(255,255,255,.1)}
+#play.rmd #pl-done .rc-bub{margin:12px auto;background:rgba(255,255,255,.1)}
+#rc-brief{display:none}
+#rc-brief.on{position:absolute;inset:0;z-index:45;display:flex;flex-direction:column;box-sizing:border-box;padding:calc(74px + env(safe-area-inset-top,0px)) 22px calc(22px + env(safe-area-inset-bottom,0px));color:#fff;background:rgba(10,10,12,.74)}
+#play.briefing .pl-top{z-index:46}
+#play.briefing .pl-top .pl-ic{visibility:hidden}
+.rcb-top{display:flex;justify-content:space-between;font-size:14px;font-weight:600}.rcb-top span{color:rgba(255,255,255,.75)}.rcb-top em{font-style:normal;font-variant-numeric:tabular-nums}
+.rcb-t{font-family:'Oswald',sans-serif;font-size:32px;font-weight:600;line-height:1.12;margin:6px 0 16px}
+.rcb-l div{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:14px;color:rgba(255,255,255,.72);transition:background .3s,color .3s}
+.rcb-l .on{background:#fff;color:#141416}.rcb-l i{font-style:normal;font-weight:700;width:16px}.rcb-l b{flex:1;font-size:16px;font-weight:600}.rcb-l span{font-size:12.5px;white-space:nowrap}
+.rcb-c{display:flex;gap:16px;align-items:center;margin-top:auto;min-height:104px}.rcb-c p{margin:0;font-size:19px;line-height:1.35;font-weight:600}
+#rc-brief>button{margin-top:16px;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;border-radius:99px;padding:14px;font:600 15px 'Inter',sans-serif;cursor:pointer}
+@media (orientation:landscape) and (max-height:500px){#rc-brief.on{padding-top:52px;padding-bottom:12px;overflow:auto}.rcb-t{font-size:24px;margin-bottom:6px}.rcb-l div{padding:6px 12px}.rcb-c{min-height:70px}}
+@media (prefers-reduced-motion:reduce){.rcb-l div{transition:none}}
+/* while the coach explains, the player's own controls step aside: only the clip shows behind */
+#play.briefing .pl-bot,#play.briefing .pl-head,#play.briefing .pl-learn,#play.briefing #pl-err{visibility:hidden}
+
+/* ═══ RAMADHAN FIT 30: the black look (ramui.js, 23 Dec 2026). Everything is
+   scoped to #ramp and #ramnav, so the rest of the app keeps its own theme ═══ */
+#ramp,#ramnav{--bg:#0B0B0D;--surface:#1A1A1D;--surface2:#29292D;--line:rgba(255,255,255,.1);--txt:#fff;--dim:#A2A2A9;--mut:#A2A2A9;--lx:#E30613;--lxt:#FF5A5F;color:#fff;color-scheme:dark}
+#ramp{background:radial-gradient(120% 420px at 50% 0,#1E1E22,#0B0B0D 100%) no-repeat #0B0B0D;min-height:100%;box-sizing:border-box}
+#ramp.lx-in{padding-top:0;padding-bottom:calc(196px + env(safe-area-inset-bottom,0px))}
+#ramp.lx-in>.back{display:none}
+.screen:has(>#ramp[style*="block"]){background:#0B0B0D}
+.screen:has(>#ramp[style*="block"])>.topbar{display:none}
+.app:has(#ramp[style*="block"]) .tabs:has(~#ramnav:not(:empty)){display:none !important}
+#ramnav{display:none}
+.app:has(#ramp[style*="block"]) #ramnav:not(:empty){display:block;position:absolute;left:0;right:0;bottom:0;z-index:60;padding:26px 12px calc(12px + env(safe-area-inset-bottom,0px));pointer-events:none;background:linear-gradient(transparent,rgba(11,11,13,.94) 46%)}
+#ramnav>*{pointer-events:auto}
+#ramp button,#ramnav button{-webkit-tap-highlight-color:transparent}
+#ramp button:focus-visible,#ramnav button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+html body #ramp .lx-w,html body #ramp .lx-ser-p .lx-w{font-family:'Archivo','Inter',sans-serif !important;font-stretch:125%;font-weight:800;text-transform:uppercase;letter-spacing:-.6px;line-height:1.02}
+/* header, chips */
+.lx-hd{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;margin:0 -18px;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 10px;background:linear-gradient(#0F0F11 70%,rgba(15,15,17,0))}
+.lx-hd b{flex:1;font-size:19px;font-weight:700;letter-spacing:-.2px}
+.lx-hd-c b{text-align:center;font-size:17px;font-weight:600}
+.lx-ic{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#1D1D20;color:#fff;display:grid;place-items:center;cursor:pointer;flex:none;padding:0}
+.lx-ic svg,.lx-find svg,.lx-nav svg,.lx-filt .x svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lx-me{border:0;background:none;padding:0;cursor:pointer;width:42px;height:42px;display:grid;place-items:center}
+.lx-me .rc-face.s{width:40px;height:40px;box-shadow:0 0 0 2px #0B0B0D,0 0 0 3.5px var(--lx)}
+.lx-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:2px 18px 12px}
+.lx-chips::-webkit-scrollbar,.lx-cards::-webkit-scrollbar,.lx-row::-webkit-scrollbar{display:none}
+.lx-chips button{flex:none;border:1px solid var(--line);background:#1A1A1D;color:#fff;border-radius:99px;min-height:40px;padding:0 17px;font:600 14px 'Inter',sans-serif;cursor:pointer;white-space:nowrap}
+.lx-chips .on{border:1.5px solid var(--lx)}
+/* the countdown */
+.lx-note{display:flex;align-items:center;gap:12px;border-radius:18px;padding:14px 14px 14px 16px;background:linear-gradient(100deg,#2C2C30,#1B1B1E);border:1px solid var(--line)}
+.lx-note>div{flex:1;min-width:0}
+.lx-note em{display:block;font-style:normal;font-size:12.5px;color:var(--dim)}
+.lx-note b{display:block;font-size:19px;font-weight:700;letter-spacing:-.2px;margin:1px 0}
+.lx-note b span{color:var(--lxt);font-variant-numeric:tabular-nums}
+.lx-note>div>span{font-size:12.5px;color:var(--dim);line-height:1.35;display:block}
+.lx-note button{border:0;border-radius:99px;background:var(--lx);color:#fff;font:700 12.5px 'Inter',sans-serif;padding:0 15px;min-height:40px;cursor:pointer;white-space:nowrap}
+/* the week */
+.lx-week{display:grid;grid-template-columns:repeat(7,1fr);margin:14px 0 12px}
+.lx-week button{border:0;background:none;color:#85858C;cursor:pointer;padding:6px 0;min-height:56px}
+.lx-week i{display:block;font:500 12.5px 'Inter',sans-serif}
+.lx-week b{display:grid;place-items:center;width:28px;height:28px;margin:4px auto 0;border-radius:50%;font:600 14px 'Inter',sans-serif}
+.lx-week .on{color:#fff}.lx-week .on i{font-weight:700}
+.lx-week .now b{box-shadow:inset 0 0 0 1.5px var(--lx)}
+.lx-week .done b{background:var(--lx);color:#fff}
+/* the day's card */
+.lx-cards{position:relative;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -18px;padding:0 24px}
+.lx-card{position:relative;flex:0 0 calc(100% - 4px);scroll-snap-align:center;aspect-ratio:.82;max-height:470px;border-radius:26px;overflow:hidden;background:#222 center 30%/cover;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between}
+.lx-card:before,.lx-hero:before{content:'';position:absolute;inset:0;background:linear-gradient(rgba(11,11,13,.3),rgba(11,11,13,0) 26%,rgba(11,11,13,.12) 44%,rgba(11,11,13,.94) 88%)}
+.lx-card-t,.lx-card-b{position:relative;padding:14px}
+.lx-card-t{display:flex;justify-content:space-between}
+.lx-card-t span,.lx-card-t em,.lx-tag{font-style:normal;font-size:13px;font-weight:600;border-radius:8px;padding:6px 10px;background:rgba(20,20,22,.78);color:#fff}
+.lx-card-t em,.lx-tag{background:var(--lx)}.lx-card-t .ok{background:#17683F}
+.lx-card-b{padding:0 18px 18px}
+.lx-card-b>.lx-w{display:block;font-size:29px;color:#fff;text-wrap:balance}
+.lx-card-b>span{display:block;font-size:14.5px;margin-top:10px;color:#E4E4E7}
+.lx-by{display:flex;align-items:center;gap:9px;margin-top:12px;font-size:13.5px;color:#C9C9CE}
+.lx-by .rc-face.s{width:28px;height:28px}
+/* water, headings, the series */
+.lx-water{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;scrollbar-width:none;margin:18px -18px 6px;padding:2px 18px 6px}
+.lx-water::-webkit-scrollbar{display:none}
+.lx-water-l{flex:0 0 84px;padding-top:12px}.lx-water-l b{display:block;font-size:13.5px;color:var(--lxt)}.lx-water-l span{font-size:12px;color:var(--dim)}
+.lx-water button{flex:none;border:0;background:none;padding:0;color:#8A8A91;cursor:pointer;width:58px}
+.lx-water button span{display:grid;place-items:center;width:56px;height:56px;box-sizing:border-box;border-radius:50%;border:2.5px solid #34343A;background:#1A1A1D}
+.lx-water svg{width:22px;height:22px}.lx-water i{display:block;font:500 11.5px 'Inter',sans-serif;margin-top:5px;color:var(--dim)}
+.lx-water .on span{border-color:var(--lx);color:#fff;background:#3A0D11}.lx-water .on i{color:#fff}
+.lx-h{display:flex;justify-content:space-between;align-items:center;margin:26px 0 8px;min-height:32px}
+.lx-h b{font-size:18px;font-weight:600;letter-spacing:-.2px}
+.lx-h button{border:0;background:none;color:var(--lxt);font:600 14.5px 'Inter',sans-serif;cursor:pointer;padding:8px 0}
+.lx-ser{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:#141416;padding-bottom:18px}
+.lx-ser-p{position:relative;height:190px;background:#222 center 18%/cover;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;box-sizing:border-box}
+.lx-ser-p:before{content:'';position:absolute;inset:0;background:linear-gradient(transparent 30%,#141416)}
+.lx-ser-p.lx-m{height:230px;background-position:center 72%}
+.lx-ser-p>*{position:relative}.lx-ser-p .lx-w{font-size:36px}.lx-ser-p span{font-size:13px;color:#D4D4D8;margin-top:5px}
+.lx-goal{display:flex;gap:14px;align-items:center;margin:14px;padding:14px;border-radius:18px;background:#222225}
+.lx-goal>div{flex:1}.lx-badge{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;flex:none;color:#fff;background:radial-gradient(circle,#4A0D12,#26090C);box-shadow:inset 0 0 0 2px var(--lx)}.lx-badge svg{width:24px;height:24px}
+.lx-goal-n{display:flex;align-items:center;gap:10px}.lx-goal-n b{font-size:15px;white-space:nowrap}.lx-goal-n i{flex:1;height:7px;border-radius:9px;background:#3A3A40;overflow:hidden}.lx-goal-n u{display:block;height:100%;background:var(--lx);border-radius:9px}
+.lx-goal>div>span{display:block;font-size:13px;color:var(--dim);margin-top:4px}
+.lx-grid{display:grid;grid-template-columns:28px repeat(7,1fr);gap:7px;padding:0 16px;align-items:center}
+.lx-grid em{font-style:normal;font-size:12px;text-align:center;color:var(--dim)}.lx-grid span{font-size:12px;color:var(--dim)}
+.lx-grid button{aspect-ratio:1;border:0;border-radius:8px;background:#2B2B2F;cursor:pointer;padding:0}
+.lx-grid .x{background:var(--lx)}.lx-grid .now{box-shadow:inset 0 0 0 2px #fff}
+/* shelves */
+.lx-row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px 4px}
+.lx-tile{position:relative;flex:0 0 168px;padding-left:22px;cursor:pointer;box-sizing:border-box}
+.lx-tile u{position:absolute;left:0;top:116px;text-decoration:none;font-size:62px;line-height:1;font-weight:800;letter-spacing:-4px;color:#8E8E95}
+.lx-tile .ph{position:relative;display:block;height:182px;border-radius:14px;background:#222 center/cover;margin-bottom:9px;box-sizing:border-box}
+.lx-tile b{display:block;font-size:15px;font-weight:600;line-height:1.25}.lx-tile>span:not(.ph){display:block;font-size:13px;color:var(--dim);margin-top:2px}
+/* the bar at the bottom */
+.lx-nav{display:grid;grid-template-columns:repeat(4,1fr);max-width:414px;margin:0 auto;border-radius:99px;padding:4px;background:rgba(36,36,40,.94);border:1px solid rgba(255,255,255,.14)}
+.lx-nav button{border:0;background:none;color:#D9D9DD;border-radius:99px;min-height:54px;font:600 11.5px 'Inter',sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.lx-nav .on{background:#515157;color:#fff}
+.lx-pill,.lx-find{display:flex;align-items:center;gap:12px;max-width:414px;box-sizing:border-box;margin:0 auto 9px;border-radius:99px;padding:7px 8px;background:rgba(34,34,38,.97);border:1px solid rgba(255,255,255,.14)}
+.lx-pill .ph{width:44px;height:44px;border-radius:50%;background:#333 center/cover;flex:none}
+.lx-pill>div{flex:1;min-width:0}.lx-pill b{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lx-pill div span{font-size:13px;color:#C4C4C9}.lx-pill div i{font-style:normal;color:var(--lxt);font-variant-numeric:tabular-nums}
+.lx-pill button{border:0;border-radius:99px;min-height:42px;padding:0 20px;font:700 13.5px 'Inter',sans-serif;color:#fff;background:#4A4A50;cursor:pointer}.lx-pill .go{background:var(--lx)}
+.lx-find{padding:0 18px;border:1.5px solid var(--lx);box-shadow:0 0 22px rgba(227,6,19,.38)}
+.lx-find svg{color:var(--lxt);flex:none}
+#ramnav .lx-find input{flex:1;min-width:0;border:0;background:none;outline:none;color:#fff;font:500 16px 'Inter',sans-serif;height:52px;padding:0;-webkit-appearance:none;appearance:none}
+.lx-find input::placeholder{color:#A2A2A9;opacity:1}
+/* Search */
+.lx-filt{padding-top:8px}
+.lx-filt button{display:flex;align-items:center;gap:8px}
+.lx-filt svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.lx-filt .open svg{transform:rotate(180deg)}
+.lx-filt .sel{background:var(--lx);border-color:var(--lx)}.lx-filt .x{padding:0 10px}.lx-filt .x svg{width:18px;height:18px}
+.lx-opt{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 14px}
+.lx-opt button{border:0;border-radius:12px;background:#29292D;color:#fff;font:500 14px 'Inter',sans-serif;min-height:42px;padding:0 14px;cursor:pointer}.lx-opt .on{background:#fff;color:#0B0B0D}
+.lx-li{display:flex;align-items:center;gap:14px;padding:9px 0;cursor:pointer}
+.lx-li .ph{width:62px;height:62px;border-radius:12px;background:#222 center/cover;flex:none}
+.lx-li>div{flex:1;min-width:0}.lx-li div i{display:block;font-style:normal;font-size:13px;color:var(--dim)}.lx-li div i em{font-style:normal;color:var(--lxt)}.lx-li div b{display:block;font-size:16px;font-weight:600;margin:1px 0}.lx-li div span{font-size:13px;color:var(--dim)}
+.lx-li u{text-decoration:none;font-size:24px;color:#C9C9CE}
+.lx-0{text-align:center;padding:48px 12px}.lx-0 b{display:block;font-size:18px}.lx-0 span{display:block;color:var(--dim);font-size:14.5px;margin:6px 0 18px}.lx-0 button{border:0;border-radius:99px;background:#fff;color:#0B0B0D;font:600 14px 'Inter',sans-serif;min-height:44px;padding:0 20px;cursor:pointer}
+/* a workout */
+.lx-hero{position:relative;height:400px;margin:0 -18px;background:#222 center 30%/cover;display:flex;align-items:flex-end}
+.lx-hero>div{position:relative;padding:18px}.lx-hero .lx-w{display:block;font-size:31px;margin:12px 0 8px}.lx-hero>div>span:last-child{font-size:14.5px;color:#DADADE}
+.lx-facts{display:grid;grid-template-columns:repeat(4,1fr);margin:14px 0 4px}.lx-facts b{display:block;font-size:21px;font-weight:700}.lx-facts span{font-size:13px;color:var(--dim)}
+/* the older pages, in black */
+#ramp .ram-warn,#ramp .ram-warn-r{background:#2A2115;color:#F3D9A8}#ramp .ram-warn-r{background:#331114;color:#FFC9C9}
+#ramp .rf-mis{background:#331114;color:#FFE3E3}#ramp .ram-ico,#ramp .rf-mv{background:#331114;color:var(--lxt)}#ramp .ram-ico svg{width:19px;height:19px}
+#ramp .rf-day-k,#ramp .rf-mis b,#ramp .rf-mis span svg,#ramp .ram-bara b,#ramp .ram-opt-b em,#ramp .ram-note a,#ramp .rf-m-r i,#ramp .rf-more,#ramp .ram-timer,#ramp .rf-print-t{color:var(--lxt)}
+#ramp .ram-t-ok,#ramp .ram-t-am,#ramp .ram-t-red{background:#29292D;color:#fff}
+#ramp .ram-go,#ramp .ram-no,#ramp .ram-d.x{background:var(--lx)}#ramp .ram-go,#ramp .ram-go2{border-radius:99px;min-height:50px}
+#ramp .ram-d.p{background:#4A1216;color:#fff}#ramp .ram-d.r{background:#15301F;color:#9FE0BC}
+#ramp .rc-q .ok{background:#15301F;border-color:#2E9D5B;color:#C9F2DA}#ramp .rc-q .no{color:#FF9A9A}
+#ramp .rc-chips .on{background:#fff;color:#0B0B0D}#ramp .ram-sec{text-transform:none;letter-spacing:0;font-size:14px;font-weight:600;color:#D4D4D8}
+#ramp .ram-lvl{background:#1A1A1D;border:1.5px solid var(--line)}#ramp .ram-lvl.on{border-color:var(--lx);background:#2A0E11}
+#ramp .rc-gate-g svg{stroke:var(--lxt)}#ramp .back{color:var(--lxt)}
+#ramp .ram-segs,#ramp select{color:#fff}
+@media print{body.ramprint #ramp{--txt:#000;--mut:#444;--line:#999;background:#fff}}
+@media (prefers-reduced-motion:no-preference){.lx-cards{scroll-behavior:auto}.lx-tile .ph,.lx-card{transition:transform .18s}.lx-tile:active .ph,.lx-card:active{transform:scale(.98)}}
+#ramp .lx-note+.rf-day{margin-top:12px}
+
 /* The HITFAT ONE look, over the design layer. Delete this marker to go back. */
 /* ═══════════════════════════════════════════════════════════════
    HITFAT+ · the dark theme, after Apple Fitness+, in HITFAT red
@@ -11072,6 +11264,7 @@ button.kl-tile.kl-tgo{display:block;width:100%;border:0;font:inherit;text-align:
     <button class="tab" id="tab-progress" onclick="switchTab('progress')"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 16v-5M12 16V8M16 16v-3M20 16V6"/></svg>Progress</button>
     <button class="tab" id="tab-me" onclick="switchTab('me')"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Me</button>
   </div>
+  <div id="ramnav"></div>
 </div>
 
 <!-- shared dim behind any bottom sheet -->
@@ -25617,7 +25810,7 @@ function ifHomeCard(){
                    puasa enam
 
    Prayer times are worked out on the phone from the member's state (JAKIM's
-   angles: Subuh 20°, Isyak 18°, 2 minutes ihtiyati, imsak 10 minutes before
+   angles: Subuh 18° since the muzakarah of November 2019, Isyak 18°, 2 minutes ihtiyati, imsak 10 minutes before
    Subuh), within a minute or two of the e-Solat timetable, and the app says
    "anggaran". Ramadhan's dates are the estimate in score2.js (SC_RAMADAN).
 
@@ -25683,47 +25876,52 @@ var RAM_NEGERI=[
 
 /* the five times to train. "at" turns today's prayer times into the hour of the session */
 var RAM_SLOTS=[
-  {k:'pre',     t:'30–45 minit sebelum berbuka', s:'Dalam rumah, ringan sahaja. Berbuka terus lepas habis.', tag:'Ringan', c:'am', at:function(T){ return T.maghrib-0.75; }},
-  {k:'maghrib', t:'Lepas Maghrib',               s:'Buka kecil dulu (kurma + air), solat, latih, baru makan utama.', tag:'Disyorkan', c:'ok', at:function(T){ return T.maghrib+0.33; }},
-  {k:'iftar2h', t:'1–2 jam lepas berbuka',       s:'Paling selesa kalau tak ke terawih. Makan sederhana dulu.', tag:'Disyorkan', c:'ok', at:function(T){ return T.maghrib+1.5; }},
-  {k:'terawih', t:'Lepas terawih',               s:'Sesi pendek sebelum tidur. Jangan potong tidur terlalu banyak.', tag:'Popular', c:'red', at:function(T){ return T.isyak+1.5; }},
-  {k:'sahur',   t:'Sebelum sahur',               s:'Untuk yang memang biasa bangun awal. Sahur jadi makan lepas latihan.', tag:'Awal', c:'gr', at:function(T){ return T.imsak-1.25; }}];
+  {k:'pre',     t:'30–45 min before iftar', s:'Dalam rumah, ringan sahaja. Berbuka terus lepas habis.', tag:'Light', c:'am', at:function(T){ return T.maghrib-0.75; }},
+  {k:'maghrib', t:'After Maghrib',               s:'Buka kecil dulu (kurma + air), solat, latih, baru makan utama.', tag:'Recommended', c:'ok', at:function(T){ return T.maghrib+0.33; }},
+  {k:'iftar2h', t:'1–2 hours after iftar',       s:'Paling selesa kalau tak ke terawih. Makan sederhana dulu.', tag:'Recommended', c:'ok', at:function(T){ return T.maghrib+1.5; }},
+  {k:'terawih', t:'After terawih',               s:'Sesi pendek sebelum tidur. Jangan potong tidur terlalu banyak.', tag:'Popular', c:'red', at:function(T){ return T.isyak+1.5; }},
+  {k:'sahur',   t:'Before sahur',                s:'Untuk yang memang biasa bangun awal. Sahur jadi makan lepas latihan.', tag:'Early', c:'gr', at:function(T){ return T.imsak-1.25; }}];
 
 /* the three levels. Easy has no session: the day's steps are its training */
 var RAM_TIERS=[
-  {k:'easy',   e:'EASY',   n:'Move Daily',     d:'Tiada sesi. Sasaran 6,000 langkah: jalan ke surau, jalan lepas terawih, kemas rumah.', m:['6,000 langkah','Semua umur'], c:'g'},
-  {k:'medium', e:'MEDIUM', n:'Iftar Ready 12', d:'12 minit ringan dalam rumah, sesuai sebelum berbuka. Tiada lompat.', m:['12 minit','Tiada lompat','3× seminggu'], c:'o'},
-  {k:'hard',   e:'HARD',   n:'After Iftar 20', d:'20 minit kekuatan + kardio, lepas berbuka atau lepas terawih. Boleh minum air sepanjang sesi.', m:['20 minit','Lepas berbuka','4× seminggu'], c:'r'}];
+  {k:'easy',   e:'EASY',   n:'Move Daily',     d:'Tiada sesi. Sasaran 6,000 langkah: jalan ke surau, jalan lepas terawih, kemas rumah.', m:['6,000 steps','All ages'], c:'g'},
+  {k:'medium', e:'MEDIUM', n:'Iftar Ready 12', d:'12 minit ringan dalam rumah, sesuai sebelum berbuka. Tiada lompat.', m:['12 min','No jumping','3× a week'], c:'o'},
+  {k:'hard',   e:'HARD',   n:'After Iftar 20', d:'20 minit kekuatan + kardio, lepas berbuka atau lepas terawih. Boleh minum air sepanjang sesi.', m:['20 min','After iftar','4× a week'], c:'r'}];
 
 /* the sessions, three versions each that turn by day; moves from the filmed library.
    [name, warm-up, main moves, rounds, work s, rest s] */
-var RAM_WARM=[['Arm Forward Circle','Arm Back Circle','Calf Raises','Chair Squat'],
-              ['Arm Back Circle','Towel Rotation Shoulder','Seated High Knee','Sit To Stand'],
-              ['Arm Forward Circle','Towel Side Bend','Chair Calf Raises','Chair Squat']];
+/* these are a man's sessions; a woman's, from her coach's own clips, are in ramcoach.js */
+var RAM_WARM=[['Bottle Shoulder Rotation','Bird Dog','Calf Raises','Chair Squat'],
+              ['Bird Dog','Dead Bug','Calf Raises','Bodyweight Squat'],
+              ['Bottle Shoulder Rotation','Dead Bug','Calf Raises','Chair Squat']];
+/* checked against Vimeo's stills on 23 Dec 2026: in the library, Bodyweight and
+   Bottle clips show a man; every Chair and Towel clip shows a woman, so none of
+   those is here. No man has been filmed stretching: his easy days are slow,
+   controlled moves instead */
 var RAM_SESS={
   prep:{n:'Ramadhan Prep 5', r:1, w:45, rest:15, warm:false, min:5, v:[
-    ['Chair Squat','Incline Push Up (Chair)','Towel Deadlift','Seated High Knee','Seated Twist'],
-    ['Sit To Stand','Towel Shoulder Press','Towel Shoulder Back Pull','Chair Calf Raises','Towel Side Bend'],
-    ['Bodyweight Squat','Incline Wide Push Up','Towel Upright Row','High Knee Tap Chair','Seated Knee To Chest']]},
+    ['Chair Squat','Incline Push Up (Chair)','Backpack Deadlift','Calf Raises','Bird Dog'],
+    ['Reverse Lunges','Wall Push Up','Hip Thrust','Bottle Shoulder Press','Dead Bug'],
+    ['Bodyweight Squat','Knee Push Ups','Bottle Bent Over Row','Side Lunges','Plank']]},
   ready:{n:'Iftar Ready 12', r:2, w:40, rest:20, warm:true, min:12, v:[
-    ['Chair Squat','Incline Push Up (Chair)','Towel Deadlift','Towel Shoulder Press','Chair Calf Raises'],
-    ['Sit To Stand','Towel Upright Row','Chair Assist Hip Abduction','Towel Shoulder Back Pull','Seated Twist'],
-    ['Bodyweight Squat','Towel Squat Press','Lateral Step Over','Towel Rotation Shoulder','Towel Side Bend']]},
+    ['Chair Squat','Incline Push Up (Chair)','Backpack Deadlift','Bottle Shoulder Press','Calf Raises'],
+    ['Reverse Lunges','Wall Push Up','Hip Thrust','Bottle Bent Over Row','Bird Dog'],
+    ['Bodyweight Squat','Knee Push Ups','Side Lunges','Bottle Lateral Raises','Dead Bug']]},
   after:{n:'After Iftar 20', r:3, w:40, rest:20, warm:true, min:20, v:[
     ['Bodyweight Squat','Knee Push Ups','Backpack Deadlift','Bottle Bent Over Row','High Knee','Plank'],
-    ['Squat Pause','Incline Wide Push Up','Towel Squat Press','Towel Shoulder Back Pull','Butt Kick','Side Plank'],
-    ['Towel Squat Overhead','Knee Push Ups','Backpack Good Morning','Towel Upright Row','Fast Feet','Bird Dog']]},
+    ['Squat Pause','Incline Push Up (Chair)','Hip Thrust','Bottle Shoulder Press','Butt Kick','Side Plank'],
+    ['Reverse Lunges','Knee Push Ups','Backpack Good Morning','Bottle Bent Over Row','Fast Feet','Bird Dog']]},
   /* the easy days in the week, and a bonus after terawih: slow, seated or standing */
-  stretch:{n:'Terawih Stretch 8', r:2, w:35, rest:5, warm:false, min:8, v:[
-    ['Towel Rotation Shoulder','Towel Side Bend','Seated Twist','Seated Knee To Chest','Towel Wide Front Bend','Towel Sliding Fold'],
-    ['Towel Shoulder Back Pull','Towel Side Bend','Seated Twist','Chair Calf Raises','Towel Wide Front Bend','Seated Knee To Chest'],
-    ['Towel Rotation Shoulder','Seated Twist','Towel Sliding Fold','Seated Knee To Chest','Towel Side Bend','Chair Calf Raises']]}};
-/* the week (Beachbody-style calendar): 1 = the level's session, 0 = Terawih Stretch 8.
+  stretch:{n:'Terawih Reset 8', r:2, w:35, rest:5, warm:false, min:8, v:[
+    ['Bottle Shoulder Rotation','Bird Dog','Hip Thrust','Dead Bug','Calf Raises','Squat Hold'],
+    ['Bird Dog','Calf Raises','Dead Bug','Bottle Shoulder Rotation','Hip Thrust','Side Plank'],
+    ['Dead Bug','Hip Thrust','Bird Dog','Squat Hold','Bottle Shoulder Rotation','Calf Raises']]}};
+/* the week (Beachbody-style calendar): 1 = the level's session, 0 = Terawih Reset 8.
    Medium 3 sessions a week, Hard 4, as the levels say */
 var RF_WEEK={medium:[1,0,1,0,1,0,0], hard:[1,1,0,1,1,0,0]};
 
 /* the six water points: [name, when, glasses] */
-var RAM_WATER=[['Bangun sahur','imsak',1],['Lepas sahur','imsak',1],['Berbuka','maghrib',1],['Makan malam','maghrib',1],['Bawa botol ke terawih','isyak',1],['Sebelum tidur','tidur',1]];
+var RAM_WATER=[['When you wake','imsak',1],['After sahur','imsak',1],['At iftar','maghrib',1],['With dinner','maghrib',1],['Bottle to terawih','isyak',1],['Before bed','tidur',1]];
 
 /* ── who sees it ── */
 function ramLive(){ return RAM_LIVE || ramTester(); }
@@ -25766,12 +25964,12 @@ function ramTimes(d){
     return {d:Math.asin(Math.sin(e*R)*Math.sin(L*R))/R, eq:q/15-ra}; }
   function noon(t){ return f24(12-sun(t).eq); }
   function ang(a,t,ccw){ var s=sun(t), T=Math.acos((-Math.sin(a*R)-Math.sin(s.d*R)*Math.sin(lat*R))/(Math.cos(s.d*R)*Math.cos(lat*R)))/R/15; return noon(t)+(ccw?-T:T); }
-  var adj=8-lng/15, ih=2/60, subuh=ang(20,5/24,1)+adj+ih;
+  var adj=8-lng/15, ih=2/60, subuh=ang(18,5/24,1)+adj+ih;
   return {imsak:subuh-10/60, subuh:subuh, zohor:noon(.5)+adj+ih, maghrib:ang(0.833,.75,0)+adj+ih, isyak:ang(18,.75,0)+adj+ih};
 }
 function ramClock(h){ var m=Math.round(h*60), H=Math.floor(m/60)%24, M=m%60, ap=H<12?'am':'pm', h12=H%12||12; return h12+':'+('0'+M).slice(-2)+' '+ap; }
 function ramNowH(){ var n=new Date(); return n.getHours()+n.getMinutes()/60+n.getSeconds()/3600; }
-function ramLeft(h){ var m=Math.max(0,Math.round(h*60)), H=Math.floor(m/60), M=m%60; return H?(H+' jam '+M+' minit'):(M+' minit'); }
+function ramLeft(h){ var m=Math.max(0,Math.round(h*60)), H=Math.floor(m/60), M=m%60; return H?(H+'h '+M+'m'):(M+' min'); }
 
 /* ── training ── */
 function ramTier(){ return ramData().tier||''; }
@@ -25787,26 +25985,22 @@ function ramSessKey(k){
   return t==='medium' ? 'ready' : (ramSlot().k==='pre'?'ready':'after');
 }
 function ramEx(n,dur,rest){
+  var w=typeof rcEx==='function' && rcEx(n,dur,rest); if(w) return w;
   if(typeof mfEx==='function') return mfEx(n,dur,rest,'');
   var e=DB.filter(function(x){ return x.n===n && x.v; })[0]||{};
   return {n:n, v:e.v||'', m:e.m||'Full Body', t:e.t||'full', dur:dur, rest:rest, eq:'Bodyweight'};
 }
-function ramExercises(key,k){
-  var s=RAM_SESS[key]; if(!s) return [];
-  var v=((k%3)+3)%3, L=[], r, i;
-  if(s.warm) RAM_WARM[v].forEach(function(n){ var e=ramEx(n,30,0); e.mfw='warm'; L.push(e); });
-  for(r=0;r<s.r;r++) for(i=0;i<s.v[v].length;i++) L.push(ramEx(s.v[v][i],s.w,s.rest));
-  return L;
-}
-function ramMinutes(key,k){ return Math.round(ramExercises(key,k).reduce(function(a,e){ return a+e.dur+(e.rest||0); },0)/60); }
+function ramV(k){ return ((k%3)+3)%3; }
+function ramExercises(key,k,short){ return RAM_SESS[key] ? rcBuild(key,ramV(k)%RAM_SESS[key].v.length,short) : []; }
+function ramMinutes(key,k,short){ return Math.round(ramExercises(key,k,short).reduce(function(a,e){ return a+e.dur+(e.rest||0); },0)/60); }
 function ramPlay(){
   var k=ramK(), key=ramSessKey(k);
   if(!key){ openRam('latih'); return; }
-  startWorkout(ramExercises(key,k),{rounds:1, name:RAM_SESS[key].n, key:'ram-'+key+'-'+ramToday()});
+  startWorkout(ramExercises(key,k,rcShort()),{rounds:1, name:RAM_SESS[key].n, key:'ram-'+key+'-'+ramToday(), ram:1, rk:key, rv:ramV(k)});
 }
 function ramTrained(d){ return typeof scWorkouts==='function' && scWorkouts(d||ramToday())>0; }
 function ramSetTier(t){ ramData().tier=t; HF.save(); toast(t==='easy'?'Move Daily: 6,000 langkah sehari 🚶':'Tahap disimpan: '+RAM_TIERS.filter(function(x){ return x.k===t; })[0].n); ramRefresh(); }
-function ramSetSlot(s){ ramData().slot=s; HF.save(); var T=ramTimes(); toast('Waktu latihan: '+ramClock(ramSlot().at(T))); ramRefresh(); }
+function ramSetSlot(s){ ramData().slot=s; HF.save(); var T=ramTimes(); toast('Training time: '+ramClock(ramSlot().at(T))); ramRefresh(); }
 function ramSetNeg(v){ ramData().neg=v; HF.save(); ramRefresh(); }
 
 /* ── water: each point is one glass in the HITFAT Score ── */
@@ -25851,23 +26045,27 @@ function ramPose(){ var ph=ramPhase(), h=ramNowH(), T=ramTimes(); return ph==='r
 function ramImg(p){ return '/img/mascot/anim/'+p+'.png'; }
 
 /* ── Home: the red band ── */
-function ramBand(){
+function ramBandData(){
   var ph=ramPhase(), k=ramK(), T=ramTimes(), h=ramNowH(), kick='', big='', sub='', pills=[];
-  if(ph==='before'){ kick='Ramadhan HITFAT 2027'; big='Ramadhan dalam '+(-k)+' hari'; sub='Prep 5 minit bermula '+ramNice(ramAdd(ramBase(),-RAM_PREP))+' · anggaran'; pills=['🌙 30 hari','🏃 3 tahap']; }
-  else if(ph==='prep'){ kick='Prep · Hari '+(RAM_PREP+k+1)+' / '+RAM_PREP; big='Ramadhan dalam '+(-k)+' hari'; sub='Sesi 5 minit hari ni · '+ramNice(ramBase())+' (anggaran)'; pills=['⏱ 5 minit',ramTrained()?'✓ Dah siap':'▶ Belum']; }
+  if(ph==='before'){ kick='Ramadhan HITFAT 2027'; big='Ramadhan in '+(-k)+' days'; sub='Prep 5 starts '+ramNice(ramAdd(ramBase(),-RAM_PREP))+' · estimated'; pills=['🌙 30 days','🏃 3 levels']; }
+  else if(ph==='prep'){ kick='Prep · Day '+(RAM_PREP+k+1)+' / '+RAM_PREP; big='Ramadhan in '+(-k)+' days'; sub='5-minute session today · '+ramNice(ramBase())+' (estimated)'; pills=['⏱ 5 min',ramTrained()?'✓ Done':'▶ To do']; }
   else if(ph==='ram'){
-    kick='Ramadhan · Hari '+(k+1)+' / '+RAM_DAYS;
-    if(h<T.imsak){ big='Imsak <span id="ram-cd">'+ramLeft(T.imsak-h)+'</span> lagi'; sub='Imsak '+ramClock(T.imsak)+' · Subuh '+ramClock(T.subuh); }
-    else if(h<T.maghrib){ big='Berbuka <span id="ram-cd">'+ramLeft(T.maghrib-h)+'</span> lagi'; sub='Maghrib '+ramClock(T.maghrib)+' · Imsak esok '+ramClock(ramTimes(ramAdd(ramToday(),1)).imsak); }
-    else { big='Selamat berbuka 🌙'; sub='Isyak '+ramClock(T.isyak)+' · Imsak esok '+ramClock(ramTimes(ramAdd(ramToday(),1)).imsak); }
-    pills=['🌙 '+ramFasted()+' hari puasa','💧 '+ramWaterN()+' / 6'];
+    kick='Ramadhan · Day '+(k+1)+' / '+RAM_DAYS;
+    if(h<T.imsak){ big='Imsak in <span id="ram-cd">'+ramLeft(T.imsak-h)+'</span>'; sub='Imsak '+ramClock(T.imsak)+' · Subuh '+ramClock(T.subuh); }
+    else if(h<T.maghrib){ big='Iftar in <span id="ram-cd">'+ramLeft(T.maghrib-h)+'</span>'; sub='Maghrib '+ramClock(T.maghrib)+' · Imsak tomorrow '+ramClock(ramTimes(ramAdd(ramToday(),1)).imsak); }
+    else { big='Selamat berbuka 🌙'; sub='Isyak '+ramClock(T.isyak)+' · Imsak tomorrow '+ramClock(ramTimes(ramAdd(ramToday(),1)).imsak); }
+    pills=['🌙 '+ramFasted()+' days fasted','💧 '+ramWaterN()+' / 6'];
   }
-  else if(ph==='syawal'){ kick=k===RAM_DAYS?'1 Syawal (anggaran)':'Syawal · Hari '+(k-RAM_DAYS+1); big=k===RAM_DAYS?'Selamat Hari Raya!':'Puasa enam '+ramData().six.length+' / 6'; sub='Maaf zahir batin dari HITFAT 🤍'; pills=['🌙 '+ramFasted()+' hari puasa']; }
-  else return '';
+  else if(ph==='syawal'){ kick=k===RAM_DAYS?'1 Syawal (estimated)':'Syawal · Day '+(k-RAM_DAYS+1); big=k===RAM_DAYS?'Selamat Hari Raya!':'Puasa enam '+ramData().six.length+' / 6'; sub='Maaf zahir batin dari HITFAT 🤍'; pills=['🌙 '+ramFasted()+' days fasted']; }
+  else return null;
+  return {kick:kick,big:big,sub:sub,pills:pills};
+}
+function ramBand(){
+  var x=ramBandData(); if(!x) return ''; var kick=x.kick, big=x.big, sub=x.sub, pills=x.pills;
   return '<div class="ramb" onclick="openRam()"><div class="ramb-moon"></div><div class="ramb-k">'+hesc(kick)+'</div><div class="ramb-big">'+big+'</div>'+
     '<div class="ramb-sub">'+hesc(sub)+'</div><div class="ramb-pills">'+pills.map(function(p){ return '<span>'+hesc(p)+'</span>'; }).join('')+'</div></div>';
 }
-function ramNice(s){ return ramDate(s).toLocaleDateString('ms-MY',{day:'numeric',month:'short'}); }
+function ramNice(s){ return ramDate(s).toLocaleDateString('en-GB',{day:'numeric',month:'short'}); }
 function ramFasted(){ var all=HF.data.daily||{}, b=ramBase(), n=0, i; for(i=0;i<RAM_DAYS;i++){ var o=all[ramAdd(b,i)]; if(o&&o.ram) n++; } return n; }
 function ramHomeCard(){
   if(!ramLive() || !rfOwned()) return '';
@@ -25885,14 +26083,14 @@ function rfHomeTile(){
 function ramPlanRows(){
   if(!ramLive() || !rfOwned()) return [];
   var ph=ramPhase(), rows=[], k=ramK(), key=ramSessKey(k), dy=(typeof scDaily==='function')?scDaily():{}, sl=ramSlot(), T=ramTimes();
-  if(ph==='prep') rows.push({ic:'workout', t:'Ramadhan Prep 5', s:'5 minit · bonus RAMADHAN FIT 30', done:ramTrained(), go:'ramPlay()', b:'Start'});
-  if(ph!=='ram') { if(ph==='syawal') rows.push({ic:'moon', t:'Puasa enam '+ramData().six.length+' / 6', s:'Tanda hari awak puasa', done:ramData().six.indexOf(ramToday())>=0, go:'ramSixTap()', b:'Mark'}); return rows; }
+  if(ph==='prep') rows.push({ic:'workout', t:'Ramadhan Prep 5', s:'5 min · bonus RAMADHAN FIT 30', done:ramTrained(), go:'ramPlay()', b:'Start'});
+  if(ph!=='ram') { if(ph==='syawal') rows.push({ic:'moon', t:'Puasa enam '+ramData().six.length+' / 6', s:'Mark the days you fast', done:ramData().six.indexOf(ramToday())>=0, go:'ramSixTap()', b:'Mark'}); return rows; }
   var wn=ramWaterN();
-  rows.push({ic:'water', t:'Water '+wn+' / 6', s:wn<6?'Titik seterusnya: '+RAM_WATER[ramNextWater()][0].toLowerCase():'Semua titik siap', done:wn>=6, go:"openRam('air')", b:'Open'});
-  rows.push({ic:'food', t:'Iftar in 2 Steps', s:'Buka kecil → Maghrib → makan utama', done:((ramDay().i||0)&3)===3, go:"openRam('buka')", b:'Open'});
-  if(key) rows.push({ic:'workout', t:RAM_SESS[key].n, s:ramMinutes(key,k)+' minit · '+ramClock(sl.at(T))+' · '+sl.t.toLowerCase(), done:ramTrained(), go:'ramPlay()', b:'Start'});
-  else rows.push({ic:'steps', t:'Steps '+(dy.steps||0).toLocaleString('en-US')+' / '+RAM_STEPS.toLocaleString('en-US'), s:ramTier()?'Jalan ke surau pun dikira':'Pilih tahap latihan Ramadhan awak', done:(dy.steps||0)>=RAM_STEPS, go:"openRam('latih')", b:ramTier()?'':'Pilih'});
-  rows.push({ic:'moon', t:dy.ram?'Fasting today ✓':'Fasting today', s:'Tanda bila dah berbuka', done:!!dy.ram, go:'scRamToggle()', b:dy.ram?'':'Mark'});
+  rows.push({ic:'water', t:'Water '+wn+' / 6', s:wn<6?'Next: '+RAM_WATER[ramNextWater()][0].toLowerCase():'All six done', done:wn>=6, go:"openRam('air')", b:'Open'});
+  rows.push({ic:'food', t:'Iftar in 2 Steps', s:'Small bite → Maghrib → main meal', done:((ramDay().i||0)&3)===3, go:"openRam('buka')", b:'Open'});
+  if(key) rows.push({ic:'workout', t:RAM_SESS[key].n, s:ramMinutes(key,k)+' min · '+ramClock(sl.at(T))+' · '+sl.t.toLowerCase(), done:ramTrained(), go:'ramPlay()', b:'Start'});
+  else rows.push({ic:'steps', t:'Steps '+(dy.steps||0).toLocaleString('en-US')+' / '+RAM_STEPS.toLocaleString('en-US'), s:ramTier()?'Walking to the surau counts':'Pick your Ramadhan level', done:(dy.steps||0)>=RAM_STEPS, go:"openRam('latih')", b:ramTier()?'':'Pick'});
+  rows.push({ic:'moon', t:dy.ram?'Fasting today ✓':'Fasting today', s:'Mark it once you have broken your fast', done:!!dy.ram, go:'scRamToggle()', b:dy.ram?'':'Mark'});
   return rows;
 }
 function ramNextWater(){ var w=ramDay().w||0, i; for(i=0;i<RAM_WATER.length;i++) if(!(w&(1<<i))) return i; return RAM_WATER.length-1; }
@@ -25901,37 +26099,37 @@ function ramNextWater(){ var w=ramDay().w||0, i; for(i=0;i<RAM_WATER.length;i++)
 var ramSeg='hari', ramPick=null, _ramTick=null;
 function openRam(seg){
   if(!ramLive()) return;
-  hidePanels(); $('ramp').style.display='block';
+  hidePanels(); $('ramp').style.display='block'; ruBar(true);
   ramSeg=seg||(ramTier()?'hari':'mula'); ramPick=null;
   renderRam(); $('screen').scrollTop=0;
 }
 function ramBack(){ switchTab(curTab||'home'); }
-function ramSet(x){ ramSeg=x; renderRam(); }
+function ramSet(x){ if(x!==ramSeg) ramPick=x==='hari'?null:ramPick; ramSeg=x; renderRam(); try{ $('screen').scrollTop=0; }catch(e){} }
 function ramRefresh(){
   if($('ramp') && $('ramp').style.display==='block') renderRam();
   if(typeof renderHome==='function' && $('home') && $('home').style.display!=='none') renderHome();
 }
 function renderRam(){
   var el=$('ramp-body'); if(!el) return;
-  if(!rfOwned()){ el.innerHTML=rfSalesHTML(); return; }
-  var top=rfParent(ramSeg), h='<div class="rf-name"><span>'+glyph('moon')+'</span>'+RF_NAME+'</div><div class="ramp-top">'+ramBand()+'</div>';
-  h+='<div class="rf-tabs ram-noprint">'+RF_TABS.map(function(x){
-    return '<button class="'+(top===x[0]?'on':'')+'" onclick="ramSet(\''+x[0]+'\')">'+x[1]+'</button>'; }).join('')+'</div>';
-  if(top!==ramSeg) h+='<button class="rf-back ram-noprint" onclick="ramSet(\''+top+'\')">‹ '+rfTabName(top)+'</button>';
+  $('ramp').className='pad'+(rfOwned()&&rcSex()?' lx-in':'');
+  if(!rfOwned()){ el.innerHTML=rfSalesHTML(); ruNav(''); return; }
+  if(!rcSex()){ el.innerHTML=rcGateHTML(); ruNav(''); return; }
+  var h=ruHead(ramSeg);
   var sg=ramSeg;
   h+= sg==='mula' ? rfStartHTML() : sg==='hari' ? rfTodayHTML() : sg==='wk' ? rfWorkoutsHTML() : sg.indexOf('w:')===0 ? rfWkHTML(sg.slice(2)) :
       sg==='kal' ? ramCalHTML() : sg==='makan' ? rfNutriHTML() : sg==='menu' ? rfMenuHTML() : sg==='bahan' ? rfMatHTML() : sg==='cetak' ? rfPrintHTML() :
       sg.indexOf('g:')===0 ? rfGuideHTML(sg.slice(2)) : sg==='air' ? ramWaterHTML() : sg==='buka' ? ramIftarHTML() : ramTrainHTML();
-  if(/^(mula|latih|hari|kal)$/.test(sg)) h+=ramSettingsHTML();
-  el.innerHTML=h;
+  if(/^(latih|hari)$/.test(sg)) h+=ramSettingsHTML();
+  el.innerHTML=h; ruNav(sg); if(sg==='hari') ruCentre();
   ramTickStart();
 }
 function ramTickStart(){
   if(_ramTick) return;
   _ramTick=setInterval(function(){
-    var cd=$('ram-cd'), pr=$('ram-pray');
-    if(!cd && !pr){ clearInterval(_ramTick); _ramTick=null; return; }
+    var cd=$('ram-cd'), pr=$('ram-pray'), pc=$('ru-cd');
+    if(!cd && !pr && !pc){ clearInterval(_ramTick); _ramTick=null; return; }
     var T=ramTimes(), h=ramNowH();
+    if(pc) pc.textContent=ramLeft(T.maghrib-h);
     if(cd) cd.textContent=ramLeft((h<T.imsak?T.imsak:T.maghrib)-h);
     if(pr){ var s=ramPrayLeft(); pr.textContent=Math.floor(s/60)+':'+('0'+s%60).slice(-2); }
   },1000);
@@ -25939,17 +26137,17 @@ function ramTickStart(){
 
 function ramTrainHTML(){
   var t=ramTier(), s=ramSlot(), T=ramTimes(), k=ramK(), key=ramSessKey(k), h='';
-  h+='<div class="ram-h">Ramadhan Training</div><div class="ram-p">30 hari · pilih tahap awak</div>';
+  h+='<div class="ram-h">Ramadhan Training</div><div class="ram-p">30 days · pick your level</div>';
   h+=RAM_TIERS.map(function(x){
-    return '<div class="ram-lvl ram-'+x.c+(t===x.k?' on':'')+'" onclick="ramSetTier(\''+x.k+'\')"><div class="ram-lvl-e">'+x.e+(t===x.k?' · PILIHAN AWAK':'')+'</div>'+
+    return '<div class="ram-lvl ram-'+x.c+(t===x.k?' on':'')+'" onclick="ramSetTier(\''+x.k+'\')"><div class="ram-lvl-e">'+x.e+(t===x.k?' · YOUR LEVEL':'')+'</div>'+
       '<div class="ram-lvl-n">'+x.n+'</div><div class="ram-lvl-d">'+hesc(x.d)+'</div><div class="ram-lvl-m">'+x.m.map(function(m){ return '<span>'+m+'</span>'; }).join('')+'</div></div>';
   }).join('');
   if(t && t!=='easy'){
-    h+='<div class="ram-h" style="margin-top:20px">Bila awak nak latih?</div><div class="ram-p">Pilih satu. Boleh tukar bila-bila.</div>';
+    h+='<div class="ram-h" style="margin-top:20px">When will you train?</div><div class="ram-p">Pick one. You can change it any time.</div>';
     h+=RAM_SLOTS.map(function(x){
       var dis=(t==='hard' && x.k==='pre');
       return '<div class="ram-opt'+(s.k===x.k?' on':'')+'" onclick="ramSetSlot(\''+x.k+'\')"><span class="ram-radio"></span><div class="ram-opt-b"><b>'+hesc(x.t)+'</b>'+
-        '<span>'+hesc(dis?'After Iftar 20 tak dibuat masa berpuasa. Waktu ni awak dapat Iftar Ready 12.':x.s)+'</span><em>'+ramClock(x.at(T))+' hari ini (anggaran)</em></div><span class="ram-tag ram-t-'+x.c+'">'+x.tag+'</span></div>';
+        '<span>'+hesc(dis?'After Iftar 20 tak dibuat masa berpuasa. Waktu ni awak dapat Iftar Ready 12.':x.s)+'</span><em>'+ramClock(x.at(T))+' today (estimated)</em></div><span class="ram-tag ram-t-'+x.c+'">'+x.tag+'</span></div>';
     }).join('');
   }
   h+='<div class="ram-warn">☀️ Cuaca Malaysia panas. Masa berpuasa, jangan latihan berat dan jangan latih di luar. Rasa pening, loya atau berdebar: berhenti, duduk, dan berbuka jika perlu. Ada sakit atau ubat? Tanya doktor dulu.</div>';
@@ -25961,11 +26159,11 @@ function ramTrainHTML(){
 
 function ramWaterHTML(){
   var o=ramDay(), w=o.w||0, n=ramWaterN(), T=ramTimes(), nx=ramNextWater(), C=2*Math.PI*52, tsp=ramSugarTsp(), h='';
-  var when={imsak:'sebelum imsak '+ramClock(T.imsak), maghrib:'Maghrib '+ramClock(T.maghrib), isyak:'Isyak '+ramClock(T.isyak), tidur:'sebelum tidur'};
-  h+='<div class="ram-h">Water · Ramadhan</div><div class="ram-p">Enam titik, dari sahur sampai tidur. Setiap titik satu gelas.</div>';
-  h+='<div class="ram-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="ram-ring-bg"/><path d="M60 8a52 52 0 1 1 0 104a52 52 0 1 1 0-104" class="ram-ring-fg" stroke-dasharray="'+(C*n/6).toFixed(1)+' '+C.toFixed(1)+'"/></svg><div><b>'+n+'/6</b><span>titik air</span></div></div>';
+  var when={imsak:'before imsak '+ramClock(T.imsak), maghrib:'Maghrib '+ramClock(T.maghrib), isyak:'Isyak '+ramClock(T.isyak), tidur:'before bed'};
+  h+='<div class="ram-h">Water · Ramadhan</div><div class="ram-p">Six points from sahur to bedtime, one glass each.</div>';
+  h+='<div class="ram-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="ram-ring-bg"/><path d="M60 8a52 52 0 1 1 0 104a52 52 0 1 1 0-104" class="ram-ring-fg" stroke-dasharray="'+(C*n/6).toFixed(1)+' '+C.toFixed(1)+'"/></svg><div><b>'+n+'/6</b><span>glasses</span></div></div>';
   h+='<div class="ram-card">'+RAM_WATER.map(function(x,i){ var on=!!(w&(1<<i));
-    return '<div class="ram-li" onclick="ramWaterTap('+i+')"><span class="ram-chk'+(on?' on':'')+'"></span><div class="ram-li-b"><b>'+x[0]+'</b><span>'+x[2]+' gelas · '+when[x[1]]+'</span></div>'+(!on&&i===nx&&n<6?'<span class="ram-tag ram-t-red">Seterusnya</span>':'')+'</div>'; }).join('')+'</div>';
+    return '<div class="ram-li" onclick="ramWaterTap('+i+')"><span class="ram-chk'+(on?' on':'')+'"></span><div class="ram-li-b"><b>'+x[0]+'</b><span>'+x[2]+' glass · '+when[x[1]]+'</span></div>'+(!on&&i===nx&&n<6?'<span class="ram-tag ram-t-red">Next</span>':'')+'</div>'; }).join('')+'</div>';
   if(tsp>0) h+='<div class="ram-warn ram-warn-r" onclick="drOpen(\'sirap\')">🌸 Air manis hari ini ≈ '+tsp+' sudu teh gula (anggaran). Esok cuba "kurang manis" atau air kosong?</div>';
   else h+='<div class="ram-note">Minum sirap, air tebu atau teh tarik masa berbuka? <a onclick="drOpen(\'sirap\')">Rekod di sini</a> dan Bara kira gulanya.</div>';
   h+=ramBaraHTML('water', n>=6?'6 / 6! Bara bangga dengan awak.':'Awak dah '+n+'/6. '+(nx===4?'Jangan lupa bawa botol ke terawih ya.':'Sikit-sikit, lama-lama penuh.'));
@@ -25975,12 +26173,12 @@ function ramWaterHTML(){
 function ramIftarHTML(){
   var o=ramDay(), i=o.i||0, left=ramPrayLeft(), h='';
   h+='<div class="ram-h">Iftar in 2 Steps</div><div class="ram-p">Selamat berbuka 🌙</div><div class="ram-card">';
-  h+='<div class="ram-step" onclick="ramIftarTap(0)"><span class="ram-no">1</span><div class="ram-li-b"><b>Buka kecil</b><span>Kurma 1–3 biji · air 1–2 gelas · sup atau buah</span></div><span class="ram-chk'+(i&1?' on':'')+'"></span></div>';
-  h+='<div class="ram-step"><span class="ram-no ram-no-g">'+glyph('clock')+'</span><div class="ram-li-b"><b>Solat Maghrib dulu</b><span>Bagi perut rehat sekejap</span></div>'+
+  h+='<div class="ram-step" onclick="ramIftarTap(0)"><span class="ram-no">1</span><div class="ram-li-b"><b>Small bite</b><span>1–3 dates · 1–2 glasses of water · soup or fruit</span></div><span class="ram-chk'+(i&1?' on':'')+'"></span></div>';
+  h+='<div class="ram-step"><span class="ram-no ram-no-g">'+glyph('clock')+'</span><div class="ram-li-b"><b>Maghrib first</b><span>Give your stomach a short rest</span></div>'+
      ((i&1)&&!(i&2)?'<span class="ram-timer" id="ram-pray">'+Math.floor(left/60)+':'+('0'+left%60).slice(-2)+'</span>':'')+'</div>';
-  h+='<div class="ram-step" onclick="ramIftarTap(1)"><span class="ram-no">2</span><div class="ram-li-b"><b>Makan utama</b><span>Satu pinggan, ikut bahagian di bawah</span></div><span class="ram-chk'+(i&2?' on':'')+'"></span></div>';
-  h+='<div class="ram-plate-row"><div class="ram-plate"></div><div class="ram-legend"><div><i class="g"></i>Separuh sayur / ulam</div><div><i class="y"></i>Suku nasi</div><div><i class="r"></i>Suku lauk (ayam, ikan, telur)</div></div></div>';
-  h+='<button class="ram-go" onclick="openScan(\'meal\')">'+glyph('photo')+'Scan pinggan saya</button></div>';
+  h+='<div class="ram-step" onclick="ramIftarTap(1)"><span class="ram-no">2</span><div class="ram-li-b"><b>Main meal</b><span>One plate, split as below</span></div><span class="ram-chk'+(i&2?' on':'')+'"></span></div>';
+  h+='<div class="ram-plate-row"><div class="ram-plate"></div><div class="ram-legend"><div><i class="g"></i>Half vegetables / ulam</div><div><i class="y"></i>A quarter rice</div><div><i class="r"></i>A quarter protein (chicken, fish, egg)</div></div></div>';
+  h+='<button class="ram-go" onclick="openScan(\'meal\')">'+glyph('photo')+'Scan my plate</button></div>';
   h+='<div class="ram-card">'+
     '<div class="ram-li"><span class="ram-ico">🛍️</span><div class="ram-li-b"><b>Bazar: Peraturan Satu</b><span>1 kuih, 1 lauk, 1 air. Pilih yang paling awak nak, bukan semua yang ada.</span></div></div>'+
     '<div class="ram-li"><span class="ram-ico">🍵</span><div class="ram-li-b"><b>Moreh lepas terawih</b><span>Ambil satu sahaja · scan supaya dikira</span></div></div>'+
@@ -25992,37 +26190,38 @@ function ramIftarHTML(){
 function ramCalHTML(){
   var b=ramBase(), k=ramK(), all=HF.data.daily||{}, r=ramData(), h='', i, w, d, cls;
   function cell(i,inner,cls,lab){ return '<div class="ram-d '+cls+(i===k?' now':'')+'" onclick="rfOpenDay('+i+')"><b>'+inner+'</b>'+(lab?'<i>'+lab+'</i>':'')+'</div>'; }
-  h+='<div class="ram-h">Program Calendar</div><div class="ram-p">Prep 2 minggu (bonus) · 30 hari · Syawal. Tekan hari untuk buka pelajaran dan sesinya.</div>';
+  h+='<div class="ram-h">Calendar</div><div class="ram-p">2 weeks of Prep (bonus) · 30 days · Syawal. Tap a day to open its lesson and session.</div>';
   for(w=0;w<2;w++){
-    h+='<div class="ram-sec">Prep · Minggu '+(w+1)+'</div><div class="ram-dots rf-week">';
+    h+='<div class="ram-sec">Prep · Week '+(w+1)+'</div><div class="ram-dots rf-week">';
     for(i=-RAM_PREP+w*7;i<-RAM_PREP+w*7+7;i++){ d=ramAdd(b,i); cls=d>ramToday()?'':ramTrained(d)?'p':''; h+=cell(i,cls==='p'?'✓':(RAM_PREP+i+1),cls,'Prep 5'); }
     h+='</div>';
   }
   for(w=0;w<5;w++){
-    h+='<div class="ram-sec">Ramadhan · Minggu '+(w+1)+(w===4?' (akhir)':'')+'</div><div class="ram-dots rf-week">';
+    h+='<div class="ram-sec">Ramadhan · Week '+(w+1)+(w===4?' (last)':'')+'</div><div class="ram-dots rf-week">';
     for(i=w*7;i<Math.min(RAM_DAYS,w*7+7);i++){ d=ramAdd(b,i); cls=(all[d]&&all[d].ram)?'x':''; h+=cell(i,i+1,cls,rfShort(ramSessKey(i))); }
     h+='</div>';
   }
-  h+='<div class="rf-key"><span><i class="x"></i>Puasa ditanda</span><span><i class="p"></i>Prep siap</span><span><i class="n"></i>Hari ini</span></div>';
-  h+='<div class="ram-sec">Raya Mode · Syawal</div><div class="ram-card"><div class="ram-p" style="margin:0 0 8px"><b>Puasa enam</b> · tanda bila dah puasa</div><div class="ram-dots ram-six">';
+  h+='<div class="rf-key"><span><i class="x"></i>Fasted</span><span><i class="p"></i>Prep done</span><span><i class="n"></i>Today</span></div>';
+  h+='<div class="ram-sec">Raya Mode · Syawal</div><div class="ram-card"><div class="ram-p" style="margin:0 0 8px"><b>Puasa enam</b> · mark each day you fast</div><div class="ram-dots ram-six">';
   for(i=0;i<6;i++) h+='<div class="ram-d '+(i<r.six.length?'rx':'r')+'">'+(i<r.six.length?'✓':(i+1))+'</div>';
-  h+='</div>'+(ramPhase()==='syawal'?'<button class="ram-go2" onclick="ramSixTap()">'+(r.six.indexOf(ramToday())>=0?'Batal tanda hari ini':'Saya puasa hari ini')+'</button>':'')+
+  h+='</div>'+(ramPhase()==='syawal'?'<button class="ram-go2" onclick="ramSixTap()">'+(r.six.indexOf(ramToday())>=0?'Unmark today':'I am fasting today')+'</button>':'')+
     '<div class="ram-p" style="margin-top:10px">🏠 Rumah terbuka? Peraturan Satu: 1 pinggan, 1 kuih.</div></div>';
-  h+='<button class="ram-go2 ram-noprint" onclick="ramSet(\'cetak\')">'+glyph('calendar')+' Kalendar untuk dicetak</button>';
+  h+='<button class="ram-go2 ram-noprint" onclick="ramSet(\'cetak\')">'+glyph('calendar')+' Printable calendar</button>';
   h+=ramBaraHTML('calendar', 'Satu kotak sehari. Awak dah '+ramFasted()+' hari puasa bulan ni.');
   return h;
 }
 /* the session's short name on a calendar day */
-function rfShort(key){ return key==='ready'?'12 min':key==='after'?'20 min':key==='stretch'?'Stretch':key==='prep'?'Prep 5':ramTier()==='easy'?'Jalan':''; }
+function rfShort(key){ return key==='ready'?'12 min':key==='after'?'20 min':key==='stretch'?'Reset 8':key==='prep'?'Prep 5':ramTier()==='easy'?'Walk':''; }
 
 function ramBaraHTML(pose,txt){ return '<div class="ram-bara"><img src="'+ramImg(pose)+'" alt=""><div><b>Bara</b>'+hesc(txt)+'</div></div>'; }
 function ramSettingsHTML(){
-  var neg=ramNeg()[0], h='<div class="ram-set"><div class="ram-sec">Waktu solat</div>'+
+  var neg=ramNeg()[0], h='<div class="ram-set"><div class="ram-sec">Prayer times</div>'+
     '<select class="inp" onchange="ramSetNeg(this.value)">'+RAM_NEGERI.map(function(n){ return '<option value="'+n[0]+'"'+(n[0]===neg?' selected':'')+'>'+n[1]+'</option>'; }).join('')+'</select>'+
     '<div class="ram-p" style="margin-top:6px">Waktu dikira di telefon (anggaran, beza 1–2 minit). Ikut azan masjid atau JAKIM untuk waktu tepat. Tarikh Ramadhan juga anggaran sehingga pengumuman rasmi.</div>';
+  h+=rcCoachSetting();
   if(ramTester()){
     var dm=ramData().demo;
-    h+='<div class="ram-sec">Demo (tester sahaja)</div><div class="ram-demo">'+[['Off',null],['Prep H5',-10],['Hari 1',0],['Hari 12',11],['Hari 30',29],['Raya',30],['Syawal H8',37]].map(function(x){
+    h+='<div class="ram-sec">Demo (testers only)</div><div class="ram-demo">'+[['Off',null],['Prep D5',-10],['Day 1',0],['Day 12',11],['Day 30',29],['Raya',30],['Syawal D8',37]].map(function(x){
       return '<button class="'+(dm===x[1]||(x[1]===null&&typeof dm!=='number')?'on':'')+'" onclick="ramSetDemo('+(x[1]===null?'null':x[1])+')">'+x[0]+'</button>'; }).join('')+'</div>';
   }
   return h+'</div>';
@@ -26032,45 +26231,17 @@ function ramSettingsHTML(){
 /* ── RAMADHAN FIT 30: the day ── */
 function rfLessonOf(k){ return k<0 ? RF_PREP[((k%RF_PREP.length)+RF_PREP.length)%RF_PREP.length] : RF_LESSON[Math.min(k,RAM_DAYS-1)]; }
 function rfOpenDay(k){ ramPick=k; ramSeg='hari'; renderRam(); try{ $('screen').scrollTop=0; }catch(e){} }
-function rfTodayHTML(){
-  var now=ramK(), k=(ramPick===null?now:ramPick), ph=ramPhase(k), h='', L, key, today=(k===now);
-  if(ph==='before'){ k=-RAM_PREP; ph='prep'; today=false; }
-  if(ph==='syawal' || ph==='after'){
-    h+='<div class="rf-day"><div class="rf-day-k">Syawal</div><div class="rf-day-t">Selamat Hari Raya!</div><div class="rf-day-p">Awak dah habis RAMADHAN FIT 30 dengan '+ramFasted()+' hari puasa. Raya Mode dan puasa enam ada dalam Calendar.</div>'+
-       '<button class="ram-go" onclick="ramSet(\'kal\')">'+glyph('calendar')+'Buka Raya Mode</button></div>';
-    return h+ramBaraHTML('cheer','Maaf zahir batin! Satu pinggan setiap rumah terbuka ya.');
-  }
-  L=rfLessonOf(k); key=ph==='prep'?'prep':ramSessKey(k);
-  var lab=ph==='prep' ? 'Prep (bonus) · Hari '+(RAM_PREP+k+1)+' / '+RAM_PREP : 'Hari '+(k+1)+' / '+RAM_DAYS;
-  h+='<div class="rf-nav">'+(k>-RAM_PREP?'<button onclick="rfOpenDay('+(k-1)+')">‹</button>':'<span></span>')+
-     '<b>'+lab+(today?' · Hari ini':'')+'</b>'+(k<RAM_DAYS-1?'<button onclick="rfOpenDay('+(k+1)+')">›</button>':'<span></span>')+'</div>';
-  h+='<div class="rf-day"><div class="rf-day-k">Pelajaran</div><div class="rf-day-t">'+hesc(L[0])+'</div><div class="rf-day-p">'+hesc(L[1])+'</div>'+
-     '<div class="rf-mis"><span>🎯</span><div><b>Misi hari ini</b>'+hesc(L[2])+'</div></div></div>';
-  h+='<div class="ram-sec">Latihan</div>';
-  if(key) h+='<div class="rf-sess" onclick="'+(today?'ramPlay()':'')+'"><div><b>'+RAM_SESS[key].n+'</b><span>'+ramMinutes(key,k)+' minit'+(ph==='ram'?' · '+ramClock(ramSlot().at(ramTimes()))+' · '+hesc(ramSlot().t.toLowerCase()):' · di rumah')+'</span></div>'+
-       (today?(ramTrained()?'<em>✓ Siap</em>':'<button onclick="event.stopPropagation();ramPlay()">'+glyph('play')+'Start</button>'):'')+'</div>';
-  else h+='<div class="rf-sess" onclick="ramSet(\'latih\')"><div><b>'+(ramTier()==='easy'?'Move Daily · 6,000 langkah':'Pilih tahap latihan')+'</b><span>'+(ramTier()==='easy'?'Jalan ke surau dan lepas terawih pun dikira':'Move Daily, Iftar Ready 12 atau After Iftar 20')+'</span></div><button onclick="event.stopPropagation();ramSet(\'latih\')">'+(ramTier()?'Tukar':'Pilih')+'</button></div>';
-  if(ph==='ram' && today){
-    var dy=(typeof scDaily==='function')?scDaily():{};
-    h+='<div class="ram-sec">Hari ini</div><div class="ram-card">'+
-      '<div class="ram-li" onclick="ramSet(\'air\')"><span class="ram-ico">💧</span><div class="ram-li-b"><b>Water '+ramWaterN()+' / 6</b><span>Enam titik dari sahur ke tidur</span></div></div>'+
-      '<div class="ram-li" onclick="ramSet(\'buka\')"><span class="ram-ico">🍽️</span><div class="ram-li-b"><b>Iftar in 2 Steps</b><span>Buka kecil → Maghrib → makan utama</span></div><span class="ram-chk'+(((ramDay().i||0)&3)===3?' on':'')+'"></span></div>'+
-      '<div class="ram-li" onclick="scRamToggle();ramRefresh()"><span class="ram-ico">🌙</span><div class="ram-li-b"><b>Fasting today</b><span>Tanda bila dah berbuka</span></div><span class="ram-chk'+(dy.ram?' on':'')+'"></span></div></div>';
-  }
-  return h+ramBaraHTML(ramPose(), today?ramBara():'Hari '+(k<0?(RAM_PREP+k+1)+' Prep':(k+1))+': '+L[2]);
-}
-
 /* ══ The program laid out like a streaming program page (Seth, 27 Nov 2026:
    "konsep penyusunan semua kita tiru macam Beachbody on demand"): Start Here,
    Today, Workouts, Calendar, Nutrition, Materials. Only the way it is laid
    out is borrowed; the names, look and words are HITFAT's. Every move plays
    the filmed HITFAT+ library clip (Seth: "kan ada video database yang
    hitfat+ sebelum ni"). ══ */
-var RF_TABS=[['mula','Start Here'],['hari','Today'],['wk','Workouts'],['kal','Calendar'],['makan','Nutrition'],['bahan','Materials']];
+var RF_TABS=[['mula','Start Here'],['hari','Today'],['wk','Search'],['kal','Calendar'],['makan','Nutrition'],['bahan','Materials']];
 var RF_NUTRI_G=['sahur','porsi','bazar','manis','tidur'];
 function rfParent(sg){
-  if(sg==='latih') return 'mula';
-  if(sg.indexOf('w:')===0) return 'wk';
+  if(sg==='latih' || sg==='mula' || sg==='bahan') return 'hari';
+  if(sg.indexOf('w:')===0) return ruFrom==='hari' ? 'hari' : 'wk';
   if(sg==='air' || sg==='buka' || sg==='menu') return 'makan';
   if(sg==='cetak') return 'kal';
   if(sg.indexOf('g:')===0) return RF_NUTRI_G.indexOf(sg.slice(2))>=0 ? 'makan' : 'bahan';
@@ -26083,65 +26254,35 @@ var RF_VIDEO={v:'1235197860', t:'Puasa & pemakanan', s:'Nutrition Academy · 3 m
 function rfVid(){ rfVidOn=true; renderRam(); }
 function rfStartHTML(){
   var t=ramTier(), tr=RAM_TIERS.filter(function(x){ return x.k===t; })[0], sl=ramSlot(), h='';
-  h+='<div class="rf-wel"><div class="rf-wel-k">Start Here</div><div class="rf-wel-t">Selamat datang ke '+RF_NAME+'</div>'+
+  h+='<div class="rf-wel"><div class="rf-wel-k">Start Here</div><div class="rf-wel-t">Welcome to '+RF_NAME+'</div>'+
      '<div class="rf-wel-p">30 hari kekal aktif masa puasa, di rumah. Setiap hari ada satu pelajaran, satu misi dan satu sesi pendek ikut tahap awak. Mula dengan 3 langkah di bawah.</div></div>';
-  h+='<div class="ram-sec">Tonton dulu</div>';
+  h+='<div class="ram-sec">Watch first</div>';
   h+= rfVidOn && RF_VIDEO.v
     ? '<div class="rf-vid"><iframe src="'+(typeof acVimeo==='function'?acVimeo(RF_VIDEO.v):'https://player.vimeo.com/video/'+RF_VIDEO.v)+'&autoplay=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>'
     : '<div class="rf-vcard" onclick="rfVid()"><span class="ph" style="background-image:url(\''+RF_VIDEO.pic+'\')"><i>'+glyph('play')+'</i></span><div><b>'+RF_VIDEO.t+'</b><span>'+RF_VIDEO.s+'</span></div></div>';
-  h+='<div class="ram-sec">3 langkah untuk mula</div><div class="ram-card">';
-  h+='<div class="ram-step" onclick="ramSet(\'latih\')"><span class="ram-no">1</span><div class="ram-li-b"><b>Pilih tahap dan waktu</b><span>'+(tr?tr.n+(t!=='easy'?' · '+hesc(sl.t.toLowerCase()):''):'Move Daily, Iftar Ready 12 atau After Iftar 20')+'</span></div><span class="ram-chk'+(t?' on':'')+'"></span></div>';
-  h+='<div class="ram-step" onclick="ramSet(\'hari\')"><span class="ram-no">2</span><div class="ram-li-b"><b>Buka Today setiap hari</b><span>Pelajaran, misi dan sesi hari itu</span></div></div>';
-  h+='<div class="ram-step" onclick="ramSet(\'makan\')"><span class="ram-no">3</span><div class="ram-li-b"><b>Ikut Nutrition</b><span>Air 6 titik, berbuka 2 langkah, menu 30 hari</span></div></div></div>';
+  h+='<div class="ram-sec">3 steps to start</div><div class="ram-card">';
+  h+='<div class="ram-step" onclick="ramSet(\'latih\')"><span class="ram-no">1</span><div class="ram-li-b"><b>Pick your level and time</b><span>'+(tr?tr.n+(t!=='easy'?' · '+hesc(sl.t.toLowerCase()):''):'Move Daily, Iftar Ready 12 or After Iftar 20')+'</span></div><span class="ram-chk'+(t?' on':'')+'"></span></div>';
+  h+='<div class="ram-step" onclick="ramSet(\'hari\')"><span class="ram-no">2</span><div class="ram-li-b"><b>Open Today every day</b><span>The day’s lesson, mission and session</span></div></div>';
+  h+='<div class="ram-step" onclick="ramSet(\'makan\')"><span class="ram-no">3</span><div class="ram-li-b"><b>Follow Nutrition</b><span>6 glasses of water, iftar in 2 steps, 30-day menu</span></div></div></div>';
   h+='<div class="ram-sec">Program Materials</div><div class="rf-mats">'+RF_MATS.slice(0,3).map(rfMatTile).join('')+'</div>';
   h+='<div class="ram-warn">☀️ Masa berpuasa, latihan ringan sahaja dan dalam rumah. Pening, loya atau berdebar: berhenti dan duduk. Ada penyakit, hamil atau makan ubat? Tanya doktor dulu. <a onclick="ramSet(\'g:selamat\')">Panduan keselamatan</a></div>';
   return h+ramBaraHTML('walk', t?'Awak dah sedia! Jumpa di Today ya.':'Jom mula dengan pilih tahap awak dulu.');
 }
 
-/* ── Workouts: every session, three versions each, plus the bonus ── */
-var RF_WK=[
-  {id:'p0',key:'prep',v:0,pic:'rh2'},{id:'p1',key:'prep',v:1,pic:'act-recovery'},{id:'p2',key:'prep',v:2,pic:'rh1'},
-  {id:'r0',key:'ready',v:0,pic:'tw1'},{id:'r1',key:'ready',v:1,pic:'rh3'},{id:'r2',key:'ready',v:2,pic:'min3'},
-  {id:'a0',key:'after',v:0,pic:'tw2'},{id:'a1',key:'after',v:1,pic:'br-beginner'},{id:'a2',key:'after',v:2,pic:'m1'},
-  {id:'s0',key:'stretch',v:0,pic:'br-recovery'},{id:'s1',key:'stretch',v:1,pic:'rh2'},{id:'s2',key:'stretch',v:2,pic:'act-recovery'}];
-var RF_WK_SEC=[
-  ['ready','Iftar Ready 12','MEDIUM · sebelum atau lepas berbuka · tiada lompat'],
-  ['after','After Iftar 20','HARD · lepas berbuka atau lepas terawih sahaja'],
-  ['stretch','Terawih Stretch 8','Bonus · hari rehat atau lepas terawih'],
-  ['prep','Ramadhan Prep 5','Bonus · 2 minggu sebelum puasa']];
+/* ── Workouts: the list, the pages and the search are in ramui.js ── */
+var RF_WK=[];
 function rfWk(id){ for(var i=0;i<RF_WK.length;i++) if(RF_WK[i].id===id) return RF_WK[i]; return null; }
-function rfWkName(w){ return RAM_SESS[w.key].n+' '+'ABC'.charAt(w.v); }
-function rfWkPic(w){ return '/img/p/'+w.pic+'.jpg'; }
-function rfWkTile(w){
-  var tk=ramSessKey(), today=(tk===w.key && ((ramK()%3)+3)%3===w.v);
-  return '<div class="rf-wk" onclick="ramSet(\'w:'+w.id+'\')"><span class="ph" style="background-image:url(\''+rfWkPic(w)+'\')">'+(today?'<em>Hari ini</em>':'')+'<i>'+glyph('play')+'</i></span>'+
-    '<b>'+hesc(rfWkName(w))+'</b><span>'+ramMinutes(w.key,w.v)+' min · '+RAM_SESS[w.key].v[w.v].length+' gerakan</span></div>';
-}
-function rfWorkoutsHTML(){
-  var h='<div class="ram-h">Workouts</div><div class="ram-p">Semua sesi program. Setiap gerakan ada video coach HITFAT+. Ruang kecil, tuala, kerusi, botol air dan beg galas sahaja.</div>';
-  RF_WK_SEC.forEach(function(sc){
-    h+='<div class="ram-sec">'+sc[1]+'</div><div class="ram-p" style="margin-top:-4px">'+sc[2]+'</div><div class="rf-wks">'+RF_WK.filter(function(w){ return w.key===sc[0]; }).map(rfWkTile).join('')+'</div>';
-  });
-  return h;
-}
-function rfWkHTML(id){
-  var w=rfWk(id); if(!w) return rfWorkoutsHTML();
-  var S=RAM_SESS[w.key], L=S.v[w.v], warm=S.warm?RAM_WARM[w.v]:[], h='';
-  h+='<div class="rf-wkh" style="background-image:url(\''+rfWkPic(w)+'\')"><div><div class="rf-wel-k">'+(w.key==='after'?'Hard':w.key==='ready'?'Medium':'Bonus')+'</div><div class="rf-wkh-t">'+hesc(rfWkName(w))+'</div>'+
-     '<div class="rf-wkh-m"><span>'+ramMinutes(w.key,w.v)+' min</span><span>'+S.r+' pusingan</span><span>'+S.w+'s kerja · '+S.rest+'s rehat</span></div></div></div>';
-  h+='<button class="ram-go" onclick="rfPlayWk(\''+w.id+'\')">'+glyph('play')+'Start · '+ramMinutes(w.key,w.v)+' min</button>';
-  if(warm.length) h+='<div class="ram-sec">Memanaskan badan · 30s setiap satu</div><div class="ram-card">'+warm.map(rfMoveRow).join('')+'</div>';
-  h+='<div class="ram-sec">Gerakan · '+S.r+' pusingan</div><div class="ram-card">'+L.map(rfMoveRow).join('')+'</div>';
-  h+='<div class="ram-note">Tekan ▶ untuk tengok video gerakan dulu.'+(w.key==='after'?' Sesi ini untuk lepas berbuka sahaja: boleh minum air sepanjang sesi.':'')+'</div>';
-  return h;
-}
+function rfWkName(w){ var S=RAM_SESS[w.key]; return S.n+(S.v.length>1?' '+'ABC'.charAt(w.v):''); }
+/* a woman sees, on every tile, the coach who is in her videos: stills from the
+   MAK2FIT clips, not the poster's model (Seth, 23 Dec 2026: "guna wanita dalam video") */
+function rfWkPic(w){ return rcC()==='w' ? '/img/p/ram/w-'+w.w+'.jpg' : '/img/p/'+w.pic+'.jpg'; }
 function rfMoveRow(n){
-  var e=DB.filter(function(x){ return x.n===n && x.v; })[0]||{};
+  var e=ramEx(n,30,0);
   return '<div class="ram-li" onclick="rfPreview(\''+String(n).replace(/'/g,"\\'")+'\')"><span class="rf-mv">'+glyph('play')+'</span><div class="ram-li-b"><b>'+hesc(n)+'</b><span>'+hesc((e.m||'')+(e.eq&&e.eq!=='Bodyweight'?' · '+e.eq:''))+'</span></div></div>';
 }
 /* one move on its own: part of the program, so no HITFAT+ needed */
-function rfPreview(n){ var e=ramEx(n,30,0); if(!e.v){ toast('Video akan datang'); return; } startWorkout([e],{rounds:1, name:n, key:'ramx-'+n+'-'+ramToday()}); }
-function rfPlayWk(id){ var w=rfWk(id); if(!w) return; startWorkout(ramExercises(w.key,w.v),{rounds:1, name:rfWkName(w), key:'ram-'+w.id+'-'+ramToday()}); }
+function rfPreview(n){ var e=ramEx(n,30,0); if(!e.v){ toast('Video coming soon'); return; } startWorkout([e],{rounds:1, name:n, key:'ramx-'+n+'-'+ramToday(), ram:'one'}); }
+function rfPlayWk(id){ var w=rfWk(id); if(!w) return; startWorkout(ramExercises(w.key,w.v),{rounds:1, name:rfWkName(w), key:'ram-'+w.id+'-'+ramToday(), ram:1, rk:w.key, rv:w.v}); }
 
 /* ── Nutrition ── */
 function rfNutriHTML(){
@@ -26188,7 +26329,7 @@ var RF_GUIDE={
     ['Pilih tahap','Move Daily (langkah sahaja), Iftar Ready 12 (3× seminggu) atau After Iftar 20 (4× seminggu). Boleh tukar bila-bila.'],
     ['Pilih waktu','Lima pilihan. Masa berpuasa, ringan sahaja. Sesi Hard hanya lepas berbuka.'],
     ['Setiap hari','Buka Today: pelajaran, misi dan sesi. Tanda air, berbuka 2 langkah dan puasa.'],
-    ['Hari rehat','Hari tanpa sesi: Terawih Stretch 8 atau jalan kaki.'],
+    ['Hari rehat','Hari tanpa sesi: Terawih Reset 8 atau jalan kaki.'],
     ['Terlepas sehari?','Tak apa. Sambung esok. Kalendar kekal.'],
     ['Alat','Ruang kecil, tuala, kerusi, botol air dan beg galas.']]},
   selamat:{ic:'🛟',t:'Panduan keselamatan',p:'Puasa di cuaca panas. Selamat dulu, baru laju.',L:[
@@ -26227,7 +26368,7 @@ var RF_GUIDE={
   tidur:{ic:'😴',t:'Tidur & rehat',p:'Sahur dan terawih memendekkan tidur malam.',L:[
     ['Tidur awal','Lepas terawih, kurangkan skrin dan tidur lebih awal.'],
     ['Lelap sekejap','Kalau boleh, lelap 15–20 minit selepas Zohor.'],
-    ['Hari letih','Pilih Terawih Stretch 8 atau jalan sahaja. Itu pun dikira.'],
+    ['Hari letih','Pilih Terawih Reset 8 atau jalan sahaja. Itu pun dikira.'],
     ['10 malam terakhir','Tidur kurang? Pilih sesi pendek. Tak apa.']]},
   barang:{ic:'🛒',t:'Senarai barang dapur',p:'Untuk menu 30 hari. Beli ikut keperluan seminggu.',L:[
     ['Protein','Telur, ayam, ikan, sardin atau tuna tin, tempe, tauhu, susu, yogurt asli.'],
@@ -26257,10 +26398,10 @@ function rfMatHTML(){
     ramBaraHTML('walk','Kalendar cetak tu tampal di peti ais. Pangkah setiap hari!');
 }
 function rfPrintHTML(){
-  var b=ramBase(), h='<div class="rf-print"><div class="rf-print-t">'+RF_NAME+' · Kalendar</div><div class="ram-p">Pangkah setiap hari. Ramadhan bermula '+ramNice(b)+' (anggaran).</div><table><tr>';
+  var b=ramBase(), h='<div class="rf-print"><div class="rf-print-t">'+RF_NAME+' · Calendar</div><div class="ram-p">Cross off each day. Ramadhan starts '+ramNice(b)+' (estimated).</div><table><tr>';
   for(var i=0;i<RAM_DAYS;i++){ if(i && i%6===0) h+='</tr><tr>';
-    h+='<td><b>'+(i+1)+'</b><span>'+ramNice(ramAdd(b,i))+'</span><i>'+(rfShort(ramSessKey(i))||'Jalan')+'</i><em>□ Puasa □ Air 6 □ Latih</em></td>'; }
-  h+='</tr></table></div><button class="ram-go ram-noprint" onclick="rfPrint()">'+glyph('doc')+'Cetak / simpan PDF</button>';
+    h+='<td><b>'+(i+1)+'</b><span>'+ramNice(ramAdd(b,i))+'</span><i>'+(rfShort(ramSessKey(i))||'Walk')+'</i><em>□ Fast □ Water 6 □ Train</em></td>'; }
+  h+='</tr></table></div><button class="ram-go ram-noprint" onclick="rfPrint()">'+glyph('doc')+'Print / save as PDF</button>';
   return h;
 }
 function rfPrint(){ try{ document.body.classList.add('ramprint'); window.print(); }catch(e){} setTimeout(function(){ document.body.classList.remove('ramprint'); },800); }
@@ -26269,11 +26410,11 @@ function rfPrint(){ try{ document.body.classList.add('ramprint'); window.print()
 function rfSalesHTML(){
   var h='<div class="rf-hero"><div class="ramb-moon"></div><div class="rf-hero-k">Program baru · Ramadhan 2027</div><div class="rf-hero-t">'+RF_NAME+'</div>'+
     '<div class="rf-hero-s">'+hesc(RF_SUB)+'. Untuk lelaki dan wanita, di rumah.</div></div>';
-  h+='<div class="rf-wks rf-wks-s">'+['r0','a1','s0'].map(function(id){ var w=rfWk(id); return '<div class="rf-wk"><span class="ph" style="background-image:url(\''+rfWkPic(w)+'\')"></span><b>'+hesc(RAM_SESS[w.key].n)+'</b><span>'+ramMinutes(w.key,w.v)+' min</span></div>'; }).join('')+'</div>';
+  h+='<div class="rf-wks rf-wks-s">'+['r0','a1','s-core'].map(function(id){ var w=rfWk(id); return '<div class="rf-wk"><span class="ph" style="background-image:url(\''+rfWkPic(w)+'\')"></span><b>'+hesc(RAM_SESS[w.key].n)+'</b><span>'+ramMinutes(w.key,w.v)+' min</span></div>'; }).join('')+'</div>';
   h+='<div class="ram-card rf-has">'+[
     ['▶️','Start Here','Video, 3 langkah untuk mula, pilih tahap dan waktu'],
     ['🗓️','30 hari, satu pelajaran dan satu misi sehari','Ditambah Prep 2 minggu sebelum puasa (bonus)'],
-    ['🏃','12 sesi video, 3 tahap','Move Daily · Iftar Ready 12 · After Iftar 20 · Terawih Stretch 8. Latihan berat tak dibuat masa berpuasa'],
+    ['🏃','12 sesi video, 3 tahap','Move Daily · Iftar Ready 12 · After Iftar 20 · Terawih Reset 8. Latihan berat tak dibuat masa berpuasa'],
     ['🍽️','Menu 30 hari makanan Malaysia','Berbuka 2 langkah, air 6 titik, Sahur Kilat, porsi, bazar dan moreh'],
     ['📘','Program Materials','Kalendar cetak, senarai barang dapur, panduan keselamatan'],
     ['🕌','Waktu imsak dan berbuka ikut negeri','Kira detik terus di Home (anggaran)'],
@@ -26282,6 +26423,722 @@ function rfSalesHTML(){
   h+='<button class="ram-go" onclick="rfBuy()">'+glyph('lock')+(RF_PRICE?'Dapatkan · RM'+RF_PRICE:rfPriceLabel())+'</button>';
   h+='<div class="ram-note">Dijual berasingan. Tidak termasuk dalam langganan HITFAT+.</div>';
   return h+ramBaraHTML('walk','Jom sedia untuk Ramadhan sama-sama!');
+}
+/* ═══════════════ RAMADHAN FIT 30: THE COACH ═══════════════
+   23 Dec 2026, Seth: "aku nak betul2 dia ajar orang faham dan rasa ada coach
+   jaga … jika peserta tu wanita, dia akan dapat coach wanita, jika lelaki akan
+   dapat lelaki … untuk coach wanita ko guna muka coach yang dalam mak2fit saja".
+
+   Whose coach     the member's sex decides: a woman sees MAK2FIT's coach (her
+                   face and stills from those clips, and only her clips, LB30_DEMO); a man sees
+                   Coach Seth, with the library's clips that show a man. Asked once when unknown.
+   The rhythm      explain → do → rest (the idea from Ladder's player, in
+                   HITFAT's own words, look and clips). Each block opens with a
+                   short briefing: the block's moves one at a time, clip dimmed.
+                   Set 1 of a move is taught in three lines and then quiet; the
+                   later sets get one line. A repeated session gets a short briefing.
+   Looking after   a check before the session (Bertenaga · Biasa · Letih · Tak
+                   sihat), a shorter version on tired days, a note that knows the
+                   week, a missed day and how the last session felt.
+   Learning        every day's lesson says why, then asks one question.
+   Fasting         while the fast is on, no line ever tells the member to drink.
+
+   The voice: a woman's session is never given Marcus, the man's voice; the
+   phone's own Malay voice reads the lines when it has one, else captions and
+   ticks. A man's session keeps Marcus's cues, with Malay captions.
+   Language: titles, labels and buttons are English like the rest of the app
+   (Seth, 23 Dec 2026); the coach's own words, the lessons and the menus stay Malay.
+   ES5, like ramadhan.js. */
+
+var RC_COACH={
+  w:{n:'Coach', who:'Woman coach', face:'/img/p/ram/coach-w.jpg', hero:'/img/p/ram/w-hero.jpg'},
+  m:{n:'Coach Seth', who:'Man coach', face:'/ladies/img/coach-seth.jpg', hero:'/ladies/img/coach-seth.jpg'}};
+
+/* ── who the coach is ── */
+function rcSex(){
+  var s=ramData().sex; if(s==='w'||s==='m') return s;
+  var g=typeof homeSex==='function'?homeSex():''; if(g) return g==='male'?'m':'w';
+  return '';
+}
+function rcC(){ return rcSex()==='w'?'w':'m'; }
+function rcCoach(){ return RC_COACH[rcC()]; }
+function rcSetSex(s){ ramData().sex=s; HF.save(); ramRefresh(); }
+function rcFace(cls){ return '<span class="rc-face'+(cls?' '+cls:'')+'" style="background-image:url(\''+rcCoach().face+'\')"></span>'; }
+/* what the coach says, wherever it stands on a page */
+function rcSays(txt,k){ return '<div class="rc-says">'+rcFace()+'<div><b>'+hesc(k||rcCoach().n)+'</b>'+hesc(txt)+'</div></div>'; }
+
+/* ── a woman's sessions: only moves her coach has filmed. No jumps; no
+   equipment ── */
+var RC_WARM_W=[['Arm Forward Circle','Arm Back Circle','Calf Raises','Bodyweight Squat'],
+               ['Arm Back Circle','Side Abs Stretch','Calf Raises','Bodyweight Squat'],
+               ['Arm Forward Circle','Side Abs Stretch','Calf Raises','Bodyweight Squat']];
+var RC_SESS_W={
+  prep:[['Bodyweight Squat','Knee Push Ups','Hip Thrust','Calf Raises','Side Abs Stretch'],
+        ['Reverse Lunges','High Plank','Single Leg Glutes Bridge','Side Lunges','Arm Back Circle'],
+        ['Squat Hold','Knee Push Ups','Hip Thrust','Calf Raises','Back Stretch']],
+  ready:[['Bodyweight Squat','Knee Push Ups','Hip Thrust','Side Lunges','Calf Raises'],
+         ['Reverse Lunges','High Plank','Squat Hold','Single Leg Glutes Bridge','Side Abs Stretch'],
+         ['Squat Pulse','Knee Push Ups','Side Lunges','Hip Thrust','Calf Raises']],
+  after:[['Bodyweight Squat','Knee Push Ups','Hip Thrust','High Plank','Alternating Lunges','Mountain Climber'],
+         ['Reverse Lunges','Knee Push Ups','Single Leg Glutes Bridge','Side Plank','Squat Pulse','Bicycle Crunch'],
+         ['Curtsy Lunges','Knee Push Ups','Hip Thrust','Plank','Side Lunges','Mountain Climber']],
+  stretch:[['Arm Forward Circle','Side Abs Stretch','Back Stretch','Arm Back Circle','Knee to Chest','Butterfly Stretch'],
+           ['Arm Back Circle','Side Abs Stretch','Butterfly Stretch','Back Stretch','Arm Forward Circle','Knee to Chest'],
+           ['Side Abs Stretch','Arm Forward Circle','Knee to Chest','Back Stretch','Arm Back Circle','Butterfly Stretch']]};
+/* six MAK2FIT clips show a second woman (red shirt, cap): not used, so a member keeps one coach */
+var RC_NOT_HER=['Bulgarian Split Squat','Single Leg Calf Raises','Reverse Crunch','Plank Shoulder Taps','Glutes Bridge Hold','Cobra Stretch'];
+/* how a session's moves fall into blocks, and what each block is for */
+var RC_BLOCK={prep:[5], ready:[2,3], after:[2,2,2], stretch:[3,3]};
+var RC_BLOCK_N={prep:['Learn the moves'], ready:['Legs and push','Glutes and balance'], after:['Strength','Control','Energy'], stretch:['Open up','Slow down']};
+var RC_BLOCK_WHY={
+  warm:'Panaskan sendi dulu supaya set pertama tak terkejut.',
+  prep:['Lima gerakan asas yang kita guna sepanjang Ramadhan. Belajar sekarang, senang nanti.'],
+  ready:['Dua gerakan besar masa tenaga masih ada. Perlahan dan kemas, bukan laju.','Tiga gerakan yang lebih ringan. Nafas ikut gerakan.'],
+  after:['Gerakan paling penting dulu, masa badan masih segar.','Sekarang kawal badan. Turun perlahan, jangan jatuhkan badan.','Blok terakhir. Kekalkan rentak yang awak boleh pegang sampai habis.'],
+  stretch:['Perlahan sahaja. Ini rehat yang bergerak, bukan ujian.','Terkawal dan tenang. Berhenti sebelum rasa sakit.']};
+
+function rcMoves(key,v){ return rcC()==='w' ? RC_SESS_W[key][v] : RAM_SESS[key].v[v]; }
+function rcWarm(v){ return rcC()==='w' ? RC_WARM_W[v] : RAM_WARM[v]; }
+/* a woman's move plays her coach's clip, never the main library's */
+function rcEx(n,dur,rest){
+  var e;
+  if(rcC()==='w' && typeof LB30_DEMO!=='undefined' && LB30_DEMO[n]){ e=lbEx(n); e.dur=dur; e.rest=rest; e.eq='Bodyweight'; return e; }
+  return null;
+}
+/* the whole session, block by block: a block's moves take turns, set by set */
+function rcBuild(key,v,short){
+  var s=RAM_SESS[key], L=[], M=rcMoves(key,v), sets=Math.max(1,s.r-(short?1:0)), at=0;
+  if(s.warm) rcWarm(v).forEach(function(n){ var e=ramEx(n,30,0); e.rb=0; e.rs=1; e.rn=1; e.mfw='warm'; L.push(e); });
+  RC_BLOCK[key].forEach(function(c,b){
+    var mv=M.slice(at,at+c), r, i, e; at+=c;
+    for(r=1;r<=sets;r++) for(i=0;i<mv.length;i++){ e=ramEx(mv[i],s.w,s.rest); e.rb=b+1; e.rs=r; e.rn=sets; L.push(e); }
+  });
+  return L;
+}
+
+/* ── technique: [mula, buat, elak, change sides half way?] ── */
+var RC_TECH={
+  'Dead Bug':['Baring, tangan ke atas, lutut 90 darjah.','Hulurkan tangan dan kaki bertentangan perlahan, kembali, tukar.','Pinggang kekal rapat ke lantai.'],
+  'Wall Push Up':['Tangan di dinding, badan lurus.','Rapatkan dada ke dinding perlahan, kemudian tolak.','Pinggang jangan jatuh ke depan.'],
+  'Bottle Shoulder Press':['Botol di paras bahu, berdiri tegak.','Tolak ke atas kepala, turun perlahan.','Jangan melengkungkan pinggang.'],
+  'Bottle Lateral Raises':['Botol di sisi badan, siku lembut.','Angkat ke sisi sampai paras bahu, turun perlahan.','Jangan hayun badan.'],
+  'Bottle Shoulder Rotation':['Pegang botol, berdiri tegak, bahu rileks.','Pusingkan bahu perlahan ikut coach.','Jangan paksa kalau bahu terasa sakit.'],
+  'Bodyweight Squat':['Kaki selebar bahu, dada tegak.','Tolak punggung ke belakang macam nak duduk, kemudian tolak lantai untuk bangun.','Lutut jangan jatuh ke dalam.'],
+  'Chair Squat':['Berdiri depan kerusi, kaki selebar bahu.','Turun sampai punggung sentuh kerusi, terus bangun.','Jangan hempas badan ke kerusi.'],
+  'Squat Pause':['Kaki selebar bahu, dada tegak.','Turun, berhenti sekejap di bawah, kemudian bangun.','Tumit jangan terangkat.'],
+  'Squat Pulse':['Turun ke posisi squat yang selesa.','Naik dan turun sedikit sahaja. Peha terus bekerja.','Jangan bongkokkan belakang.'],
+  'Squat Hold':['Turun ke posisi squat, berat di tumit.','Tahan. Dada tegak, nafas macam biasa.','Jangan tahan nafas.'],
+  'Reverse Lunges':['Berdiri tegak, kaki selebar pinggul.','Langkah ke belakang, turunkan lutut belakang, tolak kaki depan untuk bangun.','Lutut depan jangan masuk ke dalam.'],
+  'Alternating Lunges':['Berdiri tegak, pandang ke depan.','Langkah, turun terkawal, bangun, tukar kaki.','Langkah jangan terlalu pendek.'],
+  'Side Lunges':['Kaki rapat, dada tegak.','Langkah ke sisi, tolak punggung ke belakang, kemudian kembali ke tengah.','Tumit kaki yang bengkok jangan terangkat.'],
+  'Curtsy Lunges':['Berdiri tegak, tangan di pinggang.','Langkah satu kaki serong ke belakang, turun, kembali. Tukar kaki.','Jangan pusingkan pinggul.'],
+  'Knee Push Ups':['Lutut di lantai, tangan lebar sedikit dari bahu.','Turunkan dada perlahan, kemudian tolak lantai.','Pinggang jangan jatuh.'],
+  'Incline Push Up (Chair)':['Kerusi rapat ke dinding, tangan di tepi kerusi, badan lurus.','Turunkan dada ke kerusi, kemudian tolak.','Pastikan kerusi tak bergerak.'],
+  'High Plank':['Tangan bawah bahu, badan lurus.','Tolak lantai, ketatkan perut dan tahan.','Pinggang jangan jatuh.'],
+  'Plank':['Siku bawah bahu, badan lurus.','Ketatkan perut dan punggung. Nafas perlahan.','Jangan tahan nafas.'],
+  'Side Plank':['Siku bawah bahu, kaki bertindih.','Angkat pinggul dan tahan. Mula semula di sebelah lagi.','Pinggul jangan jatuh.',1],
+  'Mountain Climber':['Tangan bawah bahu, badan lurus.','Bawa lutut ke dada silih ganti. Rentak yang awak boleh kekal.','Punggung jangan terangkat tinggi.'],
+  'Bird Dog':['Merangkak: tangan bawah bahu, lutut bawah pinggul.','Hulurkan tangan dan kaki bertentangan, tahan sekejap, tukar.','Pinggang jangan melengkung.'],
+  'Bicycle Crunch':['Baring, tangan ringan di tepi kepala.','Bawa siku ke lutut bertentangan, silih ganti.','Jangan tarik leher.'],
+  'Hip Thrust':['Bengkokkan lutut, tumit dekat punggung.','Tolak tumit, angkat pinggul, ketatkan punggung di atas.','Angkat dengan punggung, bukan pinggang.'],
+  'Single Leg Glutes Bridge':['Baring, satu kaki di lantai, satu kaki diangkat.','Tolak tumit dan angkat pinggul. Tukar kaki separuh masa.','Pinggul jangan senget.',1],
+  'Calf Raises':['Berdiri tegak, pegang dinding kalau perlu.','Naik ke hujung kaki, tahan sekejap, turun perlahan.','Jangan jatuhkan tumit laju-laju.'],
+  'Backpack Deadlift':['Beg rapat dengan badan, kaki selebar pinggul.','Tolak punggung ke belakang, turunkan beg, kemudian berdiri.','Jangan angkat dengan pinggang.'],
+  'Backpack Good Morning':['Beg dipegang kemas, lutut bengkok sedikit.','Tunduk dari pinggul dengan belakang rata, kemudian berdiri.','Jangan tunduk lebih dari yang selesa.'],
+  'Bottle Bent Over Row':['Tunduk dari pinggul, belakang rata.','Tarik siku ke belakang, rapatkan tulang belikat, turun perlahan.','Jangan hayun badan.'],
+  'High Knee':['Berdiri tegak, mendarat di hujung kaki.','Angkat lutut silih ganti, tangan ikut bergerak.','Jangan mendarat berat.'],
+  'Butt Kick':['Berdiri tegak, lutut lembut.','Bawa tumit ke punggung silih ganti.','Jangan condong ke depan.'],
+  'Fast Feet':['Lutut bengkok sedikit, badan rendah.','Langkah kecil dan cepat, mendarat lembut.','Jangan tahan nafas.'],
+  'Arm Forward Circle':['Hulurkan tangan ke sisi.','Bulatan kecil ke depan, makin lama makin besar.','Bahu jauh dari telinga.'],
+  'Arm Back Circle':['Hulurkan tangan ke sisi, buka dada.','Bulatan perlahan ke belakang.','Bahu jauh dari telinga.'],
+  'Side Abs Stretch':['Berdiri atau duduk tegak.','Condong ke sisi dan rasa regangan di rusuk. Tukar sisi separuh masa.','Jangan condong ke depan.',1],
+  'Back Stretch':['Ambil posisi yang selesa.','Hembus nafas dan panjangkan belakang.','Jangan tarik sampai sakit.'],
+  'Knee to Chest':['Baring, satu lutut dibengkokkan.','Peluk lutut ke dada dan nafas. Tukar kaki separuh masa.','Jangan tarik kuat.',1],
+  'Butterfly Stretch':['Duduk tegak, tapak kaki bertemu.','Biar lutut turun sendiri, nafas perlahan.','Jangan tekan lutut dengan tangan.']};
+function rcTech(n){ return RC_TECH[n]||['Mula perlahan dan kemas.','Ikut coach, nafas macam biasa.','Berhenti kalau rasa sakit.']; }
+
+/* ── the week: one theme, one thing to work on ── */
+var RC_WEEK=[
+  {n:'Find your rhythm', e:'form first', f:'Bentuk dulu', d:'Minggu pertama badan baru belajar jadual baharu. Kita belajar gerakan, bukan kejar peluh.'},
+  {n:'Take control', e:'lower for a count of three', f:'Turun kira sampai tiga', d:'Gerakan yang sama, cuma turun lebih perlahan. Tak perlu tambah masa untuk rasa beza.'},
+  {n:'Build strength', e:'one more rep if your form holds', f:'Tambah satu ulangan kalau bentuk kekal', d:'Badan dah biasa. Tambah sedikit sahaja, dan berhenti sebelum bentuk rosak.'},
+  {n:'Short but steady', e:'clean reps, not more reps', f:'Kemas, bukan banyak', d:'Malam makin panjang dengan ibadah. Pilih versi pendek bila perlu. Yang penting rentak tak putus.'},
+  {n:'Carry it into Syawal', e:'clean reps, not more reps', f:'Kemas, bukan banyak', d:'Hari-hari terakhir. Kita kunci tabiat yang awak nak bawa ke Syawal.'}];
+var RC_WEEK_PREP={n:'Ready before Ramadhan', e:'learn the moves', f:'Kenal gerakan', d:'Lima minit sehari. Bila Ramadhan sampai, awak dah tahu semua gerakan.'};
+function rcWeek(k){ return k<0?RC_WEEK_PREP:RC_WEEK[Math.min(4,Math.floor(k/7))]; }
+
+/* ── the fast is on right now ── */
+function rcFasting(){ if(ramPhase()!=='ram') return false; var T=ramTimes(), h=ramNowH(); return h>=T.imsak && h<T.maghrib; }
+
+/* ── the check before a session. Kept for the day ── */
+var RC_FEEL=[['good','Good'],['ok','Okay'],['tired','Tired'],['ill','Unwell']];
+function rcFeel(){ return ramDay().f||''; }
+function rcSetFeel(f){ ramDay(null,1).f=f; HF.save(); ramRefresh(); }
+function rcShort(){ return rcFeel()==='tired'; }
+function rcFeelLine(){
+  var f=rcFeel(), late=ramPhase()==='ram' && ramK()>=20;
+  if(f==='good') return 'Bagus. Kita buat sesi penuh, tapi bentuk tetap nombor satu.';
+  if(f==='ok') return 'Okey, ikut rentak awak. Berhenti sekejap bila perlu.';
+  if(f==='tired') return 'Faham. Saya dah pendekkan sesi hari ini. Siap yang pendek pun dikira.';
+  if(f==='ill') return 'Hari ini rehat dulu, tak perlu latihan. Kalau pening, muntah atau makin teruk, utamakan kesihatan dan jumpa doktor.';
+  return late?'10 malam terakhir, tidur mungkin kurang. Macam mana badan awak hari ini?':'Macam mana badan awak hari ini?';
+}
+function rcFeelHTML(){
+  var f=rcFeel();
+  return '<div class="rc-chk">'+rcSays(rcFeelLine())+'<div class="rc-chips">'+RC_FEEL.map(function(x){
+    return '<button class="'+(f===x[0]?'on':'')+'" onclick="rcSetFeel(\''+x[0]+'\')">'+x[1]+'</button>'; }).join('')+'</div></div>';
+}
+
+/* ── the coach's note of the day ── */
+function rcLastSession(){
+  var S=HF.data.sessions||{}, best=null, k, m;
+  for(k in S) if((m=/^ram-.*(\d{4}-\d\d-\d\d)$/.exec(k)) && m[1]<ramToday() && (!best || m[1]>best.d)) best={d:m[1], feel:S[k].feel||''};
+  return best;
+}
+function rcNote(k){
+  var L=rcLastSession(), gap=L?ramDiff(L.d,ramToday()):0, w=rcWeek(k);
+  if(ramTrained()) return 'Sesi hari ini dah siap. Kerja bagus. Sekarang jaga makan, air malam ini dan tidur.';
+  if(k===0) return 'Hari pertama. Tak perlu laju, cuma perlu mula. Saya ada setiap hari sampai Hari 30.';
+  if(k===-RAM_PREP) return 'Selamat datang. Dua minggu ini kita sediakan badan dulu, lima minit sehari.';
+  if(gap>3) return 'Dah '+gap+' hari kita tak jumpa. Tak apa, tak perlu ganti. Kita sambung dari hari ini.';
+  if(L && L.feel==='hard') return 'Sesi lepas awak kata susah. Hari ini perlahankan sikit dan jaga bentuk.';
+  if(L && L.feel==='easy') return 'Sesi lepas awak kata senang. Hari ini cuba: '+w.f.toLowerCase()+'.';
+  return w.d;
+}
+
+/* ── learn: [why, question, A, B, the right one, what the coach answers] ── */
+var RC_LEARN=[
+  ['Makanan yang ada protein dan serat biasanya buat kita kenyang lebih lama daripada makanan manis sahaja.','Mana sahur yang lebih tahan?','Roti dengan telur dan timun','Biskut manis dengan teh',0,'Telur dan sayur beri protein dan serat.'],
+  ['Kalau minum terlalu banyak sekali gus, perut kembung dan banyak keluar semula. Sedikit tapi kerap lebih selesa.','Cara minum yang lebih baik?','Seliter terus masa azan','Segelas demi segelas sampai sahur',1,'Bahagikan ikut enam titik air.'],
+  ['Rasa kenyang datang lewat sedikit. Rehat selepas buka kecil beri masa untuk badan sedar.','Lepas kurma dan air, apa dulu?','Solat Maghrib, baru makan utama','Terus tambah nasi',0,'Jeda pendek itu bantu awak makan secukupnya.'],
+  ['Masa berpuasa kita tak boleh ganti air yang keluar sebagai peluh. Sebab itu latihan berat tunggu lepas berbuka.','Sesi 20 minit yang berat sesuai bila?','Pukul 3 petang','Selepas berbuka',1,'Sebelum berbuka, pilih yang ringan sahaja.'],
+  ['Tidur yang kurang boleh buat kita lebih lapar dan lebih cepat letih.','Malam ini pendek. Apa yang membantu?','Lelap sekejap waktu tengah hari','Tambah latihan berat',0,'Lelap 15 hingga 20 minit pun membantu.'],
+  ['Pergerakan kecil sepanjang hari juga guna tenaga, walaupun bukan senaman.','Mana yang dikira sebagai bergerak?','Senaman sahaja','Jalan ke surau dan kemas rumah juga',1,'Semua langkah dikira.'],
+  ['Air manis mudah diminum banyak tetapi tak mengenyangkan.','Bila sesuai minum air manis?','Dulu, sebelum air kosong','Selepas air kosong, segelas kecil',1,'Hilangkan dahaga dengan air kosong dulu.'],
+  ['Masa lapar, semua nampak sedap. Rancangan yang dibuat awal lebih mudah diikut.','Sebelum ke bazar?','Tentukan apa nak beli','Tengok dulu, beli semua yang menarik',0,'Peraturan Satu: 1 kuih, 1 lauk, 1 air.'],
+  ['Makanan yang digoreng menyerap minyak, jadi tenaganya lebih tinggi untuk saiz yang sama.','Lauk mana lebih ringan?','Ayam goreng tepung','Ayam panggang',1,'Goreng sekali-sekala tak apa. Selang-selikan.'],
+  ['Pinggan suku-suku beri sayur, tenaga dan protein tanpa perlu kira apa-apa.','Separuh pinggan untuk apa?','Nasi','Sayur atau ulam',1,'Suku nasi, suku lauk, separuh sayur.'],
+  ['Protein bantu kekalkan otot, terutama bila kita latihan dan makan kurang.','Mana sumber protein?','Tempe','Jem',0,'Telur, ikan, ayam, tauhu dan susu juga.'],
+  ['Kurma beri tenaga cepat, tetapi ia tetap ada gula.','Berapa biji untuk buka kecil?','Satu hingga tiga','Sepuluh',0,'Cukup untuk mula, baru makan utama.'],
+  ['Moreh mudah terlupa sebab dimakan sambil berbual.','Cara terbaik untuk moreh?','Ambil satu dalam piring','Makan terus dari dulang',0,'Bila dalam piring, awak nampak jumlahnya.'],
+  ['Satu hari yang pendek tak rosakkan kemajuan. Yang susah ialah mula semula selepas lama berhenti.','Badan letih hari ini?','Pilih versi pendek','Paksa sesi penuh',0,'Tekan Tired dan saya pendekkan sesi.'],
+  ['Kemajuan bukan berat sahaja: lebih mudah bangun, tangga terasa ringan, tidur lebih baik.','Mana tanda kemajuan?','Nombor penimbang sahaja','Squat terasa lebih senang',1,'Perasan perubahan kecil itu.'],
+  ['Berdiri lama masa terawih terasa lebih ringan bila kaki dan punggung kuat.','Gerakan mana bantu berdiri lama?','Squat dan angkat tumit','Pusing pergelangan tangan',0,'Sebab itu kita ulang gerakan kaki.'],
+  ['Buah dan sayur juga membekalkan air, selain daripada yang kita minum.','Mana yang banyak air?','Keropok','Tembikai dan timun',1,'Tambah satu masa berbuka atau sahur.'],
+  ['Kafein pada waktu malam boleh ganggu tidur, dan tidur dah memang pendek.','Kopi lewat malam boleh ganggu apa?','Tidur','Kekuatan kaki',0,'Kalau nak kopi, awalkan sedikit.'],
+  ['Bila berbual, kita mudah tambah tanpa sedar. Satu pinggan jadi had yang mudah.','Di majlis berbuka?','Kelilingi meja dulu, kemudian pilih','Ambil semua supaya tak rugi',0,'Tengok dulu, pilih yang paling awak nak.'],
+  ['Tabiat terbentuk dengan ulangan, bukan dengan hari yang sempurna.','Terlepas dua hari. Apa buat?','Ganti semua sekali gus','Sambung hari ini seperti biasa',1,'Tak perlu ganti. Sambung sahaja.'],
+  ['Satu tabiat yang jelas lebih mudah dikekalkan daripada lima sekali gus.','Mana lebih mudah dikekalkan?','Satu tabiat setiap hari','Lima tabiat baharu esok',0,'Pilih satu, kunci dulu.'],
+  ['10 malam terakhir, rehat dan ibadah lebih utama. Sesi pendek cukup untuk kekalkan rentak.','Tidur tiga jam semalam?','Sesi 20 minit penuh','Versi pendek atau rehat',1,'Badan perlu pulih juga.'],
+  ['Membawa beg dan berjalan juga kerja otot. Angkat dengan kaki, bukan pinggang.','Cara angkat barang berat?','Bongkok dan tarik','Bengkokkan lutut, rapatkan barang',1,'Sama macam deadlift yang kita belajar.'],
+  ['Bila makan dari balang, kita tak nampak berapa yang dah habis.','Cara makan kuih Raya?','Letak dalam piring dulu','Terus dari balang',0,'Nampak jumlah, senang berhenti.'],
+  ['Hari akhir ramai yang tinggal sahur sebab letih. Yang ringkas pun lebih baik daripada tiada.','Lambat bangun sahur?','Air dan kurma pun jadi','Tinggal terus',0,'Ambil apa yang sempat.'],
+  ['Rancangan yang ringkas lebih mudah diikut masa sibuk beraya.','Rumah terbuka tiga tempat sehari?','Satu pinggan kecil setiap rumah','Makan penuh setiap rumah',0,'Awak masih boleh rasa semuanya.'],
+  ['Susunan yang sama menjadikan puasa enam lebih mudah: sahur, air, berbuka dua langkah.','Latihan masa puasa enam?','Sama: ringan sebelum berbuka','Bebas, buat yang berat',0,'Peraturan puasa tetap sama.'],
+  ['Tabiat lebih mudah kekal bila dilekatkan pada benda yang memang awak buat setiap hari.','Contoh yang baik?','Jalan 10 minit selepas makan malam','Senaman bila ada masa',0,'Ada waktu yang jelas.'],
+  ['Kongsi usaha dengan orang lain beri kita sebab untuk teruskan.','Apa yang patut awak banggakan?','Hari yang sempurna sahaja','Setiap hari yang awak hadir',1,'Hadir itulah kerja yang sebenar.'],
+  ['Selepas sebulan makan ikut jadual, mula Raya perlahan-lahan. Perut pun perlu masa.','Pagi Raya?','Satu pinggan, makan perlahan','Balas dendam sebulan',0,'Selamat Hari Raya. Saya bangga dengan awak.']];
+var RC_LEARN_PREP=[
+  ['Badan perlu masa untuk biasa dengan gerakan baharu. Sengal ringan pada awal ialah perkara biasa.','Apa tujuan Prep?','Kenal gerakan','Turun berat cepat',0,'Bila puasa bermula, awak dah tahu semuanya.'],
+  ['Lidah boleh biasa dengan rasa yang kurang manis bila dikurangkan sedikit demi sedikit.','Cara kurangkan manis?','Berhenti mengejut','Sedikit demi sedikit',1,'Mula dengan kurang manis.'],
+  ['Tidur awal menjadikan bangun sahur lebih mudah.','Nak bangun sahur dengan segar?','Tidur lebih awal','Jaga sampai sahur',0,'Mula 30 minit lebih awal.'],
+  ['Waktu yang tetap lebih mudah jadi tabiat.','Waktu latihan terbaik?','Waktu yang awak boleh kekal','Waktu yang orang lain pilih',0,'Kalau tak sesuai, tukar sahaja.']];
+function rcLearnOf(k){ return k<0?RC_LEARN_PREP[((k%4)+4)%4]:RC_LEARN[Math.min(k,RAM_DAYS-1)]; }
+function rcAnswers(){ var r=ramData(); return r.q||(r.q={}); }
+function rcAnswer(k,i){ rcAnswers()[k]=i; HF.save(); renderRam(); }
+function rcLearnHTML(k){
+  var L=rfLessonOf(k), Q=rcLearnOf(k), a=rcAnswers()[k], ans=(a===0||a===1), h='';
+  h+='<div class="rf-day"><div class="rf-day-k">Today’s lesson</div><div class="rf-day-t">'+hesc(L[0])+'</div><div class="rf-day-p">'+hesc(L[1])+'</div>'+
+    '<div class="rc-why"><b>Why?</b>'+hesc(Q[0])+'</div>'+
+    '<div class="rf-mis"><span>'+glyph('target')+'</span><div><b>Today’s mission</b>'+hesc(L[2])+'</div></div>'+
+    '<div class="rc-q"><b>Quick check</b><p>'+hesc(Q[1])+'</p>';
+  h+=[Q[2],Q[3]].map(function(t,i){
+    var c=!ans?'':i===Q[4]?'ok':i===a?'no':'off';
+    return '<button class="'+c+'"'+(ans?' disabled':'')+' onclick="rcAnswer('+k+','+i+')">'+hesc(t)+'</button>'; }).join('');
+  if(ans) h+='<div class="rc-ans">'+rcFace('s')+'<span>'+(a===Q[4]?'Betul. ':'Belum tepat. ')+hesc(Q[5])+'</span></div>';
+  return h+'</div></div>';
+}
+
+/* ── asked once, when the app doesn't know ── */
+/* two plain line icons, no photographs (Seth, 23 Dec 2026: "gambar tu tak perlu … macam icon") */
+var RC_ICON={
+  w:'<path d="M32 8c-11 0-17 8-17 19 0 8 2 12 0 18M32 8c11 0 17 8 17 19 0 8-2 12 0 18"/><path d="M32 15c-6.5 0-10 4.5-10 11s4 13 10 13 10-6.5 10-13-3.5-11-10-11z"/><path d="M15 45c5 4 11 5 17 5s12-1 17-5"/><path d="M8 58c1-6 3-10 7-13M56 58c-1-6-3-10-7-13"/>',
+  m:'<path d="M21 23c0-9 4-14 11-14s11 5 11 14v4c0 7-5 13-11 13s-11-6-11-13z"/><path d="M21 23c5 0 10-1 13-5 2 3 5 5 9 5"/><path d="M27 39v5c-9 2-17 5-19 14M37 39v5c9 2 17 5 19 14"/><path d="M27 44c2 3 8 3 10 0"/>'};
+function rcGateHTML(){
+  return '<div class="rc-gate"><div class="rc-gate-t">Who is training?</div><div class="ram-p">We match your coach and videos to you.</div><div class="rc-gate-g">'+
+    [['w','I’m a woman'],['m','I’m a man']].map(function(x){
+      return '<button onclick="rcSetSex(\''+x[0]+'\')"><svg viewBox="0 0 64 64" aria-hidden="true">'+RC_ICON[x[0]]+'</svg><b>'+x[1]+'</b><em>'+RC_COACH[x[0]].who+'</em></button>'; }).join('')+
+    '</div><div class="ram-note">You can switch any time at the bottom of Today.</div></div>';
+}
+function rcCoachSetting(){
+  var s=rcSex(); return '<div class="ram-sec">Your coach</div><div class="ram-demo">'+['w','m'].map(function(x){
+    return '<button class="'+(s===x?'on':'')+'" onclick="rcSetSex(\''+x+'\')">'+RC_COACH[x].who+'</button>'; }).join('')+'</div>';
+}
+
+/* a session laid out in its blocks */
+function rcBlocksHTML(key,v,short){
+  var s=RAM_SESS[key], M=rcMoves(key,v), at=0, sets=Math.max(1,s.r-(short?1:0)), h='';
+  function blk(t,sub,why,L){ return '<div class="rc-blk"><div class="rc-blk-h"><b>'+t+'</b><span>'+sub+'</span></div><p>'+hesc(why)+'</p>'+L.map(rfMoveRow).join('')+'</div>'; }
+  if(s.warm) h+=blk('Warm-up','30 s each',RC_BLOCK_WHY.warm,rcWarm(v));
+  RC_BLOCK[key].forEach(function(c,b){ h+=blk('Block '+(b+1)+' · '+RC_BLOCK_N[key][b],sets+(sets>1?' sets · ':' set · ')+s.w+' s',RC_BLOCK_WHY[key][b],M.slice(at,at+c)); at+=c; });
+  return h;
+}
+
+/* ═══ THE PLAYER ═══ */
+var rc={t:null, i:0, L:[], left:0, cb:null, say:''};
+function rcOn(){ return !!(typeof pl!=='undefined' && pl && pl.meta && pl.meta.ram); }
+function rcSeen(k,mk){ var r=ramData(), o=r.seen||(r.seen={}); if(mk){ o[k]=(o[k]||0)+1; HF.save(); } return o[k]||0; }
+
+/* the voice: see the top of the file */
+function rcVoice(){
+  try{ if(!coPrefs().voice || rcC()!=='w' || !window.speechSynthesis || typeof SpeechSynthesisUtterance==='undefined') return null;
+    var V=speechSynthesis.getVoices()||[], i; for(i=0;i<V.length;i++) if(/^ms\b|^ms[-_]/i.test(V[i].lang)) return V[i]; }catch(e){}
+  return null;
+}
+function rcSpeak(t,cut){
+  var v=rcVoice(), u; if(!v || !t) return false;
+  try{ if(cut) speechSynthesis.cancel(); u=new SpeechSynthesisUtterance(t); u.voice=v; u.lang=v.lang; u.rate=1;
+    u.onend=u.onerror=function(){ if(rc.u===u){ rc.u=null; co.speaking=false; coDuck(false); } };
+    rc.u=u; co.speaking=true; coDuck(true); speechSynthesis.speak(u); return true; }catch(e){ return false; }
+}
+var RC_SAY={ready:'Sedia',c5:'lima',c4:'empat',c3:'tiga',c2:'dua',c1:'satu',go:'Mula',rest:'Rehat',rest1:'Rehat',next:'Seterusnya',first:'Mula dengan',
+  half1:'Separuh jalan',half2:'Separuh lagi',half3:'Separuh jalan',ten1:'Sepuluh saat lagi',ten2:'Sikit lagi',last:'Gerakan terakhir',done:'Siap. Kerja bagus'};
+/* coach.js asks here first: true = a woman's Ramadhan session, so Marcus stays out of it */
+function rcSay(keys,cut){
+  if(!rcOn() || rcC()!=='w') return false;
+  var t=keys.filter(Boolean).map(function(k){ return typeof k==='string'?(RC_SAY[k]||''):k.n; }).filter(Boolean).join(', ');
+  if(!rcSpeak(t,cut) && /^(tiga|dua|satu|Mula)/.test(t) && typeof plBeep==='function') plBeep(/^Mula/.test(t));
+  return true;
+}
+function rcHushed(){ return rcOn() && rcC()==='w'; }
+
+/* what the coach says in the rest: praise, then something light. Nothing about drinking while the fast is on */
+var RC_REST=['Bagus. Bentuk tadi kemas.','Tarik nafas, hembus perlahan.','Awak hadir, itu yang paling susah.','Goyangkan tangan dan kaki.','Kemas. Set seterusnya sama juga.'];
+var RC_REST_FAST=['Bau sambal jiran itu ujian, bukan jemputan.','Sikit lagi. Kurma tu tak lari ke mana.','Perlahankan nafas. Tak perlu laju masa puasa.'];
+var RC_REST_EAT=['Minum seteguk air kalau perlu.','Kuih tadi dah jadi tenaga. Kita guna sekarang.','Seteguk air, bukan sebotol.'];
+function rcRestLine(){
+  var A=RC_REST, B=ramPhase()!=='ram'?RC_REST:rcFasting()?RC_REST_FAST:RC_REST_EAT, n=pl.done||0;
+  return n%2?A[(n>>1)%A.length]:B[(n>>1)%B.length];
+}
+function rcBub(t,k){ return '<div class="rc-bub">'+rcFace('s')+'<div><b>'+hesc(k||rcCoach().n)+'</b>'+hesc(t)+'</div></div>'; }
+
+/* the caption on a set: taught in three lines on set 1, one line after, then quiet */
+function rcLineAt(ex,el){
+  var T=rcTech(ex.n), half=Math.floor((pl.len||ex.dur)/2);
+  if(T[3] && el>=half && el<half+5) return 'Tukar sisi sekarang.';
+  if(ex.rs>1) return el<8?rcWeek(ramK()).f+'.':'';
+  if(ex.dur<40) return el<9?T[0]:el<18?T[1]:'';
+  return el<7?T[0]:el<16?T[1]:el<23?'Elak: '+T[2]:'';
+}
+function rcPaintLine(){
+  var ex=pl.exs[pl.i], t=rcLineAt(ex,Math.max(0,(pl.len||0)-pl.left)), el=$('pl-learn');
+  if(!el || t===rc.say) return;
+  rc.say=t; el.innerHTML=t?rcBub(t):'';
+  if(t && pl.running && pl.left>8) rcSpeak(t,false);
+}
+/* called from the player at each of its moments */
+function rcPl(stage,arg){
+  if(!rcOn()) return;
+  var ex=pl.exs[pl.i], nx, a, set=function(id,t){ var e=$(id); if(e) e.textContent=t; };
+  if(stage==='work'){
+    set('pl-ph',ex.mfw==='warm'?'Warm-up':'Block '+ex.rb);
+    set('pl-mv',ex.mfw==='warm'?'':'Set '+ex.rs+' / '+ex.rn);
+    a=plNextIndex(); if($('pl-next')) $('pl-next').innerHTML=a?'Next: <b>'+hesc(pl.exs[a.i].n)+'</b>':'Last move!';
+    if($('pl-segs')) $('pl-segs').innerHTML=rcSegs();
+    rc.say=null; rcPaintLine();
+  } else if(stage==='tick') rcPaintLine();
+  else if(stage==='rest'){
+    nx=pl.exs[arg.i];
+    set('pl-restmeta',(nx.mfw==='warm'?'Warm-up':'Block '+nx.rb+' · set '+nx.rs+' / '+nx.rn)+' · '+nx.dur+' s');
+    if($('pl-resttip')) $('pl-resttip').innerHTML=rcBub(rcRestLine());
+    a=document.querySelector('#pl-rest .rph'); if(a) a.textContent='Rest';
+    a=document.querySelector('#pl-rest .rnk'); if(a) a.textContent='Up next';
+    a=document.querySelector('#pl-rest .rs'); if(a) a.textContent='Skip';
+  } else if(stage==='count'){ if($('pl-cdx')) $('pl-cdx').innerHTML='<span>Starting with</span><b>'+hesc(ex.n)+'</b>'; a=document.querySelector('#pl-cd .cdk'); if(a) a.textContent='Get ready!'; }
+  else if(stage==='ready'){
+    a=document.querySelector('#pl-ready .rdk'); if(a) a.textContent=pl.meta.ram==='one'?'Watch the move':'With '+rcCoach().n;
+    nx=Math.max(1,Math.round(pl.exs.reduce(function(s,e){ return s+e.dur+plRestOf(e); },0)/60));
+    set('pl-rdm',pl.meta.ram==='one'?'':(rcShort()?'Short version · ':'')+'about '+nx+' min');
+    if($('pl-rds')) $('pl-rds').innerHTML='';
+    set('pl-rdgo','Start');
+    if($('pl-rdf')) $('pl-rdf').innerHTML=pl.meta.ram==='one'?'':rcBub(rcFasting()?'Awak sedang berpuasa. Ringan sahaja, dan berhenti kalau pening.':'Letak telefon supaya awak nampak saya. Kita mula perlahan.');
+  } else if(stage==='done') rcDone();
+}
+/* one bar for each block, as long as the block */
+function rcSegs(){
+  var B=[], cur=pl.exs[pl.i], i, e, h='';
+  for(i=0;i<pl.exs.length;i++){ e=pl.exs[i]; if(!B.length||B[B.length-1].b!==e.rb) B.push({b:e.rb,n:0,d:0}); B[B.length-1].n++; if(i<pl.i) B[B.length-1].d++; }
+  for(i=0;i<B.length;i++) h+='<i class="'+(B[i].d===B[i].n?'done':B[i].b===cur.rb?'rcn':'')+'" style="flex:'+B[i].n+';--b:'+Math.round(B[i].d/B[i].n*100)+'%"></i>';
+  return h;
+}
+
+/* ── the briefing ── */
+function rcBriefLines(i){
+  var ex=pl.exs[i], key=pl.meta.rk, b=ex.rb, M=[], j, L=[], s=RAM_SESS[key], warm=ex.mfw==='warm', seen=rcSeen(pl.meta.rk+pl.meta.rv+rcC())>1;
+  for(j=i;j<pl.exs.length && pl.exs[j].rb===b && pl.exs[j].rs===1;j++) M.push(pl.exs[j]);
+  L.push({t:warm?RC_BLOCK_WHY.warm:RC_BLOCK_WHY[key][b-1], s:5, m:-1});
+  if(!seen && !warm) M.forEach(function(e,n){ L.push({t:rcTech(e.n)[1], s:6, m:n, ex:e}); });
+  L.push({t:warm?'Ikut rentak saya. Jom.':ex.rn+' set, '+s.w+' saat setiap gerakan. Jom.', s:4, m:-1});
+  return {title:warm?'Warm-up':'Block '+b+' · '+RC_BLOCK_N[key][b-1], moves:M, lines:L};
+}
+function rcBrief(i,cb){
+  var host=$('play'), B=rcBriefLines(i), o=$('rc-brief');
+  if(!host) return cb();
+  if(!o){ o=document.createElement('div'); o.id='rc-brief'; o.onclick=function(e){ if(e&&e.stopPropagation) e.stopPropagation(); }; host.appendChild(o); }
+  rc.B=B; rc.i=-1; rc.cb=cb; rc.left=0; o.className='on'; host.classList.add('briefing');
+  rcBriefNext();
+  if(rc.t) clearInterval(rc.t);
+  rc.t=setInterval(function(){
+    var why=$('pl-why');
+    if(document.hidden || (why && why.classList.contains('on'))) return;
+    if(--rc.left<=0) rcBriefNext(); else rcBriefClock();
+  },1000);
+}
+function rcBriefLeft(){ var s=rc.left, j; for(j=rc.i+1;j<rc.B.lines.length;j++) s+=rc.B.lines[j].s; return s; }
+function rcBriefClock(){ var e=$('rc-bt'); if(e) e.textContent=fmtT(rcBriefLeft()); }
+function rcBriefNext(){
+  rc.i++; var x=rc.B.lines[rc.i], o=$('rc-brief');
+  if(!x || !pl) return rcBriefEnd();
+  rc.left=x.s; if(x.ex) setClip(x.ex);
+  o.innerHTML='<div class="rcb-top"><span>Briefing</span><em id="rc-bt"></em></div><div class="rcb-t">'+hesc(rc.B.title)+'</div>'+
+    '<div class="rcb-l">'+rc.B.moves.map(function(e,n){ return '<div class="'+(n===x.m?'on':'')+'"><i>'+(n+1)+'</i><b>'+hesc(e.n)+'</b><span>'+(e.rn>1?e.rn+' × ':'')+e.dur+' s</span></div>'; }).join('')+'</div>'+
+    '<div class="rcb-c">'+rcFace('l')+'<p>'+hesc(x.t)+'</p></div><button onclick="event.stopPropagation();rcBriefEnd()">Skip briefing</button>';
+  rcBriefClock(); rcSpeak(x.t,rc.i===0);
+}
+function rcBriefEnd(){
+  if(rc.t){ clearInterval(rc.t); rc.t=null; }
+  var o=$('rc-brief'), cb=rc.cb; rc.cb=null;
+  if(o){ o.className=''; o.innerHTML=''; } if($('play')) $('play').classList.remove('briefing');
+  if(rcVoice() && rc.u){ try{ speechSynthesis.cancel(); }catch(e){} rc.u=null; co.speaking=false; coDuck(false); }
+  if(cb && pl) cb();
+}
+/* Start: the first briefing, then the count-in. True = the coach has it */
+function rcStart(go){
+  if(!rcOn() || !pl.meta.rk) return false;
+  rcSeen(pl.meta.rk+pl.meta.rv+rcC(),1);
+  rcBrief(0,function(){ setClip(pl.exs[0]); go(); });
+  return true;
+}
+/* a new block: its briefing stands in for the rest */
+function rcBlock(n){
+  if(!rcOn() || !pl.meta.rk || pl.exs[n.i].rb===pl.exs[pl.i].rb) return false;
+  coSay(['rest'],true);
+  rcBrief(n.i,function(){ plGo(n,'rest'); });
+  return true;
+}
+function rcExit(){ rc.cb=null; rcBriefEnd(); rc.say=''; }
+
+/* the end: the coach's word, and tomorrow */
+function rcDone(){
+  var j=$('rc-dn'), at=$('pl-dn-date'), k=ramK(), a, m={easy:'Easy',right:'Just right',hard:'Hard'}, tk=ramSessKey(k+1);
+  if(!j && at && at.insertAdjacentHTML){ at.insertAdjacentHTML('afterend','<div id="rc-dn"></div>'); j=$('rc-dn'); }
+  if(!j) return;
+  if(at) at.textContent=ramDate(ramToday()).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+  j.innerHTML=pl.meta.ram==='one'?'':rcBub((rcFasting()?'Siap. Duduk sekejap dan sejukkan badan. Air tunggu azan, ya.':'Siap. Minum sedikit demi sedikit dan rehat.')+
+    (tk?' Esok: '+RAM_SESS[tk].n+'.':'')+' Beritahu saya macam mana rasanya tadi.');
+  a=document.querySelector('#pl-done .dk'); if(a) a.textContent='Session done!';
+  a=document.querySelector('#pl-dn-feel .fk'); if(a) a.textContent='How was it?';
+  Array.prototype.forEach.call(document.querySelectorAll('#pl-dn-feel button')||[],function(b){ var w=m[b.getAttribute('data-f')]; if(w) b.textContent=w; });
+}
+function rcAfter(){ openRam('hari'); }
+
+/* ═══════════════ RAMADHAN FIT 30: THE BLACK LOOK ═══════════════
+   23 Dec 2026, Seth, with a recording of Ladder's app: "aku nak kau tiru kalau
+   boleh sebiji … UI dia warna hitam … color dia mengikut workout aku … aku suka
+   yang cari … khas untuk bulan Ramadan saja".
+
+   Borrowed is how the screens are laid out: black page, one big card for the
+   day, a week strip, shelves, a floating Start bar, a search over every
+   workout. The name, mark, red, photographs, words and sessions are HITFAT's;
+   nothing of Ladder's is copied in. Only this program looks like this; the rest of
+   HITFAT+ keeps its own theme (design.css scopes it all to #ramp and #ramnav).
+
+     Header      ‹ back to HITFAT+, the program's name, the coach (Edit Plan)
+     Today       countdown · week · the day's card (swipe for the other days) ·
+                 the coach's check · water · lesson · the 30 days · shelves
+     Search      21 workouts, filters, and words typed in BM or English
+                 ("perut 8 minit", "before iftar", "letih"); also moves and guides
+     Start bar   today's session, always one tap away
+   A session that is for after iftar is never offered with a plain Start while
+   the fast is on. ES5. */
+
+/* ── more workouts, on top of the twelve of the plan. Man's moves here, woman's
+   just below; the same filmed clips and rules as ramcoach.js ── */
+var RU_MORE={
+  legs:  {n:'Strong Legs 10',    r:2, w:40, rest:20, v:[['Squat Pause','Reverse Lunges','Backpack Good Morning','Side Lunges','Calf Raises']]},
+  glutes:{n:'Glutes 10',         r:2, w:40, rest:20, v:[['Hip Thrust','Backpack Deadlift','Squat Pause','Side Lunges','Bird Dog']]},
+  upper: {n:'Upper Body 10',     r:2, w:40, rest:20, v:[['Knee Push Ups','Bottle Bent Over Row','Bottle Shoulder Press','Bottle Lateral Raises','Wall Push Up']]},
+  core:  {n:'Calm Core 8',       r:2, w:40, rest:20, v:[['Dead Bug','Plank','Bird Dog','Side Plank']]},
+  stand: {n:'Standing 10',       r:2, w:40, rest:20, v:[['Bodyweight Squat','Wall Push Up','Bottle Shoulder Press','Bottle Lateral Raises','Calf Raises']]},
+  full:  {n:'Full Body 15',      r:3, w:40, rest:20, v:[['Bodyweight Squat','Knee Push Ups','Backpack Deadlift','Bottle Bent Over Row','Plank']]},
+  wake:  {n:'Sahur Wake-Up 5',   r:1, w:45, rest:15, v:[['Bottle Shoulder Rotation','Bird Dog','Bodyweight Squat','Wall Push Up','Calf Raises']]},
+  desk:  {n:'Desk Reset 4',      r:1, w:35, rest:5,  v:[['Bottle Shoulder Rotation','Wall Push Up','Calf Raises','Bodyweight Squat','Bird Dog','Dead Bug']]},
+  raya:  {n:'Raya Ready 12',     r:3, w:40, rest:20, v:[['Bodyweight Squat','High Knee','Knee Push Ups','Fast Feet']]}};
+var RU_MORE_W={
+  legs:  [['Bodyweight Squat','Reverse Lunges','Side Lunges','Squat Pulse','Calf Raises']],
+  glutes:[['Hip Thrust','Curtsy Lunges','Single Leg Glutes Bridge','Side Lunges','Squat Hold']],
+  upper: [['Knee Push Ups','Arm Forward Circle','High Plank','Arm Back Circle','Plank']],
+  core:  [['Bicycle Crunch','Plank','Mountain Climber','Side Plank']],
+  stand: [['Bodyweight Squat','Side Lunges','Calf Raises','Side Abs Stretch','Squat Hold']],
+  full:  [['Bodyweight Squat','Knee Push Ups','Hip Thrust','Alternating Lunges','Plank']],
+  wake:  [['Arm Back Circle','Side Abs Stretch','Bodyweight Squat','Hip Thrust','Calf Raises']],
+  desk:  [['Arm Forward Circle','Arm Back Circle','Side Abs Stretch','Back Stretch','Calf Raises','Butterfly Stretch']],
+  raya:  [['Bodyweight Squat','Mountain Climber','Reverse Lunges','Bicycle Crunch']]};
+var RU_WHY={
+  legs:'Kaki ialah otot terbesar kita. Turun perlahan, bangun dengan tumit.', glutes:'Punggung yang kuat bantu pinggang. Rasa punggung yang bekerja, bukan belakang.',
+  upper:'Dada, bahu dan tangan. Badan lurus, siku terkawal.', core:'Perut dan pinggang. Perlahan lebih susah dari laju, dan lebih selamat.',
+  stand:'Semua gerakan berdiri. Tak perlu tikar, boleh buat di mana-mana.', full:'Satu badan dalam satu sesi. Kekalkan rentak yang awak boleh pegang sampai habis.',
+  wake:'Bangunkan sendi dulu, bukan kejar peluh. Lima minit, lepas tu makan sahur.', desk:'Lama duduk buat badan kaku. Empat minit untuk buka bahu dan pinggang.',
+  raya:'Pendek dan bertenaga. Sesuai sebelum keluar beraya.'};
+(function(){ for(var k in RU_MORE){ var s=RU_MORE[k]; s.warm=false; s.min=+/(\d+)$/.exec(s.n)[1];
+  RAM_SESS[k]=s; RC_SESS_W[k]=RU_MORE_W[k]; RC_BLOCK[k]=[s.v[0].length]; RC_BLOCK_N[k]=[s.n.replace(/ \d+$/,'')]; RC_BLOCK_WHY[k]=[RU_WHY[k]]; } })();
+
+/* ── every workout: [id, session, version, shelf, when, focus, man's picture,
+   woman's picture, words the search also knows]. "post" = after iftar only ── */
+var RU_LIST=[
+  ['r0','ready',0,'pre','pre','Full Body','c1','squat','ringan light'],
+  ['r1','ready',1,'pre','pre','Full Body','m3','rlunge','ringan light'],
+  ['r2','ready',2,'pre','pre','Full Body','m2','pulse','ringan light'],
+  ['s-stand','stand',0,'pre','pre','Full Body','p32','side','berdiri tikar ringan light office pejabat'],
+  ['a0','after',0,'post','post','Full Body','bws8','hplank','berat hard peluh sweat kardio cardio kuat'],
+  ['a1','after',1,'post','post','Full Body','p5','kpush','berat hard peluh sweat kardio cardio kuat'],
+  ['a2','after',2,'post','post','Full Body','c3','curtsy','berat hard peluh sweat kardio cardio kuat'],
+  ['s-full','full',0,'post','post','Full Body','c2','plank','berat hard peluh sweat kuat'],
+  ['s-legs','legs',0,'focus','post','Legs','p33','lunge','kuat'],
+  ['s-glutes','glutes',0,'focus','post','Glutes','br-strength','bridge','kuat pinggul hip'],
+  ['s-upper','upper',0,'focus','post','Upper Body','p15','arm','kuat'],
+  ['s-core','core',0,'focus','pre','Core','p21','bike','ringan light'],
+  ['s0','stretch',0,'reset','any','Mobility','rh2','butter','ringan light tidur malam night'],
+  ['s1','stretch',1,'reset','any','Mobility','rh6','back','ringan light tidur malam night'],
+  ['s2','stretch',2,'reset','any','Mobility','rh1','arm','ringan light tidur malam night'],
+  ['s-desk','desk',0,'reset','pre','Mobility','am21','stand','ringan light office pejabat duduk meja'],
+  ['s-wake','wake',0,'reset','pre','Mobility','sig3','abs','ringan light pagi morning bangun'],
+  ['p0','prep',0,'prep','any','Full Body','p4','squat','ringan light sedia mula beginner baru'],
+  ['p1','prep',1,'prep','any','Full Body','p28','splank','ringan light sedia mula beginner baru'],
+  ['p2','prep',2,'prep','any','Full Body','p20','kpush','ringan light sedia mula beginner baru'],
+  ['s-raya','raya',0,'prep','post','Full Body','ay30','climb','syawal hari raya kardio cardio peluh sweat']];
+var RU_SHELF=[['pre','Before Iftar'],['post','After Iftar'],['focus','Strength & Core'],['reset','Reset & Recovery'],['prep','Prep & Raya']];
+var RU_WHEN={pre:'Any time',post:'After iftar',any:'Any time'};
+/* pictures shot with the person at the right of a wide frame */
+var RU_RIGHT=/^(c1|p5|p32|p33|br-strength|p4|p28|p15|p20|rh2)$/;
+RF_WK=RU_LIST.map(function(x){ return {id:x[0],key:x[1],v:x[2],shelf:x[3],when:x[4],focus:x[5],pic:x[6],w:x[7],words:x[8]}; });
+
+function ruShelf(k){ return RF_WK.filter(function(w){ return w.shelf===k; }); }
+function ruShelfName(k){ for(var i=0;i<RU_SHELF.length;i++) if(RU_SHELF[i][0]===k) return RU_SHELF[i][1]; return ''; }
+function ruEquip(w){ if(rcC()==='w') return 'No equipment';
+  var M=RAM_SESS[w.key].v[w.v].concat(RAM_SESS[w.key].warm?RAM_WARM[w.v]:[]).join(' '), L=[]; if(/Backpack/.test(M)) L.push('Backpack'); if(/Bottle/.test(M)) L.push('Bottles'); if(/Chair/.test(M)) L.push('Chair'); return L.join(', ')||'No equipment'; }
+function ruPic(w){ return 'background-image:url(\''+rfWkPic(w)+'\')'+(rcC()!=='w'&&RU_RIGHT.test(w.pic)?';background-position:82% 50%':''); }
+/* the workout of a day of the program; none on a Move Daily day */
+function ruOfDay(k){ var key=ramPhase(k)==='prep'?'prep':ramSessKey(k), i; if(!key) return null; for(i=0;i<RF_WK.length;i++) if(RF_WK[i].key===key && RF_WK[i].v===ramV(k)) return RF_WK[i]; return null; }
+/* for after iftar only, and the fast is on now */
+function ruLock(w){ return !!w && w.when==='post' && rcFasting(); }
+
+/* ── icons for the bar at the bottom, plain lines like the app's own ── */
+var RU_ICON={
+  hari:'<path d="M3 12h2M19 12h2M7 7v10M17 7v10M5 9v6M19 9v6M7 12h10"/>',
+  wk:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+  kal:'<rect x="4" y="5.5" width="16" height="15" rx="3"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/>',
+  makan:'<path d="M7 3v7a2.5 2.5 0 0 0 5 0V3M9.5 12.5V21M17 21v-7h-2V7c0-2 1-3.5 2-4z"/>',
+  down:'<path d="M6 9.5l6 6 6-6"/>', back:'<path d="M14.5 5.5 8 12l6.5 6.5"/>', x:'<path d="M6 6l12 12M18 6 6 18"/>', sort:'<path d="M8 5v14M8 5 5 8M8 5l3 3M16 19V5M16 19l-3-3M16 19l3-3"/>'};
+function ruI(k){ return '<svg viewBox="0 0 24 24" aria-hidden="true">'+RU_ICON[k]+'</svg>'; }
+
+/* ── the frame: what stands above and below every page ── */
+var RU_TOP={hari:1,wk:1,kal:1,makan:1}, ruFrom='hari';
+function ruHead(sg){
+  if(RU_TOP[sg]) ruFrom=sg;
+  if(sg==='wk') return '<div class="lx-hd lx-hd-c ram-noprint"><button class="lx-ic" aria-label="Close" onclick="ramSet(\'hari\')">'+ruI('x')+'</button><b>All Workouts</b><button class="lx-ic" aria-label="Sort by length" onclick="ruSort()">'+ruI('sort')+'</button></div>';
+  if(!RU_TOP[sg]){ var up=rfParent(sg);
+    return '<div class="lx-hd ram-noprint"><button class="lx-ic rf-back" aria-label="Back" onclick="ramSet(\''+up+'\')">'+ruI('back')+'</button><b>'+rfTabName(up)+'</b></div>'; }
+  return '<div class="lx-hd ram-noprint"><button class="lx-ic" aria-label="Back to HITFAT+" onclick="ramBack()">'+ruI('back')+'</button><b>'+RF_NAME+'</b>'+
+      '<button class="lx-me" aria-label="Edit Plan" onclick="ramSet(\'latih\')">'+rcFace('s')+'</button></div>'+
+    (sg==='hari'?'<div class="lx-chips ram-noprint">'+[['mula','Start Here'],['latih','Edit Plan'],['air','Water'],['buka','Iftar'],['bahan','Guides']].map(function(x,i){
+      return '<button class="'+(i?'':'on')+'" onclick="ramSet(\''+x[0]+'\')">'+x[1]+'</button>'; }).join('')+'</div>':'');
+}
+/* the bar at the bottom, with today's Start above it, or the search box on Search */
+function ruNav(sg){
+  var el=$('ramnav'); if(!el) return;
+  if(!sg){ el.innerHTML=''; return; }
+  var top=RU_TOP[sg]?sg:sg.indexOf('w:')===0?'wk':rfParent(sg), h='';
+  if(sg==='wk') h+='<label class="lx-find">'+ruI('wk')+'<input id="lx-q" type="search" enterkeyhint="search" autocomplete="off" aria-label="Search workouts" placeholder="Describe your workout" value="'+hesc(ruQ).replace(/"/g,'&quot;')+'" oninput="ruType(this.value)"></label>';
+  else if(sg==='hari' || sg==='kal') h+=ruPill();
+  h+='<div class="lx-nav">'+[['hari','Today'],['wk','Search'],['kal','Calendar'],['makan','Nutrition']].map(function(x){
+    return '<button class="'+(top===x[0]?'on':'')+'" onclick="ramSet(\''+x[0]+'\')">'+ruI(x[0])+x[1]+'</button>'; }).join('')+'</div>';
+  el.innerHTML=h;
+}
+function ruPill(){
+  var w=ruOfDay(ramK()), T=ramTimes(), h=ramNowH(); if(!w || ramTrained() || rcFeel()==='ill') return '';
+  var sub=ramPhase()!=='ram'?ramMinutes(w.key,w.v,rcShort())+' min · at home' : ruLock(w)?'Iftar in <i id="ru-cd">'+ramLeft(T.maghrib-h)+'</i>' : ramMinutes(w.key,w.v,rcShort())+' min · <i>'+ramClock(ramSlot().at(T))+'</i>';
+  return '<div class="lx-pill"><span class="ph" style="'+ruPic(w)+'"></span><div><b>'+hesc(RAM_SESS[w.key].n)+'</b><span>'+sub+'</span></div>'+
+    (ruLock(w)?'<button onclick="ramSet(\'w:'+w.id+'\')">VIEW</button>':'<button class="go" onclick="ramPlay()">START</button>')+'</div>';
+}
+/* the phone's own bar goes black with the page, and back when it is left */
+function ruBar(on){ try{ var m=document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute('content', on||currentTheme()==='dark'?'#0B0B0D':'#F2F2F7'); }catch(e){} }
+function ruLeave(){ var e=$('ramp'); if(e && e.style.display==='block') ruBar(false); }
+
+/* ── Today ── */
+function ruNote(){
+  var x=ramBandData(), ph=ramPhase(), after=ph==='ram' && ramNowH()>=ramTimes().maghrib;
+  var b=ph==='ram'?(after?['buka','IFTAR']:['air','WATER '+ramWaterN()+'/6']):ph==='syawal'?['kal','RAYA MODE']:['mula','START HERE'];
+  return '<div class="lx-note"><div><em>'+hesc(x.kick)+'</em><b>'+x.big+'</b><span>'+hesc(x.sub)+'</span></div><button onclick="ramSet(\''+b[0]+'\')">'+b[1]+'</button></div>';
+}
+function ruWeekOf(k){ var s=k<0?-RAM_PREP+Math.floor((k+RAM_PREP)/7)*7:Math.floor(k/7)*7, e=Math.min(k<0?0:RAM_DAYS,s+7), L=[], i; for(i=s;i<e;i++) L.push(i); return L; }
+function ruDone(i){ var d=ramAdd(ramBase(),i); return d<=ramToday() && ramTrained(d); }
+function ruStrip(k){
+  return ruWeekOf(k).map(function(i){ var d=ramDate(ramAdd(ramBase(),i)), dn=ruDone(i);
+    return '<button class="'+(i===k?'on ':'')+(i===ramK()?'now ':'')+(dn?'done':'')+'" onclick="rfOpenDay('+i+')"><i>'+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]+'</i><b>'+(dn?'✓':(i<0?RAM_PREP+i+1:i+1))+'</b></button>'; }).join('');
+}
+function ruCard(i){
+  var w=ruOfDay(i), now=i===ramK(), d=ramDate(ramAdd(ramBase(),i)), day=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getDay()], ph=ramPhase(i);
+  var easy=!w && ramTier()==='easy', sh=now&&rcShort(), t=w?RAM_SESS[w.key].n:easy?'Move Daily':'Pick your level';
+  var meta=w?ramMinutes(w.key,w.v,sh)+' min · '+w.focus+(sh?' · short version':''):easy?'6,000 steps · walks to the surau count':'Move Daily, Iftar Ready 12 or After Iftar 20';
+  var tag=ruDone(i)?'<em class="ok">✓ Done</em>':now?'<em>'+(rcFeel()==='ill'?'Rest today':'★ Today')+'</em>':'';
+  return '<div class="lx-card'+(w?'':' none')+'" data-k="'+i+'" onclick="ramSet(\''+(w?'w:'+w.id:'latih')+'\')" style="'+(w?ruPic(w):'background-image:url(\''+rcCoach().hero+'\')')+'"><div class="lx-card-t"><span>'+day+'</span>'+tag+'</div>'+
+    '<div class="lx-card-b"><b class="lx-w">'+hesc(t)+'</b><span>'+hesc(meta)+'</span><div class="lx-by">'+rcFace('s')+'<span>With '+rcCoach().n+(w&&ph==='ram'?' · '+ramClock(ramSlot().at(ramTimes())):'')+'</span></div></div></div>';
+}
+function rfTodayHTML(){
+  var now=ramK(), k=(ramPick===null?now:ramPick), ph=ramPhase(k), h='';
+  if(ph==='before'){ k=-RAM_PREP; ph='prep'; }
+  if(ph==='syawal' || ph==='after') return ruNote()+
+    '<div class="rf-day"><div class="rf-day-k">Syawal</div><div class="rf-day-t">Selamat Hari Raya!</div><div class="rf-day-p">Awak dah habis RAMADHAN FIT 30 dengan '+ramFasted()+' hari puasa. Raya Mode dan puasa enam ada dalam Calendar.</div>'+
+    '<button class="ram-go" onclick="ramSet(\'kal\')">'+glyph('calendar')+'Open Raya Mode</button></div>'+ruShelves()+ramBaraHTML('cheer','Maaf zahir batin! Satu pinggan setiap rumah terbuka ya.');
+  h+=ruNote()+'<div class="lx-week" id="lx-week">'+ruStrip(k)+'</div>';
+  h+='<div class="lx-cards" id="lx-cards" data-k="'+k+'" onscroll="ruSwipe()">'+ruWeekOf(k).map(ruCard).join('')+'</div>';
+  h+='<div id="lx-day">'+ruDayHTML(k)+'</div>';
+  return h+ruSeries()+ruShelves()+ruMenuCard()+ramBaraHTML(ramPose(),ramBara());
+}
+/* what belongs to the day on the card */
+function ruDayHTML(k){
+  var today=k===ramK(), ph=ramPhase(k), h='', dy=(typeof scDaily==='function')?scDaily():{};
+  if(today){ h+=ruOfDay(k) && !ramTrained() ? rcFeelHTML() : ''; h+=rcSays(rcNote(k),rcCoach().n+(ph==='prep'?' · ':' · Week '+(Math.floor(k/7)+1)+': ')+rcWeek(k).n); }
+  if(ph==='ram' && today){
+    h+='<div class="lx-water"><div class="lx-water-l"><b>Tap a glass</b><span>'+ramWaterN()+' of 6 today</span></div>'+RAM_WATER.map(function(x,i){
+      return '<button class="'+((ramDay().w||0)&(1<<i)?'on':'')+'" aria-label="'+x[0]+'" onclick="ramWaterTap('+i+')"><span>'+glyph('water')+'</span><i>'+['Wake','Sahur','Iftar','Dinner','Terawih','Bed'][i]+'</i></button>'; }).join('')+'</div>';
+    h+='<div class="ram-card"><div class="ram-li" onclick="ramSet(\'buka\')"><span class="ram-ico">'+glyph('food')+'</span><div class="ram-li-b"><b>Iftar in 2 Steps</b><span>Small bite → Maghrib → main meal</span></div><span class="ram-chk'+(((ramDay().i||0)&3)===3?' on':'')+'"></span></div>'+
+      '<div class="ram-li" onclick="scRamToggle();ramRefresh()"><span class="ram-ico">'+glyph('moon')+'</span><div class="ram-li-b"><b>Fasting today</b><span>Mark it once you have broken your fast</span></div><span class="ram-chk'+(dy.ram?' on':'')+'"></span></div></div>';
+  }
+  h+='<div class="lx-h"><b>'+(ph==='prep'?'Prep (bonus) · Day '+(RAM_PREP+k+1)+' / '+RAM_PREP:'Day '+(k+1)+' / '+RAM_DAYS)+'</b>'+(today?'':'<button onclick="ramPick=null;renderRam()">Back to today</button>')+'</div>';
+  return h+rcLearnHTML(k);
+}
+/* the cards scroll sideways; when they stop on another day, the page under them follows */
+var _ruSw=null;
+function ruSwipe(){
+  if(_ruSw) clearTimeout(_ruSw);
+  _ruSw=setTimeout(function(){
+    var el=$('lx-cards'), i, c, best=null, m; if(!el || !el.children) return; m=el.scrollLeft+el.clientWidth/2;
+    for(i=0;i<el.children.length;i++){ c=el.children[i]; var g=Math.abs(c.offsetLeft+c.offsetWidth/2-m); if(!best||g<best.g) best={g:g,k:+c.getAttribute('data-k')}; }
+    if(!best || String(best.k)===el.getAttribute('data-k')) return;
+    el.setAttribute('data-k',best.k); ramPick=best.k===ramK()?null:best.k;
+    $('lx-week').innerHTML=ruStrip(best.k); $('lx-day').innerHTML=ruDayHTML(best.k);
+  },140);
+}
+function ruCentre(){
+  var el=$('lx-cards'), c=el&&el.getAttribute&&el.querySelector&&el.querySelector('[data-k="'+el.getAttribute('data-k')+'"]');
+  if(c && c.offsetWidth && el.clientWidth) el.scrollLeft=c.offsetLeft-(el.clientWidth-c.offsetWidth)/2;
+}
+/* the thirty days as one piece of work: active on 20 of them */
+var RU_GOAL=20;
+function ruActive(){ var n=0,i; for(i=0;i<RAM_DAYS;i++) if(ruDone(i)) n++; return n; }
+function ruSeries(){
+  var b=ramBase(), n=ruActive(), i, wd=['Su','Mo','Tu','We','Th','Fr','Sa'], s=ramDate(b).getDay(), h='';
+  h+='<div class="lx-h"><b>Ramadhan Series</b><button onclick="ramSet(\'kal\')">Calendar</button></div><div class="lx-ser"><div class="lx-ser-p lx-'+rcC()+'" style="background-image:url(\''+rcCoach().hero+'\')"><b class="lx-w">30 DAYS</b><span>'+ramNice(b)+' – '+ramNice(ramAdd(b,RAM_DAYS-1))+' · estimated</span></div>';
+  h+='<div class="lx-goal"><span class="lx-badge">'+glyph('moon')+'</span><div><div class="lx-goal-n"><b>'+n+' / '+RU_GOAL+'</b><i><u style="width:'+Math.min(100,n/RU_GOAL*100)+'%"></u></i></div><span>'+(n>=RU_GOAL?'Goal reached. Keep the rhythm to Syawal.':'Train on '+RU_GOAL+' of the 30 days.')+'</span></div></div><div class="lx-grid"><span></span>';
+  for(i=0;i<7;i++) h+='<em>'+wd[(s+i)%7]+'</em>';
+  for(i=0;i<RAM_DAYS;i++){ if(i%7===0) h+='<span>W'+(i/7+1)+'</span>'; h+='<button aria-label="Day '+(i+1)+'" class="'+(ruDone(i)?'x ':'')+(i===ramK()?'now':'')+'" onclick="rfOpenDay('+i+')"></button>'; }
+  return h+'</div></div>';
+}
+function ruTile(w,i){
+  return '<div class="lx-tile" onclick="ramSet(\'w:'+w.id+'\')">'+(i==null?'':'<u>'+(i+1)+'</u>')+'<span class="ph" style="'+ruPic(w)+'"></span><b>'+hesc(rfWkName(w))+'</b><span>'+ramMinutes(w.key,w.v)+' min · '+w.focus+'</span><span>'+ruEquip(w)+'</span></div>';
+}
+function ruShelves(){
+  return RU_SHELF.map(function(s){ var L=ruShelf(s[0]);
+    return '<div class="lx-h"><b>'+hesc(s[1])+'</b><button onclick="ruOpenShelf(\''+s[0]+'\')">View All ('+L.length+')</button></div><div class="lx-row">'+L.map(ruTile).join('')+'</div>'; }).join('');
+}
+function ruOpenShelf(k){ ruF={shelf:k}; ruQ=''; ruOpen=''; ramSet('wk'); try{ $('screen').scrollTop=0; }catch(e){} }
+function ruMenuCard(){
+  var d=Math.min(RAM_DAYS-1,Math.max(0,ramK())), m=rfMenuDay(d);
+  return '<div class="lx-h"><b>Nutrition</b><button onclick="ramSet(\'makan\')">Open</button></div><div class="rf-menu1" onclick="ramSet(\'menu\')"><div class="rf-wel-k">Menu day '+(d+1)+'</div><div class="rf-m-r"><i>Sahur</i>'+hesc(m[0])+'</div><div class="rf-m-r"><i>Iftar</i>'+hesc(m[1]+' → '+m[2])+'</div></div>';
+}
+
+/* ── Search ── */
+var ruF={}, ruQ='', ruOpen='', ruAsc=0;
+var RU_FILT=[
+  ['shelf','Category',RU_SHELF],
+  ['when','Time',[['pre','While fasting'],['post','After iftar']]],
+  ['focus','Focus',[['Full Body','Full Body'],['Legs','Legs'],['Glutes','Glutes'],['Upper Body','Upper Body'],['Core','Core'],['Mobility','Mobility']]],
+  ['len','Length',[['5','5 min or less'],['10','6–10 min'],['20','11–20 min']]]];
+function ruPass(w){
+  var m; if(ruF.shelf && w.shelf!==ruF.shelf) return false;
+  if(ruF.when && !(ruF.when==='pre'?w.when!=='post':w.when==='post'||w.when==='any')) return false;
+  if(ruF.focus && w.focus!==ruF.focus) return false;
+  if(ruF.len){ m=ramMinutes(w.key,w.v); if(ruF.len==='5'?m>5:ruF.len==='10'?(m<6||m>10):m<11) return false; }
+  return true;
+}
+/* words people type, BM or English, turned into the words the list knows */
+var RU_SYN=[[/sebelum (ber)?buka( puasa)?|(masa|semasa|sedang|waktu) (ber)?puasa|before iftar|while fasting/g,' @pre '],[/(lepas|selepas) (ber)?buka( puasa)?|after iftar/g,' @post '],
+  [/(lepas|selepas) t[ae]rawih|after t[ae]rawih/g,' tidur '],[/(tak|tiada|tanpa|no) (ada )?(alat|equipment)/g,' @bare '],[/(tak|tiada|tanpa|no) (lompat|jump\w*)/g,' '],[/hari raya|syawal/g,' raya '],
+  [/\b(perut|abs|abdomen|pinggang)\b/g,' core '],[/\b(kaki|peha|paha|leg)\b/g,' legs '],[/\b(punggung|bontot|butt|glute)\b/g,' glutes '],[/\b(tangan|lengan|bahu|dada|arms?|chest|shoulders?)\b/g,' upper '],
+  [/\b(letih|penat|lemah|tired|easy|senang|santai)\b/g,' ringan '],[/\b(regang\w*|stretch\w*|kaku|sengal|recovery|rehat)\b/g,' mobility '],[/\b(seluruh badan|satu badan|badan penuh)\b/g,' full body ']];
+var RU_STOP=/^(nak|yang|untuk|saya|aku|workout|latihan|senaman|sesi|session|gerakan|a|an|the|for|me|my|i|want|with|dan|and|di|ke|pada|buat|boleh|min|mins|minit|minutes?|kurang|dari|under|bawah)$/;
+function ruParse(q){
+  var s=' '+String(q||'').toLowerCase().replace(/[^\w\s@]/g,' ')+' ', mins=0, m; RU_SYN.forEach(function(x){ s=s.replace(x[0],x[1]); });
+  if((m=/(\d+)\s*(m|min|mins|minit|minutes?)\b/.exec(s))){ mins=+m[1]; s=s.replace(m[0],' '); }
+  return {min:mins, t:s.split(/\s+/).filter(function(x){ return x && !RU_STOP.test(x); })};
+}
+function ruHay(w){ return (rfWkName(w)+' '+(w.shelf==='focus'?'strength':ruShelfName(w.shelf))+' '+w.focus+' '+w.words+' '+rcMoves(w.key,w.v).join(' ')+' '+ruEquip(w)).toLowerCase()+(w.when==='post'?' @post':w.when==='any'?' @pre @post':' @pre')+(ruEquip(w)==='No equipment'?' @bare':''); }
+/* [workouts, exact?]: all the words first; when none fits them all, the nearest */
+function ruFind(q){
+  var P=ruParse(q), L=RF_WK.filter(ruPass).map(function(w){ var y=ruHay(w), n=0; P.t.forEach(function(t){ if(y.indexOf(t)>=0) n++; });
+    var d=P.min?Math.abs(ramMinutes(w.key,w.v)-P.min):0; return {w:w,n:n,d:d}; });
+  var all=L.filter(function(x){ return x.n===P.t.length && (!P.min || x.d<=2); }), ok=all.length>0;
+  if(!ok) all=L.filter(function(x){ return x.n>0 || (P.min && x.d<=2); });
+  all.sort(function(a,b){ return b.n-a.n || a.d-b.d; });
+  return [all.map(function(x){ return x.w; }).slice(0,ok?99:6), ok];
+}
+function ruRow(w){
+  var tk=ruOfDay(ramK());
+  return '<div class="lx-li" onclick="ramSet(\'w:'+w.id+'\')"><span class="ph" style="'+ruPic(w)+'"></span><div><i>'+hesc(ruShelfName(w.shelf))+(tk===w?' · <em>Today</em>':'')+'</i><b>'+hesc(rfWkName(w))+'</b><span>'+ramMinutes(w.key,w.v)+' min · '+ruEquip(w)+'</span></div><u>›</u></div>';
+}
+function ruResHTML(){
+  var q=ruQ.trim(), P=ruParse(q), R=ruFind(q), L=R[0].slice(), h='', mv=[], gd=[];
+  if(ruAsc) L.sort(function(a,b){ return ruAsc*(ramMinutes(a.key,a.v)-ramMinutes(b.key,b.v)); });
+  if(q && !R[1] && L.length) h+='<div class="ram-p">Nothing matches every word. The closest:</div>';
+  h+=L.map(ruRow).join('');
+  if(q.length>2){
+    var lo=q.toLowerCase(), seen={};
+    RF_WK.forEach(function(w){ rcMoves(w.key,w.v).forEach(function(n){ if(!seen[n]){ seen[n]=1; if(n.toLowerCase().indexOf(lo)>=0) mv.push(n); } }); });
+    Object.keys(RF_GUIDE).forEach(function(g){ if((RF_GUIDE[g].t+' '+RF_GUIDE[g].p+' '+RF_GUIDE[g].L.map(function(x){ return x.join(' '); }).join(' ')).toLowerCase().indexOf(lo)>=0) gd.push(g); });
+    if(mv.length) h+='<div class="lx-h"><b>Moves</b></div><div class="ram-card">'+mv.slice(0,8).map(rfMoveRow).join('')+'</div>';
+    if(gd.length) h+='<div class="lx-h"><b>Guides</b></div><div class="ram-card">'+gd.map(function(g){ return '<div class="ram-li" onclick="ramSet(\'g:'+g+'\')"><span class="ram-ico">'+RF_GUIDE[g].ic+'</span><div class="ram-li-b"><b>'+RF_GUIDE[g].t+'</b><span>'+hesc(RF_GUIDE[g].p)+'</span></div></div>'; }).join('')+'</div>';
+  }
+  if(!L.length && !mv.length && !gd.length) h+='<div class="lx-0"><b>No workout found</b><span>Try “perut 8 minit”, “before iftar” or “letih”.</span><button onclick="ruClear()">Clear search</button></div>';
+  return h;
+}
+function ruFiltHTML(){
+  var any=ruF.shelf||ruF.when||ruF.focus||ruF.len, h='<div class="lx-chips lx-filt">'+(any?'<button class="x" aria-label="Clear filters" onclick="ruF={};ruOpen=\'\';ruPaint()">'+ruI('x')+'</button>':'');
+  h+=RU_FILT.map(function(f){ var v=ruF[f[0]], n=f[1]; f[2].forEach(function(o){ if(o[0]===v) n=o[1]; });
+    return '<button class="'+(v?'sel ':'')+(ruOpen===f[0]?'open':'')+'" aria-expanded="'+(ruOpen===f[0])+'" onclick="ruOpen=ruOpen===\''+f[0]+'\'?\'\':\''+f[0]+'\';ruPaint()">'+hesc(n)+ruI('down')+'</button>'; }).join('')+'</div>';
+  RU_FILT.forEach(function(f){ if(ruOpen===f[0]) h+='<div class="lx-opt">'+f[2].map(function(o){ return '<button class="'+(ruF[f[0]]===o[0]?'on':'')+'" onclick="ruPick(\''+f[0]+'\',\''+o[0]+'\')">'+hesc(o[1])+'</button>'; }).join('')+'</div>'; });
+  return h;
+}
+function ruPick(f,v){ if(ruF[f]===v) delete ruF[f]; else ruF[f]=v; ruOpen=''; ruPaint(); }
+function ruPaint(){ var a=$('lx-f'), b=$('lx-res'); if(a) a.innerHTML=ruFiltHTML(); if(b) b.innerHTML=ruResHTML(); }
+function ruType(v){ ruQ=v; ruPaint(); }
+function ruClear(){ ruQ=''; ruF={}; ruOpen=''; var i=$('lx-q'); if(i) i.value=''; ruPaint(); }
+function ruSort(){ ruAsc=ruAsc===1?-1:1; ruPaint(); toast(ruAsc===1?'Shortest first':'Longest first'); }
+function rfWorkoutsHTML(){ return '<div id="lx-f">'+ruFiltHTML()+'</div><div id="lx-res">'+ruResHTML()+'</div>'; }
+
+/* ── one workout ── */
+function rfWkHTML(id){
+  var w=rfWk(id); if(!w) return rfWorkoutsHTML();
+  var S=RAM_SESS[w.key], today=ruOfDay(ramK())===w, sh=today&&rcShort(), lock=ruLock(w), ill=today&&rcFeel()==='ill', mn=ramMinutes(w.key,w.v,sh), go=today?'ramPlay()':'rfPlayWk(\''+w.id+'\')', h='';
+  h+='<div class="lx-hero" style="'+ruPic(w)+'"><div><span class="lx-tag">'+(today?'★ Today':hesc(ruShelfName(w.shelf)))+'</span><b class="lx-w">'+hesc(rfWkName(w))+'</b><span>'+mn+' min · '+w.focus+' · '+ruEquip(w)+(sh?' · short version':'')+'</span></div></div>';
+  h+='<div class="lx-facts"><div><b>'+mn+'</b><span>min</span></div><div><b>'+Math.max(1,S.r-(sh?1:0))+'</b><span>'+(S.r-(sh?1:0)>1?'sets':'set')+'</span></div><div><b>'+S.w+'s</b><span>work</span></div><div><b>'+S.rest+'s</b><span>rest</span></div></div>';
+  if(ill) h+=rcSays(rcFeelLine());
+  else if(lock) h+=rcSays('Awak masih berpuasa. Sesi ini berat, kita tunggu lepas berbuka supaya awak boleh minum. Kalau nak bergerak sekarang, pilih yang ringan.')+
+    '<button class="ram-go" onclick="ruF={when:\'pre\'};ruQ=\'\';ramSet(\'wk\')">Light workouts for now</button><button class="ram-go2" onclick="'+go+'">I am not fasting today · Start</button>';
+  else h+='<button class="ram-go" onclick="'+go+'">'+glyph('play')+'Start · '+mn+' min</button>';
+  h+='<div style="height:14px"></div>'+rcBlocksHTML(w.key,w.v,sh);
+  return h+'<div class="ram-note">Tap ▶ to watch a move first.'+(w.when==='post'?' Sesi ini untuk lepas berbuka sahaja: boleh minum air sepanjang sesi.':'')+'</div>';
 }
 /* ═══════════════ MONTHLY CHALLENGE ═══════════════
    FitON keeps people coming back by having something new every month. The
@@ -30206,6 +31063,11 @@ function plCueShow(){
 function plStats(){ const k=$('pl-kcal'); if(k) k.textContent=String(plKcal()); }
 function fmtT(s){ s=Math.max(0,Math.round(s)); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2); }
 
+/* a program with its own words in the player: THE START (mula.js), RAMADHAN FIT 30 (ramcoach.js) */
+function plSkin(stage,arg){
+  if(typeof mfPl==='function') mfPl(stage,arg);
+  if(typeof rcPl==='function') rcPl(stage,arg);
+}
 /* start a workout from a list of exercise objects */
 function startWorkout(exs,meta){
   if(!exs || !exs.length){ toast('Nothing to play'); return; }
@@ -30229,6 +31091,8 @@ function startWorkout(exs,meta){
   const tst=!!(meta && meta.mf);
   $('play').classList.toggle('tst', tst);
   if(typeof mfPlLabels==='function') mfPlLabels(tst);
+  $('play').classList.toggle('rmd', !!(meta && meta.ram));
+  $('play').classList.toggle('rmw', !!(meta && meta.ram && rcC()==='w'));
   plCam.off=false; $('play').classList.remove('camoff');
   plSetMode(plCam.mode);
   renderPl(); setClip(exs[0]);
@@ -30257,6 +31121,7 @@ function plSessionFinish(p){
 }
 function exitPlayer(){
   stopTick();
+  if(typeof rcExit==='function') rcExit();
   if(typeof coExit==='function') coExit();
   plStopCam();
   const f=$('pl-video'); if(f) f.src='';
@@ -30264,7 +31129,7 @@ function exitPlayer(){
   plUnwait();
   if(pl) pl.clip=null;
   pl=null;
-  $('play').classList.remove('on','idle','rdy','resting','counting','m2f','a2f','tst');
+  $('play').classList.remove('on','idle','rdy','resting','counting','m2f','a2f','tst','rmd','rmw');
   if(plIdleT){ clearTimeout(plIdleT); plIdleT=null; }
   $('pl-rest').classList.remove('on');
   $('pl-cd').classList.remove('on');
@@ -30288,7 +31153,7 @@ function plCountdown(done){
       a.innerHTML='<path d="'+ringArc(100,100,88,pct)+'" fill="none" stroke-width="12" stroke-linecap="round"/>';
   };
   if($('pl-cdx') && pl) $('pl-cdx').innerHTML='<span>→ Up next</span><b>'+pl.exs[pl.i].n+'</b>';
-  if(typeof mfPl==='function') mfPl('count');
+  plSkin('count');
   el.classList.add('on'); $('play').classList.add('counting'); let c=4; paint(c);
   const t=setInterval(()=>{
     c--;
@@ -30326,7 +31191,7 @@ function plResume(){
   plTick=setInterval(()=>{
     if(!pl) return;
     pl.left--; pl.work=(pl.work||0)+1; pl.kc=(pl.kc||0)+plRate(pl.exs[pl.i])/60;
-    plTime(); plStats(); plStallCheck();
+    plTime(); plStats(); plStallCheck(); if(pl.meta.ram) rcPl('tick');
     /* the coach counts 5-4-3-2-1 out loud; without the coach, three ticks and a higher one */
     const v=typeof coPrefs==='function' && coPrefs().voice;
     if(v) coWorkTick();
@@ -30352,6 +31217,7 @@ function plNext(auto){
   pl.done++;
   const nxt=plNextIndex();
   if(!nxt){ plFinish(); return; }
+  if(auto && typeof rcBlock==='function' && rcBlock(nxt)) return;
   if(auto && plRestOf(pl.exs[pl.i])>0) plRest(nxt); else plGo(nxt, auto?'rest':undefined);
 }
 function plPrev(){
@@ -30392,7 +31258,7 @@ function plRest(n){
     ' · '+(n.i+1)+' of '+pl.exs.length+(pl.rounds>1?', round '+n.round:'');
   /* the rest is the time to learn the next move */
   if($('pl-resttip')) $('pl-resttip').innerHTML='<b>Form tip</b>'+plCue(nx);
-  if(typeof mfPl==='function') mfPl('rest',n);
+  plSkin('rest',n);
   $('pl-rest').classList.add('on');
   const rs=plRestOf(pl.exs[pl.i]);
   pl.rest={left:rs, total:rs, n};
@@ -30440,7 +31306,7 @@ function renderPl(){
   const n=plNextIndex();
   $('pl-next').innerHTML = n ? ('Next: <b>'+pl.exs[n.i].n+'</b>') : 'Last one!';
   plStats();
-  if(typeof mfPl==='function') mfPl('work');
+  plSkin('work');
 }
 function plFinish(){
   stopTick();
@@ -30475,7 +31341,7 @@ function plFinish(){
       '<div class="wkd">'+Array.from({length:wg},(_,i)=>'<i class="'+(i<days?'on':'')+'"></i>').join('')+'</div>'+
       '<div class="wkl">'+(days>=wg?'Weekly goal reached 🎉':(wg-days)+' more day'+(wg-days===1?'':'s')+' to your goal.')+'</div>';
   }catch(e){ $('pl-dn-week').innerHTML=''; }
-  if(typeof mfPl==='function') mfPl('done');
+  plSkin('done');
   $('pl-done').classList.add('on');
 }
 /* the finish's top: Bara cheering, the HITFAT Score the workout moved, how it felt */
@@ -30543,6 +31409,7 @@ function plCloseNow(){
   exitPlayer();
   if(lb && typeof lbAfterSession==='function') return lbAfterSession(lb);
   if(pl0&&pl0.ay && typeof ayAfterSession==='function') return ayAfterSession(pl0.ay);
+  if(pl0&&pl0.ram && typeof rcAfter==='function') return rcAfter();
   if(pl0&&pl0.mf && typeof mfAfterSession==='function') return mfAfterSession(pl0.mf);
   if(pl0&&pl0.wl && typeof wlAfterSession==='function') return wlAfterSession(pl0.wl);
   if(pl0&&pl0.kp && typeof kpAfterSession==='function') return kpAfterSession();
@@ -30670,7 +31537,7 @@ function plReadyText(){
   if(typeof coReadyLine==='function') coReadyLine();
   if(!PL_MIRROR && $('pl-rds')) $('pl-rds').innerHTML='<div class="pl-chips"><span><b>'+Math.max(1,Math.round(secs/60))+'</b> min</span><span><b>'+n+'</b> '+(n===1?'exercise':'exercises')+'</span><span><b>'+rd+'</b> '+(rd===1?'round':'rounds')+'</span></div>';
   if($('pl-rdf')) $('pl-rdf').textContent='Up first: '+pl.exs[0].n;
-  if(typeof mfPl==='function') mfPl('ready');
+  plSkin('ready');
 }
 function plReady(){
   plReadyText();
@@ -30681,7 +31548,7 @@ function plReady(){
   plRenderModes();
   $('pl-ready').classList.add('on');
   $('play').classList.add('rdy');
-  if(typeof mfPl==='function') mfPl('ready');
+  plSkin('ready');
 }
 function plPickMode(m){ plSetMode(m); plRenderModes(); }
 function plRenderModes(){
@@ -30696,6 +31563,7 @@ function plBegin(){
 }
 function plStart(){
   /* (11 Nov 2026) THE START's first session: three short pointers first */
+  if(typeof rcStart==='function' && rcStart(plStartGo)){ if(pl) pl.started=true; if(typeof coUnlock==='function'){ coUnlock(); coSession(true); } $('pl-ready').classList.remove('on','busy'); $('play').classList.remove('rdy'); return; }
   if(typeof mfPlGuide==='function' && mfPlGuide(plStartGo)){ $('pl-ready').classList.remove('on','busy'); $('play').classList.remove('rdy'); return; }
   plStartGo();
 }
@@ -30951,7 +31819,7 @@ function doneToday(){ const t=iso(0); return Object.values(HF.data.sessions).som
 
 /* ── PANELS — never hand-write a hide list ── */
 const PANELS=['home','train','eat','progress','me','progdetail','daydetail','library','mealplan','store','monthly','club','t42','aicoach','academy','d6c','ifp','ramp','kelas','recipes','myweek'];
-function hidePanels(){ if(typeof lbLang==='function') lbLang(false); PANELS.forEach(id=>{ const e=$(id); if(e) e.style.display='none'; }); }
+function hidePanels(){ if(typeof ruLeave==='function') ruLeave(); if(typeof lbLang==='function') lbLang(false); PANELS.forEach(id=>{ const e=$(id); if(e) e.style.display='none'; }); }
 let curTab='home';
 function switchTab(tab){
   curTab=tab; hidePanels();
@@ -36408,7 +37276,7 @@ function coTrackUrl(){ const m=coPrefs().music; return CO_TRACKS[m]?CO_TRACKS[m]
 /* when a workout opens: every cue, this workout's names, the chosen track */
 function coPrep(exs){
   const p=coPrefs();
-  if(p.voice){ CO_CUES.forEach(k=>coLoad(coCueUrl(k))); (exs||[]).forEach(e=>coLoad(coNameUrl(e.n))); }
+  if(p.voice && !(typeof rcHushed==='function' && rcHushed())){ CO_CUES.forEach(k=>coLoad(coCueUrl(k))); (exs||[]).forEach(e=>coLoad(coNameUrl(e.n))); }
   if(coTrackUrl()) coLoad(coTrackUrl());
 }
 /* iPhone: our music plays like a music app; the coach alone mixes with the member's own */
@@ -36433,6 +37301,7 @@ function coAC(){
 /* ── the voice: a queue, so "Next up" and the name follow each other ── */
 function coSay(keys,cut){
   if(!coPrefs().voice) return;
+  if(typeof rcSay==='function' && rcSay(keys,cut)) return;     /* a woman's Ramadhan coach is not Marcus */
   if(cut) coHush();
   co.q=co.q.concat(keys.filter(Boolean));
   if(!co.src && !co.speaking) coNext();
