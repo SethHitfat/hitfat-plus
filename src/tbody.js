@@ -5916,7 +5916,7 @@ print("\n── RAMADHAN HITFAT 2027 ──");
   ramSet('g:sahur'); ok("a Nutrition guide goes back to Nutrition", B().indexOf("ramSet('makan')")>0);
   openRam('bahan'); ok("Materials: six", B().split('class="rf-mat"').length-1===6);
   ramSet('cetak'); ok("print calendar: a page to look at, and one button", B().indexOf('id="rp-img"')>0 && B().split('onclick="rfPrint()"').length-1===1);
-  _canvas={fills:0,texts:0,strokes:0,nan:0,rects:0}; rpPaint(document.createElement('canvas'),null,null);
+  _canvas={fills:0,texts:0,strokes:0,nan:0,rects:0}; rpPaint(document.createElement('canvas'),null);
   ok("...30 days are drawn on it, with no NaN", _canvas.texts>30*7 && _canvas.nan===0, _canvas.texts+'/'+_canvas.nan);
   ok("...in rows of a week, with room left for Raya", (function(){ var o=HF.data.ram.demo, seen={}, good=[0,1,2,3,4,5,6].every(function(d){ HF.data.ram.demo=d; var g=rpGrid(); seen[g.off]=1; return g.off===ramDate(ramBase()).getDay() && g.rows*7>g.off+RAM_DAYS && (g.rows-1)*7<=g.off+RAM_DAYS; }); if(o===undefined) delete HF.data.ram.demo; else HF.data.ram.demo=o; return good && Object.keys(seen).length===7; })());
   openRam(); ok("with a level picked, it opens on Workout", B().indexOf('lx-cards')>0);

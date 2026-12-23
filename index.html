@@ -27988,7 +27988,7 @@ var rpPdf=null, rpPic='', rpKey='', rpBusy='';
 
 function rpName(){ var n=''; try{ n=String((Kelas.data&&Kelas.data.name)||'').trim(); }catch(e){} return n; }
 /* what the page depends on: draw again only when one of these changes */
-function rpNow(){ return [ramBase(),ramTier(),ramSlot().k,rcC(),rpName()].join('|'); }
+function rpNow(){ return [ramBase(),ramTier(),ramSlot().k,rpName()].join('|'); }
 /* one day: [name, minutes, on|rest|walk]. A workout is lime at every level: on a
    beginner's page "light" days were white, and the month looked empty */
 function rpDay(i){
@@ -28017,24 +28017,45 @@ function rpMark(im){
   var o=document.createElement('canvas'), c; o.width=im.width; o.height=im.height; c=o.getContext('2d'); c.drawImage(im,0,0);
   c.globalCompositeOperation='source-atop'; c.fillStyle=RP_RED; c.fillRect(im.width*.835,0,im.width*.12,im.height*.225); c.fillRect(im.width*.765,im.height*.06,im.width*.235,im.height*.105); return o;
 }
-function rpCover(c,im,x,y,w,h,fx,fy){ var s=Math.max(w/im.width,h/im.height), sw=w/s, sh=h/s; c.drawImage(im,(im.width-sw)*fx,(im.height-sh)*fy,sw,sh,x,y,w,h); }
+/* the picture in the head is drawn, not a photo: no coach on it (Seth, 23 Dec 2026:
+   "gambar coach tak payah letak"), and lines stay sharp on paper */
+function rpStar(c,x,y,r){ for(var k=0;k<2;k++){ c.beginPath(); for(var j=0;j<4;j++){ var a=Math.PI/4*k+Math.PI/2*j; c[j?'lineTo':'moveTo'](x+r*Math.cos(a),y+r*Math.sin(a)); } c.closePath(); c.stroke(); } }
+/* a pointed arch: its middle, its foot, half its width, its height */
+function rpArch(c,x,y,w,h){ var s=y-h+w*1.15; c.beginPath(); c.moveTo(x-w,y); c.lineTo(x-w,s); c.quadraticCurveTo(x-w,y-h+w*.42,x,y-h); c.quadraticCurveTo(x+w,y-h+w*.42,x+w,s); c.lineTo(x+w,y); }
+function rpCrescent(c,x,y,r,col){ var d=r*.44, q=r*.86, a=Math.acos((d*d+r*r-q*q)/(2*d*r)), b=Math.acos((d*d+q*q-r*r)/(2*d*q)), t=Math.PI+.35;
+  c.beginPath(); c.arc(x,y,r,t+a,t-a+Math.PI*2); c.arc(x+d*Math.cos(t),y+d*Math.sin(t),q,t+Math.PI*2-(Math.PI-b),t+(Math.PI-b),true); c.closePath(); c.fillStyle=col; c.fill(); }
+function rpLamp(c,x,top,y,k){
+  var g=c.createRadialGradient(x,y,4*k,x,y,120*k); g.addColorStop(0,'rgba(255,214,120,.42)'); g.addColorStop(1,'rgba(255,214,120,0)'); c.fillStyle=g; c.fillRect(x-120*k,y-120*k,240*k,240*k);
+  c.fillStyle='#D9B45A'; c.fillRect(x-1.5,top,3,y-62*k-top); c.beginPath(); c.moveTo(x,y-66*k); c.lineTo(x+30*k,y-34*k); c.lineTo(x-30*k,y-34*k); c.closePath(); c.fill();
+  c.fillRect(x-34*k,y-34*k,68*k,8*k); c.fillRect(x-34*k,y+40*k,68*k,9*k); c.fillRect(x-20*k,y+49*k,40*k,8*k);
+  c.fillStyle='#FFE9A8'; c.beginPath(); c.moveTo(x-25*k,y-26*k); c.lineTo(x+25*k,y-26*k); c.lineTo(x+30*k,y+40*k); c.lineTo(x-30*k,y+40*k); c.closePath(); c.fill();
+  c.fillStyle='#D9B45A'; [-12,8].forEach(function(o){ c.fillRect(x+o*k,y-26*k,4*k,66*k); });
+}
+function rpScene(c,x,y,w,h){
+  var i, j, g, ax=x+w*.56, foot=y+h, step=118;
+  c.lineWidth=3; for(i=0;i*step<w+step;i++) for(j=0;j*step<h+step;j++){ c.strokeStyle='rgba(223,255,0,'+(.17*Math.min(1,i*step/(w*.55))).toFixed(3)+')'; rpStar(c,x+i*step,y+j*step+20,step*.42); }
+  rpArch(c,ax,foot,370,h-34); g=c.createLinearGradient(0,y,0,foot); g.addColorStop(0,'#13231A'); g.addColorStop(1,'#2C4A17'); c.fillStyle=g; c.fill(); c.strokeStyle=RP_LIME; c.lineWidth=9; c.stroke();
+  rpArch(c,ax,foot,334,h-84); c.strokeStyle='rgba(223,255,0,.45)'; c.lineWidth=3; c.stroke();
+  g=c.createRadialGradient(ax,y+h*.53,60,ax,y+h*.53,330); g.addColorStop(0,'rgba(255,236,170,.36)'); g.addColorStop(1,'rgba(255,236,170,0)'); c.save(); rpArch(c,ax,foot,334,h-84); c.clip(); c.fillStyle=g; c.fillRect(ax-340,y,680,h);
+  c.fillStyle='#FFF3C9'; [[-215,.42,5],[190,.36,6],[235,.62,4],[-240,.7,4],[60,.2,4],[-90,.25,5],[150,.82,4]].forEach(function(o){ c.beginPath(); c.arc(ax+o[0],y+h*o[1],o[2],0,Math.PI*2); c.fill(); }); c.restore();
+  rpCrescent(c,ax,y+h*.55,205,'#F8E7AE');
+  rpLamp(c,ax-436,y,y+126,.85); rpLamp(c,ax-30,y+40,y+h*.5,.95);
+}
 
-function rpPaint(cv,photo,mark){
-  var c=cv.getContext('2d'), M=RP_M, W=RP_W-2*M, w=rcC()==='w', t=ramTier(), nm=rpName(), g=rpGrid(), i, x, y, gr;
+function rpPaint(cv,mark){
+  var c=cv.getContext('2d'), M=RP_M, W=RP_W-2*M, t=ramTier(), nm=rpName(), g=rpGrid(), i, x, y, gr;
   cv.width=RP_W; cv.height=RP_H; c.textBaseline='alphabetic'; c.fillStyle='#fff'; c.fillRect(0,0,RP_W,RP_H);
 
-  /* the head: the coach under the moon, the name of the program */
+  /* the head: the moon in its arch, the name of the program */
   var HH=740; c.save(); rpBox(c,M,M,W,HH,56,RP_INK); c.clip();
-  var pw=w?1080:1400, px=M+W-pw; if(photo) rpCover(c,photo,px,M,pw,HH,.5,w?.1:.45);
-  gr=c.createLinearGradient(px,0,px+pw*.5,0); gr.addColorStop(0,RP_INK); gr.addColorStop(1,'rgba(14,15,18,0)'); c.fillStyle=gr; c.fillRect(px-2,M,pw*.5+2,HH);
-  gr=c.createLinearGradient(0,M+HH*.62,0,M+HH); gr.addColorStop(0,'rgba(14,15,18,0)'); gr.addColorStop(1,'rgba(14,15,18,.75)'); c.fillStyle=gr; c.fillRect(px,M,pw,HH);
+  rpScene(c,M+1270,M,W-1270,HH);
   c.fillStyle=RP_LIME; c.fillRect(M,M+HH-16,W,16); c.restore();
   if(mark) c.drawImage(mark,M+70,M+54,130,140);
   x=M+226+rpText(c,'HITFAT',M+222,M+146,rpBig,0,56,0,'#fff'); rpText(c,'+',x,M+146,rpBig,0,56,0,RP_RED);
   rpText(c,'RAMADHAN',M+66,M+366,rpBig,0,176,1290,'#fff');
   rpText(c,'FIT 30',M+66,M+544,rpBig,0,190,1290,RP_LIME);
   rpText(c,ramNice(ramBase())+' – '+ramNice(ramAdd(ramBase(),RAM_DAYS-1))+' '+ramDate(ramAdd(ramBase(),RAM_DAYS-1)).getFullYear(),M+70,M+624,rpInter,700,48,0,'#fff');
-  rpText(c,'With '+(w?'your HITFAT+ coach':'Coach Seth')+(RL_NAME[t]?'  ·  '+RL_NAME[t]:''),M+70,M+684,rpInter,500,38,0,'#C9CAD0');
+  rpText(c,t==='walk'?'Move Daily  ·  6,000 steps a day':RL_NAME[t]?RL_NAME[t]+'  ·  '+(t==='beg'?3:4)+' workouts a week':'app.hitfat.io',M+70,M+684,rpInter,500,38,0,'#C9CAD0');
 
   /* whose it is, and what the colours mean */
   y=M+HH+80; rpText(c,'NAME',M+6,y,rpInter,800,32,0,'#6B6D75');
@@ -28062,9 +28083,9 @@ function rpPaint(cv,photo,mark){
   /* Raya: where the month ends */
   i=g.off+RAM_DAYS; var c0=i%7, rx=M+c0*(cw+gap), rw=M+W-rx; y=gy+Math.floor(i/7)*(ch+gap);
   c.save(); rpBox(c,rx,y,rw,ch,26,RP_INK); c.clip();
-  var mr=ch*.36, mx=rx+rw-mr-40, my=y+ch*.5; if(rw>700){ c.fillStyle='#F6E7B4'; c.beginPath(); c.arc(mx,my,mr,0,Math.PI*2); c.fill(); c.fillStyle=RP_INK; c.beginPath(); c.arc(mx-mr*.42,my-mr*.22,mr*.86,0,Math.PI*2); c.fill(); }
+  var mr=ch*.34, mx=rx+rw-mr-60; if(rw>700){ c.lineWidth=3; c.strokeStyle='rgba(223,255,0,.16)'; for(var q2=0;rx+rw-60-q2*118>rx+680;q2++) for(var q3=0;q3*118<ch+60;q3++) rpStar(c,rx+rw-60-q2*118,y+40+q3*118,50); rpCrescent(c,mx,y+ch*.48,mr,'#F8E7AE'); }
   c.fillStyle=RP_LIME; c.fillRect(rx,y+ch-12,rw,12); c.restore();
-  var rm=rw>700?rw-2*mr-90:rw-60;
+  var rm=rw>700?rw-2*mr-110:rw-60;
   rpText(c,'RAYA!',rx+36,y+ch*.48,rpBig,0,Math.min(150,ch*.4),rm,RP_LIME);
   rpText(c,'Selamat Hari Raya',rx+38,y+ch*.48+62*z,rpInter,800,46*z,rm,'#fff'); rpText(c,ramNice(rrRaya())+' · you made it',rx+38,y+ch*.48+110*z,rpInter,500,34*z,rm,'#C9CAD0');
 
@@ -28104,8 +28125,8 @@ function rpFonts(){
 /* draw it once the page is on the screen; the button wakes up when the PDF is ready */
 function rpDraw(){
   var key=rpNow(); if(!$('rp-img')) return; if(rpKey===key && rpPdf){ rpShow(); return; } if(rpBusy===key) return; rpBusy=key;
-  Promise.all([rpLoad('/img/p/ram/'+(rcC()==='w'?'w':'m')+'-hero.jpg'),rpLoad('/img/brand/hfplus-mark.png'),rpFonts()]).then(function(a){
-    var cv=document.createElement('canvas'); rpPaint(cv,a[0],a[1]?rpMark(a[1]):null);
+  Promise.all([rpLoad('/img/brand/hfplus-mark.png'),rpFonts()]).then(function(a){
+    var cv=document.createElement('canvas'); rpPaint(cv,a[0]?rpMark(a[0]):null);
     cv.toBlob(function(b){ cv.width=cv.height=1; rpBusy=''; if(!b){ rpFail(); return; } if(rpPic) URL.revokeObjectURL(rpPic); rpPic=URL.createObjectURL(b); rpPdf=rpMake(b); rpKey=key; if(rpNow()!==key) rpDraw(); else rpShow(); },'image/jpeg',.92);
   }).catch(function(){ rpBusy=''; rpFail(); });
 }

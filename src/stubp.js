@@ -11,7 +11,7 @@ function _ctx2d(){
     measureText:function(t){return {width:String(t).length*9};},
     createRadialGradient:function(){return {addColorStop:function(){}};},
     createLinearGradient:function(){return {addColorStop:function(){}};},
-    beginPath:function(){}, closePath:function(){}, clip:function(){},
+    beginPath:function(){}, closePath:function(){}, clip:function(){}, quadraticCurveTo:function(a,b,c,d){chk(a,b,c,d);},
     moveTo:function(a,b){chk(a,b);}, lineTo:function(a,b){chk(a,b);},
     arc:function(a,b,c){chk(a,b,c);}, arcTo:function(a,b,c,d,e){chk(a,b,c,d,e);},
     stroke:function(){_canvas.strokes++;}, fill:function(){_canvas.fills++;},
