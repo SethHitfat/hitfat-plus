@@ -94,6 +94,7 @@ export function member(m: Any) {
     protein_sasaran_g: num(m.proteinTarget, 1, 400), protein_hari_ini_g: num(m.proteinToday, 0, 600),
     kalori_sasaran: num(m.calTarget, 500, 8000), kalori_hari_ini: num(m.calToday, 0, 15000),
     checkin_berturut: num(m.checkStreak, 0, 400), pelan_ramadan_disimpan: m.plan === true,
+    rasa_hari_ini: ['segar', 'biasa', 'penat', 'sakit'].includes(m.feel) ? m.feel : null, pusingan: num(m.rounds, 1, 4),
   };
 }
 type Day = { t: string; min: number; done: boolean } | null;

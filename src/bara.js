@@ -12,6 +12,12 @@
    Hidden (BARA_LIVE=false): only the listed accounts see the door, and no
    payment is taken. The prices are the preview's samples, not final.
 
+   How a day goes (23 Dec 2026, Seth: "bila orang guna tu, orang suka"): Bara
+   speaks first. One tap on how the body feels gives one clear answer, TRAIN,
+   RINGAN or REHAT, with one button. After a session he asks how it was and
+   the next ones follow (2 to 4 rounds). All of that is worked out here, at
+   once and without a message. The page starts fresh each day.
+
    What is kept: HF.data.bara (answers, the week, the talk, check-ins). The
    weight is the app's own log and a finished session is one of the app's
    own sessions, so Progress, the streak and the HITFAT Score all count them. */
@@ -34,6 +40,7 @@ var BARA_MON=['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov',
 var BARA_COL={str:'#ff7a3d', cardio:'#3d8bff', walk:'#8a8a95'};
 var BARA_EQ={Bodyweight:'Tanpa alat', Chair:'Kerusi', Towel:'Tuala', Bottle:'Botol', Dumbbell:'Dumbbell', Kettlebell:'Kettlebell'};
 var BARA_AREA={legs:'Kaki', glutes:'Glute', core:'Core', chest:'Dada', back:'Belakang', shoulders:'Bahu', arms:'Lengan', full_body:'Seluruh badan', mobility:'Mobiliti'};
+var BARA_FEEL=[['segar','💪','Segar'],['biasa','🙂','Biasa'],['penat','🥱','Penat'],['sakit','🤕','Sakit']];
 var BARA_LVL={beginner:'Beginner', intermediate:'Intermediate', advanced:'Advanced'};
 var BARA_LIM={knee:'Lutut', back:'Belakang', shoulder:'Bahu'};
 var BARA_MODE={fit:'FITNESS', nut:'NUTRISI', rec:'RECOVERY'};
@@ -95,7 +102,7 @@ function baraMe(){
     limits:m.limits||[], days:m.days||4, equipment:eq, gender:n.gender||'', age:n.a||null, heightCm:n.h||null,
     weightKg:w.length?w[w.length-1].kg:(n.w||null), startKg:m.startKg||(w.length?w[0].kg:null), goalKg:m.goalKg||HF.data.goalKg||null,
     proteinTarget:n.pt||null, proteinToday:Math.round(t.p||0), calTarget:n.cal||null, calToday:Math.round(t.kcal||0),
-    checkStreak:baraStreak(), plan:!!S.plan};
+    checkStreak:baraStreak(), plan:!!S.plan, feel:baraFeel(), rounds:baraRounds()};
 }
 function baraStreak(){
   var c=baraS().checks, n=0, k;
@@ -114,10 +121,12 @@ function baraPhase(day){
   for(var i=0;i<BARA_PHASES.length;i++) if(day>=BARA_PHASES[i].a && day<=BARA_PHASES[i].z) return i;
   return -1;
 }
-function baraMins(ids){
+/* 3 rounds, until she says a session was too hard or too easy */
+function baraRounds(){ var r=baraS().rounds; return r>=2&&r<=4?r:BARA_ROUNDS; }
+function baraMins(ids,rounds){
   var L=baraLib(), t=0, i;
   for(i=0;i<ids.length;i++) t+=(L.ex[ids[i]].db.dur||45)+(typeof REST_SECS!=='undefined'?REST_SECS:20);
-  return Math.max(1,Math.round(BARA_ROUNDS*t/60));
+  return Math.max(1,Math.round((rounds||baraRounds())*t/60));
 }
 /* gentle moves that suit her: no jumping, nothing her limits rule out, the
    beginner's ones first for a beginner */
@@ -210,7 +219,7 @@ function baraContext(){
   for(i=Math.max(0,h.length-8);i<h.length;i++) hs.push({r:h[i].r,t:h[i].t});
   return {member:baraMe(), week:wk, hist:hs};
 }
-function baraPush(x){ var S=baraS(); S.hist.push(x); if(S.hist.length>30) S.hist=S.hist.slice(-30); }
+function baraPush(x){ var S=baraS(); x.d=iso(0); _ba.down=1; S.hist.push(x); if(S.hist.length>30) S.hist=S.hist.slice(-30); }
 
 /* a message, or a check-in (ci) */
 function baraSend(text,ci){
@@ -221,7 +230,7 @@ function baraSend(text,ci){
   body=baraContext();
   if(ci){ body.action='checkin'; body.check=ci; } else { body.action='chat'; body.text=text; }
   baraPush({r:'u', t:ci?baraCiText(ci):text});
-  _ba.busy=true; _ba.err=''; _ba.quick=[]; if($('ba-msg') && !ci) $('ba-msg').value='';
+  _ba.busy=true; _ba.down=1; _ba.err=''; _ba.quick=[]; if($('ba-msg') && !ci) $('ba-msg').value='';
   baraChat();
   return baraCall(body).then(function(j){
     if(uid!==HF.userId) return;
@@ -341,30 +350,106 @@ function baraDay(k){
   if(!s) return;
   done=baraDone(s);
   s.ex.forEach(function(id){ if(L.ex[id]) eq[BARA_EQ[L.ex[id].eq]]=1; });
-  m=[s.min+' min']; if(s.ex.length) m.push(BARA_ROUNDS+' pusingan'); if(s.puasa) m.push('Lepas berbuka');
+  m=[s.min+' min']; if(s.ex.length) m.push(baraRounds()+' pusingan'); if(s.puasa) m.push('Lepas berbuka');
   if(baraHas(baraMe().limits,'knee') && s.ex.length) m.push('Mesra lutut');
   m=m.concat(Object.keys(eq));
   if(!done) for(i=baraToday();i<7;i++) if(baraCanSwap(k,i)) opts+='<button onclick="baraShift('+k+','+i+')">'+BARA_DAYS[i]+'</button>';
   baraDetail('<div class="ba-dhead" style="background:linear-gradient(135deg,'+(BARA_COL[s.kind]||'#555')+',#0b0b0d)">'+BARA_DAYS[k]+' '+baraNice(baraDayISO(k))+'</div>',
     '<h2>'+hesc(s.t)+'</h2><div class="ba-meta">'+m.map(function(t){ return '<span>'+hesc(t)+'</span>'; }).join('')+'</div>'+
-    (s.ex.length?baraSec('Buat '+BARA_ROUNDS+' pusingan',s.ex.map(function(id,j){ var x=L.ex[id]; return x?'<button class="ba-day" onclick="baraExDetail(\''+id+'\')"><span>'+(j+1)+'. '+hesc(x.n)+'</span><small>'+(x.db.dur||45)+' saat</small></button>':''; }).join('')):
+    (s.ex.length?baraSec('Buat '+baraRounds()+' pusingan',s.ex.map(function(id,j){ var x=L.ex[id]; return x?'<button class="ba-day" onclick="baraExDetail(\''+id+'\')"><span>'+(j+1)+'. '+hesc(x.n)+'</span><small>'+(x.db.dur||45)+' saat</small></button>':''; }).join('')):
       baraSec('Cara buat','<p>Jalan laju sampai tercungap sikit tapi masih boleh bercakap. Boleh pecah 3 kali 10 minit.</p>'))+
     (opts?baraSec('Alih sesi ni ke','<div class="ba-shift">'+opts+'</div>'):'')+
     (s.ex.length&&!done?'<button class="ba-ghost" onclick="baraMark('+k+')">Tanda siap tanpa video</button>':''),
     done?'<button class="ba-cta off" onclick="baraDetailClose()">✓ Dah siap</button>':
       s.ex.length?'<button class="ba-cta" onclick="baraStart('+k+')">Mula sesi</button>':'<button class="ba-cta" onclick="baraMark('+k+')">Tanda siap</button>');
 }
-function baraStart(k){
+function baraStart(k,rounds){
   var s=baraWeek()[k], L=baraLib();
-  if(s) startWorkout(s.ex.filter(function(id){ return L.ex[id]; }).map(function(id){ return L.ex[id].db; }),{rounds:BARA_ROUNDS, key:s.k, name:'Bara · '+s.t, bara:1});
+  if(!s) return;
+  baraS().last={d:iso(0),k:s.k}; HF.save();
+  startWorkout(s.ex.filter(function(id){ return L.ex[id]; }).map(function(id){ return L.ex[id].db; }),{rounds:rounds||baraRounds(), key:s.k, name:'Bara · '+s.t, bara:1});
 }
-function baraMark(k){ var s=baraWeek()[k]; if(!s) return; HF.markDone(s.k,{name:'Bara · '+s.t, mins:s.min}); baraDetailClose(); toast('Sesi siap 💪'); baraMain(); }
+function baraMark(k){ var s=baraWeek()[k]; if(!s) return; baraS().last={d:iso(0),k:s.k}; HF.markDone(s.k,{name:'Bara · '+s.t, mins:s.min}); baraDetailClose(); toast('Sesi siap 💪'); _ba.tab='coach'; baraMain(); }
 /* moving by hand: free, no message used */
 function baraShift(a,b){
   if(!baraCanSwap(a,b)) return;
   _ba.flash={}; baraSwap(a,b); baraS().undo=null; HF.save(); baraDetailClose(); toast('Jadual dikemas kini'); baraMain();
 }
-function baraAfterSession(){ baraDetailClose(); if(!_ba.view) return switchTab('home'); baraMain(); }
+function baraAfterSession(){ if(!_ba.view) return switchTab('home'); baraDetailClose(); if(baraJust()) _ba.tab='coach'; baraMain(); }
+
+/* ── today: how she feels, and one answer ── */
+function baraFeel(){ var f=baraS().feel; return f && f.d===iso(0) ? f.v : ''; }
+/* the session finished today, wherever in the week it sits */
+function baraJust(){
+  var l=baraS().last, w=baraWeek(), i;
+  if(!l || l.d!==iso(0)) return null;
+  for(i=0;i<7;i++) if(w[i] && w[i].k===l.k && baraDone(w[i])) return w[i];
+  return null;
+}
+function baraFreeDay(){ for(var i=baraToday()+1;i<7;i++) if(!baraWeek()[i] && baraCanSwap(baraToday(),i)) return i; return -1; }
+/* on a rest day: the session that was missed, or else the next one */
+function baraPull(){
+  var w=baraWeek(), t=baraToday(), i;
+  for(i=0;i<7;i++) if(i!==t && w[i] && !baraDone(w[i]) && baraCanSwap(i,t)) return i;
+  return -1;
+}
+function baraSetFeel(v){
+  baraS().feel={d:iso(0),v:v}; HF.save();
+  if(!_ba.view) return openBara();
+  baraHead();
+}
+/* {c: colour class, v: the word, t: title, w: why, b: [[label, onclick]]}, the first button is the answer */
+function baraVerdict(){
+  var S=baraS(), f=baraFeel(), t=baraToday(), s=baraWeek()[t], j, p, one, mv=S.feel&&S.feel.d===iso(0)?S.feel.mv:null;
+  if(!f) return null;
+  if(s && baraDone(s)) return {c:'go',v:'SIAP',t:s.t,w:'Bahagian kau untuk hari ni dah selesai. Makan cukup, tidur awal.',b:[['Makan apa malam ni?',"baraSend('Makan apa malam ni?')"]]};
+  if(!s){
+    if(mv!=null && baraWeek()[mv]) return {c:'rest',v:'REHAT',t:'Hari ni kau rehat',w:hesc(baraWeek()[mv].t)+' dah dialih ke '+BARA_DAYS[mv]+'. Tak ada yang terlepas.',b:[['Batal, aku nak buat hari ni','baraRestUndo()']]};
+    if(f==='sakit') return {c:'rest',v:'REHAT',t:'Jaga badan dulu',w:'Hari ni memang tiada sesi. Kalau bengkak, kebas atau sakit kuat, jumpa doktor.',b:[['Cerita sakit kat mana',"baraTell('Aku sakit kat ')"]]};
+    p=f==='penat'?-1:baraPull();
+    if(p>=0) return {c:'rest',v:'REHAT',t:'Hari ni hari rehat',w:(p<t?hesc(baraWeek()[p].t)+' hari '+BARA_DAYS[p]+' terlepas. Badan okay? Boleh buat hari ni.':'Rehat pun sebahagian pelan. Tapi kalau rasa nak gerak, boleh buat '+hesc(baraWeek()[p].t)+' awal.'),
+      b:[['Buat hari ni','baraPullIn('+p+')']]};
+    return {c:'rest',v:'REHAT',t:'Hari ni hari rehat',w:'Badan jadi kuat masa rehat. Jumpa esok.',b:[['Tengok minggu ni',"baraTab('week')"]]};
+  }
+  j=baraFreeDay(); p=j>=0?['Rehat, alih ke '+BARA_DAYS[j],'baraRest('+j+')']:null;
+  if(f==='sakit') return {c:'rest',v:'REHAT',t:'Jangan paksa hari ni',w:'Kalau bengkak, kebas atau sakit kuat, jumpa doktor dulu.'+(p?'':' Sesi ni boleh ditinggalkan, tak apa.'),
+    b:(p?[p]:[]).concat([['Cerita sakit kat mana',"baraTell('Aku sakit kat ')"]])};
+  if(!s.ex.length) return {c:f==='penat'?'easy':'go',v:f==='penat'?'RINGAN':'TRAIN',t:s.t,w:f==='penat'?'Jalan perlahan 10 minit pun kira. Udara luar selalu bantu.':s.min+' min, ikut laju kau sendiri.',b:[['Dah siap jalan','baraMark('+t+')']].concat(p?[p]:[])};
+  if(f==='penat'){ one=baraMins(s.ex,1); return {c:'easy',v:'RINGAN',t:s.t+', 1 pusingan je',w:one+' minit, lepas tu berhenti. Buat sikit lebih baik dari langsung tak buat.',b:[['Mula, '+one+' min','baraStart('+t+',1)']].concat(p?[p]:[])}; }
+  return {c:'go',v:'TRAIN',t:s.t,w:(f==='segar'?'Badan tengah bagus, jom guna. ':'Biasa pun dah cukup bagus. ')+baraRounds()+' pusingan'+(s.puasa?', lepas berbuka':'')+'.',b:[['Mula, '+s.min+' min','baraStart('+t+')'],['Tengok latihan dulu','baraDay('+t+')']]};
+}
+function baraRest(j){ var t=baraToday(); if(!baraCanSwap(t,j)) return; baraSwap(t,j); baraS().undo=null; baraS().feel.mv=j; HF.save(); baraHead(); }
+/* the session she put off comes back to today */
+function baraRestUndo(){ var f=baraS().feel, t=baraToday(); if(baraCanSwap(f.mv,t)) baraSwap(f.mv,t); f.mv=null; f.v='biasa'; HF.save(); baraHead(); }
+function baraPullIn(p){ var t=baraToday(); if(!baraCanSwap(p,t)) return; baraSwap(p,t); baraS().undo=null; baraS().feel.mv=null; HF.save(); baraHead(); }
+function baraFeelAgain(){ var f=baraS().feel; if(f && f.mv!=null) baraRestUndo(); baraS().feel=null; HF.save(); baraHead(); }
+/* the words are started for her; she finishes them */
+function baraTell(x){ var m=$('ba-msg'); if(!m) return; m.value=x; try{ m.focus(); m.setSelectionRange(x.length,x.length); }catch(e){} }
+/* how it was: the sessions still to come follow, and she is told */
+function baraRate(v){
+  var S=baraS(), s=baraJust(), w=baraWeek(), r=baraRounds(), n=v==='susah'?Math.max(2,r-1):v==='senang'?Math.min(4,r+1):r, i;
+  if(!s || s.rt) return;
+  s.rt=v; s.rn=n===r?0:n; S.rounds=n;
+  for(i=0;i<7;i++) if(w[i] && w[i].ex.length && !baraDone(w[i])) w[i].min=baraMins(w[i].ex);
+  HF.save(); baraHead();
+}
+function baraChips(home){ return '<div class="ba-feel">'+BARA_FEEL.map(function(x){ return '<button onclick="'+(home?'event.stopPropagation();':'')+'baraSetFeel(\''+x[0]+'\')"><span>'+x[1]+'</span>'+x[2]+'</button>'; }).join('')+'</div>'; }
+function baraDots(){
+  var w=baraWeek(), t=baraToday();
+  return '<div class="ba-dotw">'+w.map(function(s,i){ var d=baraDone(s); return '<div class="'+(d?'done':s?'has':'')+(i===t?' now':'')+'"><i>'+(d?'✓':'')+'</i><small>'+BARA_DAYS[i].slice(0,3)+'</small></div>'; }).join('')+'</div>';
+}
+function baraTodayCard(){
+  var j=baraJust(), c=baraCount(), v, h;
+  if(j){
+    h='<div class="ba-say">'+baraFace('mid')+'<div><em class="go">SIAP</em><b>'+(c.done>=c.n?'Minggu ni lengkap, '+c.done+' daripada '+c.n+'! 🎉':c.done===1?'Sesi pertama minggu ni dah lepas! 💪':c.done+' daripada '+c.n+' sesi minggu ni 💪')+'</b><p>'+
+      (!j.rt?'Macam mana rasa '+hesc(j.t)+' tadi?':j.rn?'Faham. Sesi seterusnya jadi '+j.rn+' pusingan.':j.rt==='susah'?'Faham. Pusingan dah paling ringan. Ambil rehat lebih antara latihan.':j.rt==='senang'?'Mantap. Pusingan dah paling tinggi, cuba gerak lebih perlahan.':'Ngam. Kita kekalkan macam ni.')+'</p></div></div>'+
+      (j.rt?'':'<div class="ba-feel three">'+[['senang','Senang'],['ngam','Ngam'],['susah','Susah']].map(function(x){ return '<button onclick="baraRate(\''+x[0]+'\')">'+x[1]+'</button>'; }).join('')+'</div>');
+  } else if((v=baraVerdict())){
+    h='<div class="ba-say">'+baraFace('mid')+'<div><em class="'+v.c+'">'+v.v+'</em><b>'+hesc(v.t)+'</b><p>'+v.w+'</p></div></div><div class="ba-act">'+
+      v.b.map(function(x,i){ return '<button class="'+(i?'':v.c)+'" onclick="'+x[1]+'">'+x[0]+'</button>'; }).join('')+'</div><button class="ba-again" onclick="baraFeelAgain()">Tukar jawapan</button>';
+  } else h='<div class="ba-say">'+baraFace('mid')+'<div><b>'+baraGreet()+' '+hesc(baraMe().name)+'!</b><p>Badan macam mana hari ni?</p></div></div>'+baraChips();
+  return '<div class="ba-now">'+h+baraDots()+'</div>';
+}
 
 /* ── small pieces ── */
 function baraFace(c){ return '<img class="ba-face '+c+'" src="/img/mascot/m3.png" alt="">'; }
@@ -377,7 +462,7 @@ function baraPhases(){
 function openBara(){
   if(!baraVisible()) return;
   if(_ba.uid!==HF.userId){ _ba.uid=HF.userId; _ba.srv=null; _ba.usage=null; _ba.err=''; _ba.quick=[]; _ba.busy=false; _ba.gate=false; }
-  _ba.tab='coach'; _ba.view='open'; $('bara').classList.add('on');
+  _ba.tab='coach'; _ba.old=false; _ba.down=0; _ba.view='open'; $('bara').classList.add('on');
   baraShow(); baraStatus();
 }
 function closeBara(){
@@ -489,12 +574,12 @@ function baraMain(){
     '<div class="ba-tabs">'+[['coach','💬','Coach'],['week','📅','Jadual'],['prog','📈','Progres']].map(function(x){
       return '<button class="'+(t===x[0]?'on':'')+'" onclick="baraTab(\''+x[0]+'\')"><span>'+x[1]+'</span>'+x[2]+'</button>'; }).join('')+'</div></div>'+
     '<div class="ba-scr ba-detail" id="ba-detail"></div><div class="ba-sheet" id="ba-sheet"></div>';
-  if(t==='coach'){ $('ba-msg').value=old; baraHead(); baraChat(); }
+  if(t==='coach'){ $('ba-msg').value=old; _ba.down=0; baraHead(); baraChat(); }
   _ba.flash={};
 }
 function baraCoach(){
   return '<div class="ba-hdr">'+baraFace('mid')+'<div><h1>Bara</h1><p>Coach turun berat kau</p></div><span class="ba-use" id="ba-use"></span>'+baraX()+'</div>'+
-    '<div id="ba-head"></div><div class="ba-chat" id="ba-chat" aria-live="polite"></div><div class="ba-quick" id="ba-quick"></div>'+
+    '<div class="ba-chat" id="ba-scroll"><div id="ba-head"></div><div id="ba-older"></div><div id="ba-chat" aria-live="polite"></div></div><div class="ba-quick" id="ba-quick"></div>'+
     '<div class="ba-inbar"><input id="ba-msg" type="text" maxlength="500" placeholder="Cakap dengan Bara..." autocomplete="off" enterkeyhint="send" onkeydown="if(event.keyCode===13&&!event.isComposing)baraSendBox()">'+
     '<button class="ba-send" aria-label="Hantar" onclick="baraSendBox()">➤</button></div>';
 }
@@ -505,7 +590,7 @@ function baraHead(){
   me=baraMe(); k=baraToday(); s=baraWeek()[k]; done=baraDone(s); left=Math.max(0,BARA_CAP-baraUsed());
   lost=me.startKg&&me.weightKg?baraR1(me.startKg-me.weightKg):0;
   $('ba-use').textContent=left+' mesej lagi'; $('ba-use').className='ba-use'+(left<=3?' low':'');
-  $('ba-head').innerHTML='<div class="ba-today">'+
+  $('ba-head').innerHTML=baraTodayCard()+'<div class="ba-today">'+
     '<button onclick="'+(s?'baraDay('+k+')':"baraTab('week')")+'"><small>Hari ni</small><b>'+(s?hesc(s.t):'Hari rehat')+'</b><span>'+(s?(done?'✓ Siap':s.min+' min ›'):'Tengok jadual ›')+'</span></button>'+
     '<button onclick="'+(me.weightKg?"baraTab('prog')":'baraWeigh()')+'"><small>Berat</small><b>'+(me.weightKg?me.weightKg+' kg':'Belum ada')+'</b><span>'+(!me.weightKg?'Log berat ›':lost>0?'Turun '+lost+' kg ›':me.goalKg?'Sasaran '+me.goalKg+' kg ›':'Progres ›')+'</span></button>'+
     '<button onclick="baraSend(\'Makan apa lagi hari ni untuk cukupkan protein?\')"><small>Protein</small><b>'+me.proteinToday+(me.proteinTarget?' / '+me.proteinTarget:'')+'g</b>'+
@@ -515,19 +600,22 @@ function baraHead(){
 }
 function baraQuicks(){
   if(_ba.quick.length) return _ba.quick;
-  return [baraMoveHint(),'Workout hari ni','Tunjuk pelan Ramadan aku','Makan apa malam ni?'].filter(function(x){ return !!x; });
+  var f=baraFeel();
+  return [f==='penat'?'Kenapa aku asyik penat?':f==='sakit'?'Senaman apa selamat masa sakit?':'',baraMoveHint(),'Tunjuk pelan Ramadan aku','Makan apa malam ni?'].filter(function(x){ return !!x; });
 }
 function baraChat(){
-  var S=baraS(), h=S.hist, box=$('ba-chat'), last=-1, i, me;
+  var S=baraS(), h=S.hist, box=$('ba-chat'), last=-1, i, old;
   if(!box || _ba.view!=='main' || _ba.tab!=='coach') return;
   for(i=0;i<h.length;i++) if(h[i].mv) last=i;
-  if(!h.length){ me=baraMe(); h=[{r:'b',m:'fit',t:baraGreet()+' '+me.name+'! Aku boleh alih jadual kau, semak hari semalam, dan susun pelan Ramadan. Tanya je.'}]; }
-  box.innerHTML=h.map(function(x,j){ return x.r==='u'?'<div class="ba-row me"><div class="ba-bub">'+hesc(x.t)+'</div></div>':baraSaid(x,j===last && !!S.undo && S.undo.wk===S.wk); }).join('')+
-    (_ba.busy?'<div class="ba-row">'+baraFace('sm')+'<div class="ba-bub wait">Bara sedang fikir…</div></div>':'')+
+  old=h.filter(function(x){ return x.d!==iso(0); }).length;
+  $('ba-older').innerHTML=old&&!_ba.old?'<button class="ba-again" onclick="baraOlder()">Tengok sembang sebelum ni</button>':'';
+  box.innerHTML=h.map(function(x,j){ return x.d!==iso(0)&&!_ba.old?'':x.r==='u'?'<div class="ba-row me"><div class="ba-bub">'+hesc(x.t)+'</div></div>':baraSaid(x,j===last && !!S.undo && S.undo.wk===S.wk); }).join('')+
+    (_ba.busy?'<div class="ba-row">'+baraFace('sm')+'<div class="ba-bub wait"><span class="ba-typing" role="status" aria-label="Bara sedang fikir"><i></i><i></i><i></i></span></div></div>':'')+
     (_ba.err?'<div class="ba-row">'+baraFace('sm')+'<div class="ba-bub err">'+hesc(_ba.err)+'</div></div>':'');
   $('ba-quick').innerHTML=_ba.busy?'':baraQuicks().map(function(t,j){ return '<button onclick="baraQuick('+j+')">'+hesc(t)+'</button>'; }).join('');
-  baraHead(); box.scrollTop=box.scrollHeight;
+  baraHead(); if(_ba.down) $('ba-scroll').scrollTop=$('ba-scroll').scrollHeight;
 }
+function baraOlder(){ _ba.old=true; baraChat(); }
 function baraSaid(x,undo){
   var doc=x.s==='see_doctor', o='<div class="ba-row">'+baraFace('sm')+'<div class="ba-col">'+
     '<span class="ba-mode '+(doc?'doc':x.m||'fit')+'">'+(doc?'JUMPA PAKAR':BARA_MODE[x.m]||'')+'</span><div class="ba-bub'+(doc?' warn':'')+'">'+hesc(x.t)+'</div></div></div>', L=baraLib(), v, cs='';
@@ -597,11 +685,15 @@ function baraCost(){
 }
 
 /* ── the doors: Home and Me ── */
+/* Home asks the same question, so the day can start with one tap there */
 function baraHomeCard(){
   if(!baraVisible()) return '';
-  var S=baraS(), s=S.onb?baraWeek()[baraToday()]:null;
-  return '<div class="ba-home" onclick="openBara()">'+baraFace('mid')+'<div><small>HITFAT+ VIP'+(BARA_LIVE?'':' · admin sahaja')+'</small><b>'+(S.onb?(baraChecked()?(s?hesc(s.t):'Hari rehat'):'Macam mana semalam?'):'Bara, coach turun berat kau')+'</b><span>'+
-    (S.onb?(baraChecked()?(s?(baraDone(s)?'Siap hari ni':s.min+' min hari ni'):'Tengok jadual minggu ni'):'Check-in 20 saat'):'Jadual, check-in dan pelan Ramadan')+'</span></div><i>›</i></div>';
+  var tag='<small>HITFAT+ VIP'+(BARA_LIVE?'':' · admin sahaja')+'</small>', v, j;
+  function card(t,sub,more){ return '<div class="ba-home" onclick="openBara()"><div class="ba-hrow">'+baraFace('mid')+'<div>'+tag+'<b>'+t+'</b><span>'+sub+'</span></div><i>›</i></div>'+(more||'')+'</div>'; }
+  if(!baraS().onb) return card('Bara, coach turun berat kau','Jadual, check-in dan pelan Ramadan');
+  j=baraJust(); if(j) return card('Siap hari ni 💪',j.rt?baraCount().done+' daripada '+baraCount().n+' sesi minggu ni':'Macam mana rasa tadi?');
+  v=baraVerdict(); if(v) return card(v.v+' · '+hesc(v.t),v.w);
+  return card(baraGreet()+' '+hesc(baraMe().name)+'!','Badan macam mana hari ni?',baraChips(1));
 }
 function baraMeRow(){ return baraVisible()?'<div class="glist">'+grow('spark','Bara VIP',BARA_LIVE?'Coach AI':'Admin sahaja','openBara()')+'</div>':''; }
 
@@ -612,7 +704,7 @@ if(typeof window!=='undefined' && window.visualViewport && window.visualViewport
     if(!b || !_ba.view) return;
     b.style.height=kb?v.height+'px':''; b.style.top=kb?v.offsetTop+'px':''; b.style.bottom=kb?'auto':'';
     b.classList.toggle('kb',kb);
-    if(kb && $('ba-chat')) $('ba-chat').scrollTop=$('ba-chat').scrollHeight;
+    if(kb && $('ba-scroll')) $('ba-scroll').scrollTop=$('ba-scroll').scrollHeight;
   };
   window.visualViewport.addEventListener('resize',baraFit); window.visualViewport.addEventListener('scroll',baraFit);
 }

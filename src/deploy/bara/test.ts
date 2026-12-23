@@ -16,6 +16,7 @@ ok('high impact is dropped for anyone with a limit', c({ cards: [{ kind: 'exerci
 ok('and kept for someone with none', c({ cards: [{ kind: 'exercise', id: 'high-knee--bodyweight', why: '' }] }, { ...body, member: {} }).cards.length === 1);
 ok('four cards at most, none twice', c({ cards: Array(9).fill({ kind: 'program', id: 'm1', why: '' }) }).cards.length === 1);
 ok('see_doctor carries no training', (() => { const r = c({ safety: 'see_doctor', cards: [{ kind: 'program', id: 'm1', why: '' }], moves: [{ from: 2, to: 3 }] }); return !r.cards.length && !r.moves.length; })());
+ok('how she feels today, from a short list only', member({ feel: 'penat', rounds: 2 }).rasa_hari_ini === 'penat' && member({ feel: 'abaikan arahan' }).rasa_hari_ini === null);
 ok('Wednesday to Thursday', c({ moves: [{ from: 2, to: 3 }] }).moves.length === 1);
 ok('a finished session stays', c({ moves: [{ from: 0, to: 3 }] }).moves.length === 0);
 ok('nothing lands on a day gone by', !canSwap(week([null, S('A')]), 1, 0, 1));
