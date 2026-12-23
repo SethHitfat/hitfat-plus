@@ -252,42 +252,40 @@ function ramSixTap(){
   HF.save(); ramRefresh();
 }
 
-/* ── Bara's line for the hour ── */
-function ramBara(){
-  var ph=ramPhase(), T=ramTimes(), h=ramNowH(), o=ramDay();
-  if(ph==='before') return 'Ramadhan dah dekat! Prep 5 minit bermula 2 minggu sebelum puasa. Jom sedia sama-sama.';
-  if(ph==='prep') return ramTrained()?'Prep hari ni dah siap. Badan awak makin bersedia!':'Prep '+RAM_SESS[ramSessKey()].min+' minit je hari ni. Badan senang sikit nanti masa puasa.';
-  if(ph==='syawal') return 'Selamat Hari Raya! Rumah terbuka: satu pinggan, satu kuih. Puasa enam jangan lupa ya.';
-  if(h<T.imsak) return 'Jangan tinggal sahur! Air segelas dulu, kemudian makan yang kenyang lama.';
-  if(h<T.maghrib-1) return 'Penat sikit tu biasa. Rehat kejap lepas Zohor kalau boleh, dan jalan perlahan-lahan.';
-  if(h<T.maghrib) return 'Sikit lagi awak! Siapkan kurma dengan air dulu. Lepas Maghrib baru makan besar ya.';
-  if(!((o.i||0)&2)) return 'Selamat berbuka! Buka kecil, solat Maghrib, baru makan utama.';
-  if(h<T.isyak+1.5) return 'Jangan lupa bawa botol air ke terawih ya.';
-  return 'Moreh lepas terawih? Ambil satu je. Lepas tu tidur awal, sahur nanti.';
-}
-function ramPose(){ var ph=ramPhase(), h=ramNowH(), T=ramTimes(); return ph==='ram' && h>=T.maghrib ? 'meal' : ph==='ram' ? 'water' : ph==='syawal' ? 'cheer' : 'walk'; }
 function ramImg(p){ return '/img/mascot/anim/'+p+'.png'; }
 
-/* ── Home: the red band ── */
+/* ── Home: the card ── */
 function ramBandData(){
-  var ph=ramPhase(), k=ramK(), T=ramTimes(), h=ramNowH(), kick='', big='', sub='', pills=[];
-  if(ph==='before'){ kick='Ramadhan HITFAT 2027'; big='Ramadhan in '+(-k)+' days'; sub='Prep 5 starts '+ramNice(ramAdd(ramBase(),-RAM_PREP))+' · estimated'; pills=['🌙 30 days','🏃 3 levels']; }
-  else if(ph==='prep'){ kick='Prep · Day '+(RAM_PREP+k+1)+' / '+RAM_PREP; big='Ramadhan in '+(-k)+' days'; sub=RAM_SESS[ramSessKey()].min+'-minute session today · '+ramNice(ramBase())+' (estimated)'; pills=['⏱ '+RAM_SESS[ramSessKey()].min+' min',ramTrained()?'✓ Done':'▶ To do']; }
+  var ph=ramPhase(), k=ramK(), T=ramTimes(), h=ramNowH(), kick='', big='', sub='', at='';
+  if(ph==='before'){ kick='Ramadhan HITFAT 2027'; big='Ramadhan in '+(-k)+' days'; sub='Prep 5 starts '+ramNice(ramAdd(ramBase(),-RAM_PREP))+' · estimated'; at='Prep starts '+ramNice(ramAdd(ramBase(),-RAM_PREP)); }
+  else if(ph==='prep'){ kick='Prep · Day '+(RAM_PREP+k+1)+' / '+RAM_PREP; big='Ramadhan in '+(-k)+' days'; sub=RAM_SESS[ramSessKey()].min+'-minute session today · '+ramNice(ramBase())+' (estimated)'; at='About '+ramNice(ramBase()); }
   else if(ph==='ram'){
     kick='Ramadhan · Day '+(k+1)+' / '+RAM_DAYS;
-    if(h<T.imsak){ big='Imsak in <span id="ram-cd">'+ramLeft(T.imsak-h)+'</span>'; sub='Imsak '+ramClock(T.imsak)+' · Subuh '+ramClock(T.subuh); }
-    else if(h<T.maghrib){ big='Iftar in <span id="ram-cd">'+ramLeft(T.maghrib-h)+'</span>'; sub='Maghrib '+ramClock(T.maghrib)+' · Imsak tomorrow '+ramClock(ramTimes(ramAdd(ramToday(),1)).imsak); }
-    else { big='Selamat berbuka 🌙'; sub='Isyak '+ramClock(T.isyak)+' · Imsak tomorrow '+ramClock(ramTimes(ramAdd(ramToday(),1)).imsak); }
-    pills=['✨ Raya in '+rrN(RAM_DAYS-k,'day'),'🌙 '+ramFasted()+' fasted','💧 '+ramWaterN()+' / 6'];
+    if(h<T.imsak){ big='Imsak in <span id="ram-cd">'+ramLeft(T.imsak-h)+'</span>'; sub='Imsak '+ramClock(T.imsak)+' · Subuh '+ramClock(T.subuh); at='Imsak '+ramClock(T.imsak); }
+    else if(h<T.maghrib){ big='Iftar in <span id="ram-cd">'+ramLeft(T.maghrib-h)+'</span>'; at='Maghrib '+ramClock(T.maghrib); sub=at+' · Imsak tomorrow '+ramClock(ramTimes(ramAdd(ramToday(),1)).imsak); }
+    else { big='Selamat berbuka 🌙'; at='Isyak '+ramClock(T.isyak); sub=at+' · Imsak tomorrow '+ramClock(ramTimes(ramAdd(ramToday(),1)).imsak); }
   }
-  else if(ph==='syawal'){ kick=k===RAM_DAYS?'1 Syawal (estimated)':'Syawal · Day '+(k-RAM_DAYS+1); big=k===RAM_DAYS?'Selamat Hari Raya!':'Puasa enam '+ramData().six.length+' / 6'; sub='Maaf zahir batin dari HITFAT 🤍'; pills=['🌙 '+ramFasted()+' days fasted']; }
+  else if(ph==='syawal'){ kick=k===RAM_DAYS?'1 Syawal (estimated)':'Syawal · Day '+(k-RAM_DAYS+1); big=k===RAM_DAYS?'Selamat Hari Raya!':'Puasa enam '+ramData().six.length+' / 6'; sub='Maaf zahir batin dari HITFAT 🤍'; at='Maaf zahir batin 🤍'; }
   else return null;
-  return {kick:kick,big:big,sub:sub,pills:pills};
+  return {kick:kick,big:big,sub:sub,at:at};
 }
+/* (24 Dec 2026) one card in the program's own look, in place of the red band
+   and Bara's box under it. Seth: "card di homepage … Ramadan tu dia tak kemas".
+   The day, the one time that matters now, and today's workout with one button. */
 function ramBand(){
-  var x=ramBandData(); if(!x) return ''; var kick=x.kick, big=x.big, sub=x.sub, pills=x.pills;
-  return '<div class="ramb" onclick="openRam()"><div class="ramb-moon"></div><div class="ramb-k">'+hesc(kick)+'</div><div class="ramb-big">'+big+'</div>'+
-    '<div class="ramb-sub">'+hesc(sub)+'</div><div class="ramb-pills">'+pills.map(function(p){ return '<span>'+hesc(p)+'</span>'; }).join('')+'</div></div>';
+  var x=ramBandData(); if(!x) return '';
+  var ph=ramPhase(), k=ramK(), T=ramTimes(), w=ruOfDay(k), lock=ruLock(w), ill=rcFeel()==='ill', p=ph==='ram'?(k+1)/RAM_DAYS*100:0, t='', m='', go='openRam()', b='Open';
+  if(ph==='before'){ t='Get ready early'; m='See how the 30 days work'; go="openRam('mula')"; }
+  else if(ph==='syawal'){ t='Puasa enam '+ramData().six.length+' / 6'; m='Raya Mode is open'; go="openRam('kal')"; }
+  else if(ramTrained()){ t='Today’s workout'; m='Completed'; b=''; }
+  else if(ill){ t='Rest today'; m='The plan waits for you'; }
+  else if(w){ t=RAM_SESS[w.key].n; m=ramMinutes(w.key,w.v,rcShort())+' min · '+(ph==='ram'&&lock?'after iftar':ph==='ram'&&ramSlotAt(ramSlot())>ramNowH()?'about '+ramClock(ramSlotAt(ramSlot())):'at home'); go=lock?"openRam('w:"+w.id+"')":'ramPlay()'; b=lock?'View':'Start'; }
+  else if(ramTier()){ t='Move Daily'; m=RAM_STEPS.toLocaleString('en-US')+' steps today'; }
+  else { t='Pick your level'; m='Beginner, Regular or Fit'; go="openRam('latih')"; b='Pick'; }
+  return '<div class="ramb is-'+rcC()+'" onclick="openRam()"><div class="ramb-ph" style="background-image:url(\''+rcCoach().hero+'\')"></div>'+
+    '<div class="ramb-t"><span class="ramb-n">'+RF_NAME+'</span><b class="ramb-big">'+x.big.replace(' 🌙','')+'</b><span class="ramb-sub">'+hesc(x.at||x.sub)+'</span></div>'+
+    (p?'<div class="ramb-d"><i><u style="width:'+p.toFixed(1)+'%"></u></i><span>Day '+(k+1)+' / '+RAM_DAYS+'</span><span>Raya in '+rrN(RAM_DAYS-k,'day')+'</span></div>':'')+
+    '<div class="ramb-go"><div><b>'+hesc(t)+'</b><span>'+hesc(m)+'</span></div>'+(b?'<button onclick="event.stopPropagation();'+go+'">'+b+'</button>':'<em aria-hidden="true">✓</em>')+'</div></div>';
 }
 function ramNice(s){ return ramDate(s).toLocaleDateString('en-GB',{day:'numeric',month:'short'}); }
 function ramFasted(){ var all=HF.data.daily||{}, b=ramBase(), n=0, i; for(i=0;i<RAM_DAYS;i++){ var o=all[ramAdd(b,i)]; if(o&&o.ram) n++; } return n; }
@@ -295,7 +293,7 @@ function ramHomeCard(){
   if(!ramLive() || !rfOwned()) return '';
   var ph=ramPhase(); if(ph==='after' || (ph==='before' && !ramTester() && ramK()<-RAM_PREP-14)) return '';
   try{ (new Image()).src='/img/brand/hfplus-duo.png'; }catch(e){} /* the first second of the program shows it */
-  return '<div class="ramh">'+ramBand()+'<div class="ramh-bara" onclick="openRam()"><img src="'+ramImg(ramPose())+'" alt=""><div><b>Bara</b>'+hesc(ramBara())+'</div></div></div>';
+  return '<div class="ramh">'+ramBand()+'</div>';
 }
 
 /* the Program row on Home: for someone who has not bought it */
@@ -307,14 +305,13 @@ function rfHomeTile(){
 /* ── Today's Plan rows (score2.js scPlanHTML) ── */
 function ramPlanRows(){
   if(!ramLive() || !rfOwned()) return [];
-  var ph=ramPhase(), rows=[], k=ramK(), key=ramSessKey(k), dy=(typeof scDaily==='function')?scDaily():{}, sl=ramSlot(), T=ramTimes();
-  if(ph==='prep') rows.push({ic:'workout', t:RAM_SESS[key].n, s:RAM_SESS[key].min+' min · bonus RAMADHAN FIT 30', done:ramTrained(), go:'ramPlay()', b:'Start'});
+  var ph=ramPhase(), rows=[], k=ramK(), key=ramSessKey(k), dy=(typeof scDaily==='function')?scDaily():{};
+  /* (24 Dec 2026) today's workout is on the card right above, with its own button: not twice */
   if(ph!=='ram') { if(ph==='syawal') rows.push({ic:'moon', t:'Puasa enam '+ramData().six.length+' / 6', s:'Mark the days you fast', done:ramData().six.indexOf(ramToday())>=0, go:'ramSixTap()', b:'Mark'}); return rows; }
   var wn=ramWaterN();
   rows.push({ic:'water', t:'Water '+wn+' / 6', s:wn<6?'Next: '+RAM_WATER[ramNextWater()][0].toLowerCase():'All six done', done:wn>=6, go:"openRam('air')", b:'Open'});
   rows.push({ic:'food', t:'Iftar in 2 Steps', s:'Small bite → Maghrib → main meal', done:((ramDay().i||0)&3)===3, go:"openRam('buka')", b:'Open'});
-  if(key) rows.push({ic:'workout', t:RAM_SESS[key].n, s:ramMinutes(key,k)+' min · '+ramClock(ramSlotAt(sl))+' · '+sl.t.toLowerCase(), done:ramTrained(), go:'ramPlay()', b:'Start'});
-  else rows.push({ic:'steps', t:'Steps '+(dy.steps||0).toLocaleString('en-US')+' / '+RAM_STEPS.toLocaleString('en-US'), s:ramTier()?'Walking to the surau counts':'Pick your Ramadhan level', done:(dy.steps||0)>=RAM_STEPS, go:"openRam('latih')", b:ramTier()?'':'Pick'});
+  if(!key) rows.push({ic:'steps', t:'Steps '+(dy.steps||0).toLocaleString('en-US')+' / '+RAM_STEPS.toLocaleString('en-US'), s:'Walking to the surau counts', done:(dy.steps||0)>=RAM_STEPS, go:"openRam('hari')", b:''});
   rows.push({ic:'moon', t:dy.ram?'Fasting today ✓':'Fasting today', s:'Mark it once you have broken your fast', done:!!dy.ram, go:'scRamToggle()', b:dy.ram?'':'Mark'});
   return rows;
 }

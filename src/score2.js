@@ -225,7 +225,8 @@ function scPlanHTML(){
   else if(!pn && !(typeof packProg==='function' && packProg())) rows.push({ic:'target', t:'Find your first plan', s:'Four questions, matched to your goal and level', done:scWorkouts(iso(0))>0, go:(typeof openFinder==='function'?'openFinder()':"switchTab('train')"), b:'Find'});
   /* (26 Nov 2026) Ramadhan HITFAT brings its own rows: water, iftar, the session, fasting today */
   var ramRows=(typeof ramPlanRows==='function')?ramPlanRows():[];
-  if(ramRows.length){ rows=rows.concat(ramRows); }
+  /* (24 Dec 2026) in Ramadhan the program is the plan: no "find a plan" above it */
+  if(ramRows.length){ rows=(pn?rows:[]).concat(ramRows); if(!pn) mt=null; }
   else if(!SC_FAST_LIVE){}
   else if(scRamadan()) rows.push({ic:'moon', t:dy.ram?'Fasting today ✓':'Ramadan fast', s:'Sahur, iftar, and water in between', done:!!dy.ram, go:'scRamToggle()', b:dy.ram?'':'Mark'});
   else if(scHasIF() && typeof ifWindow==='function'){
