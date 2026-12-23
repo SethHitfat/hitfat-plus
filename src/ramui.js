@@ -141,7 +141,7 @@ function ruHead(sg){
 function ruNav(sg){
   var el=$('ramnav'); if(!el) return;
   if(!sg){ el.innerHTML=''; return; }
-  var top=RU_TOP[sg]?sg:rfParent(sg), h='';
+  var top=sg, h='', i; for(i=0;i<3&&!RU_TOP[top];i++) top=rfParent(top);
   if(sg==='wk') h+='<label class="lx-find"><span class="gl"></span>'+ruI('wk')+'<b>Smart Search.</b><input id="lx-q" type="search" enterkeyhint="search" autocomplete="off" aria-label="Search workouts" placeholder="Describe your workout" value="'+hesc(ruQ).replace(/"/g,'&quot;')+'" oninput="ruType(this.value)"></label>';
   else if(sg==='mula') h+=rrNext();
   else if(sg.indexOf('w:')!==0){
@@ -293,14 +293,9 @@ function ruOpenShelf(k){ ruF={shelf:k}; ruQ=''; ruOpen=''; ramSet('wk'); try{ $(
 function ruHM(h){ var m=Math.max(0,Math.round(h*60)); return Math.floor(m/60)+'h '+('0'+m%60).slice(-2)+'m'; }
 function ruWidgets(){
   var n=ramWaterN(), T=ramTimes(), t=ramNowH(), f=rcFasting(), p=f?Math.min(1,(t-T.imsak)/(T.maghrib-T.imsak)):0, dy=(typeof scDaily==='function')?scDaily():{}, st=dy.steps||0, sp=Math.min(1,st/RAM_STEPS), C=2*Math.PI*24, y=62-46*n/6;
-  return '<div class="lx-wg"><div class="lx-wg-a">'+ruI('drop')+'<div><b class="lx-w">'+n+' / 6</b><span>glasses today</span></div><svg class="bt" viewBox="0 0 40 72" aria-hidden="true"><defs><clipPath id="ru-bt"><path d="M7 14h26l-3 50a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4z"/></clipPath></defs><g clip-path="url(#ru-bt)"><rect width="40" height="72" class="b0"/><rect y="'+y.toFixed(1)+'" width="40" height="72" class="b1"/></g><rect x="4" y="8" width="32" height="6" rx="2.5" class="b2"/><path d="M22 8V1" class="b3"/></svg></div>'+
-    '<div class="lx-wg-b">'+ruI('moon')+'<svg class="rg" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="24"/><circle cx="30" cy="30" r="24" class="v" stroke-dasharray="'+(C*p).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 30 30)"'+(p>0?'':' style="display:none"')+'/></svg><div><b class="lx-w">'+(f?ruHM(T.maghrib-t):'—')+'</b><span>'+(f?'to iftar':'not fasting now')+'</span></div></div>'+
+  return '<div class="lx-wg"><div class="lx-wg-a" onclick="ramSet(\'air\')">'+ruI('drop')+'<div><b class="lx-w">'+n+' / 6</b><span>glasses today</span></div><svg class="bt" viewBox="0 0 40 72" aria-hidden="true"><defs><clipPath id="ru-bt"><path d="M7 14h26l-3 50a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4z"/></clipPath></defs><g clip-path="url(#ru-bt)"><rect width="40" height="72" class="b0"/><rect y="'+y.toFixed(1)+'" width="40" height="72" class="b1"/></g><rect x="4" y="8" width="32" height="6" rx="2.5" class="b2"/><path d="M22 8V1" class="b3"/></svg></div>'+
+    '<div class="lx-wg-b" onclick="ramSet(\'buka\')">'+ruI('moon')+'<svg class="rg" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="24"/><circle cx="30" cy="30" r="24" class="v" stroke-dasharray="'+(C*p).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 30 30)"'+(p>0?'':' style="display:none"')+'/></svg><div><b class="lx-w">'+(f?ruHM(T.maghrib-t):'—')+'</b><span>'+(f?'to iftar':'not fasting now')+'</span></div></div>'+
     '<div class="lx-wg-c"><div><span>Steps</span><b class="lx-w">'+st.toLocaleString('en-US')+'</b><span>of '+RAM_STEPS.toLocaleString('en-US')+' today</span></div><svg viewBox="0 0 120 60" aria-hidden="true"><rect x="8" y="8" width="104" height="44" rx="22"/><rect x="8" y="8" width="104" height="44" rx="22" class="v" pathLength="100" stroke-dasharray="'+(sp*100).toFixed(1)+' 100"'+(sp?'':' style="display:none"')+'/><text x="60" y="35">'+Math.round(sp*100)+'%</text></svg></div></div>';
-}
-/* the Nutrition tab opens with the same three, then the day's menu and the guides */
-function ruNutriHTML(){
-  return '<div class="lx-nu"><b class="lx-w">Fuel your<br>fast</b>'+ruWidgets()+'<ul>'+['6 glasses, from sahur to bedtime','Iftar in 2 steps, no calorie counting','A 30-day menu of everyday Malaysian food'].map(function(x){ return '<li>'+ruI('check')+x+'</li>'; }).join('')+'</ul>'+
-    '<button class="lx-start" onclick="openScan(\'meal\')">Scan my meal</button></div>'+rfNutriHTML();
 }
 /* Raya Mode sits in the menu until it opens */
 function ruRaya(){ if(ramPhase()==='syawal'||ramPhase()==='after') ruTo('kal'); else { ruShut(); toast('Raya Mode opens on 1 Syawal'); } }
