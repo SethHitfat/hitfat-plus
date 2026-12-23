@@ -13,7 +13,7 @@
      Header      HF mark (back to HITFAT+) · Ramadhan ⌄ (everything else) · invite
      Workout     countdown · week · the day's card · days to Raya · water ·
                  the library: search and shelves · nutrition · coach · Raya
-     Coach       what the coach says today, how the body feels, the lesson
+     Chat        the team's room, the coach's posts and messages (ramchat.js)
      Calendar · Nutrition
      All Workouts (a sheet)   21 workouts, filters, search in BM or English
      A workout   full photograph, five actions, START WORKOUT
@@ -128,13 +128,15 @@ function ruHead(sg){
   if(sg==='mula') return rrHead();
   if(sg==='wk') return '<div class="lx-grab ram-noprint"></div><div class="lx-hd lx-hd-c ram-noprint"><button class="lx-ic" aria-label="Close" onclick="ramSet(\'hari\')">'+ruI('x')+'</button><b>All Workouts</b><button class="lx-ic" aria-label="Sort by length" onclick="ruSort()">'+ruI('sort')+'</button></div>';
   if(sg.indexOf('w:')===0) return '<div class="lx-hd lx-over ram-noprint"><button class="lx-ic rf-back" aria-label="Close" onclick="ramSet(\''+rfParent(sg)+'\')">'+ruI('x')+'</button><b></b><button class="lx-ic" aria-label="More" onclick="ruSheet(\'more\')">'+ruI('dots')+'</button></div>';
+  if(sg==='chat' || sg==='kata' || sg==='dm' || sg.indexOf('t:')===0) return rkHead(sg);
   if(!RU_TOP[sg]){ var up=rfParent(sg);
     return '<div class="lx-hd lx-sub ram-noprint"><button class="lx-ic rf-back" aria-label="Back" onclick="ramSet(\''+up+'\')">'+ruI('back')+'</button><b>'+rfTabName(up)+'</b></div>'; }
   return '<div class="lx-top ram-noprint"><div class="lx-hd"><button class="lx-mark" aria-label="Back to HITFAT+" onclick="ramBack()"><img src="/img/brand/hfplus-duo.png" alt=""></button>'+
+      (sg==='coach'?'<b class="lx-name">Chat</b><button class="lx-ic" aria-label="Write a message" onclick="rkWrite()">'+rkI('write')+'</button></div><div class="lx-chips rk-chips"><button onclick="ramSet(\'dm\')">'+rkI('talk')+'Direct Messages'+(rkStep()?'<i class="dot" aria-label="new"></i>':'')+'</button><button onclick="ramSet(\'g:faq\')">'+rkI('ask')+'Questions</button></div></div>':
       '<button class="lx-name" aria-label="'+RF_NAME+': menu" onclick="ruSheet(\'menu\')">Ramadhan'+ruI('down')+'</button>'+
       '<button class="lx-ic" aria-label="Invite a friend" onclick="ruInvite()">'+ruI('add')+'</button></div>'+
     (sg==='hari'?'<div class="lx-chips">'+[['mula','Start Here','up'],['latih','Edit Plan','plan'],['bahan','Guides','book'],['air','Water','drop'],['buka','Iftar','plate']].map(function(x,i){
-      return '<button class="'+(i?'':'on')+'" onclick="ramSet(\''+x[0]+'\')">'+ruI(x[2])+x[1]+'</button>'; }).join('')+'</div>':'')+'</div>';
+      return '<button class="'+(i?'':'on')+'" onclick="ramSet(\''+x[0]+'\')">'+ruI(x[2])+x[1]+'</button>'; }).join('')+'</div>':'')+'</div>');
 }
 /* the bar at the bottom, with today's workout above it. All Workouts has only
    the search box there; a workout has nothing: its START is on the page */
@@ -144,9 +146,10 @@ function ruNav(sg){
   var top=sg, h='', i; for(i=0;i<3&&!RU_TOP[top];i++) top=rfParent(top);
   if(sg==='wk') h+='<label class="lx-find"><span class="gl"></span>'+ruI('wk')+'<b>Smart Search.</b><input id="lx-q" type="search" enterkeyhint="search" autocomplete="off" aria-label="Search workouts" placeholder="Describe your workout" value="'+hesc(ruQ).replace(/"/g,'&quot;')+'" oninput="ruType(this.value)"></label>';
   else if(sg==='mula') h+=rrNext();
+  else if(sg==='chat' || sg==='kata' || sg==='dm' || sg.indexOf('t:')===0) h+=rkFoot(sg);
   else if(sg.indexOf('w:')!==0){
-    if(RU_TOP[sg]) h+=ruPill();
-    h+='<div class="lx-nav">'+[['hari','Workout'],['coach','Coach'],['kal','Calendar'],['makan','Nutrition']].map(function(x){
+    if(RU_TOP[sg] && sg!=='coach') h+=ruPill();
+    h+='<div class="lx-nav">'+[['hari','Workout'],['coach','Chat'],['kal','Calendar'],['makan','Nutrition']].map(function(x){
       return '<button class="'+(top===x[0]?'on':'')+'"'+(top===x[0]?' aria-current="page"':'')+' onclick="ramSet(\''+x[0]+'\')">'+ruI(x[0])+(x[0]==='coach'&&ruUnread()?'<i class="dot" aria-label="new"></i>':'')+x[1]+'</button>'; }).join('')+'</div>';
   }
   if(ruSh) h+=ruSheetHTML(sg);
@@ -154,8 +157,8 @@ function ruNav(sg){
   if(!_ruSpl){ _ruSpl=true; h+='<div class="lx-spl" aria-hidden="true"><img src="/img/brand/hfplus-duo.png" alt=""></div>'; }
   el.innerHTML=h;
 }
-/* today's question from the coach is not answered yet */
-function ruUnread(){ var k=ramK(), p=ramPhase(); if(p!=='ram' && p!=='prep') return false; var a=rcAnswers()[k]; return !(a===0||a===1); }
+/* something in Chat is waiting: the coach's question, or the team has written */
+function ruUnread(){ return !!rkStep() || rkNew()>0; }
 function ruPill(){
   var w=ruOfDay(ramK()), T=ramTimes(), h=ramNowH(); if(!w || ramTrained() || rcFeel()==='ill') return '';
   var min=ramMinutes(w.key,w.v,rcShort()), sub=ramPhase()!=='ram'?'At home • <i>'+min+' min</i>' : ruLock(w)?'Iftar in <i id="ru-cd">'+ramLeft(T.maghrib-h)+'</i>' : min+' min • <i>'+ramClock(ramSlot().at(T))+'</i>';
@@ -167,6 +170,7 @@ function ruSheet(k){ ruSh=k; ruNav(ramSeg); }
 function ruShut(){ ruSh=''; ruNav(ramSeg); }
 function ruTo(sg){ ruSh=''; ramSet(sg); }
 function ruSheetHTML(sg){
+  if(ruSh.indexOf('k:')===0) return rkSheetHTML();
   var w=sg.indexOf('w:')===0?rfWk(sg.slice(2)):ruOfDay(ramPick===null?ramK():ramPick), today=!!w&&ruOfDay(ramK())===w, L;
   if(ruSh==='menu') L=[['home','Back to HITFAT+','ramBack()'],['up','Start Here','ruTo(\'mula\')'],['plan','Edit Plan','ruTo(\'latih\')'],['drop','Water','ruTo(\'air\')'],['plate','Iftar in 2 Steps','ruTo(\'buka\')'],['book','Guides','ruTo(\'bahan\')'],['add','Invite a friend','ruShut();ruInvite()'],['moon','Raya Mode','ruRaya()'],['share','Use it on a laptop','ruShut();ruCopy(\'https://app.hitfat.io\')']];
   else{
@@ -214,7 +218,7 @@ function ruCard(i){
   var meta=w?ramMinutes(w.key,w.v,sh)+' min • '+w.focus+(sh?' • short version':''):easy?'6,000 steps • walks to the surau count':'Beginner, Regular or Fit';
   var tag=ruDone(i)?'<em>'+ruI('check')+'Completed</em>':now?'<em class="now">'+(rcFeel()==='ill'?'Rest today':'★ Today')+'</em>':rrSealed(w)?'<em>'+ruI('lock')+rrOpens(w.st)+'</em>':w&&w.when==='post'&&ph==='ram'?'<em>After iftar</em>':'';
   return '<div class="lx-card'+(w?'':' none')+'" data-k="'+i+'" onclick="ramSet(\''+(w?'w:'+w.id:'latih')+'\')" style="'+(w?ruPic(w):'background-image:url(\''+rcCoach().hero+'\')')+'"><div class="lx-card-t"><span>'+day+'</span>'+tag+'</div>'+
-    '<div class="lx-card-b"><b class="lx-w">'+hesc(t)+'</b><span>'+hesc(meta)+'</span><div class="lx-by"><button onclick="event.stopPropagation();ramSet(\''+(ph==='ram'?'kal':'coach')+'\')">'+rcFace('s')+(ph==='ram'?'<b>'+n+'</b> of 30 days done':'<b>'+rcCoach().n+'</b> is with you')+ruI('go')+'</button><button class="lx-dots" aria-label="More" onclick="event.stopPropagation();'+(now?'':'ramPick='+i+';')+'ruSheet(\'more\')">'+ruI('dots')+'</button></div></div></div>';
+    '<div class="lx-card-b"><b class="lx-w">'+hesc(t)+'</b><span>'+hesc(meta)+'</span><div class="lx-by"><button onclick="event.stopPropagation();ramSet(\''+(ph==='ram'?'kal':'kata')+'\')">'+rcFace('s')+(ph==='ram'?'<b>'+n+'</b> of 30 days done':'<b>'+rcCoach().n+'</b> is with you')+ruI('go')+'</button><button class="lx-dots" aria-label="More" onclick="event.stopPropagation();'+(now?'':'ramPick='+i+';')+'ruSheet(\'more\')">'+ruI('dots')+'</button></div></div></div>';
 }
 function rfTodayHTML(){
   var now=ramK(), k=(ramPick===null?now:ramPick), ph=ramPhase(k), h='';
@@ -227,10 +231,10 @@ function rfTodayHTML(){
   if(ramPhase()==='ram') h+=ruWater();
   return h+ruLibrary();
 }
-/* one word from the coach; the lesson and the rest are in Coach */
+/* one word from the coach; the lesson and the rest are in Chat */
 function ruFromCoach(){
   var k=ramK(); if(ramPhase()==='before') k=-RAM_PREP;
-  return '<button class="lx-from" onclick="ramPick=null;ramSet(\'coach\')">'+rcFace()+'<span><b>'+hesc(rcCoach().n)+(ruUnread()?'<i class="dot"></i>':'')+'</b>'+hesc(rcNote(k))+'<em>Today’s lesson'+ruI('go')+'</em></span></button>';
+  return '<button class="lx-from" onclick="ramPick=null;ramSet(\'kata\')">'+rcFace()+'<span><b>'+hesc(rcCoach().n)+(rkKataNew()?'<i class="dot"></i>':'')+'</b>'+hesc(rcNote(k))+'<em>Today’s lesson'+ruI('go')+'</em></span></button>';
 }
 /* the six glasses, one tap each */
 function ruWater(){
@@ -238,22 +242,7 @@ function ruWater(){
     return '<button class="'+(on?'on':'')+'" aria-pressed="'+on+'" aria-label="'+x[0]+'" onclick="ramWaterTap('+i+')"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 57.6A29 29 0 1 1 44 57.6"/></svg><span>'+(on?ruI('check'):ruI('drop'))+'</span><i>'+['Wake','Sahur','Iftar','Dinner','Terawih','Bed'][i]+'</i></button>'; }).join('')+'</div>';
 }
 
-/* ── Coach: a conversation. What the coach says, how the body feels, the day's
-   lesson and question, and what to tick today ── */
-function ruCoachHTML(){
-  var now=ramK(), k=(ramPick===null?now:ramPick), ph=ramPhase(k), h='', dy=(typeof scDaily==='function')?scDaily():{}, today;
-  if(ph==='before'){ k=-RAM_PREP; ph='prep'; }
-  today=k===now;
-  h+='<div class="lx-who">'+rcFace('l')+'<div><b>'+rcCoach().n+'</b><span>With you every day of Ramadhan</span></div></div>';
-  if(ph==='syawal' || ph==='after') return '<div class="lx-chat">'+h+rcSays('Tahniah, awak dah sampai ke Syawal. Makan perlahan, bergerak sikit setiap hari, dan sambung puasa enam bila bersedia. Penimbang naik minggu Raya? Sebahagian besarnya air, jadi jangan risau.')+rcWhoRow()+'</div>';
-  h+='<div class="lx-dayk">'+(ph==='prep'?'Prep (bonus) · Day '+(RAM_PREP+k+1)+' / '+RAM_PREP:'Day '+(k+1)+' / '+RAM_DAYS)+(today?'':'<button onclick="ramPick=null;renderRam()">Back to today</button>')+'</div>';
-  if(today){ h+=rcSays(rcNote(k),(ph==='prep'?'':RR[rrAt(k)].n+': ')+rcWeek(k).n); if(ph==='ram' && rcWho()) h+=rcSays(rcWhoTip(k),'For you'); if(ruOfDay(k) && !ramTrained()) h+=rcFeelHTML(); }
-  h+=rcLearnHTML(k); if(today) h+=rcWhoRow();
-  if(ph==='ram' && today) h+='<div class="ram-card"><div class="ram-li" onclick="ramSet(\'buka\')"><span class="ram-ico">'+glyph('food')+'</span><div class="ram-li-b"><b>Iftar in 2 Steps</b><span>Small bite → Maghrib → main meal</span></div><span class="ram-chk'+(((ramDay().i||0)&3)===3?' on':'')+'"></span></div>'+
-      '<div class="ram-li" onclick="scRamToggle();ramRefresh()"><span class="ram-ico">'+glyph('moon')+'</span><div class="ram-li-b"><b>Fasting today</b><span>Mark it once you have broken your fast</span></div><span class="ram-chk'+(dy.ram?' on':'')+'"></span></div></div>';
-  return '<div class="lx-chat">'+h+(today?ramBaraHTML(ramPose(),ramBara()):'')+'</div>';
-}
-/* the cards scroll sideways; when they stop on another day, the week above and the Coach tab follow */
+/* the cards scroll sideways; when they stop on another day, the week above and Coach Updates follow */
 var _ruSw=null;
 function ruSwipe(){
   if(_ruSw) clearTimeout(_ruSw);
