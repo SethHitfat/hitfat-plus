@@ -240,10 +240,10 @@ function ruCoachHTML(){
   if(ph==='before'){ k=-RAM_PREP; ph='prep'; }
   today=k===now;
   h+='<div class="lx-who">'+rcFace('l')+'<div><b>'+rcCoach().n+'</b><span>With you every day of Ramadhan</span></div></div>';
-  if(ph==='syawal' || ph==='after') return '<div class="lx-chat">'+h+rcSays('Tahniah, awak dah sampai ke Syawal. Makan perlahan, bergerak sikit setiap hari, dan sambung puasa enam bila bersedia.')+'</div>';
+  if(ph==='syawal' || ph==='after') return '<div class="lx-chat">'+h+rcSays('Tahniah, awak dah sampai ke Syawal. Makan perlahan, bergerak sikit setiap hari, dan sambung puasa enam bila bersedia. Penimbang naik minggu Raya? Sebahagian besarnya air, jadi jangan risau.')+rcWhoRow()+'</div>';
   h+='<div class="lx-dayk">'+(ph==='prep'?'Prep (bonus) · Day '+(RAM_PREP+k+1)+' / '+RAM_PREP:'Day '+(k+1)+' / '+RAM_DAYS)+(today?'':'<button onclick="ramPick=null;renderRam()">Back to today</button>')+'</div>';
-  if(today){ h+=rcSays(rcNote(k),(ph==='prep'?'':'Week '+(Math.floor(k/7)+1)+': ')+rcWeek(k).n); if(ruOfDay(k) && !ramTrained()) h+=rcFeelHTML(); }
-  h+=rcLearnHTML(k);
+  if(today){ h+=rcSays(rcNote(k),(ph==='prep'?'':'Week '+(Math.floor(k/7)+1)+': ')+rcWeek(k).n); if(ph==='ram' && rcWho()) h+=rcSays(rcWhoTip(k),'For you'); if(ruOfDay(k) && !ramTrained()) h+=rcFeelHTML(); }
+  h+=rcLearnHTML(k); if(today) h+=rcWhoRow();
   if(ph==='ram' && today) h+='<div class="ram-card"><div class="ram-li" onclick="ramSet(\'buka\')"><span class="ram-ico">'+glyph('food')+'</span><div class="ram-li-b"><b>Iftar in 2 Steps</b><span>Small bite → Maghrib → main meal</span></div><span class="ram-chk'+(((ramDay().i||0)&3)===3?' on':'')+'"></span></div>'+
       '<div class="ram-li" onclick="scRamToggle();ramRefresh()"><span class="ram-ico">'+glyph('moon')+'</span><div class="ram-li-b"><b>Fasting today</b><span>Mark it once you have broken your fast</span></div><span class="ram-chk'+(dy.ram?' on':'')+'"></span></div></div>';
   return '<div class="lx-chat">'+h+(today?ramBaraHTML(ramPose(),ramBara()):'')+'</div>';
