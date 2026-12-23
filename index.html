@@ -10879,6 +10879,11 @@ html body #ramp :is(.ram-h,.rf-day-t,.rf-wel-t,.rc-blk-h b,.ram-lvl-n,.ram-timer
 .lx-dayk{display:flex;align-items:center;justify-content:center;gap:12px;font-size:13px;color:var(--dim);margin-bottom:12px}.lx-dayk button{border:0;background:none;color:var(--lxt);font-size:13px;font-weight:600;min-height:40px;cursor:pointer}
 #ramp .rc-says{align-items:flex-end;gap:9px;margin:12px 0}#ramp .rc-says .rc-face{width:32px;height:32px}#ramp .rc-says>div{background:var(--surface);border-radius:20px 20px 20px 5px;padding:12px 15px;font-size:15px;max-width:300px}#ramp .rc-says b{color:var(--lxt)}
 .lx-chat .rc-chips{padding-left:41px}
+/* which one are you, and the folded questions */
+#ramp .rc-who{display:grid;gap:10px}#ramp .rc-who>button{display:flex;gap:14px;align-items:center;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--surface);color:var(--txt);border-radius:20px;padding:14px 16px;font:400 14px/1.4 'Inter',sans-serif;cursor:pointer}
+#ramp .rc-who>button i{font-style:normal;font-size:26px}#ramp .rc-who>button b{display:block;font-size:15px;font-weight:700}#ramp .rc-who>.on{border-color:var(--lx)}#ramp .rc-who .rc-says{margin:2px 0}
+.rf-faq details+details{border-top:1px solid var(--line)}.rf-faq summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:6px 0;font-size:14.5px;font-weight:600;line-height:1.35;cursor:pointer;list-style:none;box-sizing:border-box}.rf-faq summary::-webkit-details-marker{display:none}
+.rf-faq summary::after{content:'+';flex:none;font-size:20px;font-weight:400;color:var(--dim)}.rf-faq details[open] summary::after{content:'–'}.rf-faq p{margin:0 0 14px;font-size:14px;line-height:1.5;color:var(--dim)}
 /* the sheet */
 .lx-sh{position:fixed!important;inset:0;z-index:80;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
 .lx-sh>div{width:100%;max-width:440px;background:var(--x-sheet);border-radius:28px 28px 0 0;padding:9px 18px calc(16px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
@@ -25958,15 +25963,15 @@ var RF_LESSON=[
   ['Sahur itu bekalan','Sahur ialah makan terakhir sebelum 13–14 jam puasa. Pilih yang kenyang lama: nasi atau roti dengan telur, ayam atau ikan, dan sayur.','Bangun sahur, minum segelas air dulu.'],
   ['Air sedikit-sedikit','Air tak boleh dikejar sekali gus masa berbuka. Bahagikan dari berbuka sampai sahur: 6 titik dalam tab Water.','Siapkan 4 daripada 6 titik air.'],
   ['Berbuka 2 langkah','Buka kecil dulu: kurma, air, sup atau buah. Solat Maghrib, baru makan utama. Perut lebih selesa untuk terawih.','Cuba Iftar in 2 Steps malam ini.'],
+  ['Masin buat cepat haus','Ikan masin, telur masin, mi segera, kicap dan keropok masa sahur buat awak dahaga lebih awal. Simpan yang masin untuk selepas berbuka, dan sedikit sahaja.','Sahur esok tanpa lauk masin.'],
   ['Pilih waktu latihan','Waktu terbaik ialah waktu yang awak boleh kekal 30 hari. Masa berpuasa, ringan sahaja.','Pilih tahap dan waktu dalam tab Training.'],
   ['Tidur yang cukup','Sahur dan terawih memendekkan tidur malam. Tidur awal lepas terawih, dan lelap sekejap siang jika boleh.','Tidur sebelum 11:30 malam.'],
   ['Langkah dikira','Jalan ke surau, jalan lepas terawih, kemas rumah: semua dikira. Tak perlu gym untuk kekal aktif.','Capai 6,000 langkah hari ini.'],
+  ['Berat turun, itu air','Minggu pertama penimbang selalunya turun cepat. Sebahagian besarnya air, bukan lemak. Jadi jangan kurangkan makan lagi, dan jangan kecewa bila nombor naik semula masa Raya.','Timbang sekali seminggu sahaja, pada waktu yang sama.'],
   ['Air manis masa berbuka','Sirap, air tebu dan teh tarik biasanya gula paling banyak hari itu. Pilih kurang manis atau segelas sahaja.','Rekod minuman berbuka dalam Water.'],
   ['Bazar Ramadhan','Bazar penuh godaan. Peraturan Satu: 1 kuih, 1 lauk, 1 air. Pilih yang paling awak nak.','Ke bazar dengan Peraturan Satu.'],
   ['Gorengan','Gorengan sekali-sekala tak apa. Kalau hari ini ada karipap, esok pilih lauk bakar, rebus atau masak sup.','Satu hidangan tanpa gorengan hari ini.'],
   ['Pinggan suku-suku','Separuh pinggan sayur atau ulam, suku nasi, suku lauk. Cara mudah tanpa kira kalori.','Makan utama ikut pinggan suku-suku.'],
-  ['Protein masa sahur','Telur, ayam, ikan, tempe atau susu masa sahur membantu awak rasa kenyang lebih lama.','Masukkan satu protein dalam sahur.'],
-  ['Kurma secukupnya','Kurma cara mudah untuk berbuka. Satu hingga tiga biji sudah cukup sebelum makan utama.','Berbuka dengan 1–3 biji kurma.'],
   ['Moreh lepas terawih','Moreh ialah makan ketiga yang ramai tak kira. Ambil satu, dan scan supaya Bara tahu.','Jika ada moreh, ambil satu sahaja.'],
   ['Hari letih','Ada hari badan tak larat. Pada hari itu, buat Move Daily: jalan 10 minit pun cukup. Rutin tak putus.','Bergerak 10 minit walau letih.'],
   ['Separuh jalan','Dah 15 hari! Lihat kalendar awak: kotak merah ialah hari awak berjaya.','Semak kalendar dan sambung rentak.'],
@@ -25985,12 +25990,15 @@ var RF_LESSON=[
   ['Selepas Ramadhan','Pilih dua tabiat Ramadhan untuk dibawa: contohnya air 6 titik dan jalan lepas makan malam.','Pilih dua tabiat untuk diteruskan.'],
   ['Hampir sampai','Esok mungkin hari terakhir. Lihat semula kalendar 30 hari awak dan banggalah dengan usaha awak.','Kongsi kemajuan awak dengan seseorang.'],
   ['Hari terakhir','Tahniah, awak dah sampai! Teruskan Raya dengan Raya Mode dan puasa enam dalam Calendar.','Buka Raya Mode dalam Calendar.']];
-/* Prep (bonus), turning by day */
+/* Prep (bonus): seven, so each comes once a week for the two weeks. k=-14 is the first */
 var RF_PREP=[
   ['Sedia badan','Prep 5 minit setiap hari selama 2 minggu supaya badan dah biasa bergerak sebelum puasa.','Siapkan Prep 5 hari ini.'],
+  ['Pilih waktu','Fikir waktu latihan awak masa Ramadhan nanti, dan pilih tahap dalam Training.','Pilih tahap dan waktu latihan.'],
   ['Kurangkan manis','Mula kurangkan teh tarik atau kopi manis sedikit demi sedikit dari sekarang: kurang manis dulu, kemudian kosong.','Tukar satu minuman ke kurang manis.'],
+  ['Botol tepi katil','Letak sebotol air di tepi katil malam ini. Bila Ramadhan nanti, awak minum sebaik sahaja bangun sahur, sebelum ke dapur.','Isi botol dan letak di tepi katil.'],
+  ['Masak sekali, makan dua kali','Rebus beberapa biji telur sekali gus dan simpan dalam peti ais. Lauk malam ini, asingkan sebekas untuk esok. Sahur nanti tinggal panaskan.','Rebus telur untuk dua hari.'],
   ['Cuba sahur awal','Cuba bangun awal sekali dua sebelum Ramadhan supaya badan biasa dengan jadual sahur.','Tidur 30 minit lebih awal malam ini.'],
-  ['Pilih waktu','Fikir waktu latihan awak masa Ramadhan nanti, dan pilih tahap dalam Training.','Pilih tahap dan waktu latihan.']];
+  ['Cuba sebelum sarapan','Minum segelas air, buat Prep 5 perlahan-lahan sebelum sarapan, kemudian makan macam biasa. Awak akan kenal rasa bergerak dengan perut kosong. Pening? Berhenti dan makan. Ada kencing manis atau makan ubat? Tanya doktor dulu.','Satu Prep 5 sebelum sarapan.']];
 
 /* the state capitals, for the prayer times: [key, name, lat, lng] */
 var RAM_NEGERI=[
@@ -26246,7 +26254,7 @@ function renderRam(){
   var h=ruHead(ramSeg);
   var sg=ramSeg;
   h+= sg==='mula' ? rfStartHTML() : sg==='hari' ? rfTodayHTML() : sg==='coach' ? ruCoachHTML() : sg==='wk' ? rfWorkoutsHTML() : sg.indexOf('w:')===0 ? rfWkHTML(sg.slice(2)) :
-      sg==='kal' ? ramCalHTML() : sg==='makan' ? ruNutriHTML() : sg==='menu' ? rfMenuHTML() : sg==='bahan' ? rfMatHTML() : sg==='cetak' ? rfPrintHTML() :
+      sg==='kal' ? ramCalHTML() : sg==='makan' ? ruNutriHTML() : sg==='menu' ? rfMenuHTML() : sg==='bahan' ? rfMatHTML() : sg==='siapa' ? rcWhoHTML() : sg==='cetak' ? rfPrintHTML() :
       sg.indexOf('g:')===0 ? rfGuideHTML(sg.slice(2)) : sg==='air' ? ramWaterHTML() : sg==='buka' ? ramIftarHTML() : ramTrainHTML();
   if(sg==='latih') h+=ramSettingsHTML();
   el.innerHTML=h; ruNav(sg); if(sg==='hari') ruCentre();
@@ -26280,7 +26288,7 @@ function ramTrainHTML(){
         '<span>'+hesc(dis?'After Iftar 20 tak dibuat masa berpuasa. Waktu ni awak dapat Iftar Ready 12.':x.s)+'</span><em>'+ramClock(x.at(T))+' today (estimated)</em></div><span class="ram-tag ram-t-'+x.c+'">'+x.tag+'</span></div>';
     }).join('');
   }
-  h+='<div class="ram-warn">☀️ Cuaca Malaysia panas. Masa berpuasa, jangan latihan berat dan jangan latih di luar. Rasa pening, loya atau berdebar: berhenti, duduk, dan berbuka jika perlu. Ada sakit atau ubat? Tanya doktor dulu.</div>';
+  h+='<div class="ram-warn">☀️ Cuaca Malaysia panas. Masa berpuasa, jangan latihan berat dan jangan latih di luar. Kalau tak boleh sebut satu ayat penuh, perlahankan. Rasa pening, loya atau berdebar: berhenti, duduk, dan berbuka jika perlu. Ada sakit atau ubat? Tanya doktor dulu.</div>';
   if(key) h+='<button class="ram-go" onclick="ramPlay()">'+glyph('play')+'Start '+RAM_SESS[key].n+' · '+ramMinutes(key,k)+' min</button>';
   else if(ramPhase()==='before') h+='<div class="ram-note">Sesi bermula dengan Prep 5 minit pada '+ramNice(ramAdd(ramBase(),-RAM_PREP))+'.</div>';
   h+=ramBaraHTML('walk', t==='easy'?'Tak sempat latih pun takpe. Jalan ke surau pun dah kira langkah awak!':'Pilih waktu yang awak boleh kekal 30 hari. Konsisten lebih penting dari berat.');
@@ -26308,7 +26316,7 @@ function ramIftarHTML(){
      ((i&1)&&!(i&2)?'<span class="ram-timer" id="ram-pray">'+Math.floor(left/60)+':'+('0'+left%60).slice(-2)+'</span>':'')+'</div>';
   h+='<div class="ram-step" onclick="ramIftarTap(1)"><span class="ram-no">2</span><div class="ram-li-b"><b>Main meal</b><span>One plate, split as below</span></div><span class="ram-chk'+(i&2?' on':'')+'"></span></div>';
   h+='<div class="ram-plate-row"><div class="ram-plate"></div><div class="ram-legend"><div><i class="g"></i>Half vegetables / ulam</div><div><i class="y"></i>A quarter rice</div><div><i class="r"></i>A quarter protein (chicken, fish, egg)</div></div></div>';
-  h+='<button class="ram-go" onclick="openScan(\'meal\')">'+glyph('photo')+'Scan my plate</button></div>';
+  h+='<button class="ram-go" onclick="openScan(\'meal\')">'+glyph('photo')+'Scan my plate</button>'+(i&2?'<div class="ram-note">Nak tambah? Tunggu 20 minit dulu, rasa kenyang datang lewat. <a onclick="ramSet(\'g:kawal\')">Makan secukupnya</a></div>':'')+'</div>';
   h+='<div class="ram-card">'+
     '<div class="ram-li"><span class="ram-ico">🛍️</span><div class="ram-li-b"><b>Bazar: Peraturan Satu</b><span>1 kuih, 1 lauk, 1 air. Pilih yang paling awak nak, bukan semua yang ada.</span></div></div>'+
     '<div class="ram-li"><span class="ram-ico">🍵</span><div class="ram-li-b"><b>Moreh lepas terawih</b><span>Ambil satu sahaja · scan supaya dikira</span></div></div>'+
@@ -26371,13 +26379,14 @@ function rfOpenDay(k){ ramPick=k; ramSeg='hari'; renderRam(); try{ $('screen').s
    the filmed HITFAT+ library clip (Seth: "kan ada video database yang
    hitfat+ sebelum ni"). ══ */
 var RF_TABS=[['mula','Start Here'],['hari','Workout'],['coach','Coach'],['wk','All Workouts'],['kal','Calendar'],['makan','Nutrition'],['bahan','Materials']];
-var RF_NUTRI_G=['sahur','porsi','bazar','manis','tidur'];
+var RF_NUTRI_G=['sahur','porsi','kawal','garam','bazar','manis','timbang','tidur'];
 function rfParent(sg){
   if(sg==='latih' || sg==='mula' || sg==='bahan') return 'hari';
   if(sg.indexOf('w:')===0) return ruFrom;
   if(sg==='wk') return 'hari';
   if(sg==='air' || sg==='buka' || sg==='menu') return 'makan';
   if(sg==='cetak') return 'kal';
+  if(sg==='siapa') return 'coach';
   if(sg.indexOf('g:')===0) return RF_NUTRI_G.indexOf(sg.slice(2))>=0 ? 'makan' : 'bahan';
   return sg;
 }
@@ -26428,16 +26437,19 @@ function rfNutriHTML(){
     ['air','💧','Water 6 points','Dari sahur sampai tidur'],
     ['g:sahur','🍳','Sahur Kilat','5 pilihan siap dalam 10 minit'],
     ['g:porsi','✋','Porsi 3 cara','Tapak tangan, pinggan, sukatan'],
+    ['g:kawal','⏱️','Makan secukupnya','20 minit, bufet, separuh'],
+    ['g:garam','🧂','Masin & haus','Kenapa cepat dahaga'],
     ['g:bazar','🛍️','Bazar & moreh','Peraturan Satu'],
     ['g:manis','🧋','Kurangkan manis','Pelan 2 minggu sebelum puasa'],
+    ['g:timbang','⚖️','Berat & air','Turun cepat, naik semula'],
     ['g:tidur','😴','Tidur & rehat','Bila sahur dan terawih potong tidur']].map(function(x){
       return '<div class="rf-mat" onclick="ramSet(\''+x[0]+'\')"><span>'+x[1]+'</span><b>'+x[2]+'</b><em>'+x[3]+'</em></div>'; }).join('')+'</div>';
   return h+ramBaraHTML('meal','Satu pinggan, makan perlahan. Bara pun ikut!');
 }
 /* the 30-day menu: everyday Malaysian food, one plate. Four lists turned at
    different steps so no two days are the same */
-var RF_M_SAHUR=['Nasi 1 genggam, telur dadar sayur, air kosong','Roti mil 2 keping, telur rebus 2 biji, pisang','Oat susu, kurma 2 biji, segenggam kacang','Nasi 1 genggam, ayam masak kicap, timun',
-  'Bubur nasi ayam, telur rebus','Nasi 1 genggam, ikan kukus, bayam','Lempeng pisang, telur, susu suam','Nasi 1 genggam, tempe, sup sayur','Sandwic tuna, epal','Nasi 1 genggam, sardin, ulam'];
+var RF_M_SAHUR=['Nasi 1 genggam, telur dadar sayur, air kosong','Roti mil 2 keping, telur rebus 2 biji, pisang','Oat susu, kurma 2 biji, segenggam kacang','Nasi 1 genggam, ayam masak halia, timun',
+  'Bubur nasi ayam, telur rebus','Nasi 1 genggam, ikan kukus, bayam','Lempeng pisang, telur, susu suam','Nasi 1 genggam, tempe, sup sayur','Sandwic tuna, epal','Nasi 1 genggam, ikan bakar, ulam'];
 var RF_M_BUKA=['Kurma 3 biji, air kosong','Kurma 2 biji, air, sup kosong','Kurma 2 biji, tembikai','Kurma 2 biji, air, bubur kacang hijau (mangkuk kecil)','Kurma 1 biji, air, betik','Kurma 2 biji, air, sup sayur'];
 var RF_M_MAIN=['Nasi, ayam panggang, ulam','Nasi, ikan bakar, kangkung','Mi sup ayam','Nasi, daging masak merah (sedikit kuah), sayur','Nasi, asam pedas ikan, timun','Nasi, gulai ayam (kuah sedikit), sayur',
   'Nasi, ikan kukus halia, sawi','Nasi, tauhu sumbat, sup sayur','Bihun sup','Nasi, udang masak merah, taugeh','Nasi, sotong sambal kurang minyak, kacang panjang','Nasi, ayam masak halia, kailan',
@@ -26468,6 +26480,7 @@ var RF_GUIDE={
     ['Alat','Ruang kecil, tuala, kerusi, botol air dan beg galas.']]},
   selamat:{ic:'🛟',t:'Panduan keselamatan',p:'Puasa di cuaca panas. Selamat dulu, baru laju.',L:[
     ['Berhenti terus','Jika pening, loya, berdebar, sesak nafas atau rasa nak pitam: berhenti, duduk, dan berbuka jika perlu.'],
+    ['Ujian bercakap','Cuba sebut satu ayat penuh masa bergerak. Kalau tercungap sebelum habis ayat, perlahankan. Sebelum berbuka, awak patut boleh berbual.'],
     ['Tanya doktor dulu','Kencing manis, darah tinggi, sakit jantung atau buah pinggang, hamil, menyusu, atau makan ubat.'],
     ['Masa berpuasa','Ringan dan dalam rumah sahaja. Tiada sesi berat sebelum berbuka.'],
     ['Lepas berbuka','Tunggu sekejap lepas makan utama. Minum air sepanjang sesi.'],
@@ -26477,8 +26490,10 @@ var RF_GUIDE={
     ['Telur rebus + roti mil','Rebus telur malam sebelumnya. Tambah pisang.'],
     ['Oat + kurma','Oat dengan susu atau air panas, 2 biji kurma, sedikit kacang.'],
     ['Nasi semalam + lauk','Panaskan nasi 1 genggam dengan lauk berbuka semalam dan sayur.'],
-    ['Sandwic tuna','Tuna tin, roti mil, timun atau salad.'],
+    ['Sandwic tuna','Tuna tin dalam air yang dah ditoskan, roti mil, timun atau salad.'],
     ['Yogurt + buah','Yogurt asli dengan pisang atau betik, kalau tak lalu makan berat.'],
+    ['Sedia malam sebelumnya','Telur rebus dalam peti ais, lauk berbuka diasingkan sebekas, botol air di tepi katil.'],
+    ['Elak yang masin','Ikan masin, telur masin, kicap dan mi segera buat cepat haus.'],
     ['Jangan tinggal sahur','Kalau sangat lambat, sekurang-kurangnya air dan kurma.']]},
   porsi:{ic:'✋',t:'Porsi 3 cara',p:'Pilih cara yang paling senang untuk awak.',L:[
     ['Cara 1: tangan','Lauk 1 tapak tangan · nasi 1 genggam · sayur 2 genggam · minyak atau santan 1 ibu jari.'],
@@ -26505,27 +26520,67 @@ var RF_GUIDE={
     ['Hari letih','Pilih Terawih Reset 8 atau jalan sahaja. Itu pun dikira.'],
     ['10 malam terakhir','Tidur kurang? Pilih sesi pendek. Tak apa.']]},
   barang:{ic:'🛒',t:'Senarai barang dapur',p:'Untuk menu 30 hari. Beli ikut keperluan seminggu.',L:[
-    ['Protein','Telur, ayam, ikan, sardin atau tuna tin, tempe, tauhu, susu, yogurt asli.'],
+    ['Protein','Telur, ayam, ikan, tuna tin (dalam air), tempe, tauhu, susu, yogurt asli.'],
     ['Nasi & karbohidrat','Beras, roti mil, oat, bihun atau mi, ubi keledek, jagung.'],
     ['Sayur','Bayam, kangkung, sawi, kailan, kacang panjang, taugeh, timun, tomato, ulam.'],
     ['Buah','Kurma, tembikai, betik, pisang, epal.'],
     ['Lain-lain','Kacang tanah atau badam, sup kosong, botol air untuk terawih.']]},
-  faq:{ic:'❓',t:'Soalan lazim',p:'',L:[
+  garam:{ic:'🧂',t:'Masin & haus',p:'Kenapa ada hari awak dahaga dari pagi lagi.',L:[
+    ['Kenapa masin buat haus?','Bila garam dalam badan naik, badan minta air untuk seimbangkan semula. Masa puasa, kita tak boleh minum.'],
+    ['Kurangkan masa sahur','Ikan masin, telur masin, mi segera, kicap, sos, keropok dan sup kiub.'],
+    ['Tukar begini','Telur masin ke telur rebus. Ikan masin ke ikan bakar atau kukus. Mi segera ke bubur ayam.'],
+    ['Masih teringin?','Ambil sedikit masa berbuka. Malam masih panjang untuk minum.'],
+    ['Sedap tanpa garam','Halia, bawang, serai, limau dan lada pun beri rasa.'],
+    ['Ada darah tinggi atau sakit buah pinggang?','Ikut had garam dan air yang doktor beri.']]},
+  timbang:{ic:'⚖️',t:'Berat & air',p:'Kenapa nombor turun cepat, kemudian naik semula.',L:[
+    ['Minggu pertama turun cepat','Sebahagian besarnya air dan isi perut yang berkurang. Lemak turun jauh lebih perlahan.'],
+    ['Lepas itu perlahan','Turun sedikit atau tak bergerak pun biasa. Jangan kurangkan makan semata-mata sebab nombor.'],
+    ['Naik masa Raya','Rendang, kuih dan lauk masin buat badan simpan lebih air. Nombor boleh naik dalam sehari dua, dan itu bukan lemak semuanya.'],
+    ['Cara timbang','Sekali seminggu, waktu yang sama. Contohnya selepas bangun, sebelum sahur.'],
+    ['Tengok tanda lain','Tangga terasa ringan, squat lebih senang, tidur lebih baik, baju lebih selesa.'],
+    ['Jangan buat','Jangan tahan air, berjemur atau sengaja berpeluh untuk turunkan nombor. Itu bahaya, dan yang hilang cuma air.']]},
+  kawal:{ic:'⏱️',t:'Makan secukupnya',p:'Lapar seharian buat mata lebih besar daripada perut.',L:[
+    ['Tunggu 20 minit','Habis satu pinggan, berhenti dulu. Rasa kenyang datang lewat. Masih lapar? Tambah sayur dan lauk.'],
+    ['Bufet: tengok dulu','Pusing sekali tanpa pinggan. Pilih yang paling awak nak, baru ambil.'],
+    ['Nak rasa semua? Separuh','Ambil separuh, atau kongsi satu kuih berdua.'],
+    ['Perlahankan','Letak sudu sekejap antara suapan. Berbual, jangan berlumba.'],
+    ['Minum ikut giliran','Air kosong dulu, air manis kemudian. Selalunya segelas kecil dah cukup.'],
+    ['Terlebih makan?','Satu malam tak rosakkan sebulan. Sahur macam biasa dan sambung esok.']]},
+  faq:{ic:'❓',t:'Soal jawab',p:'20 soalan yang selalu ditanya. Tekan untuk jawapan.',gr:[['Latihan',9],['Makan dan minum',5],['Berat dan badan',3],['Program',3]],L:[
     ['Boleh latihan masa puasa?','Ringan sahaja, dalam rumah, 30–45 minit sebelum berbuka. Sesi berat lepas berbuka.'],
-    ['Saya terlepas beberapa hari.','Sambung dari hari ini. Program ikut tarikh Ramadhan, bukan "hari ke-" awak.'],
+    ['Boleh latih lepas sahur?','Kurang sesuai. Air yang keluar sebagai peluh tak boleh diganti sampai Maghrib. Kalau suka waktu awal, latih sebelum sahur.'],
+    ['Berapa lama lepas makan baru boleh latih?','Lepas buka kecil dan solat Maghrib, awak dah boleh mula. Lepas makan utama, tunggu 60 hingga 90 minit.'],
+    ['Macam mana nak tahu saya latih terlalu kuat?','Guna ujian bercakap. Kalau tak habis sebut satu ayat penuh, perlahankan. Sebelum berbuka, awak patut boleh berbual.'],
+    ['Otot saya akan hilang?','Latih kekuatan beberapa kali seminggu, makan protein masa sahur dan berbuka, dan jaga tidur. Itu bantu kekalkan otot. Bulan ini sasaran kita kekalkan, bukan pecah rekod.'],
+    ['Terawih kira senaman?','Niatnya ibadah, bukan senaman. Tapi badan awak memang bergerak, dan langkah ke masjid tetap dikira.'],
+    ['Badminton, futsal atau gim bila?','Selepas berbuka. Tunggu makanan turun, bawa air, dan jangan tambah sesi lain malam yang sama kalau badan letih.'],
     ['Lutut saya tak boleh lompat.','Iftar Ready 12 tiada lompat. Pilih tahap Medium.'],
     ['Perlu alat?','Tuala, kerusi, botol air dan beg galas sahaja.'],
+    ['Kenapa saya cepat haus?','Tengok sahur awak dulu. Ikan masin, kicap, mi segera dan keropok buat haus datang awal. Baca juga Masin & haus.'],
+    ['Berapa banyak air masa sahur?','Segelas bila bangun, segelas lagi selepas makan. Selebihnya dibahagi dari berbuka sampai tidur: enam titik semuanya.'],
+    ['Boleh minum kopi?','Boleh, secukupnya. Jangan jadikan minuman pertama masa berbuka, dan jangan terlalu lewat supaya tidur tak terganggu.'],
+    ['Terlepas sahur, macam mana?','Hari itu pilih jalan ringan atau versi pendek. Berbuka dua langkah macam biasa, tak perlu makan dua kali ganda.'],
+    ['Saya terbabas masa berbuka.','Satu malam tak rosakkan sebulan. Jangan tinggal sahur untuk ganti balik. Sambung esok macam biasa.'],
+    ['Kenapa berat turun cepat, kemudian naik masa Raya?','Turun cepat pada awal itu kebanyakannya air. Bila makan masin dan manis semula, air kembali. Baca Berat & air.'],
+    ['Sama tak dengan intermittent fasting?','Tak sama. Masa puasa Ramadhan kita tak minum langsung pada siang hari, jadi air dan waktu latihan kena dirancang lain.'],
+    ['Sakit kepala atau pening masa puasa?','Berhenti dan rehat. Kurang tidur, kurang air atau berhenti kopi mengejut boleh jadi puncanya. Rasa nak pitam, keliru atau makin teruk? Berbuka dan dapatkan rawatan.'],
+    ['Saya terlepas beberapa hari.','Sambung dari hari ini. Program ikut tarikh Ramadhan, bukan "hari ke-" awak.'],
     ['Ahli HITFAT+ dapat program ini?','Tidak. RAMADHAN FIT 30 dijual berasingan.'],
     ['Waktu solat tepat?','Anggaran (beza 1–2 minit). Ikut azan masjid atau JAKIM.']]}};
+/* the questions fold up under their headings; every other guide is a plain list */
+function rfFaqHTML(g){
+  var at=0; return g.gr.map(function(x){ var L=g.L.slice(at,at+x[1]); at+=x[1];
+    return '<div class="ram-sec">'+x[0]+'</div><div class="ram-card rf-faq">'+L.map(function(q){ return '<details><summary>'+hesc(q[0])+'</summary><p>'+hesc(q[1])+'</p></details>'; }).join('')+'</div>'; }).join('');
+}
 function rfGuideHTML(id){
   var g=RF_GUIDE[id]; if(!g) return rfMatHTML();
   return '<div class="rf-gh"><span>'+g.ic+'</span><div><div class="ram-h">'+g.t+'</div>'+(g.p?'<div class="ram-p">'+hesc(g.p)+'</div>':'')+'</div></div>'+
-    '<div class="ram-card">'+g.L.map(function(x){ return '<div class="ram-li rf-gl"><div class="ram-li-b"><b>'+hesc(x[0])+'</b><span>'+hesc(x[1])+'</span></div></div>'; }).join('')+'</div>';
+    (g.gr?rfFaqHTML(g):'<div class="ram-card">'+g.L.map(function(x){ return '<div class="ram-li rf-gl"><div class="ram-li-b"><b>'+hesc(x[0])+'</b><span>'+hesc(x[1])+'</span></div></div>'; }).join('')+'</div>');
 }
 
 /* ── Materials ── */
 var RF_MATS=[['g:mula','📘','Quick Start Guide','Cara guna dalam 1 minit'],['cetak','🗓️','Kalendar cetak','Tampal di peti ais'],['g:barang','🛒','Senarai barang','Untuk menu 30 hari'],
-  ['g:selamat','🛟','Panduan keselamatan','Bila perlu berhenti'],['menu','🍽️','Menu 30 hari','Sahur, berbuka, malam'],['g:faq','❓','Soalan lazim','Jawapan ringkas']];
+  ['g:selamat','🛟','Panduan keselamatan','Bila perlu berhenti'],['menu','🍽️','Menu 30 hari','Sahur, berbuka, malam'],['g:faq','❓','Soal jawab','20 soalan, jawapan ringkas']];
 function rfMatTile(x){ return '<div class="rf-mat" onclick="ramSet(\''+x[0]+'\')"><span>'+x[1]+'</span><b>'+x[2]+'</b><em>'+x[3]+'</em></div>'; }
 function rfMatHTML(){
   return '<div class="ram-h">Program Materials</div><div class="ram-p">Panduan program. Semua boleh dibaca dalam app.</div><div class="rf-mats">'+RF_MATS.map(rfMatTile).join('')+'</div>'+
@@ -26548,7 +26603,7 @@ function rfSalesHTML(){
   h+='<div class="ram-card rf-has">'+[
     ['▶️','Start Here','Video, 3 langkah untuk mula, pilih tahap dan waktu'],
     ['🗓️','30 hari, satu pelajaran dan satu misi sehari','Ditambah Prep 2 minggu sebelum puasa (bonus)'],
-    ['🏃','12 sesi video, 3 tahap','Move Daily · Iftar Ready 12 · After Iftar 20 · Terawih Reset 8. Latihan berat tak dibuat masa berpuasa'],
+    ['🏃','21 sesi video, 3 tahap','Move Daily · Iftar Ready 12 · After Iftar 20 · Terawih Reset 8. Latihan berat tak dibuat masa berpuasa'],
     ['🍽️','Menu 30 hari makanan Malaysia','Berbuka 2 langkah, air 6 titik, Sahur Kilat, porsi, bazar dan moreh'],
     ['📘','Program Materials','Kalendar cetak, senarai barang dapur, panduan keselamatan'],
     ['🕌','Waktu imsak dan berbuka ikut negeri','Kira detik terus di Home (anggaran)'],
@@ -26745,15 +26800,15 @@ var RC_LEARN=[
   ['Makanan yang ada protein dan serat biasanya buat kita kenyang lebih lama daripada makanan manis sahaja.','Mana sahur yang lebih tahan?','Roti dengan telur dan timun','Biskut manis dengan teh',0,'Telur dan sayur beri protein dan serat.'],
   ['Kalau minum terlalu banyak sekali gus, perut kembung dan banyak keluar semula. Sedikit tapi kerap lebih selesa.','Cara minum yang lebih baik?','Seliter terus masa azan','Segelas demi segelas sampai sahur',1,'Bahagikan ikut enam titik air.'],
   ['Rasa kenyang datang lewat sedikit. Rehat selepas buka kecil beri masa untuk badan sedar.','Lepas kurma dan air, apa dulu?','Solat Maghrib, baru makan utama','Terus tambah nasi',0,'Jeda pendek itu bantu awak makan secukupnya.'],
+  ['Bila garam dalam badan naik, badan minta air untuk seimbangkan semula. Itu rasa haus yang datang dari pagi.','Sahur mana yang kurang buat haus?','Nasi dengan ikan masin','Nasi dengan ikan bakar',1,'Yang masin, simpan sedikit untuk selepas berbuka.'],
   ['Masa berpuasa kita tak boleh ganti air yang keluar sebagai peluh. Sebab itu latihan berat tunggu lepas berbuka.','Sesi 20 minit yang berat sesuai bila?','Pukul 3 petang','Selepas berbuka',1,'Sebelum berbuka, pilih yang ringan sahaja.'],
   ['Tidur yang kurang boleh buat kita lebih lapar dan lebih cepat letih.','Malam ini pendek. Apa yang membantu?','Lelap sekejap waktu tengah hari','Tambah latihan berat',0,'Lelap 15 hingga 20 minit pun membantu.'],
   ['Pergerakan kecil sepanjang hari juga guna tenaga, walaupun bukan senaman.','Mana yang dikira sebagai bergerak?','Senaman sahaja','Jalan ke surau dan kemas rumah juga',1,'Semua langkah dikira.'],
+  ['Badan simpan air bersama garam dan tenaga daripada makanan. Bila jadual makan berubah, air itu keluar dulu.','Turun dua kilo dalam lima hari. Apa maknanya?','Kebanyakannya air','Semuanya lemak',0,'Lemak turun perlahan. Jangan kejar nombor.'],
   ['Air manis mudah diminum banyak tetapi tak mengenyangkan.','Bila sesuai minum air manis?','Dulu, sebelum air kosong','Selepas air kosong, segelas kecil',1,'Hilangkan dahaga dengan air kosong dulu.'],
   ['Masa lapar, semua nampak sedap. Rancangan yang dibuat awal lebih mudah diikut.','Sebelum ke bazar?','Tentukan apa nak beli','Tengok dulu, beli semua yang menarik',0,'Peraturan Satu: 1 kuih, 1 lauk, 1 air.'],
   ['Makanan yang digoreng menyerap minyak, jadi tenaganya lebih tinggi untuk saiz yang sama.','Lauk mana lebih ringan?','Ayam goreng tepung','Ayam panggang',1,'Goreng sekali-sekala tak apa. Selang-selikan.'],
   ['Pinggan suku-suku beri sayur, tenaga dan protein tanpa perlu kira apa-apa.','Separuh pinggan untuk apa?','Nasi','Sayur atau ulam',1,'Suku nasi, suku lauk, separuh sayur.'],
-  ['Protein bantu kekalkan otot, terutama bila kita latihan dan makan kurang.','Mana sumber protein?','Tempe','Jem',0,'Telur, ikan, ayam, tauhu dan susu juga.'],
-  ['Kurma beri tenaga cepat, tetapi ia tetap ada gula.','Berapa biji untuk buka kecil?','Satu hingga tiga','Sepuluh',0,'Cukup untuk mula, baru makan utama.'],
   ['Moreh mudah terlupa sebab dimakan sambil berbual.','Cara terbaik untuk moreh?','Ambil satu dalam piring','Makan terus dari dulang',0,'Bila dalam piring, awak nampak jumlahnya.'],
   ['Satu hari yang pendek tak rosakkan kemajuan. Yang susah ialah mula semula selepas lama berhenti.','Badan letih hari ini?','Pilih versi pendek','Paksa sesi penuh',0,'Tekan Tired dan saya pendekkan sesi.'],
   ['Kemajuan bukan berat sahaja: lebih mudah bangun, tangga terasa ringan, tidur lebih baik.','Mana tanda kemajuan?','Nombor penimbang sahaja','Squat terasa lebih senang',1,'Perasan perubahan kecil itu.'],
@@ -26774,10 +26829,13 @@ var RC_LEARN=[
   ['Selepas sebulan makan ikut jadual, mula Raya perlahan-lahan. Perut pun perlu masa.','Pagi Raya?','Satu pinggan, makan perlahan','Balas dendam sebulan',0,'Selamat Hari Raya. Saya bangga dengan awak.']];
 var RC_LEARN_PREP=[
   ['Badan perlu masa untuk biasa dengan gerakan baharu. Sengal ringan pada awal ialah perkara biasa.','Apa tujuan Prep?','Kenal gerakan','Turun berat cepat',0,'Bila puasa bermula, awak dah tahu semuanya.'],
+  ['Waktu yang tetap lebih mudah jadi tabiat.','Waktu latihan terbaik?','Waktu yang awak boleh kekal','Waktu yang orang lain pilih',0,'Kalau tak sesuai, tukar sahaja.'],
   ['Lidah boleh biasa dengan rasa yang kurang manis bila dikurangkan sedikit demi sedikit.','Cara kurangkan manis?','Berhenti mengejut','Sedikit demi sedikit',1,'Mula dengan kurang manis.'],
+  ['Benda yang ada depan mata lebih mudah dibuat, lebih-lebih lagi masa mata separuh buka.','Nak ingat minum masa sahur?','Harap ingat sendiri','Botol di tepi katil',1,'Bangun, capai, minum.'],
+  ['Masa sahur kita mengantuk dan tergesa-gesa. Kerja yang dah siap malam tadi memudahkan pilihan yang baik.','Sahur paling cepat siap?','Telur yang dah direbus semalam','Mula masak dari kosong',0,'Lima minit pun sempat.'],
   ['Tidur awal menjadikan bangun sahur lebih mudah.','Nak bangun sahur dengan segar?','Tidur lebih awal','Jaga sampai sahur',0,'Mula 30 minit lebih awal.'],
-  ['Waktu yang tetap lebih mudah jadi tabiat.','Waktu latihan terbaik?','Waktu yang awak boleh kekal','Waktu yang orang lain pilih',0,'Kalau tak sesuai, tukar sahaja.']];
-function rcLearnOf(k){ return k<0?RC_LEARN_PREP[((k%4)+4)%4]:RC_LEARN[Math.min(k,RAM_DAYS-1)]; }
+  ['Mencuba sekarang lebih selamat, sebab awak masih boleh berhenti, minum dan makan bila-bila masa.','Rasa pening masa mencuba?','Habiskan juga','Berhenti, minum dan makan',1,'Berhenti itu keputusan yang betul.']];
+function rcLearnOf(k){ return k<0?RC_LEARN_PREP[((k%7)+7)%7]:RC_LEARN[Math.min(k,RAM_DAYS-1)]; }
 function rcAnswers(){ var r=ramData(); return r.q||(r.q={}); }
 function rcAnswer(k,i){ rcAnswers()[k]=i; HF.save(); renderRam(); }
 function rcLearnHTML(k){
@@ -26791,6 +26849,36 @@ function rcLearnHTML(k){
     return '<button class="'+c+'"'+(ans?' disabled':'')+' onclick="rcAnswer('+k+','+i+')">'+hesc(t)+'</button>'; }).join('');
   if(ans) h+='<div class="rc-ans">'+rcFace('s')+'<span>'+(a===Q[4]?'Betul. ':'Belum tepat. ')+hesc(Q[5])+'</span></div>';
   return h+'</div></div>';
+}
+
+/* ── which one are you: four people of HITFAT's own, and what the coach tells each.
+   [key, icon, name, in their words, the coach's answer, three steps [title, text, page], a line a day] ── */
+var RC_WHO=[
+  ['lapar','🍽️','Kak Ina','Pukul 11 pagi dah lapar. Sampai Maghrib, semua nak dimakan.','Lapar masa puasa itu biasa. Tapi sahur yang manis atau tertinggal buat ia datang lebih awal. Kita betulkan sahur dulu.',
+    [['Sahur ada protein','Telur, ayam, ikan atau tempe, tambah sayur.','g:sahur'],['Kurangkan masin','Lauk masin masa sahur buat haus datang awal.','g:garam'],['Berbuka dua langkah','Buka kecil, Maghrib, baru makan utama.','buka']],
+    ['Sahur esok, letak telur atau ikan dulu, baru nasi.','Rasa lapar datang dan pergi. Bangun, jalan sekejap, ia reda.','Berbuka nanti, mula kecil. Makanan tak lari.']],
+  ['ngantuk','😴','Abang Man','Berbuka sampai penuh. Masa terawih, mata pun berat.','Perut yang terlalu penuh buat badan rasa berat. Awak tak perlu makan kurang sangat, cuma pecahkan kepada dua dan perlahankan.',
+    [['Berhenti di satu pinggan','Tunggu 20 minit sebelum tambah.','g:kawal'],['Rehat antara dua langkah','Solat Maghrib dulu, baru makan utama.','buka'],['Lelap sekejap siang','15–20 minit selepas Zohor.','g:tidur']],
+    ['Malam ini: satu pinggan, berhenti, tengok jam 20 minit.','Kalau boleh lelap 15 minit lepas Zohor, ambil peluang itu.','Kurangkan gorengan malam ini, terawih rasa lebih ringan.']],
+  ['kuat','💪','Haziq','Puasa ke tidak, saya tetap nak lawan rekod.','Saya suka semangat itu. Tapi bulan ini kita kekalkan kekuatan, bukan pecah rekod. Yang berat simpan untuk selepas berbuka.',
+    [['Pilih waktu yang betul','Sesi berat selepas berbuka sahaja.','latih'],['Ujian bercakap','Tak habis sebut satu ayat? Perlahankan.','g:selamat'],['Rehat pun latihan','Terawih Reset 8 pada hari antara sesi.','wk']],
+    ['Hari ini kemas dulu, bukan berat. Turun kira sampai tiga.','Sebelum berbuka, awak patut boleh berbual masa bergerak.','Tidur kurang semalam? Versi pendek pun kira menang.']],
+  ['henti','🌱','Mira','Minggu pertama semangat. Minggu ketiga, hilang.','Ramai macam awak, dan itu bukan sebab malas. Selalunya sasaran terlalu besar. Kita kecilkan sampai awak boleh buat walaupun letih.',
+    [['Ada versi pendek','Tekan Tired, saya pendekkan sesi.','coach'],['Pangkah kalendar','Satu kotak sehari, tampal di peti ais.','cetak'],['Satu tabiat dulu','Enam titik air pun dah cukup baik.','air']],
+    ['Tak ada masa? Jalan 10 minit pun dikira.','Terlepas semalam? Jangan ganti. Buat yang hari ini sahaja.','Pangkah satu kotak hari ini. Itu sahaja kerja awak.']]];
+function rcWho(){ var w=ramData().who, i; for(i=0;i<RC_WHO.length;i++) if(RC_WHO[i][0]===w) return RC_WHO[i]; return null; }
+function rcSetWho(w){ ramData().who=w; HF.save(); renderRam(); }
+function rcWhoTip(k){ var w=rcWho(); return w?w[6][((k%3)+3)%3]:''; }
+function rcWhoHTML(){
+  var w=rcWho(), h='<div class="ram-h">Which one are you?</div>'+rcSays('Kenal empat orang ini? Pilih yang paling macam awak, dan saya ikut dari situ.')+'<div class="rc-who">';
+  h+=RC_WHO.map(function(x){ var on=w===x; return '<button class="'+(on?'on':'')+'" aria-pressed="'+on+'" onclick="rcSetWho(\''+x[0]+'\')"><i>'+x[1]+'</i><span><b>'+x[2]+'</b>“'+hesc(x[3])+'”</span></button>'+
+    (on?rcSays(x[4])+'<div class="ram-card">'+x[5].map(function(s,i){ return '<div class="ram-step" onclick="ramSet(\''+s[2]+'\')"><span class="ram-no">'+(i+1)+'</span><div class="ram-li-b"><b>'+hesc(s[0])+'</b><span>'+hesc(s[1])+'</span></div></div>'; }).join('')+'</div>':''); }).join('');
+  return h+'</div><div class="ram-note">You can change this any time.</div>';
+}
+/* its row on the Coach tab, with the 20 questions under it */
+function rcWhoRow(){
+  var w=rcWho(); return '<div class="ram-card"><div class="ram-li" onclick="ramSet(\'siapa\')"><span class="ram-ico">'+(w?w[1]:'🙋')+'</span><div class="ram-li-b"><b>Which one are you?</b><span>'+(w?'Macam '+w[2]+' · tekan untuk pelan awak':'Empat orang, empat masalah. Pilih satu.')+'</span></div></div>'+
+    '<div class="ram-li" onclick="ramSet(\'g:faq\')"><span class="ram-ico">❓</span><div class="ram-li-b"><b>Questions</b><span>'+RF_GUIDE.faq.L.length+' soalan, jawapan ringkas</span></div></div></div>';
 }
 
 /* ── asked once, when the app doesn't know ── */
@@ -26848,7 +26936,8 @@ function rcHushed(){ return rcOn() && rcC()==='w'; }
 
 /* what the coach says in the rest: praise, then something light. Nothing about drinking while the fast is on */
 var RC_REST=['Bagus. Bentuk tadi kemas.','Tarik nafas, hembus perlahan.','Awak hadir, itu yang paling susah.','Goyangkan tangan dan kaki.','Kemas. Set seterusnya sama juga.'];
-var RC_REST_FAST=['Bau sambal jiran itu ujian, bukan jemputan.','Sikit lagi. Kurma tu tak lari ke mana.','Perlahankan nafas. Tak perlu laju masa puasa.'];
+var RC_TALK='Cuba sebut satu ayat penuh. Tercungap? Perlahankan.';
+var RC_REST_FAST=['Cuba berbual dengan saya. Kalau tercungap, kita perlahankan.','Bau sambal jiran itu ujian, bukan jemputan.','Sikit lagi. Kurma tu tak lari ke mana.','Perlahankan nafas. Tak perlu laju masa puasa.'];
 var RC_REST_EAT=['Minum seteguk air kalau perlu.','Kuih tadi dah jadi tenaga. Kita guna sekarang.','Seteguk air, bukan sebotol.'];
 function rcRestLine(){
   var A=RC_REST, B=ramPhase()!=='ram'?RC_REST:rcFasting()?RC_REST_FAST:RC_REST_EAT, n=pl.done||0;
@@ -26860,6 +26949,8 @@ function rcBub(t,k){ return '<div class="rc-bub">'+rcFace('s')+'<div><b>'+hesc(k
 function rcLineAt(ex,el){
   var T=rcTech(ex.n), half=Math.floor((pl.len||ex.dur)/2);
   if(T[3] && el>=half && el<half+5) return 'Tukar sisi sekarang.';
+  /* the talk test, once a block, only while the fast is on */
+  if(ex.rs===2 && el>=12 && el<20 && rcFasting() && pl.exs[pl.i-1] && pl.exs[pl.i-1].rs===1) return RC_TALK;
   if(ex.rs>1) return el<8?rcWeek(ramK()).f+'.':'';
   if(ex.dur<40) return el<9?T[0]:el<18?T[1]:'';
   return el<7?T[0]:el<16?T[1]:el<23?'Elak: '+T[2]:'';
@@ -26895,7 +26986,7 @@ function rcPl(stage,arg){
     set('pl-rdm',pl.meta.ram==='one'?'':(rcShort()?'Short version · ':'')+'about '+nx+' min');
     if($('pl-rds')) $('pl-rds').innerHTML='';
     set('pl-rdgo','Start');
-    if($('pl-rdf')) $('pl-rdf').innerHTML=pl.meta.ram==='one'?'':rcBub(rcFasting()?'Awak sedang berpuasa. Ringan sahaja, dan berhenti kalau pening.':'Letak telefon supaya awak nampak saya. Kita mula perlahan.');
+    if($('pl-rdf')) $('pl-rdf').innerHTML=pl.meta.ram==='one'?'':rcBub(rcFasting()?'Awak sedang berpuasa. Ikut rentak yang awak masih boleh berbual, dan berhenti kalau pening.':'Letak telefon supaya awak nampak saya. Kita mula perlahan.');
   } else if(stage==='done') rcDone();
 }
 /* one bar for each block, as long as the block */
@@ -27218,10 +27309,10 @@ function ruCoachHTML(){
   if(ph==='before'){ k=-RAM_PREP; ph='prep'; }
   today=k===now;
   h+='<div class="lx-who">'+rcFace('l')+'<div><b>'+rcCoach().n+'</b><span>With you every day of Ramadhan</span></div></div>';
-  if(ph==='syawal' || ph==='after') return '<div class="lx-chat">'+h+rcSays('Tahniah, awak dah sampai ke Syawal. Makan perlahan, bergerak sikit setiap hari, dan sambung puasa enam bila bersedia.')+'</div>';
+  if(ph==='syawal' || ph==='after') return '<div class="lx-chat">'+h+rcSays('Tahniah, awak dah sampai ke Syawal. Makan perlahan, bergerak sikit setiap hari, dan sambung puasa enam bila bersedia. Penimbang naik minggu Raya? Sebahagian besarnya air, jadi jangan risau.')+rcWhoRow()+'</div>';
   h+='<div class="lx-dayk">'+(ph==='prep'?'Prep (bonus) · Day '+(RAM_PREP+k+1)+' / '+RAM_PREP:'Day '+(k+1)+' / '+RAM_DAYS)+(today?'':'<button onclick="ramPick=null;renderRam()">Back to today</button>')+'</div>';
-  if(today){ h+=rcSays(rcNote(k),(ph==='prep'?'':'Week '+(Math.floor(k/7)+1)+': ')+rcWeek(k).n); if(ruOfDay(k) && !ramTrained()) h+=rcFeelHTML(); }
-  h+=rcLearnHTML(k);
+  if(today){ h+=rcSays(rcNote(k),(ph==='prep'?'':'Week '+(Math.floor(k/7)+1)+': ')+rcWeek(k).n); if(ph==='ram' && rcWho()) h+=rcSays(rcWhoTip(k),'For you'); if(ruOfDay(k) && !ramTrained()) h+=rcFeelHTML(); }
+  h+=rcLearnHTML(k); if(today) h+=rcWhoRow();
   if(ph==='ram' && today) h+='<div class="ram-card"><div class="ram-li" onclick="ramSet(\'buka\')"><span class="ram-ico">'+glyph('food')+'</span><div class="ram-li-b"><b>Iftar in 2 Steps</b><span>Small bite → Maghrib → main meal</span></div><span class="ram-chk'+(((ramDay().i||0)&3)===3?' on':'')+'"></span></div>'+
       '<div class="ram-li" onclick="scRamToggle();ramRefresh()"><span class="ram-ico">'+glyph('moon')+'</span><div class="ram-li-b"><b>Fasting today</b><span>Mark it once you have broken your fast</span></div><span class="ram-chk'+(dy.ram?' on':'')+'"></span></div></div>';
   return '<div class="lx-chat">'+h+(today?ramBaraHTML(ramPose(),ramBara()):'')+'</div>';
