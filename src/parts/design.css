@@ -8352,3 +8352,64 @@ button.kl-tile.kl-tgo{display:block;width:100%;border:0;font:inherit;text-align:
   body.ramprint .rf-print,body.ramprint .rf-print *{visibility:visible}
   body.ramprint .rf-print{position:absolute;left:0;top:0;width:100%}
 }
+
+/* ═══ RAMADHAN FIT 30: the coach (ramcoach.js, 23 Dec 2026) ═══ */
+.rc-face{display:block;width:46px;height:46px;border-radius:50%;flex:none;background:var(--surface2) center/cover;}
+.rc-face.s{width:34px;height:34px}.rc-face.l{width:64px;height:64px;box-shadow:0 0 0 3px rgba(255,255,255,.9)}
+.rc-says{display:flex;gap:12px;align-items:flex-start;margin:14px 2px;color:var(--txt);font-size:15px;line-height:1.45}
+.rc-says b{display:block;font-size:12.5px;color:var(--dim);font-weight:600;margin-bottom:1px}
+.rc-hero{position:relative;overflow:hidden;border-radius:22px;min-height:210px;margin-top:8px;color:#fff;background:#141416;display:flex;align-items:flex-end}
+.rc-hero-p{position:absolute;inset:0;background:center 18%/cover}
+.rc-m .rc-hero-p{left:32%;background-position:center}
+.rc-hero:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,20,22,0) 20%,rgba(20,20,22,.88) 82%)}
+.rc-m.rc-hero:after{background:linear-gradient(90deg,#141416 32%,rgba(20,20,22,0) 72%),linear-gradient(180deg,rgba(20,20,22,0) 40%,rgba(20,20,22,.8))}
+.rc-hero-tx{position:relative;z-index:1;padding:16px 18px}
+.rc-hero-tx span{display:block;font-size:13px;font-weight:600;opacity:.9}
+.rc-hero-tx b{display:block;font-family:'Oswald',sans-serif;font-size:30px;font-weight:600;line-height:1.1;margin:2px 0 4px}
+.rc-hero-tx em{font-style:normal;font-size:13.5px;opacity:.95}
+.rc-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:12px 0 4px}
+.rc-strip button{border:0;background:none;color:var(--dim);padding:6px 0 8px;border-radius:14px;cursor:pointer;min-height:52px}
+.rc-strip i{display:block;font:500 11px 'Inter',sans-serif}.rc-strip b{display:block;font:700 16px 'Inter',sans-serif;color:var(--txt);margin-top:2px}
+.rc-strip .now b{color:#E30613}.rc-strip .on{background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line)}
+.rc-strip .done:after{content:'';display:block;width:6px;height:6px;border-radius:50%;background:#1B8A57;margin:3px auto 0}
+.rc-chk .rc-says{margin-top:4px}
+.rc-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.rc-chips button{border:1px solid var(--line);background:var(--surface);color:var(--txt);border-radius:12px;padding:11px 2px;font:600 12.5px 'Inter',sans-serif;cursor:pointer;min-height:44px}
+.rc-chips .on{background:var(--txt);color:var(--surface);border-color:var(--txt)}
+.rc-det{margin:10px 0 16px;color:var(--txt)}.rc-det summary{font:600 14px 'Inter',sans-serif;padding:12px 2px;cursor:pointer}
+.rc-blk{margin:6px 0 18px}.rc-blk-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;color:var(--txt)}
+.rc-blk-h b{font-family:'Oswald',sans-serif;font-size:18px;font-weight:600}.rc-blk-h span{font-size:12.5px;color:var(--dim);white-space:nowrap}
+.rc-blk p{font-size:13.5px;line-height:1.45;color:var(--dim);margin:2px 0 4px}
+.rc-why{font-size:13.5px;line-height:1.5;margin-top:10px}.rc-why b{display:block}
+.rf-mis span svg{width:20px;height:20px;color:#E30613}
+.rc-q{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.rc-q>b{font-size:13px;color:var(--dim)}
+.rc-q p{font-size:15px;font-weight:600;margin:2px 0 8px;line-height:1.35}
+.rc-q button{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--txt);border-radius:12px;padding:12px;margin-top:6px;font:500 14px/1.35 'Inter',sans-serif;cursor:pointer}
+.rc-q .ok{border-color:#1B8A57;background:#E3F7EE;color:#0F5A37;font-weight:600}.rc-q .no{border-color:#E30613;color:#B5121B}.rc-q .off{opacity:.6}
+.rc-ans{display:flex;gap:10px;align-items:center;font-size:14px;line-height:1.4;margin-top:12px}
+.rc-gate{padding:24px 0}.rc-gate-t{font-family:'Oswald',sans-serif;font-size:28px;font-weight:600;color:var(--txt)}
+.rc-gate-g{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.rc-gate-g button{border:1px solid var(--line);background:var(--surface);color:var(--txt);border-radius:20px;padding:0 0 14px;overflow:hidden;cursor:pointer}
+.rc-gate-g span{display:block;aspect-ratio:1;background:center/cover;margin-bottom:12px}.rc-gate-g b{display:block;font:700 16px 'Inter',sans-serif}.rc-gate-g em{font:500 12.5px 'Inter',sans-serif;color:var(--dim)}
+/* the player */
+.rc-bub{display:flex;gap:10px;align-items:flex-start;max-width:350px;padding:10px 14px 10px 10px;border-radius:18px;background:rgba(12,12,14,.78);color:#fff;font:600 15px/1.38 'Inter',system-ui,sans-serif;text-align:left;text-shadow:none}
+#play .rc-bub b,#pl-rest .rtip .rc-bub b{display:block;font-size:11.5px;font-weight:600;letter-spacing:0;text-transform:none;color:rgba(255,255,255,.72);margin:0}
+#play.rmd .pl-head .pl-segs i.rcn{background:linear-gradient(90deg,#fff var(--b,0%),rgba(255,255,255,.3) var(--b,0%))}
+#play.rmd .pl-head .pl-segs i{min-width:0}
+#play.rmd .pl-mv:empty{display:none}
+#play.rmd #pl-ready .rdf .rc-bub{margin-top:14px;background:rgba(255,255,255,.1)}
+#play.rmd #pl-done .rc-bub{margin:12px auto;background:rgba(255,255,255,.1)}
+#rc-brief{display:none}
+#rc-brief.on{position:absolute;inset:0;z-index:45;display:flex;flex-direction:column;box-sizing:border-box;padding:calc(74px + env(safe-area-inset-top,0px)) 22px calc(22px + env(safe-area-inset-bottom,0px));color:#fff;background:rgba(10,10,12,.74)}
+#play.briefing .pl-top{z-index:46}
+#play.briefing .pl-top .pl-ic{visibility:hidden}
+.rcb-top{display:flex;justify-content:space-between;font-size:14px;font-weight:600}.rcb-top span{color:rgba(255,255,255,.75)}.rcb-top em{font-style:normal;font-variant-numeric:tabular-nums}
+.rcb-t{font-family:'Oswald',sans-serif;font-size:32px;font-weight:600;line-height:1.12;margin:6px 0 16px}
+.rcb-l div{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:14px;color:rgba(255,255,255,.72);transition:background .3s,color .3s}
+.rcb-l .on{background:#fff;color:#141416}.rcb-l i{font-style:normal;font-weight:700;width:16px}.rcb-l b{flex:1;font-size:16px;font-weight:600}.rcb-l span{font-size:12.5px;white-space:nowrap}
+.rcb-c{display:flex;gap:16px;align-items:center;margin-top:auto;min-height:104px}.rcb-c p{margin:0;font-size:19px;line-height:1.35;font-weight:600}
+#rc-brief>button{margin-top:16px;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;border-radius:99px;padding:14px;font:600 15px 'Inter',sans-serif;cursor:pointer}
+@media (orientation:landscape) and (max-height:500px){#rc-brief.on{padding-top:52px;padding-bottom:12px;overflow:auto}.rcb-t{font-size:24px;margin-bottom:6px}.rcb-l div{padding:6px 12px}.rcb-c{min-height:70px}}
+@media (prefers-reduced-motion:reduce){.rcb-l div{transition:none}}
+/* while the coach explains, the player's own controls step aside: only the clip shows behind */
+#play.briefing .pl-bot,#play.briefing .pl-head,#play.briefing .pl-learn,#play.briefing #pl-err{visibility:hidden}
