@@ -177,10 +177,10 @@ function rfStartHTML(){
     '<div class="ram-note">Ada penyakit, hamil atau makan ubat? Tanya doktor dulu. <a onclick="ramSet(\'g:selamat\')">Panduan keselamatan</a></div></div>';
   if(rrStep===2){
     T=ramTimes(ramPlanDay());
-    h='<div class="rr-pg"><b class="lx-w">When will<br>you train?</b><div class="rr-when">'+['sahur','pre','','maghrib','iftar2h','terawih'].map(function(k){
-      if(!k) return '<div class="rr-azan">'+ruI('moon')+'<span>Maghrib <b>'+ramClock(T.maghrib)+'</b></span></div>';   /* the azan, so the times read as start times */
+    h='<div class="rr-pg"><b class="lx-w">When will<br>you train?</b><div class="rr-when">'+['sahur','pre','','iftar2h','terawih'].map(function(k){
+      if(!k) return '<div class="rr-azan">'+ruI('moon')+'<span>Maghrib <b>'+ramClock(T.maghrib)+'</b> · eat, solat, rest</span></div>';   /* the azan, so the times read as start times */
       var x=RAM_SLOTS.filter(function(s){ return s.k===k; })[0], on=ramSlot().k===k, c=ramClock(ramSlotAt(x)).split(' ');
-      return '<button class="'+(on?'on':'')+'" aria-pressed="'+on+'" onclick="ramSetSlot(\''+k+'\')"><b>'+c[0]+'<i>'+c[1]+'</i></b><span>'+x.w+'<em>'+x.y+'</em></span>'+(on?ruI('check'):k==='maghrib'?'<u>'+x.tag+'</u>':'')+'</button>'; }).join('')+'</div>';
+      return '<button class="'+(on?'on':'')+'" aria-pressed="'+on+'" onclick="ramSetSlot(\''+k+'\')"><b>'+c[0]+'<i>'+c[1]+'</i></b><span>'+x.w+'<em>'+x.y+'</em></span>'+(on?ruI('check'):k===ramSlotBest()?'<u>Best for you</u>':'')+'</button>'; }).join('')+'</div>';
     return h+'<div class="rr-neg"><label>'+(ramPhase()==='ram'?'Today':'Ramadhan Day 1')+'<select aria-label="Your state" onchange="ramSetNeg(this.value)">'+RAM_NEGERI.map(function(n){ return '<option value="'+n[0]+'"'+(n[0]===ramNeg()[0]?' selected':'')+'>'+n[1]+'</option>'; }).join('')+'</select></label></div>'+
       '<div class="ram-note">'+(t==='hard'&&ramSlot().k==='pre'?'Sebelum berbuka, sesi awak jadi versi ringan. Yang kuat hanya lepas berbuka.':'Waktu mula latihan (anggaran).')+'</div></div>';
   }

@@ -10983,7 +10983,7 @@ html body #ramp :is(.ram-h,.rf-day-t,.rc-blk-h b,.ram-lvl-n,.ram-timer,.ram-ring
 .rr-pace button:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,8,10,.86) 20%,rgba(8,8,10,.1) 88%)}.rr-pace .on{box-shadow:0 0 0 3px var(--lx)}:root[data-ram="light"] .rr-pace .on{box-shadow:0 0 0 3px var(--lxt)}
 .rr-pace span{font-size:14px;color:#DCDCDF}.rr-pace b{display:block;font-size:20px;font-weight:700;color:#fff;margin:2px 0}.rr-pace i{font-style:normal;font-weight:700;color:#E1FE00}.rr-pace em{position:absolute;right:14px;top:14px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#E1FE00;color:#0B0B0C}.rr-pace em svg{width:17px;height:17px;stroke-width:3}
 .rr-when{display:grid;gap:9px}.rr-when button{display:flex;align-items:center;gap:15px;min-height:70px;border:0;border-radius:16px;padding:8px 16px;background:var(--surface);color:var(--txt);text-align:left;font:inherit;cursor:pointer}.rr-when .on{background:var(--lx);color:var(--on)}
-.rr-when b{flex:0 0 88px;font-size:25px;font-weight:800;letter-spacing:-.6px;font-variant-numeric:tabular-nums}.rr-when b i{font-style:normal;font-size:13px;font-weight:600;margin-left:3px}.rr-when span{flex:1;font-size:15px;font-weight:600}.rr-when em{display:block;font-style:normal;font-weight:400;font-size:13px;opacity:.72}.rr-when svg{stroke-width:2.8!important}
+.rr-when b{flex:0 0 94px;font-size:25px;font-weight:800;letter-spacing:-.6px;font-variant-numeric:tabular-nums}.rr-when b i{font-style:normal;font-size:13px;font-weight:600;margin-left:3px}.rr-when span{flex:1;font-size:15px;font-weight:600}.rr-when em{display:block;font-style:normal;font-weight:400;font-size:13px;opacity:.72}.rr-when svg{stroke-width:2.8!important}
 .rr-when u{flex:none;text-decoration:none;font-size:11.5px;font-weight:700;border-radius:5px;padding:4px 8px;background:var(--x-tint);color:var(--lxt)}
 .rr-azan{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--dim);margin:1px 4px}.rr-azan:after{content:'';flex:1;height:1px;background:var(--x-ring)}#ramp .rr-azan b{flex:none;font-size:14px;letter-spacing:0;color:var(--txt)}#ramp .rr-azan svg{width:16px;height:16px;color:var(--lxt)}.rr-azan span{flex:none;font-weight:400;font-size:14px}
 .rr-neg{margin-top:14px;font-size:14px;color:var(--dim)}.rr-neg label{display:flex;align-items:center;gap:10px;white-space:nowrap}.rr-neg select{flex:1;min-width:0;min-height:40px;border:0;border-radius:99px;padding:0 14px;background:var(--surface);color:var(--txt);font:600 14px 'Inter',sans-serif}
@@ -26077,13 +26077,12 @@ var RAM_NEGERI=[
   ['lbn','Labuan',5.280,115.241]];
 
 /* the five times to train. "at" turns today's prayer times into the hour of the session */
-/* `at` is when the workout starts, not the azan. Seth, 23 Dec 2026: "magrib dalam pukul 7-7.20, ko rasa
-   sesuai ke?": twenty minutes was too tight for dates, water and solat, so it is thirty now */
+/* `at` is when the workout starts. Seth, 23 Dec 2026: "biasa lepas magrib orang mkn dlu, jadi mcm x sesuai je
+   workout". So nothing is offered right after Maghrib: before iftar, or once the food has settled */
 var RAM_SLOTS=[
-  {k:'pre',     t:'30–45 min before iftar', s:'Dalam rumah, ringan sahaja. Berbuka terus lepas habis.', tag:'Light', w:'Before iftar', y:'Light only, then break your fast', c:'am', at:function(T){ return T.maghrib-0.75; }},
-  {k:'maghrib', t:'After Maghrib',               s:'Buka kecil dulu (kurma + air), solat, latih, baru makan utama.', tag:'Best for most', w:'After Maghrib', y:'Dates, solat, then train', c:'ok', at:function(T){ return T.maghrib+0.5; }},
-  {k:'iftar2h', t:'1–2 hours after iftar',       s:'Paling selesa kalau tak ke terawih. Makan sederhana dulu.', tag:'No terawih', w:'Later at night', y:'Eat first, if you skip terawih', c:'gr', at:function(T){ return T.maghrib+1.5; }},
-  {k:'terawih', t:'After terawih',               s:'Sesi pendek sebelum tidur. Jangan potong tidur terlalu banyak.', tag:'Popular', w:'After terawih', y:'Short, then sleep', c:'red', at:function(T){ return T.isyak+1.5; }},
+  {k:'pre',     t:'Before iftar',         s:'Dalam rumah, ringan sahaja. Lepas habis, terus berbuka dan makan dengan tenang.', tag:'Light', w:'Before iftar', y:'Light, then eat', c:'am', at:function(T){ return T.maghrib-0.75; }},
+  {k:'iftar2h', t:'2 hours after iftar',  s:'Makan dulu, biar perut turun, baru latih. Sesuai kalau tak ke terawih malam itu.', tag:'No terawih', w:'2 hours after iftar', y:'Food has settled, no terawih', c:'gr', at:function(T){ return T.maghrib+2; }},
+  {k:'terawih', t:'After terawih',               s:'Sesi pendek sebelum tidur. Jangan potong tidur terlalu banyak.', tag:'Popular', w:'After terawih', y:'Train, then sleep', c:'ok', at:function(T){ return T.isyak+1.5; }},
   {k:'sahur',   t:'Before sahur',                s:'Untuk yang memang biasa bangun awal. Sahur jadi makan lepas latihan.', tag:'Early', w:'Before sahur', y:'Train, then eat', c:'gr', at:function(T){ return T.imsak-1.25; }}];
 /* the times to plan with: until Ramadhan comes, those of its first day (Maghrib is about 15 minutes later in
    February than in December) */
@@ -26181,7 +26180,12 @@ function ramLeft(h){ var m=Math.max(0,Math.round(h*60)), H=Math.floor(m/60), M=m
 
 /* ── training ── */
 function ramTier(){ return ramData().tier||''; }
-function ramSlot(){ var k=ramData().slot||'maghrib'; for(var i=0;i<RAM_SLOTS.length;i++) if(RAM_SLOTS[i].k===k) return RAM_SLOTS[i]; return RAM_SLOTS[1]; }
+/* what we would pick for them: the light one before iftar, the strong one after terawih */
+function ramSlotBest(){ return ramTier()==='medium'?'pre':'terawih'; }
+function ramSlot(){
+  var f=function(k){ return RAM_SLOTS.filter(function(s){ return s.k===k; })[0]; };
+  return f(ramData().slot) || f(ramSlotBest());   /* 'maghrib' may still be saved from before */
+}
 /* Hard is never done fasting: before berbuka it is Iftar Ready 12 */
 function ramSessKey(k){
   if(k==null) k=ramK();
@@ -26505,7 +26509,7 @@ function rfMenuHTML(){
 var RF_GUIDE={
   mula:{ic:'📘',t:'Quick Start Guide',p:'Semua yang awak perlu tahu dalam 1 minit.',L:[
     ['Pilih tahap','Move Daily (langkah sahaja), Iftar Ready 12 (3× seminggu) atau After Iftar 20 (4× seminggu). Boleh tukar bila-bila.'],
-    ['Pilih waktu','Lima pilihan. Masa berpuasa, ringan sahaja. Sesi Hard hanya lepas berbuka.'],
+    ['Pilih waktu','Empat pilihan. Masa berpuasa, ringan sahaja. Sesi Hard hanya lepas berbuka.'],
     ['Setiap hari','Buka Workout untuk sesi dan air. Buka Coach untuk pelajaran, misi, berbuka 2 langkah dan puasa.'],
     ['Hari rehat','Hari tanpa sesi: Terawih Reset 8 atau jalan kaki.'],
     ['Terlepas sehari?','Tak apa. Sambung esok. Kalendar kekal.'],
@@ -26515,7 +26519,7 @@ var RF_GUIDE={
     ['Ujian bercakap','Cuba sebut satu ayat penuh masa bergerak. Kalau tercungap sebelum habis ayat, perlahankan. Sebelum berbuka, awak patut boleh berbual.'],
     ['Tanya doktor dulu','Kencing manis, darah tinggi, sakit jantung atau buah pinggang, hamil, menyusu, atau makan ubat.'],
     ['Masa berpuasa','Ringan dan dalam rumah sahaja. Tiada sesi berat sebelum berbuka.'],
-    ['Lepas berbuka','Tunggu sekejap lepas makan utama. Minum air sepanjang sesi.'],
+    ['Lepas berbuka','Makan dulu dan tunggu 1½ hingga 2 jam. Minum air sepanjang sesi.'],
     ['Wanita yang uzur','Boleh teruskan sesi ringan, dan minum air semasa latihan.'],
     ['Waktu solat','Waktu dalam app ialah anggaran. Ikut azan masjid atau JAKIM.']]},
   sahur:{ic:'🍳',t:'Sahur Kilat',p:'Bangun lambat? Lima pilihan siap dalam 10 minit. Minum segelas air dulu.',L:[
@@ -26581,7 +26585,7 @@ var RF_GUIDE={
   faq:{ic:'❓',t:'Soal jawab',p:'20 soalan yang selalu ditanya. Tekan untuk jawapan.',gr:[['Latihan',9],['Makan dan minum',5],['Berat dan badan',3],['Program',3]],L:[
     ['Boleh latihan masa puasa?','Ringan sahaja, dalam rumah, 30–45 minit sebelum berbuka. Sesi berat lepas berbuka.'],
     ['Boleh latih lepas sahur?','Kurang sesuai. Air yang keluar sebagai peluh tak boleh diganti sampai Maghrib. Kalau suka waktu awal, latih sebelum sahur.'],
-    ['Berapa lama lepas makan baru boleh latih?','Lepas buka kecil dan solat Maghrib, awak dah boleh mula. Lepas makan utama, tunggu 60 hingga 90 minit.'],
+    ['Berapa lama lepas makan baru boleh latih?','Tunggu 1½ hingga 2 jam. Kalau baru ambil kurma dan air sahaja, awak boleh mula lepas solat Maghrib, kemudian baru makan.'],
     ['Macam mana nak tahu saya latih terlalu kuat?','Guna ujian bercakap. Kalau tak habis sebut satu ayat penuh, perlahankan. Sebelum berbuka, awak patut boleh berbual.'],
     ['Otot saya akan hilang?','Latih kekuatan beberapa kali seminggu, makan protein masa sahur dan berbuka, dan jaga tidur. Itu bantu kekalkan otot. Bulan ini sasaran kita kekalkan, bukan pecah rekod.'],
     ['Terawih kira senaman?','Niatnya ibadah, bukan senaman. Tapi badan awak memang bergerak, dan langkah ke masjid tetap dikira.'],
@@ -27194,6 +27198,8 @@ function ruPic(w){ return 'background-image:url(\''+rfWkPic(w)+'\')'; }
 /* the workout of a day of the program; none on a Move Daily day */
 function ruOfDay(k){ var key=ramPhase(k)==='prep'?'prep':ramSessKey(k), i; if(!key) return null; for(i=0;i<RF_WK.length;i++) if(RF_WK[i].key===key && RF_WK[i].v===ramV(k)%RAM_SESS[key].v.length) return RF_WK[i]; return null; }
 /* for after iftar only, and the fast is on now */
+/* just eaten: from Maghrib until an hour and a half later */
+function ruFull(){ if(ramPhase()!=='ram') return false; var m=ramTimes().maghrib, h=ramNowH(); return h>=m && h<m+1.5; }
 function ruLock(w){ return !!w && w.when==='post' && rcFasting(); }
 
 /* ── icons: filled for the four places at the bottom, plain lines elsewhere ── */
@@ -27492,6 +27498,7 @@ function rfWkHTML(id){
     rcSays('Awak masih berpuasa. Sesi ini berat, kita tunggu lepas berbuka supaya awak boleh minum. Kalau nak bergerak sekarang, pilih yang ringan.')+
     '<button class="ram-go2" onclick="'+go+'">I am not fasting today · Start</button>';
   else h+='<button class="lx-start" onclick="'+go+'">Start workout</button>';
+  if(!ill && !lock && ruFull() && w.shelf!=='reset') h+=rcSays('Baru lepas makan? Biar perut turun dulu. Lebih kurang '+ramClock(Math.ceil((ramTimes().maghrib+1.5)*12)/12)+' baru sedap nak latih.');
   if(today && !ramTrained()) h+=rcFeelHTML();
   h+='<div class="lx-facts"><div><b>'+mn+'</b><span>min</span></div><div><b>'+Math.max(1,S.r-(sh?1:0))+'</b><span>'+(S.r-(sh?1:0)>1?'sets':'set')+'</span></div><div><b>'+S.w+'s</b><span>work</span></div><div><b>'+S.rest+'s</b><span>rest</span></div></div>';
   h+='<div id="ru-moves"></div>'+rcBlocksHTML(w.key,w.v,sh);
@@ -27676,10 +27683,10 @@ function rfStartHTML(){
     '<div class="ram-note">Ada penyakit, hamil atau makan ubat? Tanya doktor dulu. <a onclick="ramSet(\'g:selamat\')">Panduan keselamatan</a></div></div>';
   if(rrStep===2){
     T=ramTimes(ramPlanDay());
-    h='<div class="rr-pg"><b class="lx-w">When will<br>you train?</b><div class="rr-when">'+['sahur','pre','','maghrib','iftar2h','terawih'].map(function(k){
-      if(!k) return '<div class="rr-azan">'+ruI('moon')+'<span>Maghrib <b>'+ramClock(T.maghrib)+'</b></span></div>';   /* the azan, so the times read as start times */
+    h='<div class="rr-pg"><b class="lx-w">When will<br>you train?</b><div class="rr-when">'+['sahur','pre','','iftar2h','terawih'].map(function(k){
+      if(!k) return '<div class="rr-azan">'+ruI('moon')+'<span>Maghrib <b>'+ramClock(T.maghrib)+'</b> · eat, solat, rest</span></div>';   /* the azan, so the times read as start times */
       var x=RAM_SLOTS.filter(function(s){ return s.k===k; })[0], on=ramSlot().k===k, c=ramClock(ramSlotAt(x)).split(' ');
-      return '<button class="'+(on?'on':'')+'" aria-pressed="'+on+'" onclick="ramSetSlot(\''+k+'\')"><b>'+c[0]+'<i>'+c[1]+'</i></b><span>'+x.w+'<em>'+x.y+'</em></span>'+(on?ruI('check'):k==='maghrib'?'<u>'+x.tag+'</u>':'')+'</button>'; }).join('')+'</div>';
+      return '<button class="'+(on?'on':'')+'" aria-pressed="'+on+'" onclick="ramSetSlot(\''+k+'\')"><b>'+c[0]+'<i>'+c[1]+'</i></b><span>'+x.w+'<em>'+x.y+'</em></span>'+(on?ruI('check'):k===ramSlotBest()?'<u>Best for you</u>':'')+'</button>'; }).join('')+'</div>';
     return h+'<div class="rr-neg"><label>'+(ramPhase()==='ram'?'Today':'Ramadhan Day 1')+'<select aria-label="Your state" onchange="ramSetNeg(this.value)">'+RAM_NEGERI.map(function(n){ return '<option value="'+n[0]+'"'+(n[0]===ramNeg()[0]?' selected':'')+'>'+n[1]+'</option>'; }).join('')+'</select></label></div>'+
       '<div class="ram-note">'+(t==='hard'&&ramSlot().k==='pre'?'Sebelum berbuka, sesi awak jadi versi ringan. Yang kuat hanya lepas berbuka.':'Waktu mula latihan (anggaran).')+'</div></div>';
   }
