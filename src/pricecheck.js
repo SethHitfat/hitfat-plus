@@ -14,6 +14,7 @@ if (typeof SYNC_PRICE !== 'undefined') out['prog_'+SYNC_ID] = String(SYNC_PRICE)
 if (typeof D6 !== 'undefined') out['prog_'+D6.id] = String(D6.price);
 SCAN_PRODUCTS.forEach(function(s){ out[s.sku] = String(s.price); });
 SUB_PLANS.forEach(function(s){ out[s.sku] = String(s.price); });
+BARA_PKGS.forEach(function(p){ out[p.id] = String(p.price); });
 print(JSON.stringify(out));
 `;
 (0, eval)(all);

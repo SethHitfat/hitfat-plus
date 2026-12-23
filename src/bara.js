@@ -9,19 +9,26 @@
    who may ask, holds the 20 messages a day and logs the tokens of each
    member; nothing here can be edited to get past it.
 
-   Hidden (BARA_LIVE=false): only the listed accounts see the door, and no
-   payment is taken. The prices are the preview's samples, not final.
+   How it is sold (23 Dec 2026, after RestOrTrain: try it, then subscribe):
+   anyone may set Bara up and ask 5 things a month. The sixth question, the
+   check-in review and the Ramadan plan open the VIP page; a package is paid
+   once through Bayarcash (store.js payNow, sku vip_3m/6m/12m) for its whole
+   length, never renews by itself, and paying again adds to the end date.
+
+   Hidden (BARA_LIVE=false): only the listed accounts see the door, and
+   pay-create sells it to nobody else (hold, in deploy/_shared/catalogue.ts).
+   The prices are the preview's samples, not final.
 
    What is kept: HF.data.bara (answers, the week, the talk, check-ins). The
    weight is the app's own log and a finished session is one of the app's
    own sessions, so Progress, the streak and the HITFAT Score all count them. */
 
 var BARA_LIVE=false, BARA_TESTERS=['sethnasser1991@gmail.com','hitfat91@gmail.com'];
-var BARA_CAP=20, BARA_ROUNDS=3;
+var BARA_CAP=20, BARA_FREE=5, BARA_ROUNDS=3;
 var BARA_PKGS=[
-  {id:'vip_3m', name:'3 bulan', price:149, per:50, note:''},
-  {id:'vip_6m', name:'6 bulan', price:249, per:42, note:'Paling popular'},
-  {id:'vip_12m', name:'12 bulan', price:399, per:33, note:'Paling jimat'}
+  {id:'vip_3m', name:'3 bulan', price:149, per:50, days:92, note:''},
+  {id:'vip_6m', name:'6 bulan', price:249, per:42, days:183, note:'Paling popular'},
+  {id:'vip_12m', name:'12 bulan', price:399, per:33, days:365, note:'Paling jimat'}
 ];
 /* Ramadan and Raya are estimates until announced; also in deploy/bara/brain.ts */
 var BARA_PHASES=[
@@ -79,7 +86,20 @@ function baraHas(a,v){ return !!a && a.indexOf(v)>=0; }
 function baraTester(){ return !!HF.email && baraHas(BARA_TESTERS,String(HF.email).toLowerCase()); }
 function baraVisible(){ return BARA_LIVE || baraTester(); }
 /* The function's word when it has answered; a tester may look around before it is deployed. */
-function baraMay(){ return _ba.srv ? !!_ba.srv.allowed : baraTester(); }
+function baraMay(){ return _ba.srv ? !!_ba.srv.allowed : baraVisible(); }
+function baraAdmin(){ return _ba.srv ? !!_ba.srv.admin : baraTester(); }
+/* the date VIP runs to, or '' */
+function baraVip(){
+  var a=_ba.srv&&_ba.srv.vip?_ba.srv.vip.until:'', b=_ent.vipUntil||'';
+  if(!liveDate(a)) a=''; if(!liveDate(b)) b='';
+  return a&&b?(new Date(a)>new Date(b)?a:b):a||b;
+}
+/* 'vip', 'admin' (the full coach, unpaid) or 'free' (5 messages a month) */
+function baraMode(){ return baraVip()?'vip':baraAdmin()&&baraS().in!=='free'?'admin':'free'; }
+function baraFree(){ return baraMode()==='free'; }
+function baraCap(){ return baraFree()?BARA_FREE:BARA_CAP; }
+function baraKey(){ return baraFree()?iso(0).slice(0,7):iso(0); }     /* free counts the month */
+function baraDaysLeft(){ var v=baraVip(); return v?Math.max(0,Math.ceil((new Date(v)-new Date())/864e5)):0; }
 
 /* ── the member ── */
 function baraS(){
@@ -103,7 +123,7 @@ function baraStreak(){
   return n;
 }
 function baraChecked(){ return baraHas(baraS().checks,iso(0)); }
-function baraUsed(){ var u=baraS().used; return u && u.d===iso(0) ? u.n : 0; }
+function baraUsed(){ var u=baraS().used; return u && u.d===baraKey() ? u.n : 0; }
 
 /* ── the week ── */
 function baraToday(){ return (new Date().getDay()+6)%7; }
@@ -185,6 +205,7 @@ function baraMoveHint(){
 
 /* ── talking to the function ── */
 function baraCall(body){
+  if(baraS().in==='free' && !baraVip()) body.as='free';
   return scanToken().then(function(tk){
     if(!tk) throw {msg:'Log masuk dulu untuk guna Bara.'};
     return fetch(SUPA_URL+'/functions/v1/bara',{method:'POST',
@@ -200,7 +221,7 @@ function baraStatus(){
   var uid=HF.userId;
   return baraCall({action:'status'}).then(function(j){
     if(uid!==HF.userId) return;
-    _ba.srv=j; if(typeof j.used==='number') baraS().used={d:iso(0),n:j.used};
+    _ba.srv=j; if(typeof j.used==='number') baraS().used={d:baraKey(),n:j.used};
     if(_ba.view) baraShow();
   },function(){ /* not deployed yet, or no signal: the page still opens for a tester */ });
 }
@@ -217,11 +238,12 @@ function baraSend(text,ci){
   var S=baraS(), body, uid=HF.userId;
   text=String(text||'').replace(/^\s+|\s+$/g,'').slice(0,500);
   if((!text && !ci) || _ba.busy) return;
+  if(!ci && baraUsed()>=baraCap() && baraFree()){ _ba.err=BARA_FREE+' mesej percuma bulan ni dah habis.'; _ba.up='cap'; return baraChat(); }
   if(!ci && baraUsed()>=BARA_CAP){ _ba.err='Had '+BARA_CAP+' mesej hari ni dah habis. Esok had baru. Check-in harian masih boleh, tak dikira dalam had.'; return baraChat(); }
   body=baraContext();
   if(ci){ body.action='checkin'; body.check=ci; } else { body.action='chat'; body.text=text; }
   baraPush({r:'u', t:ci?baraCiText(ci):text});
-  _ba.busy=true; _ba.err=''; _ba.quick=[]; if($('ba-msg') && !ci) $('ba-msg').value='';
+  _ba.busy=true; _ba.err=''; _ba.up=''; _ba.quick=[]; if($('ba-msg') && !ci) $('ba-msg').value='';
   baraChat();
   return baraCall(body).then(function(j){
     if(uid!==HF.userId) return;
@@ -232,12 +254,13 @@ function baraSend(text,ci){
     if(r.show_plan) m.pl=1;
     if(r.cards&&r.cards.length) m.c=r.cards;
     baraPush(m); _ba.quick=r.quick||[];
-    if(typeof j.used==='number') S.used={d:iso(0),n:j.used};
+    if(typeof j.used==='number') S.used={d:baraKey(),n:j.used};
     _ba.busy=false; HF.save(); baraChat();
   },function(e){
     if(uid!==HF.userId) return;
     _ba.busy=false; _ba.err=(ci?'Check-in kau dah disimpan. ':'')+e.msg;
-    if(typeof e.used==='number') S.used={d:iso(0),n:e.used};
+    if(typeof e.used==='number') S.used={d:baraKey(),n:e.used};
+    if(e.code==='free' || e.code==='vip') _ba.up=e.code==='vip'?'checkin':'cap';
     /* the words go back in the box, so nothing has to be typed again */
     if(!ci){ S.hist.pop(); if($('ba-msg') && !$('ba-msg').value) $('ba-msg').value=text; }
     HF.save(); baraChat();
@@ -260,6 +283,7 @@ function baraUndo(){
   HF.save(); baraChat();
 }
 function baraPlan(yes){
+  if(yes && baraFree()) return baraSell('plan');
   var S=baraS(); S.plan=!!yes; HF.save();
   toast(yes?'Pelan disimpan':'Okay, tanya bila-bila');
   if(_ba.tab==='week') baraMain(); else baraChat();
@@ -274,7 +298,7 @@ function baraCiText(c){
   var W={siap:'workout siap',separuh:'workout separuh',tak:'tak workout'}, F={ikut:'makan ikut pelan',lebih:'makan lebih sikit',lari:'makan lari jauh'};
   return 'Semalam: '+W[c.w]+', '+F[c.f]+(c.kg?', berat '+c.kg+' kg':'')+(c.note?'. '+c.note:'');
 }
-function baraCiOpen(){ _ba.ci={w:'',f:'',err:''}; baraCiPaint(); $('ba-sheet').classList.add('on'); }
+function baraCiOpen(){ if(baraFree()) return baraSell('checkin'); _ba.ci={w:'',f:'',err:''}; baraCiPaint(); $('ba-sheet').classList.add('on'); }
 function baraCiClose(){ $('ba-sheet').classList.remove('on'); }
 function baraCiSet(k,v){ var kg=$('ba-kg').value, nt=$('ba-note').value; _ba.ci[k]=v; baraCiPaint(); $('ba-kg').value=kg; $('ba-note').value=nt; }
 function baraCiPaint(){
@@ -376,7 +400,7 @@ function baraPhases(){
 /* ── the page: VIP, onboarding, or the coach ── */
 function openBara(){
   if(!baraVisible()) return;
-  if(_ba.uid!==HF.userId){ _ba.uid=HF.userId; _ba.srv=null; _ba.usage=null; _ba.err=''; _ba.quick=[]; _ba.busy=false; _ba.gate=false; }
+  if(_ba.uid!==HF.userId){ _ba.uid=HF.userId; _ba.srv=null; _ba.why=''; _ba.up=''; _ba.usage=null; _ba.err=''; _ba.quick=[]; _ba.busy=false; _ba.gate=false; }
   _ba.tab='coach'; _ba.view='open'; $('bara').classList.add('on');
   baraShow(); baraStatus();
 }
@@ -385,15 +409,35 @@ function closeBara(){
   if($('home') && $('home').style.display!=='none') renderHome();
 }
 function baraShow(){
-  var S=baraS(), next=!baraMay()||_ba.gate||!S.in?'gate':!S.onb?'onb':'main';
-  if(next===_ba.view){ if(next==='main') baraHead(); if(next!=='gate') return; }
+  /* a VIP that ran out meets the page again, once; the free messages are still there */
+  if(_ba.view==='pay') return;
+  var S=baraS(), next=!baraMay()||_ba.gate||!(S.in||baraVip())||(S.in==='vip'&&!baraVip())?'gate':!S.onb?'onb':'main';
+  if(next===_ba.view){
+    if(next==='main') baraHead();
+    if(next==='gate' && !$('ba-sheet').classList.contains('on')) baraPkg(_ba.pkg);   /* never under an open checkout */
+    return;
+  }
   _ba.view=next;
   if(next==='gate') baraGate(); else if(next==='onb') baraOnbStart(); else baraMain();
 }
 function baraX(){ return '<button class="ba-x" aria-label="Tutup" onclick="closeBara()">✕</button>'; }
+function baraLong(d){ d=new Date(d); return d.getDate()+' '+BARA_MON[d.getMonth()]+' '+d.getFullYear(); }
+function baraEnds(){ var n=baraDaysLeft(); return n<=1?'VIP kau tamat hari ni':'VIP kau tamat dalam '+n+' hari'; }
+function baraPk(){ return BARA_PKGS.filter(function(p){ return p.id===_ba.pkg; })[0]; }
+/* why she is looking at this page, said first */
+function baraWhy(){
+  if(baraVip()) return baraEnds()+'. Sambung sekarang, tempoh baru mula lepas '+baraLong(baraVip())+', jadi baki hari tak hilang.';
+  if(_ba.why==='cap') return BARA_FREE+' mesej percuma bulan ni dah habis. Dengan VIP, '+BARA_CAP+' mesej setiap hari.';
+  if(_ba.why==='checkin') return 'Check-in harian dengan ulasan Bara untuk ahli VIP.';
+  if(_ba.why==='plan') return 'Pelan Ramadan 3 fasa untuk ahli VIP.';
+  if(_ent.vipEnded) return 'VIP kau tamat pada '+baraLong(_ent.vipEnded)+'. Jadual, berat dan sembang kau masih ada.';
+  return '';
+}
 function baraGate(){
-  var cur=BARA_PKGS.filter(function(p){ return p.id===_ba.pkg; })[0], may=baraMay();
+  var cur=baraPk(), S=baraS(), may=baraMay(), vip=baraVip(), why=baraWhy(), inside=may && S.onb && (vip || (S.in && S.in!=='vip'));
+  function row(t,a,b){ return '<tr><th scope="row">'+t+'</th><td>'+a+'</td><td>'+b+'</td></tr>'; }
   $('bara').innerHTML='<div class="ba-scr ba-gate">'+baraX()+'<div class="ba-gface">'+baraFace('big')+'</div><span class="ba-vtag">HITFAT+ VIP</span>'+
+    (why?'<p class="ba-why">'+why+'</p>':'')+
     '<h1>Bara, coach peribadi kau dalam poket</h1>'+
     '<p class="ba-gsub">Coach AI yang kenal jadual, berat dan badan kau. Dia susun minggu kau, semak hari semalam, dan ubah pelan bila hidup jadi sibuk.</p>'+
     [['Jadual yang ikut hidup kau','"Rabu aku outstation" dan minggu kau terus disusun semula.'],
@@ -402,16 +446,73 @@ function baraGate(){
      [BARA_EX.length+' video HITFAT+','Setiap sesi guna video sebenar, ikut had lutut, belakang atau bahu kau.']].map(function(f,i){
        return '<div class="ba-feat"><i>'+(i+1)+'</i><div><b>'+f[0]+'</b><small>'+f[1]+'</small></div></div>'; }).join('')+
     '<div class="ba-pkgs">'+BARA_PKGS.map(function(p){
-       return '<button class="ba-pkg'+(p.id===_ba.pkg?' on':'')+'" onclick="baraPkg(\''+p.id+'\')"><span><b>'+p.name+'</b><small>Lebih kurang RM'+p.per+' sebulan</small></span>'+
+       return '<button class="ba-pkg'+(p.id===_ba.pkg?' on':'')+'" aria-pressed="'+(p.id===_ba.pkg)+'" onclick="baraPkg(\''+p.id+'\')"><span><b>'+p.name+'</b><small>Lebih kurang RM'+p.per+' sebulan</small></span>'+
          '<span class="ba-pr"><b>RM'+p.price+'</b>'+(p.note?'<em>'+p.note+'</em>':'')+'</span></button>'; }).join('')+'</div>'+
-    '<button class="ba-gcta" onclick="baraBuy()">Langgan '+cur.name+' · RM'+cur.price+'</button>'+
-    (may?'<button class="ba-ghost" onclick="baraEnter()">Masuk sebagai admin, tanpa bayaran</button>':'')+
-    '<p class="ba-fine">Harga contoh, belum muktamad. Bayaran belum dibuka.<br>Had '+BARA_CAP+' mesej sehari. Bara coach kecergasan, bukan doktor.</p></div>';
+    '<button class="ba-gcta" onclick="baraBuy()">'+(vip?'Sambung ':'Langgan ')+cur.name+' · RM'+cur.price+'</button>'+
+    '<p class="ba-fine">Bayar sekali untuk '+cur.name+'. Tak auto-renew.</p>'+
+    (inside?'<button class="ba-ghost" onclick="baraBack()">Balik ke Bara</button>':
+      (may&&!vip?'<button class="ba-ghost" onclick="baraEnter(\'free\')">Cuba dulu, '+BARA_FREE+' mesej percuma sebulan</button>':''))+
+    (may&&baraAdmin()&&!vip&&S.in!=='admin'?'<button class="ba-ghost" onclick="baraEnter(\'admin\')">Masuk sebagai admin, tanpa bayaran</button>':
+     inside&&baraAdmin()&&S.in==='admin'&&!vip?'<button class="ba-ghost" onclick="baraEnter(\'free\')">Tengok sebagai ahli percuma</button>':'')+
+    '<table class="ba-cmp"><tr><td></td><th scope="col">Percuma</th><th scope="col">VIP</th></tr>'+
+      row('Mesej dengan Bara',BARA_FREE+' sebulan',BARA_CAP+' sehari')+row('Jadual mingguan','✓','✓')+
+      row('Ulasan check-in harian','–','✓')+row('Pelan Ramadan 3 fasa','–','✓')+'</table>'+
+    '<div class="ba-how"><h4>Lepas bayar</h4><ol><li>Bayar dengan FPX atau DuitNow QR.</li><li>VIP terbuka terus dalam akaun HITFAT+ kau yang sama.</li><li>'+(S.onb?'Sambung dari jadual kau sekarang.':'Jawab 4 soalan, Bara susun minggu pertama.')+'</li></ol></div>'+
+    '<p class="ba-fine">'+(BARA_LIVE?'':'Harga contoh, belum muktamad. Hanya akaun admin boleh bayar sekarang.<br>')+'VIP untuk Bara sahaja, tak termasuk langganan HITFAT+. Bara coach kecergasan, bukan doktor.</p></div><div class="ba-sheet" id="ba-sheet"></div>';
 }
 function baraPkg(id){ var g=$('bara').querySelector('.ba-gate'), y=g?g.scrollTop:0; _ba.pkg=id; baraGate(); g=$('bara').querySelector('.ba-gate'); if(g) g.scrollTop=y; }
-function baraBuy(){ toast('Bayaran belum dibuka'); }
-function baraEnter(){ if(!baraMay()) return; baraS().in=1; _ba.gate=false; HF.save(); baraShow(); }
-function baraSeeGate(){ _ba.gate=true; baraShow(); }
+/* the VIP page, from wherever something needed it */
+function baraSell(why){ _ba.why=why||''; _ba.gate=true; _ba.view='sell'; baraShow(); }
+function baraBack(){ _ba.gate=false; _ba.why=''; baraShow(); }
+function baraEnter(as){ if(!baraMay()) return; baraS().in=as==='admin'&&baraAdmin()?'admin':'free'; _ba.gate=false; _ba.why=''; _ba.err=''; _ba.up=''; HF.save(); baraShow(); baraStatus(); }
+
+/* ── paying: what, from when to when, how, one button (store.js payNow does the rest) ── */
+function baraBuy(){
+  var p=baraPk(), vip=baraVip(), from=vip?new Date(vip):new Date(), to=new Date(from);
+  if(!HF.userId) return toast('Log masuk dulu untuk langgan.');
+  to.setDate(to.getDate()+p.days);
+  if($('pw-body')) $('pw-body').innerHTML='';             /* one #pay-go on the page */
+  _paySku=p.id; payChannel=PAY_CHANNELS[0][0];
+  function row(a,b){ return '<div class="ba-pay"><span>'+a+'</span><b>'+b+'</b></div>'; }
+  $('ba-sheet').innerHTML='<div class="ba-sbox" role="dialog" aria-label="Bayaran"><h3>HITFAT+ VIP '+p.name+'</h3>'+
+    row('Mula',vip?baraLong(from):'Hari ni')+row('Tamat',baraLong(to))+row('Auto-renew','Tak. Bayar sekali')+row('Jumlah','RM'+p.price)+
+    '<div class="ba-lb">Bayar dengan</div><div class="ba-segs">'+PAY_CHANNELS.map(function(c,i){ return '<button class="paych'+(i?'':' on')+'" onclick="setPayChannel('+c[0]+')">'+c[1]+'</button>'; }).join('')+'</div>'+
+    '<p class="ba-legal">Bayaran selamat melalui Bayarcash. Semua pembelian muktamad dan tidak dipulangkan. <a href="/terms" target="_blank" rel="noopener">Terma</a> · <a href="/refund" target="_blank" rel="noopener">Polisi bayaran balik</a></p>'+
+    '<div class="ba-sbtns"><button onclick="baraCiClose()">Batal</button><button class="yes" id="pay-go" onclick="payNow()">Bayar RM'+p.price+'</button></div></div>';
+  $('ba-sheet').classList.add('on');
+}
+/* Back from the bank. The date is compared with the one kept before paying, so
+   a payment that settled before the app opened is still seen. */
+function baraAwaitPay(){
+  var from='', n=0, uid=HF.userId;
+  try{ from=localStorage.getItem('hf_vip_from')||''; }catch(e){}
+  _ba.uid=uid; _ba.srv=null; _ba.gate=false; _ba.why=''; _ba.view='pay'; $('bara').classList.add('on'); baraPaid('wait');
+  function look(){
+    return refreshPurchases().then(null,function(){}).then(function(){
+      if(uid!==HF.userId) return;
+      if(liveDate(_ent.vipUntil) && _ent.vipUntil!==from){
+        try{ localStorage.removeItem('hf_vip_from'); }catch(e){}
+        baraS().in='vip'; HF.save(); _ba.err=''; _ba.up='';
+        if(_ba.view==='pay') baraPaid('ok'); else toast('VIP kau dah aktif');
+        return;
+      }
+      if(++n>=9){ if(_ba.view==='pay') baraPaid('late'); return; }
+      setTimeout(look,3000);
+    });
+  }
+  return look();
+}
+function baraPaid(st){
+  var S=baraS(), v={
+    wait:['…','Mengesahkan bayaran','Biasanya beberapa saat je. Biarkan skrin ni terbuka.',''],
+    ok:['✓','Selamat datang ke VIP','Bara terbuka sampai '+baraLong(_ent.vipUntil||new Date())+'. '+BARA_CAP+' mesej setiap hari, check-in dan pelan Ramadan.',
+      '<button class="ba-gcta" onclick="baraPayDone()">'+(S.onb?'Sembang dengan Bara':'Mula, 4 soalan je')+'</button>'],
+    late:['?','Bayaran belum disahkan','Kalau kau dah bayar, VIP akan terbuka sendiri bila bank sahkan. Jangan bayar dua kali. Kalau tadi kau batalkan, tiada caj dan kau boleh cuba lagi.',
+      '<button class="ba-gcta" onclick="baraAwaitPay()">Semak semula</button><button class="ba-ghost" onclick="baraPayDone(1)">Balik ke pakej</button>']
+  }[st];
+  $('bara').innerHTML='<div class="ba-scr ba-paid">'+baraX()+baraFace('big')+'<div class="ba-badge '+st+'">'+v[0]+'</div><h1 role="status">'+v[1]+'</h1><p class="ba-gsub">'+v[2]+'</p>'+v[3]+'</div>';
+}
+function baraPayDone(again){ _ba.view='open'; _ba.gate=!!again; _ba.tab='coach'; baraShow(); baraStatus(); }
 
 /* ── four questions ── */
 function baraOnbStart(){
@@ -472,7 +573,7 @@ function baraOnbDone(){
   logWeight(o.kg); HF.data.goalKg=o.goalKg;
   S.onb=true; S.hist=[]; S.wk=''; S.undo=null;
   c=baraCount(); lim=o.limits.map(function(k){ return BARA_LIM[k].toLowerCase(); });
-  baraPush({r:'b', m:'fit', t:baraGreet()+' '+baraMe().name+'! Selamat datang ke Bara VIP.\n\nAku dah susun '+c.n+' sesi untuk baki minggu ni'+(lim.length?', semua jaga '+lim.join(' dan '):'')+
+  baraPush({r:'b', m:'fit', t:baraGreet()+' '+baraMe().name+'! '+(baraVip()?'Selamat datang ke Bara VIP.':'Aku Bara.')+'\n\nAku dah susun '+c.n+' sesi untuk baki minggu ni'+(lim.length?', semua jaga '+lim.join(' dan '):'')+
     '. '+(o.kg===o.goalKg?'Sasaran kau, kekal '+o.kg+' kg':'Sasaran kau '+o.kg+' kg ke '+o.goalKg+' kg')+', langkah demi langkah. Tengok tab Jadual, atau tanya aku apa-apa.'});
   _ba.quick=[]; HF.save(); baraShow();
 }
@@ -493,7 +594,7 @@ function baraMain(){
   _ba.flash={};
 }
 function baraCoach(){
-  return '<div class="ba-hdr">'+baraFace('mid')+'<div><h1>Bara</h1><p>Coach turun berat kau</p></div><span class="ba-use" id="ba-use"></span>'+baraX()+'</div>'+
+  return '<div class="ba-hdr">'+baraFace('mid')+'<div><h1>Bara</h1><p>Coach turun berat kau</p></div><button class="ba-use" id="ba-use" onclick="baraFree()?baraSell(\'\'):baraTab(\'prog\')"></button>'+baraX()+'</div>'+
     '<div id="ba-head"></div><div class="ba-chat" id="ba-chat" aria-live="polite"></div><div class="ba-quick" id="ba-quick"></div>'+
     '<div class="ba-inbar"><input id="ba-msg" type="text" maxlength="500" placeholder="Cakap dengan Bara..." autocomplete="off" enterkeyhint="send" onkeydown="if(event.keyCode===13&&!event.isComposing)baraSendBox()">'+
     '<button class="ba-send" aria-label="Hantar" onclick="baraSendBox()">➤</button></div>';
@@ -502,10 +603,10 @@ function baraCoach(){
 function baraHead(){
   var me, s, done, lost, left, k;
   if(!$('ba-head') || _ba.tab!=='coach') return;
-  me=baraMe(); k=baraToday(); s=baraWeek()[k]; done=baraDone(s); left=Math.max(0,BARA_CAP-baraUsed());
+  me=baraMe(); k=baraToday(); s=baraWeek()[k]; done=baraDone(s); left=Math.max(0,baraCap()-baraUsed());
   lost=me.startKg&&me.weightKg?baraR1(me.startKg-me.weightKg):0;
-  $('ba-use').textContent=left+' mesej lagi'; $('ba-use').className='ba-use'+(left<=3?' low':'');
-  $('ba-head').innerHTML='<div class="ba-today">'+
+  $('ba-use').textContent=left+(baraFree()?' percuma lagi':' mesej lagi'); $('ba-use').className='ba-use'+(left<=(baraFree()?1:3)?' low':'');
+  $('ba-head').innerHTML=(baraVip()&&baraDaysLeft()<=7?'<button class="ba-renew" onclick="baraSell(\'renew\')"><span>'+baraEnds()+'</span><b>Sambung ›</b></button>':'')+'<div class="ba-today">'+
     '<button onclick="'+(s?'baraDay('+k+')':"baraTab('week')")+'"><small>Hari ni</small><b>'+(s?hesc(s.t):'Hari rehat')+'</b><span>'+(s?(done?'✓ Siap':s.min+' min ›'):'Tengok jadual ›')+'</span></button>'+
     '<button onclick="'+(me.weightKg?"baraTab('prog')":'baraWeigh()')+'"><small>Berat</small><b>'+(me.weightKg?me.weightKg+' kg':'Belum ada')+'</b><span>'+(!me.weightKg?'Log berat ›':lost>0?'Turun '+lost+' kg ›':me.goalKg?'Sasaran '+me.goalKg+' kg ›':'Progres ›')+'</span></button>'+
     '<button onclick="baraSend(\'Makan apa lagi hari ni untuk cukupkan protein?\')"><small>Protein</small><b>'+me.proteinToday+(me.proteinTarget?' / '+me.proteinTarget:'')+'g</b>'+
@@ -524,7 +625,7 @@ function baraChat(){
   if(!h.length){ me=baraMe(); h=[{r:'b',m:'fit',t:baraGreet()+' '+me.name+'! Aku boleh alih jadual kau, semak hari semalam, dan susun pelan Ramadan. Tanya je.'}]; }
   box.innerHTML=h.map(function(x,j){ return x.r==='u'?'<div class="ba-row me"><div class="ba-bub">'+hesc(x.t)+'</div></div>':baraSaid(x,j===last && !!S.undo && S.undo.wk===S.wk); }).join('')+
     (_ba.busy?'<div class="ba-row">'+baraFace('sm')+'<div class="ba-bub wait">Bara sedang fikir…</div></div>':'')+
-    (_ba.err?'<div class="ba-row">'+baraFace('sm')+'<div class="ba-bub err">'+hesc(_ba.err)+'</div></div>':'');
+    (_ba.err?'<div class="ba-row">'+baraFace('sm')+'<div class="ba-bub err">'+hesc(_ba.err)+(_ba.up?'<button class="ba-up" onclick="baraSell(\''+_ba.up+'\')">Tengok VIP</button>':'')+'</div></div>':'');
   $('ba-quick').innerHTML=_ba.busy?'':baraQuicks().map(function(t,j){ return '<button onclick="baraQuick('+j+')">'+hesc(t)+'</button>'; }).join('');
   baraHead(); box.scrollTop=box.scrollHeight;
 }
@@ -572,16 +673,16 @@ function baraChart(){
     (p.length>1?'<text x="36" y="'+(H-4)+'">'+baraNice(a)+'</text>':'')+'<text x="'+(W-10)+'" y="'+(H-4)+'" text-anchor="end">'+baraNice(p[p.length-1].iso)+'</text></svg>';
 }
 function baraProgres(){
-  var me=baraMe(), c=baraCount(), lost=me.startKg&&me.weightKg?baraR1(me.startKg-me.weightKg):0, left=me.weightKg&&me.goalKg?baraR1(me.weightKg-me.goalKg):0, cal='', k, u=baraUsed(), v=_ba.srv&&_ba.srv.vip, ck=baraS().checks;
+  var me=baraMe(), c=baraCount(), lost=me.startKg&&me.weightKg?baraR1(me.startKg-me.weightKg):0, left=me.weightKg&&me.goalKg?baraR1(me.weightKg-me.goalKg):0, cal='', k, u=baraUsed(), cap=baraCap(), mode=baraMode(), ck=baraS().checks;
   for(k=13;k>=0;k--) cal+='<div class="'+(baraHas(ck,iso(-k))?'on':'')+(k?'':' now')+'"><small>'+BARA_DAYS[(baraDate(iso(-k)).getDay()+6)%7].charAt(0)+'</small><b>'+baraDate(iso(-k)).getDate()+'</b></div>';
   return '<div class="ba-ph"><h2>Progres</h2>'+baraX()+'</div><div class="ba-pscroll"><div class="ba-box"><h4>Berat</h4><div class="ba-kg">'+(me.weightKg?me.weightKg+' kg':'–')+'</div><p class="ba-sub">'+
       [me.weightKg&&me.startKg?(lost>0?'Turun '+lost+' kg sejak mula':'Mula '+me.startKg+' kg'):'', me.goalKg?(left>0?left+' kg lagi ke sasaran':'sasaran '+me.goalKg+' kg dah capai'):''].filter(function(x){ return x; }).join(' · ')+'</p>'+baraChart()+
       '<div class="ba-brow"><button onclick="baraWeigh()">Log berat</button><button onclick="baraAsk(\'Macam mana progres aku setakat ni?\')">Tanya Bara</button></div></div>'+
-    '<div class="ba-stats"><div><b>'+c.done+'/'+c.n+'</b><small>Sesi minggu ni</small></div><div><b>'+baraStreak()+'</b><small>Hari check-in berturut</small></div><div><b>'+u+'/'+BARA_CAP+'</b><small>Mesej hari ni</small></div></div>'+
+    '<div class="ba-stats"><div><b>'+c.done+'/'+c.n+'</b><small>Sesi minggu ni</small></div><div><b>'+baraStreak()+'</b><small>Hari check-in berturut</small></div><div><b>'+u+'/'+cap+'</b><small>'+(mode==='free'?'Mesej percuma bulan ni':'Mesej hari ni')+'</small></div></div>'+
     '<div class="ba-box"><h4>Check-in 14 hari</h4><div class="ba-cal">'+cal+'</div></div>'+
-    '<div class="ba-box"><h4>Langganan</h4><p class="ba-vip">'+(v?'VIP · aktif hingga '+baraNice(String(v.until).slice(0,10))+' '+String(v.until).slice(0,4):'Akses admin, tiada bayaran')+'</p>'+
-      '<i class="ba-bar"><i class="o" style="width:'+Math.min(100,Math.round(100*u/BARA_CAP))+'%"></i></i><p class="ba-small">'+Math.max(0,BARA_CAP-u)+' mesej lagi hari ni. Had baru setiap hari. Check-in tak dikira.</p>'+
-      '<div class="ba-brow"><button onclick="baraSeeGate()">Tengok halaman VIP</button><button onclick="baraRedo()">Ubah jawapan aku</button></div></div>'+
+    '<div class="ba-box"><h4>Langganan</h4><p class="ba-vip">'+(mode==='vip'?'VIP · aktif hingga '+baraLong(baraVip()):mode==='free'?'Percuma':'Akses admin, tiada bayaran')+'</p>'+
+      '<i class="ba-bar"><i class="o" style="width:'+Math.min(100,Math.round(100*u/cap))+'%"></i></i><p class="ba-small">'+Math.max(0,cap-u)+(mode==='free'?' mesej percuma lagi bulan ni. VIP dapat '+BARA_CAP+' sehari.':' mesej lagi hari ni. Had baru setiap hari. Check-in tak dikira.')+(mode==='vip'?' Tak auto-renew.':'')+'</p>'+
+      '<div class="ba-brow"><button'+(mode==='free'?' class="yes"':'')+' onclick="baraSell(\''+(mode==='vip'?'renew':'')+'\')">'+(mode==='vip'?'Sambung VIP':mode==='free'?'Langgan VIP':'Halaman VIP')+'</button><button onclick="baraRedo()">Ubah jawapan aku</button></div></div>'+
     (_ba.srv&&_ba.srv.admin?'<div class="ba-box" id="ba-cost">'+baraCostHTML()+'</div>':'')+'</div>';
 }
 function baraRedo(){ baraS().onb=false; HF.save(); baraShow(); }
@@ -601,7 +702,7 @@ function baraHomeCard(){
   if(!baraVisible()) return '';
   var S=baraS(), s=S.onb?baraWeek()[baraToday()]:null;
   return '<div class="ba-home" onclick="openBara()">'+baraFace('mid')+'<div><small>HITFAT+ VIP'+(BARA_LIVE?'':' · admin sahaja')+'</small><b>'+(S.onb?(baraChecked()?(s?hesc(s.t):'Hari rehat'):'Macam mana semalam?'):'Bara, coach turun berat kau')+'</b><span>'+
-    (S.onb?(baraChecked()?(s?(baraDone(s)?'Siap hari ni':s.min+' min hari ni'):'Tengok jadual minggu ni'):'Check-in 20 saat'):'Jadual, check-in dan pelan Ramadan')+'</span></div><i>›</i></div>';
+    (baraVip()&&baraDaysLeft()<=7?baraEnds():S.onb?(baraChecked()?(s?(baraDone(s)?'Siap hari ni':s.min+' min hari ni'):'Tengok jadual minggu ni'):'Check-in 20 saat'):'Jadual, check-in dan pelan Ramadan')+'</span></div><i>›</i></div>';
 }
 function baraMeRow(){ return baraVisible()?'<div class="glist">'+grow('spark','Bara VIP',BARA_LIVE?'Coach AI':'Admin sahaja','openBara()')+'</div>':''; }
 

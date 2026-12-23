@@ -57,6 +57,12 @@ Deno.serve(async (req: Request) => {
     if (!slug && !item) return json({ error: 'Unknown item.' }, 400);
     let price = item ? item.price : 0;
 
+    /* not on sale yet: only the accounts trying it out may pay for it */
+    if (item?.hold) {
+      const { data: s } = await admin.from('plus_settings').select('value').eq('key', 'bara_admin_ids').maybeSingle();
+      if (!String(s?.value || '').split(/[\s,]+/).includes(user.id)) return json({ error: 'Langganan VIP belum dibuka.' }, 403);
+    }
+
     const channel = CHANNELS.indexOf(Number(body?.channel)) > -1 ? Number(body.channel) : 1;
 
     /* A T42 place: one edition, priced on its own row. The buyer must have
