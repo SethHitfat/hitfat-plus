@@ -8539,8 +8539,8 @@ html body #ramp :is(.ram-h,.rf-day-t,.rc-blk-h b,.ram-lvl-n,.ram-timer,.ram-ring
 .lx-nu{margin:0 -18px 26px;padding:22px 24px 8px;text-align:center}.lx-nu>.lx-w{margin-bottom:24px}
 #ramp.is-makan{background:radial-gradient(120% 420px at 50% 0,#4C8064,#1B3A2C 48%,rgba(17,17,18,0)) no-repeat,var(--bg)}
 :root[data-ram="light"] #ramp.is-makan{background:radial-gradient(120% 420px at 50% 0,#BDEBCB,rgba(242,242,247,0)) no-repeat,var(--bg)}
-#ramp:is(.is-makan,.is-menu,.is-air,.is-buka,.is-d,.is-sw,.is-beli,.is-panduan){--lx:#4BEA62;--lxt:#4BEA62;--x-tint:rgba(75,234,98,.13)}
-:root[data-ram="light"] #ramp:is(.is-makan,.is-menu,.is-air,.is-buka,.is-d,.is-sw,.is-beli,.is-panduan){--lxt:#17752A;--x-tint:#DDF5E2}
+#ramp:is(.is-makan,.is-menu,.is-air,.is-buka,.is-d,.is-sw,.is-beli,.is-panduan,.is-bazar){--lx:#4BEA62;--lxt:#4BEA62;--x-tint:rgba(75,234,98,.13)}
+:root[data-ram="light"] #ramp:is(.is-makan,.is-menu,.is-air,.is-buka,.is-d,.is-sw,.is-beli,.is-panduan,.is-bazar){--lxt:#17752A;--x-tint:#DDF5E2}
 .lx-nu ul{list-style:none;margin:28px 0 24px;padding:0;text-align:left}.lx-nu li{display:flex;align-items:center;gap:16px;font-size:14.5px;color:var(--txt);padding:9px 0}.lx-nu li svg{color:var(--lxt);stroke-width:2.8}
 .lx-start{display:block;width:100%;min-height:55px;border:0;border-radius:99px;background:var(--lx);color:var(--on);font-size:15.5px;font-weight:600;text-transform:uppercase;letter-spacing:.2px;cursor:pointer}
 /* the cards at the end */
@@ -8784,6 +8784,18 @@ html body #ramp :is(.ram-h,.rf-day-t,.rc-blk-h b,.ram-lvl-n,.ram-timer,.ram-ring
 .rn-wk{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:10px -18px 0;padding:0 18px}.rn-wk::-webkit-scrollbar{display:none}.rn-wk button{flex:none}.rn-wk .on{background:var(--lx);color:var(--on);font-weight:600}
 .rn-for{display:flex;align-items:center;gap:6px;margin:14px 2px 0;font-size:15px}.rn-for span{flex:1}.rn-for button{width:44px;height:44px;border:0;border-radius:50%;background:var(--surface2);color:var(--txt);font-size:20px;cursor:pointer}.rn-for b{min-width:30px;text-align:center;font-size:18px}
 #ramp .rn-wa{box-sizing:border-box;text-decoration:none;margin:6px 0 12px}
+/* Bazar Mode (rambazar.js, 24 Dec 2026) */
+:is(.bz-sh,.bz-in,.bz-sum) svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.bz-sh{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:8px 18px 4px;scroll-snap-type:x proximity;scroll-padding:0 18px}.bz-sh::-webkit-scrollbar{display:none}
+.bz-sh button{flex:none;width:148px;border:0;padding:0;background:none;color:var(--txt);font-family:inherit;text-align:left;cursor:pointer;scroll-snap-align:start}.bz-sh .ph{display:grid;place-items:center;aspect-ratio:1.25;border-radius:16px;background:#222 center/cover;margin-bottom:9px}
+.bz-sh .on .ph{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--lx)}.bz-sh .ph svg{width:44px;height:44px;box-sizing:border-box;padding:10px;border-radius:50%;background:var(--lx);color:var(--on);stroke-width:2.8}.bz-sh b{display:block;font-size:14.5px;font-weight:600;line-height:1.25}
+.bz-g{display:flex;align-items:center;gap:6px;margin-top:4px;font-style:normal;font-size:13px;color:var(--dim)}.bz-g:before{content:'';width:9px;height:9px;border-radius:50%;background:#34C759}.bz-g.y:before{background:#FFB800}.bz-g.r:before{background:#FF5A4F}
+.bz-say{margin:12px 2px 0}.bz-n{float:right;color:var(--lxt)}.bz-m{display:block;font-size:19px;font-weight:700;margin:0 2px 11px}
+.bz-side{display:flex;align-items:center;gap:12px;margin-top:11px;font-size:14.5px}.bz-side i{flex:none;width:44px;height:44px;border-radius:11px;background:#222 center/cover}.bz-side b{flex:1;font-weight:600}.bz-side span{color:var(--dim);font-size:13.5px}
+#ramp .bz-sum .rn-wa{margin:10px 0 0;background:var(--x-btn);color:var(--txt);box-shadow:none}.bz-sum .ram-note{margin:12px 0 0}
+.bz-cook{display:block;width:100%;min-height:48px;border:0;background:none;color:var(--dim);font:600 15px 'Inter',sans-serif;cursor:pointer}
+.bz-in{display:flex;align-items:center;width:100%;min-height:76px;border:0;border-radius:18px;padding:12px 14px;margin-bottom:14px;background:var(--surface);color:var(--txt);font-family:inherit;text-align:left;cursor:pointer}.bz-in i{flex:none;width:46px;height:46px;border-radius:50%;background:#222 center/cover;box-shadow:0 0 0 3px var(--surface);margin-left:-16px}.bz-in i:first-child{margin-left:0}
+.bz-in>div{flex:1;min-width:0;padding:0 8px 0 13px}.bz-in b{display:block;font-size:15.5px;font-weight:600}.bz-in span{display:block;font-size:13px;color:var(--dim);margin-top:2px}.bz-in svg{width:17px;height:17px;color:var(--dim)}
 /* ── Chat (ramchat.js, 24 Dec 2026): the Chat page, a room, a thread, the coach's posts and messages ── */
 :is(.rk-hub,.rk-m,.rk-hd,.rk-cmp,.rk-sh,.rk-jump,.rk-chips,.rk-ask,.rk-tp) svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
 #ramp:is(.is-chat,.is-t,.is-dm){--bg:var(--x-black);--x-bg:0,0,0}:root[data-ram="light"] #ramp:is(.is-chat,.is-t,.is-dm){--x-bg:255,255,255}
