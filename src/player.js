@@ -69,8 +69,7 @@ const PL_WAIT_MS=10000, PL_RETRY_MS=5000;
 function plLoadMsg(k){
   const l=$('pl-load'); if(!l || !l.classList) return;
   l.classList.toggle('on', !!k); l.classList.toggle('slow', k==='slow');
-  const rm=!!(pl && pl.meta && pl.meta.ram);
-  l.innerHTML=k==='slow' ? (rm?'Video lambat dimuat. <b>Tekan untuk cuba lagi</b>':'The video is slow to load. <b>Tap to try again</b>') : '<i></i>'+(rm?'Memuatkan video…':'Loading the video…');
+  l.innerHTML=k==='slow' ? 'The video is slow to load. <b>Tap to try again</b>' : '<i></i>Loading the video…';
 }
 function plResumeReady(){
   if(!pl) return;
@@ -179,7 +178,7 @@ function plTime(){
   const nx=$('pl-next'); if(nx && nx.classList) nx.classList.toggle('soon', !!pl.running && pl.left<=5 && pl.left>0);
 }
 /* "12:30 left", or THE START's own word for it */
-function plLeftWord(){ return pl && pl.meta && pl.meta.ram ? ' lagi' : pl && pl.meta && pl.meta.mf && typeof mfL==='function' ? mfL(' lagi',' left') : ' left'; }
+function plLeftWord(){ return pl && pl.meta && pl.meta.mf && typeof mfL==='function' ? mfL(' lagi',' left') : ' left'; }
 /* the ring's length: 2πr for r = 54 */
 const PL_RING=339.3;
 /* what is left of the whole class: this move, then every move and rest after it */
@@ -368,8 +367,7 @@ function plCountdown(done){
   const paint=c=>{
     /* a fresh node each beat so the fade-in plays again */
     const T=!!(pl && pl.meta && pl.meta.mf && typeof mfL==='function');
-    const RM=!!(pl && pl.meta && pl.meta.ram);
-    n.textContent=c>3?(RM?'SEDIA':T?mfL('SEDIA','READY'):'READY'):(c>0?String(c):(RM?'MULA':T?mfL('MULA','GO'):'GO'));
+    n.textContent=c>3?(T?mfL('SEDIA','READY'):'READY'):(c>0?String(c):(T?mfL('MULA','GO'):'GO'));
     n.className='cdn'+(c>0&&c<4?'':' go');
     if(typeof coCountdown==='function') coCountdown(c);
     try{ n.style.animation='none'; void n.offsetWidth; n.style.animation=''; }catch(e){}

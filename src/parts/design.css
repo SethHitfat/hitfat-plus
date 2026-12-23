@@ -8390,7 +8390,7 @@ button.kl-tile.kl-tgo{display:block;width:100%;border:0;font:inherit;text-align:
 .rc-gate{padding:24px 0}.rc-gate-t{font-family:'Oswald',sans-serif;font-size:28px;font-weight:600;color:var(--txt)}
 .rc-gate-g{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
 .rc-gate-g button{border:1px solid var(--line);background:var(--surface);color:var(--txt);border-radius:20px;padding:0 0 14px;overflow:hidden;cursor:pointer}
-.rc-gate-g span{display:block;aspect-ratio:1;background:center/cover;margin-bottom:12px}.rc-gate-g b{display:block;font:700 16px 'Inter',sans-serif}.rc-gate-g em{font:500 12.5px 'Inter',sans-serif;color:var(--dim)}
+.rc-gate-g svg{display:block;width:72px;height:72px;margin:24px auto 14px;fill:none;stroke:#E30613;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.rc-gate-g b{display:block;font:700 16px 'Inter',sans-serif}.rc-gate-g em{font:500 12.5px 'Inter',sans-serif;color:var(--dim)}
 /* the player */
 .rc-bub{display:flex;gap:10px;align-items:flex-start;max-width:350px;padding:10px 14px 10px 10px;border-radius:18px;background:rgba(12,12,14,.78);color:#fff;font:600 15px/1.38 'Inter',system-ui,sans-serif;text-align:left;text-shadow:none}
 #play .rc-bub b,#pl-rest .rtip .rc-bub b{display:block;font-size:11.5px;font-weight:600;letter-spacing:0;text-transform:none;color:rgba(255,255,255,.72);margin:0}
