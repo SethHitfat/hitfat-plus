@@ -197,7 +197,7 @@ function stall(){
 /* ── the screens ── */
 function idle(){
   var r=S&&S.m==='ready', w=S&&S.co==='w'; show('idle'); if(!r) stopClips();
-  /* Seth, 24 Dec 2026: on the TV a man sees Coach Seth and a woman sees a new, neat coach.
+  /* Seth, 24 Dec 2026: on the TV a man sees Coach Seth and Coach Dhil (the man in the exercise pictures) and a woman sees a new, neat coach.
      She is drawn by AI and is nobody real; the clips are still the trainer who filmed them. */
   $('ibg').style.backgroundImage='url(/img/p/ram/tv-'+(w?'w':'m')+'.jpg)';
   txt('it',r?S.t:name?'Hi, '+name+'!':'Your TV is ready');
