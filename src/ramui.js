@@ -91,6 +91,8 @@ function ruPic(w){ return 'background-image:url(\''+rfWkPic(w)+'\')'; }
 /* the workout of a day of the program; none on a Move Daily day */
 function ruOfDay(k){ var key=ramPhase(k)==='prep'?'prep':ramSessKey(k), i; if(!key) return null; for(i=0;i<RF_WK.length;i++) if(RF_WK[i].key===key && RF_WK[i].v===ramV(k)%RAM_SESS[key].v.length) return RF_WK[i]; return null; }
 /* for after iftar only, and the fast is on now */
+/* just eaten: from Maghrib until an hour and a half later */
+function ruFull(){ if(ramPhase()!=='ram') return false; var m=ramTimes().maghrib, h=ramNowH(); return h>=m && h<m+1.5; }
 function ruLock(w){ return !!w && w.when==='post' && rcFasting(); }
 
 /* ── icons: filled for the four places at the bottom, plain lines elsewhere ── */
@@ -389,6 +391,7 @@ function rfWkHTML(id){
     rcSays('Awak masih berpuasa. Sesi ini berat, kita tunggu lepas berbuka supaya awak boleh minum. Kalau nak bergerak sekarang, pilih yang ringan.')+
     '<button class="ram-go2" onclick="'+go+'">I am not fasting today · Start</button>';
   else h+='<button class="lx-start" onclick="'+go+'">Start workout</button>';
+  if(!ill && !lock && ruFull() && w.shelf!=='reset') h+=rcSays('Baru lepas makan? Biar perut turun dulu. Lebih kurang '+ramClock(Math.ceil((ramTimes().maghrib+1.5)*12)/12)+' baru sedap nak latih.');
   if(today && !ramTrained()) h+=rcFeelHTML();
   h+='<div class="lx-facts"><div><b>'+mn+'</b><span>min</span></div><div><b>'+Math.max(1,S.r-(sh?1:0))+'</b><span>'+(S.r-(sh?1:0)>1?'sets':'set')+'</span></div><div><b>'+S.w+'s</b><span>work</span></div><div><b>'+S.rest+'s</b><span>rest</span></div></div>';
   h+='<div id="ru-moves"></div>'+rcBlocksHTML(w.key,w.v,sh);

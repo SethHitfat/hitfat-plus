@@ -91,13 +91,12 @@ var RAM_NEGERI=[
   ['lbn','Labuan',5.280,115.241]];
 
 /* the five times to train. "at" turns today's prayer times into the hour of the session */
-/* `at` is when the workout starts, not the azan. Seth, 23 Dec 2026: "magrib dalam pukul 7-7.20, ko rasa
-   sesuai ke?": twenty minutes was too tight for dates, water and solat, so it is thirty now */
+/* `at` is when the workout starts. Seth, 23 Dec 2026: "biasa lepas magrib orang mkn dlu, jadi mcm x sesuai je
+   workout". So nothing is offered right after Maghrib: before iftar, or once the food has settled */
 var RAM_SLOTS=[
-  {k:'pre',     t:'30–45 min before iftar', s:'Dalam rumah, ringan sahaja. Berbuka terus lepas habis.', tag:'Light', w:'Before iftar', y:'Light only, then break your fast', c:'am', at:function(T){ return T.maghrib-0.75; }},
-  {k:'maghrib', t:'After Maghrib',               s:'Buka kecil dulu (kurma + air), solat, latih, baru makan utama.', tag:'Best for most', w:'After Maghrib', y:'Dates, solat, then train', c:'ok', at:function(T){ return T.maghrib+0.5; }},
-  {k:'iftar2h', t:'1–2 hours after iftar',       s:'Paling selesa kalau tak ke terawih. Makan sederhana dulu.', tag:'No terawih', w:'Later at night', y:'Eat first, if you skip terawih', c:'gr', at:function(T){ return T.maghrib+1.5; }},
-  {k:'terawih', t:'After terawih',               s:'Sesi pendek sebelum tidur. Jangan potong tidur terlalu banyak.', tag:'Popular', w:'After terawih', y:'Short, then sleep', c:'red', at:function(T){ return T.isyak+1.5; }},
+  {k:'pre',     t:'Before iftar',         s:'Dalam rumah, ringan sahaja. Lepas habis, terus berbuka dan makan dengan tenang.', tag:'Light', w:'Before iftar', y:'Light, then eat', c:'am', at:function(T){ return T.maghrib-0.75; }},
+  {k:'iftar2h', t:'2 hours after iftar',  s:'Makan dulu, biar perut turun, baru latih. Sesuai kalau tak ke terawih malam itu.', tag:'No terawih', w:'2 hours after iftar', y:'Food has settled, no terawih', c:'gr', at:function(T){ return T.maghrib+2; }},
+  {k:'terawih', t:'After terawih',               s:'Sesi pendek sebelum tidur. Jangan potong tidur terlalu banyak.', tag:'Popular', w:'After terawih', y:'Train, then sleep', c:'ok', at:function(T){ return T.isyak+1.5; }},
   {k:'sahur',   t:'Before sahur',                s:'Untuk yang memang biasa bangun awal. Sahur jadi makan lepas latihan.', tag:'Early', w:'Before sahur', y:'Train, then eat', c:'gr', at:function(T){ return T.imsak-1.25; }}];
 /* the times to plan with: until Ramadhan comes, those of its first day (Maghrib is about 15 minutes later in
    February than in December) */
@@ -195,7 +194,12 @@ function ramLeft(h){ var m=Math.max(0,Math.round(h*60)), H=Math.floor(m/60), M=m
 
 /* ── training ── */
 function ramTier(){ return ramData().tier||''; }
-function ramSlot(){ var k=ramData().slot||'maghrib'; for(var i=0;i<RAM_SLOTS.length;i++) if(RAM_SLOTS[i].k===k) return RAM_SLOTS[i]; return RAM_SLOTS[1]; }
+/* what we would pick for them: the light one before iftar, the strong one after terawih */
+function ramSlotBest(){ return ramTier()==='medium'?'pre':'terawih'; }
+function ramSlot(){
+  var f=function(k){ return RAM_SLOTS.filter(function(s){ return s.k===k; })[0]; };
+  return f(ramData().slot) || f(ramSlotBest());   /* 'maghrib' may still be saved from before */
+}
 /* Hard is never done fasting: before berbuka it is Iftar Ready 12 */
 function ramSessKey(k){
   if(k==null) k=ramK();
@@ -519,7 +523,7 @@ function rfMenuHTML(){
 var RF_GUIDE={
   mula:{ic:'📘',t:'Quick Start Guide',p:'Semua yang awak perlu tahu dalam 1 minit.',L:[
     ['Pilih tahap','Move Daily (langkah sahaja), Iftar Ready 12 (3× seminggu) atau After Iftar 20 (4× seminggu). Boleh tukar bila-bila.'],
-    ['Pilih waktu','Lima pilihan. Masa berpuasa, ringan sahaja. Sesi Hard hanya lepas berbuka.'],
+    ['Pilih waktu','Empat pilihan. Masa berpuasa, ringan sahaja. Sesi Hard hanya lepas berbuka.'],
     ['Setiap hari','Buka Workout untuk sesi dan air. Buka Coach untuk pelajaran, misi, berbuka 2 langkah dan puasa.'],
     ['Hari rehat','Hari tanpa sesi: Terawih Reset 8 atau jalan kaki.'],
     ['Terlepas sehari?','Tak apa. Sambung esok. Kalendar kekal.'],
@@ -529,7 +533,7 @@ var RF_GUIDE={
     ['Ujian bercakap','Cuba sebut satu ayat penuh masa bergerak. Kalau tercungap sebelum habis ayat, perlahankan. Sebelum berbuka, awak patut boleh berbual.'],
     ['Tanya doktor dulu','Kencing manis, darah tinggi, sakit jantung atau buah pinggang, hamil, menyusu, atau makan ubat.'],
     ['Masa berpuasa','Ringan dan dalam rumah sahaja. Tiada sesi berat sebelum berbuka.'],
-    ['Lepas berbuka','Tunggu sekejap lepas makan utama. Minum air sepanjang sesi.'],
+    ['Lepas berbuka','Makan dulu dan tunggu 1½ hingga 2 jam. Minum air sepanjang sesi.'],
     ['Wanita yang uzur','Boleh teruskan sesi ringan, dan minum air semasa latihan.'],
     ['Waktu solat','Waktu dalam app ialah anggaran. Ikut azan masjid atau JAKIM.']]},
   sahur:{ic:'🍳',t:'Sahur Kilat',p:'Bangun lambat? Lima pilihan siap dalam 10 minit. Minum segelas air dulu.',L:[
@@ -595,7 +599,7 @@ var RF_GUIDE={
   faq:{ic:'❓',t:'Soal jawab',p:'20 soalan yang selalu ditanya. Tekan untuk jawapan.',gr:[['Latihan',9],['Makan dan minum',5],['Berat dan badan',3],['Program',3]],L:[
     ['Boleh latihan masa puasa?','Ringan sahaja, dalam rumah, 30–45 minit sebelum berbuka. Sesi berat lepas berbuka.'],
     ['Boleh latih lepas sahur?','Kurang sesuai. Air yang keluar sebagai peluh tak boleh diganti sampai Maghrib. Kalau suka waktu awal, latih sebelum sahur.'],
-    ['Berapa lama lepas makan baru boleh latih?','Lepas buka kecil dan solat Maghrib, awak dah boleh mula. Lepas makan utama, tunggu 60 hingga 90 minit.'],
+    ['Berapa lama lepas makan baru boleh latih?','Tunggu 1½ hingga 2 jam. Kalau baru ambil kurma dan air sahaja, awak boleh mula lepas solat Maghrib, kemudian baru makan.'],
     ['Macam mana nak tahu saya latih terlalu kuat?','Guna ujian bercakap. Kalau tak habis sebut satu ayat penuh, perlahankan. Sebelum berbuka, awak patut boleh berbual.'],
     ['Otot saya akan hilang?','Latih kekuatan beberapa kali seminggu, makan protein masa sahur dan berbuka, dan jaga tidur. Itu bantu kekalkan otot. Bulan ini sasaran kita kekalkan, bukan pecah rekod.'],
     ['Terawih kira senaman?','Niatnya ibadah, bukan senaman. Tapi badan awak memang bergerak, dan langkah ke masjid tetap dikira.'],
