@@ -131,15 +131,16 @@ var RC_TECH={
   'Butterfly Stretch':['Duduk tegak, tapak kaki bertemu.','Biar lutut turun sendiri, nafas perlahan.','Jangan tekan lutut dengan tangan.']};
 function rcTech(n){ return RC_TECH[n]||['Mula perlahan dan kemas.','Ikut coach, nafas macam biasa.','Berhenti kalau rasa sakit.']; }
 
-/* ── the week: one theme, one thing to work on ── */
+/* ── the stage: one theme, one thing to work on ── */
 var RC_WEEK=[
   {n:'Find your rhythm', e:'form first', f:'Bentuk dulu', d:'Minggu pertama badan baru belajar jadual baharu. Kita belajar gerakan, bukan kejar peluh.'},
-  {n:'Take control', e:'lower for a count of three', f:'Turun kira sampai tiga', d:'Gerakan yang sama, cuma turun lebih perlahan. Tak perlu tambah masa untuk rasa beza.'},
   {n:'Build strength', e:'one more rep if your form holds', f:'Tambah satu ulangan kalau bentuk kekal', d:'Badan dah biasa. Tambah sedikit sahaja, dan berhenti sebelum bentuk rosak.'},
+  {n:'Take control', e:'lower for a count of three', f:'Turun kira sampai tiga', d:'Gerakan yang sama, cuma turun lebih perlahan. Tak perlu tambah masa untuk rasa beza.'},
   {n:'Short but steady', e:'clean reps, not more reps', f:'Kemas, bukan banyak', d:'Malam makin panjang dengan ibadah. Pilih versi pendek bila perlu. Yang penting rentak tak putus.'},
   {n:'Carry it into Syawal', e:'clean reps, not more reps', f:'Kemas, bukan banyak', d:'Hari-hari terakhir. Kita kunci tabiat yang awak nak bawa ke Syawal.'}];
 var RC_WEEK_PREP={n:'Ready before Ramadhan', e:'learn the moves', f:'Kenal gerakan', d:'Lima minit sehari. Bila Ramadhan sampai, awak dah tahu semua gerakan.'};
-function rcWeek(k){ return k<0?RC_WEEK_PREP:RC_WEEK[Math.min(4,Math.floor(k/7))]; }
+/* by stage of the road to Raya (ramroad.js): Start, Build, Shape, Shine, then the last two days */
+function rcWeek(k){ return k<0?RC_WEEK_PREP:RC_WEEK[k>=28?4:rrAt(k)]; }
 
 /* ── the fast is on right now ── */
 function rcFasting(){ if(ramPhase()!=='ram') return false; var T=ramTimes(), h=ramNowH(); return h>=T.imsak && h<T.maghrib; }

@@ -197,8 +197,7 @@ function ramSessKey(k){
   if(ph==='prep') return 'prep';
   if(ph!=='ram') return '';
   var t=ramTier(); if(!RF_WEEK[t]) return '';
-  if(!RF_WEEK[t][((k%7)+7)%7]) return 'stretch';
-  return t==='medium' ? 'ready' : (ramSlot().k==='pre'?'ready':'after');
+  return rrSess(k,t,t==='medium' || ramSlot().k==='pre');
 }
 function ramEx(n,dur,rest){
   var w=typeof rcEx==='function' && rcEx(n,dur,rest); if(w) return w;
@@ -270,7 +269,7 @@ function ramBandData(){
     if(h<T.imsak){ big='Imsak in <span id="ram-cd">'+ramLeft(T.imsak-h)+'</span>'; sub='Imsak '+ramClock(T.imsak)+' · Subuh '+ramClock(T.subuh); }
     else if(h<T.maghrib){ big='Iftar in <span id="ram-cd">'+ramLeft(T.maghrib-h)+'</span>'; sub='Maghrib '+ramClock(T.maghrib)+' · Imsak tomorrow '+ramClock(ramTimes(ramAdd(ramToday(),1)).imsak); }
     else { big='Selamat berbuka 🌙'; sub='Isyak '+ramClock(T.isyak)+' · Imsak tomorrow '+ramClock(ramTimes(ramAdd(ramToday(),1)).imsak); }
-    pills=['🌙 '+ramFasted()+' days fasted','💧 '+ramWaterN()+' / 6'];
+    pills=['✨ Raya in '+rrN(RAM_DAYS-k,'day'),'🌙 '+ramFasted()+' fasted','💧 '+ramWaterN()+' / 6'];
   }
   else if(ph==='syawal'){ kick=k===RAM_DAYS?'1 Syawal (estimated)':'Syawal · Day '+(k-RAM_DAYS+1); big=k===RAM_DAYS?'Selamat Hari Raya!':'Puasa enam '+ramData().six.length+' / 6'; sub='Maaf zahir batin dari HITFAT 🤍'; pills=['🌙 '+ramFasted()+' days fasted']; }
   else return null;
@@ -317,11 +316,11 @@ var ramSeg='hari', ramPick=null, _ramTick=null;
 function openRam(seg){
   if(!ramLive()) return;
   hidePanels(); $('ramp').style.display='block';
-  ramSeg=seg||(ramTier()?'hari':'mula'); ramPick=null;
+  ramSeg=seg||(ramTier()?'hari':'mula'); ramPick=null; rrStep=0; rfVidOn=false;
   renderRam(); $('screen').scrollTop=0;
 }
 function ramBack(){ switchTab(curTab||'home'); }
-function ramSet(x){ ruSh=''; if(x!==ramSeg && x==='hari' && ramSeg.indexOf('w:')!==0) ramPick=null; ramSeg=x; renderRam(); try{ $('screen').scrollTop=0; }catch(e){} }
+function ramSet(x){ ruSh=''; if(x!==ramSeg && x==='hari' && ramSeg.indexOf('w:')!==0) ramPick=null; if(x==='mula' && ramSeg!=='mula' && ramSeg!=='g:selamat') rrStep=0; if(x!=='mula') rfVidOn=false; ramSeg=x; renderRam(); try{ $('screen').scrollTop=0; }catch(e){} }
 function ramRefresh(){
   if($('ramp') && $('ramp').style.display==='block') renderRam();
   if(typeof renderHome==='function' && $('home') && $('home').style.display!=='none') renderHome();
@@ -406,31 +405,8 @@ function ramIftarHTML(){
   return h;
 }
 
-function ramCalHTML(){
-  var b=ramBase(), k=ramK(), all=HF.data.daily||{}, r=ramData(), h='', i, w, d, cls;
-  function cell(i,inner,cls,lab){ return '<div class="ram-d '+cls+(i===k?' now':'')+'" onclick="rfOpenDay('+i+')"><b>'+inner+'</b>'+(lab?'<i>'+lab+'</i>':'')+'</div>'; }
-  h+='<div class="ram-h">Calendar</div><div class="ram-p">2 weeks of Prep (bonus) · 30 days · Syawal. Tap a day to open its lesson and session.</div>'+ruGoalHTML();
-  for(w=0;w<2;w++){
-    h+='<div class="ram-sec">Prep · Week '+(w+1)+'</div><div class="ram-dots rf-week">';
-    for(i=-RAM_PREP+w*7;i<-RAM_PREP+w*7+7;i++){ d=ramAdd(b,i); cls=d>ramToday()?'':ramTrained(d)?'p':''; h+=cell(i,cls==='p'?'✓':(RAM_PREP+i+1),cls,'Prep 5'); }
-    h+='</div>';
-  }
-  for(w=0;w<5;w++){
-    h+='<div class="ram-sec">Ramadhan · Week '+(w+1)+(w===4?' (last)':'')+'</div><div class="ram-dots rf-week">';
-    for(i=w*7;i<Math.min(RAM_DAYS,w*7+7);i++){ d=ramAdd(b,i); cls=(all[d]&&all[d].ram)?'x':''; h+=cell(i,i+1,cls,rfShort(ramSessKey(i))); }
-    h+='</div>';
-  }
-  h+='<div class="rf-key"><span><i class="x"></i>Fasted</span><span><i class="p"></i>Prep done</span><span><i class="n"></i>Today</span></div>';
-  h+='<div class="ram-sec">Raya Mode · Syawal</div><div class="ram-card"><div class="ram-p" style="margin:0 0 8px"><b>Puasa enam</b> · mark each day you fast</div><div class="ram-dots ram-six">';
-  for(i=0;i<6;i++) h+='<div class="ram-d '+(i<r.six.length?'rx':'r')+'">'+(i<r.six.length?'✓':(i+1))+'</div>';
-  h+='</div>'+(ramPhase()==='syawal'?'<button class="ram-go2" onclick="ramSixTap()">'+(r.six.indexOf(ramToday())>=0?'Unmark today':'I am fasting today')+'</button>':'')+
-    '<div class="ram-p" style="margin-top:10px">🏠 Rumah terbuka? Peraturan Satu: 1 pinggan, 1 kuih.</div></div>';
-  h+='<button class="ram-go2 ram-noprint" onclick="ramSet(\'cetak\')">'+glyph('calendar')+' Printable calendar</button>';
-  h+=ramBaraHTML('calendar', 'Satu kotak sehari. Awak dah '+ramFasted()+' hari puasa bulan ni.');
-  return h;
-}
 /* the session's short name on a calendar day */
-function rfShort(key){ return key==='ready'?'12 min':key==='after'?'20 min':key==='stretch'?'Reset 8':key==='prep'?'Prep 5':ramTier()==='easy'?'Walk':''; }
+function rfShort(key){ return /[LH]$/.test(key)?RAM_SESS[key].n:key==='ready'?'12 min':key==='after'?'20 min':key==='stretch'?'Reset 8':key==='prep'?'Prep 5':ramTier()==='easy'?'Walk':''; }
 
 function ramBaraHTML(pose,txt){ return '<div class="ram-bara"><img src="'+ramImg(pose)+'" alt=""><div><b>Bara</b>'+hesc(txt)+'</div></div>'; }
 /* the program's own light or dark; the rest of the app keeps its Appearance */
@@ -443,8 +419,8 @@ function ramSettingsHTML(){
     return '<button class="'+(ruTheme()===x[0]?'on':'')+'" onclick="ramTheme(\''+x[0]+'\')">'+x[1]+'</button>'; }).join('')+'</div>';
   if(ramTester()){
     var dm=ramData().demo;
-    h+='<div class="ram-sec">Demo (testers only)</div><div class="ram-demo">'+[['Off',null],['Prep D5',-10],['Day 1',0],['Day 12',11],['Day 30',29],['Raya',30],['Syawal D8',37]].map(function(x){
-      return '<button class="'+(dm===x[1]||(x[1]===null&&typeof dm!=='number')?'on':'')+'" onclick="ramSetDemo('+(x[1]===null?'null':x[1])+')">'+x[0]+'</button>'; }).join('')+'</div>';
+    h+='<div class="ram-sec">Demo (testers only)</div><div class="ram-demo">'+[['Off',null],['Prep D5',-10],['Day 1',0],['Build',9],['Day 12',11],['Shape',16],['Shine',23],['Day 30',29],['Raya',30],['Syawal D8',37]].map(function(x){
+      return '<button class="'+(dm===x[1]||(x[1]===null&&typeof dm!=='number')?'on':'')+'" onclick="delete ramData().st;ramSetDemo('+(x[1]===null?'null':x[1])+')">'+x[0]+'</button>'; }).join('')+'</div>';
   }
   return h+'</div>';
 }
@@ -473,26 +449,9 @@ function rfParent(sg){
 }
 function rfTabName(k){ for(var i=0;i<RF_TABS.length;i++) if(RF_TABS[i][0]===k) return RF_TABS[i][1]; return 'Back'; }
 
-/* ── Start Here ── */
+/* ── Start Here: its four screens are in ramroad.js; this is the video on the first ── */
 var RF_VIDEO={v:'1235197860', t:'Puasa & pemakanan', s:'Nutrition Academy · 3 minit', pic:'/img/academy/m5.jpg'}, rfVidOn=false;
 function rfVid(){ rfVidOn=true; renderRam(); }
-function rfStartHTML(){
-  var t=ramTier(), tr=RAM_TIERS.filter(function(x){ return x.k===t; })[0], sl=ramSlot(), h='';
-  h+='<div class="rf-wel"><div class="rf-wel-k">Start Here</div><div class="rf-wel-t">Welcome to '+RF_NAME+'</div>'+
-     '<div class="rf-wel-p">30 hari kekal aktif masa puasa, di rumah. Setiap hari ada satu pelajaran, satu misi dan satu sesi pendek ikut tahap awak. Mula dengan 3 langkah di bawah.</div></div>';
-  h+='<div class="ram-sec">Watch first</div>';
-  h+= rfVidOn && RF_VIDEO.v
-    ? '<div class="rf-vid"><iframe src="'+(typeof acVimeo==='function'?acVimeo(RF_VIDEO.v):'https://player.vimeo.com/video/'+RF_VIDEO.v)+'&autoplay=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>'
-    : '<div class="rf-vcard" onclick="rfVid()"><span class="ph" style="background-image:url(\''+RF_VIDEO.pic+'\')"><i>'+glyph('play')+'</i></span><div><b>'+RF_VIDEO.t+'</b><span>'+RF_VIDEO.s+'</span></div></div>';
-  h+='<div class="ram-sec">3 steps to start</div><div class="ram-card">';
-  h+='<div class="ram-step" onclick="ramSet(\'latih\')"><span class="ram-no">1</span><div class="ram-li-b"><b>Pick your level and time</b><span>'+(tr?tr.n+(t!=='easy'?' · '+hesc(sl.t.toLowerCase()):''):'Move Daily, Iftar Ready 12 or After Iftar 20')+'</span></div><span class="ram-chk'+(t?' on':'')+'"></span></div>';
-  h+='<div class="ram-step" onclick="ramSet(\'hari\')"><span class="ram-no">2</span><div class="ram-li-b"><b>Train, then open Coach</b><span>The day’s session, lesson and mission</span></div></div>';
-  h+='<div class="ram-step" onclick="ramSet(\'makan\')"><span class="ram-no">3</span><div class="ram-li-b"><b>Follow Nutrition</b><span>6 glasses of water, iftar in 2 steps, 30-day menu</span></div></div></div>';
-  h+='<div class="ram-sec">Program Materials</div><div class="rf-mats">'+RF_MATS.slice(0,3).map(rfMatTile).join('')+'</div>';
-  h+='<div class="ram-warn">☀️ Masa berpuasa, latihan ringan sahaja dan dalam rumah. Pening, loya atau berdebar: berhenti dan duduk. Ada penyakit, hamil atau makan ubat? Tanya doktor dulu. <a onclick="ramSet(\'g:selamat\')">Panduan keselamatan</a></div>';
-  return h+ramBaraHTML('walk', t?'Awak dah sedia! Jumpa di Workout ya.':'Jom mula dengan pilih tahap awak dulu.');
-}
-
 /* ── Workouts: the list, the pages and the search are in ramui.js ── */
 var RF_WK=[];
 function rfWk(id){ for(var i=0;i<RF_WK.length;i++) if(RF_WK[i].id===id) return RF_WK[i]; return null; }
@@ -506,7 +465,7 @@ function rfMoveRow(n){
 }
 /* one move on its own: part of the program, so no HITFAT+ needed */
 function rfPreview(n){ var e=ramEx(n,30,0); if(!e.v){ toast('Video coming soon'); return; } startWorkout([e],{rounds:1, name:n, key:'ramx-'+n+'-'+ramToday(), ram:'one'}); }
-function rfPlayWk(id){ var w=rfWk(id); if(!w) return; startWorkout(ramExercises(w.key,w.v),{rounds:1, name:rfWkName(w), key:'ram-'+w.id+'-'+ramToday(), ram:1, rk:w.key, rv:w.v}); }
+function rfPlayWk(id){ var w=rfWk(id); if(!w || rrSealed(w)) return; startWorkout(ramExercises(w.key,w.v),{rounds:1, name:rfWkName(w), key:'ram-'+w.id+'-'+ramToday(), ram:1, rk:w.key, rv:w.v}); }
 
 /* ── Nutrition ── */
 function rfNutriHTML(){
@@ -682,9 +641,10 @@ function rfSalesHTML(){
     '<div class="rf-hero-s">'+hesc(RF_SUB)+'. Untuk lelaki dan wanita, di rumah.</div></div>';
   h+='<div class="rf-wks rf-wks-s">'+['r0','a1','s-core'].map(function(id){ var w=rfWk(id); return '<div class="rf-wk"><span class="ph" style="background-image:url(\''+rfWkPic(w)+'\')"></span><b>'+hesc(RAM_SESS[w.key].n)+'</b><span>'+ramMinutes(w.key,w.v)+' min</span></div>'; }).join('')+'</div>';
   h+='<div class="ram-card rf-has">'+[
-    ['▶️','Start Here','Video, 3 langkah untuk mula, pilih tahap dan waktu'],
+    ['▶️','Start Here','Video, pilih tahap dan waktu, terus mula'],
     ['🗓️','30 hari, satu pelajaran dan satu misi sehari','Ditambah Prep 2 minggu sebelum puasa (bonus)'],
-    ['🏃','21 sesi video, 3 tahap','Move Daily · Iftar Ready 12 · After Iftar 20 · Terawih Reset 8. Latihan berat tak dibuat masa berpuasa'],
+    ['✨','Raya Countdown: 30 · 21 · 14 · 7','Start, Build, Shape dan Shine. Setiap peringkat dibuka ikut tarikh, dengan workout baru'],
+    ['🏃','27 sesi video, 3 tahap','Move Daily · Iftar Ready 12 · After Iftar 20 · Terawih Reset 8. Latihan berat tak dibuat masa berpuasa'],
     ['🍽️','Menu 30 hari makanan Malaysia','Berbuka 2 langkah, air 6 titik, Sahur Kilat, porsi, bazar dan moreh'],
     ['📘','Program Materials','Kalendar cetak, senarai barang dapur, panduan keselamatan'],
     ['🕌','Waktu imsak dan berbuka ikut negeri','Kira detik terus di Home (anggaran)'],

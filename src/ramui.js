@@ -11,7 +11,7 @@
    looks like this (design.css scopes it all to #ramp and #ramnav).
 
      Header      HF mark (back to HITFAT+) · Ramadhan ⌄ (everything else) · invite
-     Workout     countdown · week · the day's card · water · the 30 days ·
+     Workout     countdown · week · the day's card · days to Raya · water ·
                  the library: search and shelves · nutrition · coach · Raya
      Coach       what the coach says today, how the body feels, the lesson
      Calendar · Nutrition
@@ -89,7 +89,7 @@ function ruEquip(w){ if(rcC()==='w') return 'No equipment';
   var M=RAM_SESS[w.key].v[w.v].concat(RAM_SESS[w.key].warm?RAM_WARM[w.v]:[]).join(' '), L=[]; if(/Backpack/.test(M)) L.push('Backpack'); if(/Bottle/.test(M)) L.push('Bottles'); if(/Chair/.test(M)) L.push('Chair'); return L.join(', ')||'No equipment'; }
 function ruPic(w){ return 'background-image:url(\''+rfWkPic(w)+'\')'; }
 /* the workout of a day of the program; none on a Move Daily day */
-function ruOfDay(k){ var key=ramPhase(k)==='prep'?'prep':ramSessKey(k), i; if(!key) return null; for(i=0;i<RF_WK.length;i++) if(RF_WK[i].key===key && RF_WK[i].v===ramV(k)) return RF_WK[i]; return null; }
+function ruOfDay(k){ var key=ramPhase(k)==='prep'?'prep':ramSessKey(k), i; if(!key) return null; for(i=0;i<RF_WK.length;i++) if(RF_WK[i].key===key && RF_WK[i].v===ramV(k)%RAM_SESS[key].v.length) return RF_WK[i]; return null; }
 /* for after iftar only, and the fast is on now */
 function ruLock(w){ return !!w && w.when==='post' && rcFasting(); }
 
@@ -123,6 +123,7 @@ function ruLeave(){ if(!_ruOn) return; _ruOn=false; ruSh=''; ruPaintTheme(false)
 var RU_TOP={hari:1,coach:1,kal:1,makan:1}, ruFrom='hari', ruSh='', _ruSpl=false;
 function ruHead(sg){
   if(RU_TOP[sg] || sg==='wk') ruFrom=sg;
+  if(sg==='mula') return rrHead();
   if(sg==='wk') return '<div class="lx-grab ram-noprint"></div><div class="lx-hd lx-hd-c ram-noprint"><button class="lx-ic" aria-label="Close" onclick="ramSet(\'hari\')">'+ruI('x')+'</button><b>All Workouts</b><button class="lx-ic" aria-label="Sort by length" onclick="ruSort()">'+ruI('sort')+'</button></div>';
   if(sg.indexOf('w:')===0) return '<div class="lx-hd lx-over ram-noprint"><button class="lx-ic rf-back" aria-label="Close" onclick="ramSet(\''+rfParent(sg)+'\')">'+ruI('x')+'</button><b></b><button class="lx-ic" aria-label="More" onclick="ruSheet(\'more\')">'+ruI('dots')+'</button></div>';
   if(!RU_TOP[sg]){ var up=rfParent(sg);
@@ -140,12 +141,14 @@ function ruNav(sg){
   if(!sg){ el.innerHTML=''; return; }
   var top=RU_TOP[sg]?sg:rfParent(sg), h='';
   if(sg==='wk') h+='<label class="lx-find"><span class="gl"></span>'+ruI('wk')+'<b>Smart Search.</b><input id="lx-q" type="search" enterkeyhint="search" autocomplete="off" aria-label="Search workouts" placeholder="Describe your workout" value="'+hesc(ruQ).replace(/"/g,'&quot;')+'" oninput="ruType(this.value)"></label>';
+  else if(sg==='mula') h+=rrNext();
   else if(sg.indexOf('w:')!==0){
     if(RU_TOP[sg]) h+=ruPill();
     h+='<div class="lx-nav">'+[['hari','Workout'],['coach','Coach'],['kal','Calendar'],['makan','Nutrition']].map(function(x){
       return '<button class="'+(top===x[0]?'on':'')+'"'+(top===x[0]?' aria-current="page"':'')+' onclick="ramSet(\''+x[0]+'\')">'+ruI(x[0])+(x[0]==='coach'&&ruUnread()?'<i class="dot" aria-label="new"></i>':'')+x[1]+'</button>'; }).join('')+'</div>';
   }
   if(ruSh) h+=ruSheetHTML(sg);
+  if((top=rrNew())>=0) h+=rrNewHTML(top);
   if(!_ruSpl){ _ruSpl=true; h+='<div class="lx-spl" aria-hidden="true"><img src="/img/brand/hfplus-duo.png" alt=""></div>'; }
   el.innerHTML=h;
 }
@@ -207,7 +210,7 @@ function ruCard(i){
   var w=ruOfDay(i), now=i===ramK(), d=ramDate(ramAdd(ramBase(),i)), day=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getDay()], ph=ramPhase(i), n=ruActive();
   var easy=!w && ramTier()==='easy', sh=now&&rcShort(), t=w?RAM_SESS[w.key].n:easy?'Move Daily':'Pick your level';
   var meta=w?ramMinutes(w.key,w.v,sh)+' min • '+w.focus+(sh?' • short version':''):easy?'6,000 steps • walks to the surau count':'Move Daily, Iftar Ready 12 or After Iftar 20';
-  var tag=ruDone(i)?'<em>'+ruI('check')+'Completed</em>':now?'<em class="now">'+(rcFeel()==='ill'?'Rest today':'★ Today')+'</em>':w&&w.when==='post'?'<em>After iftar</em>':'';
+  var tag=ruDone(i)?'<em>'+ruI('check')+'Completed</em>':now?'<em class="now">'+(rcFeel()==='ill'?'Rest today':'★ Today')+'</em>':rrSealed(w)?'<em>'+ruI('lock')+rrOpens(w.st)+'</em>':w&&w.when==='post'?'<em>After iftar</em>':'';
   return '<div class="lx-card'+(w?'':' none')+'" data-k="'+i+'" onclick="ramSet(\''+(w?'w:'+w.id:'latih')+'\')" style="'+(w?ruPic(w):'background-image:url(\''+rcCoach().hero+'\')')+'"><div class="lx-card-t"><span>'+day+'</span>'+tag+'</div>'+
     '<div class="lx-card-b"><b class="lx-w">'+hesc(t)+'</b><span>'+hesc(meta)+'</span><div class="lx-by"><button onclick="event.stopPropagation();ramSet(\''+(ph==='ram'?'kal':'coach')+'\')">'+rcFace('s')+(ph==='ram'?'<b>'+n+'</b> of 30 days done':'<b>'+rcCoach().n+'</b> is with you')+ruI('go')+'</button><button class="lx-dots" aria-label="More" onclick="event.stopPropagation();'+(now?'':'ramPick='+i+';')+'ruSheet(\'more\')">'+ruI('dots')+'</button></div></div></div>';
 }
@@ -218,7 +221,7 @@ function rfTodayHTML(){
     '<div class="rf-day"><div class="rf-day-k">Syawal</div><div class="rf-day-t">Selamat Hari Raya!</div><div class="rf-day-p">Awak dah habis RAMADHAN FIT 30 dengan '+ramFasted()+' hari puasa. Raya Mode dan puasa enam ada dalam Calendar.</div>'+
     '<button class="ram-go" onclick="ramSet(\'kal\')">'+glyph('calendar')+'Open Raya Mode</button></div>'+ruLibrary();
   h+=ruNote()+'<div class="lx-week" id="lx-week">'+ruStrip(k)+'</div>';
-  h+='<div class="lx-cards" id="lx-cards" data-k="'+k+'" onscroll="ruSwipe()">'+ruWeekOf(k).map(ruCard).join('')+'</div>'+ruFromCoach();
+  h+='<div class="lx-cards" id="lx-cards" data-k="'+k+'" onscroll="ruSwipe()">'+ruWeekOf(k).map(ruCard).join('')+'</div>'+rrStrip()+ruFromCoach();
   if(ramPhase()==='ram') h+=ruWater();
   return h+ruLibrary();
 }
@@ -242,7 +245,7 @@ function ruCoachHTML(){
   h+='<div class="lx-who">'+rcFace('l')+'<div><b>'+rcCoach().n+'</b><span>With you every day of Ramadhan</span></div></div>';
   if(ph==='syawal' || ph==='after') return '<div class="lx-chat">'+h+rcSays('Tahniah, awak dah sampai ke Syawal. Makan perlahan, bergerak sikit setiap hari, dan sambung puasa enam bila bersedia. Penimbang naik minggu Raya? Sebahagian besarnya air, jadi jangan risau.')+rcWhoRow()+'</div>';
   h+='<div class="lx-dayk">'+(ph==='prep'?'Prep (bonus) · Day '+(RAM_PREP+k+1)+' / '+RAM_PREP:'Day '+(k+1)+' / '+RAM_DAYS)+(today?'':'<button onclick="ramPick=null;renderRam()">Back to today</button>')+'</div>';
-  if(today){ h+=rcSays(rcNote(k),(ph==='prep'?'':'Week '+(Math.floor(k/7)+1)+': ')+rcWeek(k).n); if(ph==='ram' && rcWho()) h+=rcSays(rcWhoTip(k),'For you'); if(ruOfDay(k) && !ramTrained()) h+=rcFeelHTML(); }
+  if(today){ h+=rcSays(rcNote(k),(ph==='prep'?'':RR[rrAt(k)].n+': ')+rcWeek(k).n); if(ph==='ram' && rcWho()) h+=rcSays(rcWhoTip(k),'For you'); if(ruOfDay(k) && !ramTrained()) h+=rcFeelHTML(); }
   h+=rcLearnHTML(k); if(today) h+=rcWhoRow();
   if(ph==='ram' && today) h+='<div class="ram-card"><div class="ram-li" onclick="ramSet(\'buka\')"><span class="ram-ico">'+glyph('food')+'</span><div class="ram-li-b"><b>Iftar in 2 Steps</b><span>Small bite → Maghrib → main meal</span></div><span class="ram-chk'+(((ramDay().i||0)&3)===3?' on':'')+'"></span></div>'+
       '<div class="ram-li" onclick="scRamToggle();ramRefresh()"><span class="ram-ico">'+glyph('moon')+'</span><div class="ram-li-b"><b>Fasting today</b><span>Mark it once you have broken your fast</span></div><span class="ram-chk'+(dy.ram?' on':'')+'"></span></div></div>';
@@ -267,10 +270,6 @@ function ruCentre(){
 /* the thirty days as one piece of work: active on 20 of them */
 var RU_GOAL=20;
 function ruActive(){ var n=0,i; for(i=0;i<RAM_DAYS;i++) if(ruDone(i)) n++; return n; }
-function ruGoalHTML(){
-  var n=ruActive();
-  return '<div class="lx-goal"><span class="lx-badge">'+ruI('moon')+'</span><div><div class="lx-goal-n"><b>'+n+' / '+RU_GOAL+'</b><i><u style="width:'+Math.min(100,n/RU_GOAL*100)+'%"></u></i></div><span>'+(n>=RU_GOAL?'Goal reached. Keep the rhythm to Syawal.':'Train on '+RU_GOAL+' of the 30 days of Ramadhan.')+'</span></div></div>';
-}
 function ruTile(w,i){
   return '<div class="lx-tile'+(i==null?' nn':'')+'" onclick="ramSet(\'w:'+w.id+'\')">'+(i==null?'':'<u>'+(i+1)+'</u>')+'<span class="ph" style="'+ruPic(w)+'"></span><b>'+hesc(rfWkName(w))+'</b><span>'+ramMinutes(w.key,w.v)+' min • '+w.focus+'</span><span>'+ruEquip(w)+'</span></div>';
 }
@@ -341,7 +340,7 @@ function ruFind(q){
 }
 function ruRow(w){
   var tk=ruOfDay(ramK());
-  return '<div class="lx-li" onclick="ramSet(\'w:'+w.id+'\')"><span class="ph" style="'+ruPic(w)+'"></span><div><i>'+hesc(ruShelfName(w.shelf))+(tk===w?' · <em>Today</em>':'')+'</i><b>'+hesc(rfWkName(w))+'</b><span>'+ramMinutes(w.key,w.v)+' min · '+ruEquip(w)+'</span></div>'+ruI('go')+'</div>';
+  return '<div class="lx-li" onclick="ramSet(\'w:'+w.id+'\')"><span class="ph" style="'+ruPic(w)+'"></span><div><i>'+hesc(ruShelfName(w.shelf))+(tk===w?' · <em>Today</em>':'')+'</i><b>'+hesc(rfWkName(w))+'</b><span>'+(rrSealed(w)?rrOpens(w.st):ramMinutes(w.key,w.v)+' min · '+ruEquip(w))+'</span></div>'+ruI(rrSealed(w)?'lock':'go')+'</div>';
 }
 function ruResHTML(){
   var q=ruQ.trim(), P=ruParse(q), R=ruFind(q), L=R[0].slice(), h='', mv=[], gd=[];
@@ -382,6 +381,7 @@ function ruMoves(){ ruInto('ru-moves'); }
 function ruSched(){ ramSet('latih'); ruInto('ru-time'); }
 function rfWkHTML(id){
   var w=rfWk(id); if(!w) return rfWorkoutsHTML();
+  if(rrSealed(w)) return rrSealedHTML(w);
   var S=RAM_SESS[w.key], today=ruOfDay(ramK())===w, sh=today&&rcShort(), lock=ruLock(w), ill=today&&rcFeel()==='ill', mn=ramMinutes(w.key,w.v,sh), go=today?'ramPlay()':'rfPlayWk(\''+w.id+'\')', h='';
   h+='<div class="lx-hero" style="'+ruPic(w)+'"><div><em>'+(today?'★ Today':w.when==='post'?'After iftar':hesc(ruShelfName(w.shelf)))+'</em><span>'+(today?ramDate(ramToday()).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short',year:'numeric'}):hesc(ruShelfName(w.shelf)))+' • '+mn+' min'+(sh?' • short version':'')+'</span><b class="lx-w">'+hesc(rfWkName(w))+'</b><i>'+ruEquip(w)+'</i>'+ruActs(w)+'</div></div>';
   if(ill) h+=rcSays(rcFeelLine());
