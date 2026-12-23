@@ -191,7 +191,7 @@ function doneToday(){ const t=iso(0); return Object.values(HF.data.sessions).som
 
 /* ── PANELS — never hand-write a hide list ── */
 const PANELS=['home','train','eat','progress','me','progdetail','daydetail','library','mealplan','store','monthly','club','t42','aicoach','academy','d6c','ifp','ramp','kelas','recipes','myweek'];
-function hidePanels(){ if(typeof lbLang==='function') lbLang(false); PANELS.forEach(id=>{ const e=$(id); if(e) e.style.display='none'; }); }
+function hidePanels(){ if(typeof ruLeave==='function') ruLeave(); if(typeof lbLang==='function') lbLang(false); PANELS.forEach(id=>{ const e=$(id); if(e) e.style.display='none'; }); }
 let curTab='home';
 function switchTab(tab){
   curTab=tab; hidePanels();

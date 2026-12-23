@@ -348,7 +348,7 @@ function renderHome(){
 function homePack(mine){
   return (typeof mfHomeCard==='function'&&mine(typeof MF_ID!=='undefined'?MF_ID:'')?mfHomeCard():'')+(typeof ayHomeCard==='function'&&mine(typeof AY30_ID!=='undefined'?AY30_ID:'')?ayHomeCard():'')+((typeof scBurnIsPlan==='function'&&scBurnIsPlan())||!mine(WL30_ID)?'':wlHomeCard())+(typeof lbHomeCard==='function'&&mine(LB30_ID)?lbHomeCard():'')+(typeof d6HomeCard==='function'&&mine(D6_ID)?d6HomeCard():'')+packStrip('home')+homeCourses();
 }
-/* (10 Nov 2026) Home for everyone else. "Sambung": a big card for each
+/* (10 Nov 2026) Home for everyone else. "Continue": a big card for each
    program under way, so the one she is doing is the first thing she sees.
    "Program" (was "Program & Kursus" until 24 Nov, Seth: just "Program"): every program not started yet and every course, as one
    row of small posters to swipe. A man does not get MAK2FIT 30 in the row and
@@ -370,7 +370,7 @@ function homeGoing(){
   if(typeof lbHomeCard==='function' && on(LB30_ID)) c.push(lbHomeCard());
   if(typeof d6HomeCard==='function') c.push(d6HomeCard());
   const h=c.join('');
-  return h ? fsec('Sambung','Program yang anda sedang buat.')+h : '';
+  return h ? fsec('Continue','Your programs under way.')+h : '';
 }
 function homeRow(){
   const t=[], sex=homeSex(), P=o=>typeof hpoTile==='function'?hpoTile(o):'';
@@ -394,7 +394,7 @@ function homeRow(){
   }
   const tl=t.filter(Boolean);
   if(!tl.length) return '';
-  return fsec('Program',tl.length>2?'Leret untuk tengok semua.'+(contentOpen()&&!rfT?' Semua termasuk dalam HITFAT+ anda.':''):'')+
+  return fsec('Program',tl.length>2?'Swipe to see them all.'+(contentOpen()&&!rfT?' All included in your HITFAT+.':''):'')+
     '<div class="hrow">'+tl.join('')+'</div>';
 }
 /* Home: the courses not yet started (a course under way shows its own
@@ -896,7 +896,8 @@ function confirmReset(){
    A large title on a grouped sheet; the goal and the equipment as tiles
    with icons, the level as a segmented control, the week as seven day
    circles, the readiness note and its tick, and one lime button held at
-   the bottom. The answers are the same five it always asked. */
+   the bottom. The answers are the same five it always asked, over four
+   short screens the first time; Edit Plan keeps its tabs. */
 let _ob={};
 const OB_DAYS=['M','T','W','T','F','S','S'];
 function obDefaultDays(n){ return ({2:[0,3],3:[0,2,4],4:[0,1,3,4],5:[0,1,2,3,4],6:[0,1,2,3,4,5]})[n]||[0,2,4]; }
@@ -920,14 +921,22 @@ function obFromLanding(){
 }
 function startOnboarding(){
   if(!HF.data.onboarded && obFromLanding()) return;
+  /* sign-in can call this a second time while the questions are open: keep the answers */
+  if(!HF.data.onboarded && $('ob').classList.contains('on') && (_obStep>0 || _ob.goal)) return;
   const p=HF.data.prefs||{};
   _ob={goal:p.goal||null, level:p.level||'Beginner', days:p.days||3,
        dayList:(Array.isArray(p.dayList)&&p.dayList.length)?p.dayList.slice():obDefaultDays(p.days||3),
        equip:p.equip||'Bodyweight only', ack:!!HF.data.readiness, name:p.name||''};
-  _obTab='schedule';
+  _obTab='schedule'; _obStep=0;
   $('ob').classList.add('on'); renderOb(); $('ob').scrollTop=0;
 }
-let _obTab='schedule';
+let _obTab='schedule', _obStep=0;
+const OB_STEPS=['Your Goal','Your Week','Your Equipment','Almost There'];
+function obGo(d){
+  if(d>0 && _obStep===0 && !_ob.goal){ toast('Pick a goal to continue'); return; }
+  _obStep=Math.max(0,Math.min(OB_STEPS.length-1,_obStep+d));
+  renderOb(); $('ob').scrollTop=0;
+}
 function obSetTab(t){ _obTab=t; renderOb(); }
 function obPick(f,v){ _ob[f]=v; renderOb(); }
 function obAck(){ _ob.ack=!_ob.ack; renderOb(); }
@@ -948,50 +957,56 @@ function renderOb(){
             Advanced:'A strong base — you want a real challenge.'};
   const first=!HF.data.onboarded;
   if(!first) return renderObEdit(tile,LV,q);
+  /* The first run: one question to a screen (23 Dec 2026). All of it on one
+     long sheet put the safety tick two screens under the button that needs it. */
+  const last=_obStep===OB_STEPS.length-1;
+  let b='';
+  if(_obStep===0){
+    b='<div class="obsub">What do you want most right now? You can change it later in Me.</div>'+
+      '<div class="obgrid">'+
+        tile('goal','Lose fat','Lose Fat','Burn more, keep muscle','flame')+
+        tile('goal','Get stronger','Get Stronger','Strength you can feel','workout')+
+        tile('goal','Move better','Move Better','Mobility and joints','leaf')+
+        tile('goal','Get started','Just Get Started','The habit first','sunrise')+
+      '</div>';
+  } else if(_obStep===1){
+    b='<div class="obsub">Be honest: a plan you can keep beats a hard one you skip.</div>'+
+      '<div class="obq">Your Level</div>'+
+      '<div class="obseg">'+['Beginner','Intermediate','Advanced'].map(l=>
+        '<button class="'+(_ob.level===l?'on':'')+'" onclick="obPick(\'level\','+q(l)+')">'+l+'</button>').join('')+'</div>'+
+      '<div class="obnote">'+LV[_ob.level]+'</div>'+
+      '<div class="obq">Weekly Schedule</div>'+
+      '<div class="obcard"><div class="obdays">'+OB_DAYS.map((d,i)=>
+        '<button class="'+(_ob.dayList.indexOf(i)>=0?'on':'')+'" onclick="obDay('+i+')" aria-label="'+OB_DAY_NAMES[i]+'">'+d+'</button>').join('')+'</div>'+
+      '<div class="obrow"><span>Days a week</span><b>'+_ob.days+' days</b></div></div>';
+  } else if(_obStep===2){
+    b='<div class="obsub">What you have to hand. Sessions are picked to match.</div>'+
+      '<div class="obgrid obgrid3">'+
+        tile('equip','Bodyweight only','Bodyweight','Just you','person')+
+        tile('equip','Home basics','Home Basics','Chair, towel, bottles','home')+
+        tile('equip','Dumbbell / Kettlebell','Weights','Dumbbell or kettlebell','workout')+
+      '</div>';
+  } else {
+    b='<div class="obq">Your Name</div>'+
+      '<input class="inp obname" id="ob-name" maxlength="24" placeholder="What should we call you?" value="'+String(_ob.name||'').replace(/"/g,'&quot;')+'" oninput="_ob.name=this.value">'+
+      '<div class="obq">Before You Start</div>'+
+      '<div class="obcard obread">'+
+        '<div class="ri">'+glyph('check')+'<span>Train to your own ability — scale any movement so it suits you today.</span></div>'+
+        '<div class="ri">'+glyph('warning')+'<span>Stop if you get chest pain, dizziness, unusual breathlessness or sharp pain.</span></div>'+
+        '<div class="ri">'+glyph('heart')+'<span>If you have a condition, an injury, or any doubt about starting exercise, get medical advice first.</span></div>'+
+        '<div class="obrow obtick'+(_ob.ack?' on':'')+'" onclick="obAck()"><span class="box">'+(_ob.ack?'✓':'')+'</span>'+
+          '<span>I have read this and understand I train at my own pace and responsibility.</span></div>'+
+      '</div>';
+  }
+  const ready=_obStep===0?!!_ob.goal:last?!!_ob.ack:true;
   $('ob-in').innerHTML=
-    (first?'':'<button class="obx" aria-label="Close" onclick="obClose()">✕</button>')+
-    '<h1 class="obh">'+(first?'Build Your Plan':'Your Plan')+'</h1>'+
-    '<div class="obsub">Four answers. Change any of them later in Me.</div>'+
-
-    '<div class="obq">Your Goal</div>'+
-    '<div class="obgrid">'+
-      tile('goal','Lose fat','Lose Fat','Burn more, keep muscle','flame')+
-      tile('goal','Get stronger','Get Stronger','Strength you can feel','workout')+
-      tile('goal','Move better','Move Better','Mobility and joints','leaf')+
-      tile('goal','Get started','Just Get Started','The habit first','sunrise')+
-    '</div>'+
-
-    '<div class="obq">Your Level</div>'+
-    '<div class="obseg">'+['Beginner','Intermediate','Advanced'].map(l=>
-      '<button class="'+(_ob.level===l?'on':'')+'" onclick="obPick(\'level\','+q(l)+')">'+l+'</button>').join('')+'</div>'+
-    '<div class="obnote">'+LV[_ob.level]+'</div>'+
-
-    '<div class="obq">Weekly Schedule</div>'+
-    '<div class="obcard"><div class="obdays">'+OB_DAYS.map((d,i)=>
-      '<button class="'+(_ob.dayList.indexOf(i)>=0?'on':'')+'" onclick="obDay('+i+')" aria-label="Day '+(i+1)+'">'+d+'</button>').join('')+'</div>'+
-    '<div class="obrow"><span>Days a week</span><b>'+_ob.days+' days</b></div></div>'+
-
-    '<div class="obq">Equipment</div>'+
-    '<div class="obgrid obgrid3">'+
-      tile('equip','Bodyweight only','Bodyweight','Just you','person')+
-      tile('equip','Home basics','Home Basics','Chair, towel, bottles','home')+
-      tile('equip','Dumbbell / Kettlebell','Weights','Dumbbell or kettlebell','workout')+
-    '</div>'+
-
-    '<div class="obq">Before You Start</div>'+
-    '<div class="obcard obread">'+
-      '<div class="ri">'+glyph('check')+'<span>Train to your own ability — scale any movement so it suits you today.</span></div>'+
-      '<div class="ri">'+glyph('warning')+'<span>Stop if you get chest pain, dizziness, unusual breathlessness or sharp pain.</span></div>'+
-      '<div class="ri">'+glyph('heart')+'<span>If you have a condition, an injury, or any doubt about starting exercise, get medical advice first.</span></div>'+
-      '<div class="obrow obtick'+(_ob.ack?' on':'')+'" onclick="obAck()"><span class="box">'+(_ob.ack?'✓':'')+'</span>'+
-        '<span>I have read this and understand I train at my own pace and responsibility.</span></div>'+
-    '</div>'+
-
-    '<div class="obq">Your Name</div>'+
-    '<input class="inp obname" id="ob-name" maxlength="24" placeholder="What should we call you?" value="'+String(_ob.name||'').replace(/"/g,'&quot;')+'" oninput="_ob.name=this.value">'+
-
-    '<div class="obfoot"><button class="bigbtn" onclick="finishOb()">'+(first?'Start Training':'Save')+'</button>'+
-    (_ob.goal&&_ob.ack?'':'<div class="obhint">Pick a goal and tick the box to continue.</div>')+'</div>';
+    '<div class="cpbar">'+OB_STEPS.map((_,i)=>'<i class="'+(i<=_obStep?'on':'')+'"></i>').join('')+'</div>'+
+    '<div class="cpstep">Step '+(_obStep+1)+' of '+OB_STEPS.length+'</div>'+
+    '<h1 class="obh">'+OB_STEPS[_obStep]+'</h1>'+b+
+    '<div class="obfoot"><div class="obfoot-b">'+
+      (_obStep?'<button class="bigbtn sec" onclick="obGo(-1)">Back</button>':'')+
+      '<button class="bigbtn'+(ready?'':' obwait')+'" onclick="'+(last?'finishOb()':'obGo(1)')+'">'+(last?'Start Training':'Next')+'</button></div>'+
+    (ready?'':'<div class="obhint">'+(last?'Tick the box to start.':'Pick one to continue.')+'</div>')+'</div>';
 }
 /* ── EDIT PLAN, after the Fitness+ "Get Started" sheet ──
    The same answers as onboarding, laid out the way Fitness+ edits a plan:
@@ -1063,8 +1078,8 @@ function renderObEdit(tile,LV,q){
 }
 function finishOb(){
   const first=!HF.data.onboarded;
-  if(!_ob.goal){ toast('Pick a goal to continue'); if(!first){ _obTab='goal'; renderOb(); } $('ob').scrollTop=0; return; }
-  if(!_ob.ack){ toast('Please tick the readiness box'); return; }
+  if(!_ob.goal){ toast('Pick a goal to continue'); if(!first){ _obTab='goal'; } else _obStep=0; renderOb(); $('ob').scrollTop=0; return; }
+  if(!_ob.ack){ toast('Please tick the readiness box'); if(first){ _obStep=OB_STEPS.length-1; renderOb(); } return; }
   HF.data.prefs=Object.assign({},HF.data.prefs,{goal:_ob.goal,level:_ob.level||'Beginner',
     days:_ob.days||3,dayList:(_ob.dayList||[]).slice(),equip:_ob.equip||'Bodyweight only',name:(_ob.name||'').trim().slice(0,24)});
   HF.data.readiness=true; HF.data.onboarded=true; HF.save();

@@ -156,7 +156,7 @@ const I18N_MS={
 'Weight, height, age and activity — filled in from your calorie target.':'Berat, tinggi, umur dan aktiviti — diisi dari target kalori anda.',
 'Weight, height, age and goal — that is all it takes. Everything else on this tab builds itself from it.':'Berat, tinggi, umur dan matlamat — itu sahaja. Yang lain dalam tab ini terbina sendiri daripadanya.',
 'This is what sets your daily calories.':'Ini yang tetapkan kalori harian anda.','Be honest — a plan you skip is worth nothing.':'Jujur — pelan yang anda langkau tiada nilai.',
-'About You':'Tentang Anda','About you':'Tentang anda','Your Goal':'Matlamat Anda','Day meal plans':'Meal plan harian','day meal plans':'hari meal plan',
+'About You':'Tentang Anda','About you':'Tentang anda','Your Goal':'Matlamat Anda','Your Week':'Minggu Anda','Your Equipment':'Alatan Anda','Almost There':'Sikit Lagi','Matched to your answers.':'Ikut jawapan anda.','See other matches →':'Lihat padanan lain →','Day meal plans':'Meal plan harian','day meal plans':'hari meal plan',
 'A meal plan for the month':'Meal plan untuk sebulan',
 /* foods in the plans */
 'Boiled chicken':'Ayam rebus','Boiled egg':'Telur rebus','Boiled potato':'Kentang rebus','Boiled vegetables':'Sayur rebus','Brown rice':'Nasi perang','White rice':'Nasi putih',

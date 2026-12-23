@@ -54,7 +54,7 @@ function coTrackUrl(){ const m=coPrefs().music; return CO_TRACKS[m]?CO_TRACKS[m]
 /* when a workout opens: every cue, this workout's names, the chosen track */
 function coPrep(exs){
   const p=coPrefs();
-  if(p.voice){ CO_CUES.forEach(k=>coLoad(coCueUrl(k))); (exs||[]).forEach(e=>coLoad(coNameUrl(e.n))); }
+  if(p.voice && !(typeof rcHushed==='function' && rcHushed())){ CO_CUES.forEach(k=>coLoad(coCueUrl(k))); (exs||[]).forEach(e=>coLoad(coNameUrl(e.n))); }
   if(coTrackUrl()) coLoad(coTrackUrl());
 }
 /* iPhone: our music plays like a music app; the coach alone mixes with the member's own */
@@ -79,6 +79,7 @@ function coAC(){
 /* ── the voice: a queue, so "Next up" and the name follow each other ── */
 function coSay(keys,cut){
   if(!coPrefs().voice) return;
+  if(typeof rcSay==='function' && rcSay(keys,cut)) return;     /* a woman's Ramadhan coach is not Marcus */
   if(cut) coHush();
   co.q=co.q.concat(keys.filter(Boolean));
   if(!co.src && !co.speaking) coNext();
