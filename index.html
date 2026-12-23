@@ -37,7 +37,7 @@
 <meta name="apple-mobile-web-app-title" content="Hitfat+">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&family=Archivo:wdth,wght@125,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&family=Archivo:wdth,wght@125,500;125,900&display=swap" rel="stylesheet">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap');
   :root{
@@ -10667,146 +10667,255 @@ button.kl-tile.kl-tgo{display:block;width:100%;border:0;font:inherit;text-align:
 #play.briefing .pl-bot,#play.briefing .pl-head,#play.briefing .pl-learn,#play.briefing #pl-err{visibility:hidden}
 
 /* ═══ RAMADHAN FIT 30: its own frame (ramui.js, 23 Dec 2026). Everything is
-   scoped to #ramp and #ramnav. Light by default, dark when the member picks
-   Dark (Appearance, in Me or in the program): one set of colours each ═══ */
-#ramp,#ramnav{--bg:#F2F2F7;--surface:#fff;--surface2:#E6E6EC;--line:rgba(0,0,0,.1);--txt:#111114;--dim:#5C5C64;--mut:#5C5C64;--lx:#E30613;--lxt:#C90511;
-  --x-top:#fff;--x-note:#fff;--x-wk:#6A6A72;--x-ring:#D9D9E0;--x-tint:#FDE8E9;--x-ontint:#5E070C;--x-sub:#F2F2F7;--x-cell:#E6E6EC;--x-num:#B9B9C2;
-  --x-nav:rgba(255,255,255,.96);--x-navon:#E9E9EF;--x-btn:#2A2A2E;--x-scrim:rgba(242,242,247,.95);--x-shadow:0 6px 22px rgba(20,20,30,.13);--x-glow:rgba(227,6,19,.18);
-  color:var(--txt);color-scheme:light}
-:root:not([data-theme="light"]) :is(#ramp,#ramnav){--bg:#0B0B0D;--surface:#1A1A1D;--surface2:#29292D;--line:rgba(255,255,255,.1);--txt:#fff;--dim:#A2A2A9;--mut:#A2A2A9;--lxt:#FF5A5F;
-  --x-top:#1E1E22;--x-note:linear-gradient(100deg,#2C2C30,#1B1B1E);--x-wk:#8E8E95;--x-ring:#3A3A40;--x-tint:#331114;--x-ontint:#FFE3E3;--x-sub:#29292D;--x-cell:#2B2B2F;--x-num:#8E8E95;
-  --x-nav:rgba(36,36,40,.96);--x-navon:#515157;--x-btn:#4A4A50;--x-scrim:rgba(11,11,13,.94);--x-shadow:none;--x-glow:rgba(227,6,19,.38);
-  color-scheme:dark}
-#ramp{background:radial-gradient(120% 420px at 50% 0,var(--x-top),var(--bg) 100%) no-repeat var(--bg);min-height:100%;box-sizing:border-box}
-#ramp.lx-in{padding-top:0;padding-bottom:calc(196px + env(safe-area-inset-bottom,0px))}
+   scoped to #ramp and #ramnav. Black with a lime accent, whatever the app's own
+   Appearance is; Light only when picked inside the program (html[data-ram]).
+   --lx fills (black words on it), --lxt is the same accent as words ═══ */
+#ramp,#ramnav{--font:-apple-system,'SF Pro Text','Inter',system-ui,sans-serif;--bg:#111112;--surface:#1C1C1E;--surface2:#2B2B2E;--line:rgba(255,255,255,.1);--txt:#fff;--dim:#9A9AA1;--mut:#9A9AA1;
+  --lx:#E1FE00;--lxt:#E1FE00;--lx2:#4FE04A;--on:#0B0B0C;--x-note:radial-gradient(120% 150% at 72% 0,#4A4A4C,#2A2A2B 48%,#1E1E1F);--x-wk:#77777D;--x-ring:#38383C;--x-tint:rgba(225,254,0,.13);--x-ontint:#F3F7CF;--x-sub:#29292C;
+  --x-cell:linear-gradient(135deg,#3B3B3E,#222224);--x-nav:rgba(33,33,35,.78);--x-navon:#454547;--x-btn:#3A3A3C;--x-hair:rgba(255,255,255,.09);--x-lib:#16161C;--x-sheet:#1A191B;--x-bg:17,17,18;--x-black:#000;
+  color:var(--txt);color-scheme:dark}
+:root[data-ram="light"] :is(#ramp,#ramnav){--bg:#F2F2F7;--surface:#fff;--surface2:#E6E6EC;--line:rgba(0,0,0,.1);--txt:#111114;--dim:#5C5C64;--mut:#5C5C64;
+  --lxt:#566100;--x-note:#fff;--x-wk:#6A6A72;--x-ring:#CDCDD5;--x-tint:#F0F7BE;--x-ontint:#2E3400;--x-sub:#F2F2F7;--x-cell:#E6E6EC;--x-nav:rgba(255,255,255,.88);--x-navon:#E4E4EA;--x-btn:#E4E4EA;--x-hair:rgba(0,0,0,.1);--x-lib:#EAEAF1;--x-sheet:#fff;--x-bg:242,242,247;--x-black:#fff;
+  color-scheme:light}
+#ramp{background:var(--bg);min-height:100%;box-sizing:border-box}
+#ramp.lx-in{padding:0 18px calc(196px + env(safe-area-inset-bottom,0px))}
 #ramp.lx-in>.back{display:none}
-.screen:has(>#ramp[style*="block"]){background:#F2F2F7}
-:root:not([data-theme="light"]) .screen:has(>#ramp[style*="block"]){background:#0B0B0D}
+.screen:has(>#ramp[style*="block"]){background:#111112}
+:root[data-ram="light"] .screen:has(>#ramp[style*="block"]){background:#F2F2F7}
 .screen:has(>#ramp[style*="block"])>.topbar{display:none}
-.app:has(#ramp[style*="block"]) .tabs:has(~#ramnav:not(:empty)){display:none !important}
+.app:has(#ramp.lx-in[style*="block"]) .tabs{display:none !important}
 #ramnav{display:none}
-.app:has(#ramp[style*="block"]) #ramnav:not(:empty){display:block;position:absolute;left:0;right:0;bottom:0;z-index:60;padding:26px 12px calc(12px + env(safe-area-inset-bottom,0px));pointer-events:none;background:linear-gradient(transparent,var(--x-scrim) 46%)}
-#ramnav>*{pointer-events:auto}
+.app:has(#ramp[style*="block"]) #ramnav:not(:empty){display:block;position:absolute;left:0;right:0;bottom:0;z-index:60;padding:34px 16px calc(18px + env(safe-area-inset-bottom,0px)*.4);pointer-events:none}
+#ramnav:before{content:'';position:absolute;inset:0;background:linear-gradient(rgba(var(--x-bg),0),rgba(var(--x-bg),.9) 62%);pointer-events:none}
+#ramnav>*{position:relative;pointer-events:auto}
+.app:has(#ramp.is-w[style*="block"]) #ramnav:before{display:none}
 #ramp button,#ramnav button{-webkit-tap-highlight-color:transparent}
 #ramp button:focus-visible,#ramnav button:focus-visible{outline:2px solid var(--txt);outline-offset:2px}
-html body #ramp .lx-w,html body #ramp .lx-ser-p .lx-w{font-family:'Archivo','Inter',sans-serif !important;font-stretch:125%;font-weight:800;text-transform:uppercase;letter-spacing:-.6px;line-height:1.02}
-/* header, chips */
-.lx-hd{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;margin:0 -18px;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 10px;background:linear-gradient(var(--bg) 72%,transparent)}
-.lx-hd b{flex:1;font-size:19px;font-weight:700;letter-spacing:-.2px}
-.lx-hd-c b{text-align:center;font-size:17px;font-weight:600}
-.lx-ic{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--txt);display:grid;place-items:center;cursor:pointer;flex:none;padding:0}
-.lx-ic svg,.lx-find svg,.lx-nav svg,.lx-filt .x svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.lx-me{border:0;background:none;padding:0;cursor:pointer;width:42px;height:42px;display:grid;place-items:center}
-.lx-me .rc-face.s{width:40px;height:40px;box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--lx)}
-.lx-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:2px 18px 12px}
+#ramp svg,#ramnav svg{flex:none}
+:is(.lx-hd,.lx-chips,.lx-find,.lx-nav,.lx-sh,.lx-acts,.lx-card,.lx-week,.lx-water,.lx-goal,.lx-wg,.lx-nu,.lx-web,.lx-inv,.lx-lock,.lx-vibe,.lx-filt,.lx-li,.lx-ser-p) svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.lx-nav svg.fi{fill:currentColor;stroke:none;width:26px;height:26px}
+html body #ramp .lx-w{font-family:'Archivo','Inter',sans-serif !important;font-stretch:125%;font-weight:900;text-transform:uppercase;letter-spacing:-.8px;line-height:1.02}
+html body #ramp :is(.ram-h,.rf-day-t,.rf-wel-t,.rc-blk-h b,.ram-lvl-n,.ram-timer,.ram-ring b,.rc-gate-t){font-family:var(--font) !important;font-weight:700;letter-spacing:-.3px}
+/* header, chips: they stay, and the page dissolves under them */
+.lx-top{position:sticky;top:0;z-index:5;margin:0 -18px;padding-top:env(safe-area-inset-top,0px)}
+.lx-top:before,.lx-hd-c:before,.lx-sub:before{content:'';position:absolute;inset:0 0 -16px;background:linear-gradient(rgba(var(--x-bg),.96) 40%,rgba(var(--x-bg),.72) 74%,rgba(var(--x-bg),0));-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);-webkit-mask:linear-gradient(#000 74%,transparent);mask:linear-gradient(#000 74%,transparent);pointer-events:none}
+.lx-hd{position:relative;display:flex;align-items:center;gap:10px;padding:10px 16px 8px}
+.lx-hd>*{position:relative}
+.lx-hd>b{flex:1;font-size:17px;font-weight:600;letter-spacing:-.2px}
+.lx-hd-c,.lx-sub{position:sticky;top:0;z-index:5;margin:0 -18px;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 10px}
+#ramp.lx-in:not(.is-hari,.is-coach,.is-makan,.is-wk,.is-w) .lx-hd+*,#ramp.is-kal .lx-top+*{padding-top:16px}
+.lx-hd-c>b{text-align:center}
+.lx-mark{border:0;background:none;padding:0 0 0 2px;width:34px;height:44px;display:grid;place-items:center;cursor:pointer}.lx-mark img{height:31px;width:auto}
+:root[data-ram="light"] :is(.lx-mark,.lx-spl) img{filter:invert(1)}
+.lx-name{flex:1;border:0;background:none;color:var(--txt);display:flex;align-items:center;gap:7px;padding:0;min-height:44px;font-size:24px;font-weight:700;letter-spacing:-.4px;cursor:pointer;text-align:left}
+.lx-name svg{width:19px;height:19px}
+.lx-ic{width:44px;height:44px;border-radius:50%;border:1px solid var(--x-hair);background:var(--x-nav);color:var(--txt);display:grid;place-items:center;cursor:pointer;flex:none;padding:0}
+.lx-chips{position:relative;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:1px 20px 6px}
 .lx-chips::-webkit-scrollbar,.lx-cards::-webkit-scrollbar,.lx-row::-webkit-scrollbar{display:none}
-.lx-chips button{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--txt);border-radius:99px;min-height:40px;padding:0 17px;font:600 14px 'Inter',sans-serif;cursor:pointer;white-space:nowrap}
-.lx-chips .on{border:1.5px solid var(--lx)}
+.lx-chips button{position:relative;flex:none;display:flex;align-items:center;gap:8px;border:1px solid var(--x-hair);background:rgba(var(--x-bg),.7);color:var(--txt);border-radius:99px;min-height:36px;padding:0 18px;font-size:14.5px;font-weight:500;cursor:pointer;white-space:nowrap}
+.lx-chips button:after{content:'';position:absolute;inset:-4px 0}
+.lx-chips svg{width:16px;height:16px;stroke-width:2.1}
+.lx-chips .on{border:1.5px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(90deg,var(--lx),var(--lx2)) border-box}
+:root[data-ram="light"] .lx-chips .on{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#A5BA00,#2E9D3A) border-box}
 /* the countdown */
-.lx-note{display:flex;align-items:center;gap:12px;border-radius:18px;padding:14px 14px 14px 16px;background:var(--x-note);border:1px solid var(--line)}
+.lx-note{display:flex;align-items:center;gap:12px;border-radius:14px;padding:15px 16px;margin:14px -2px 0;background:var(--x-note)}
 .lx-note>div{flex:1;min-width:0}
-.lx-note em{display:block;font-style:normal;font-size:12.5px;color:var(--dim)}
-.lx-note b{display:block;font-size:19px;font-weight:700;letter-spacing:-.2px;margin:1px 0}
+.lx-note b{display:block;font-size:14.5px;font-weight:600;margin-bottom:3px}
 .lx-note b span{color:var(--lxt);font-variant-numeric:tabular-nums}
-.lx-note>div>span{font-size:12.5px;color:var(--dim);line-height:1.35;display:block}
-.lx-note button{border:0;border-radius:99px;background:var(--lx);color:#fff;font:700 12.5px 'Inter',sans-serif;padding:0 15px;min-height:40px;cursor:pointer;white-space:nowrap}
+.lx-note>div>span{font-size:13.5px;color:#B9B9BE;line-height:1.35;display:block}
+:root[data-ram="light"] .lx-note>div>span{color:var(--dim)}
+.lx-note button{border:0;border-radius:99px;background:var(--lx);color:var(--on);font-size:12px;font-weight:700;letter-spacing:.5px;padding:0 15px;min-height:36px;cursor:pointer;white-space:nowrap}
 /* the week */
-.lx-week{display:grid;grid-template-columns:repeat(7,1fr);margin:14px 0 12px}
-.lx-week button{border:0;background:none;color:var(--x-wk);cursor:pointer;padding:6px 0;min-height:56px}
-.lx-week i{display:block;font:500 12.5px 'Inter',sans-serif}
-.lx-week b{display:grid;place-items:center;width:28px;height:28px;margin:4px auto 0;border-radius:50%;font:600 14px 'Inter',sans-serif}
+.lx-week{display:grid;grid-template-columns:repeat(7,1fr);margin:20px -6px 14px}
+.lx-week button{border:0;background:none;color:var(--x-wk);cursor:pointer;padding:4px 0;min-height:52px}
+.lx-week i{display:block;font-style:normal;font-size:13.5px;font-weight:500}
+.lx-week b{display:grid;place-items:center;width:23px;height:23px;margin:4px auto 0;border-radius:50%;font-size:13.5px;font-weight:500;letter-spacing:.2px}
 .lx-week .on{color:var(--txt)}.lx-week .on i{font-weight:700}
-.lx-week .now b{box-shadow:inset 0 0 0 1.5px var(--lx)}
-.lx-week .done b{background:var(--lx);color:#fff}
+.lx-week .now b{box-shadow:0 0 0 1.5px var(--lxt)}
+.lx-week .done b{background:var(--lx);color:var(--on);box-shadow:none}.lx-week .done svg{width:15px;height:15px;stroke-width:2.6}
 /* the day's card */
-.lx-cards{position:relative;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -18px;padding:0 24px}
-.lx-card{position:relative;flex:0 0 calc(100% - 4px);scroll-snap-align:center;aspect-ratio:.82;max-height:470px;border-radius:26px;overflow:hidden;background:#222 center 30%/cover;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between}
-.lx-card:before,.lx-hero:before{content:'';position:absolute;inset:0;background:linear-gradient(rgba(11,11,13,.3),rgba(11,11,13,0) 26%,rgba(11,11,13,.12) 44%,rgba(11,11,13,.94) 88%)}
-.lx-card-t,.lx-card-b{position:relative;padding:14px}
-.lx-card-t{display:flex;justify-content:space-between}
-.lx-card-t span,.lx-card-t em,.lx-tag{font-style:normal;font-size:13px;font-weight:600;border-radius:8px;padding:6px 10px;background:rgba(20,20,22,.78);color:#fff}
-.lx-card-t em,.lx-tag{background:var(--lx)}.lx-card-t .ok{background:#17683F}
-.lx-card-b{padding:0 18px 18px}
-.lx-card-b>.lx-w{display:block;font-size:29px;color:#fff;text-wrap:balance}
-.lx-card-b>span{display:block;font-size:14.5px;margin-top:10px;color:#E4E4E7}
-.lx-by{display:flex;align-items:center;gap:9px;margin-top:12px;font-size:13.5px;color:#C9C9CE}
-.lx-by .rc-face.s{width:28px;height:28px}
-/* water, headings, the series */
-.lx-water{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;scrollbar-width:none;margin:18px -18px 6px;padding:2px 18px 6px}
+.lx-cards{position:relative;display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -18px;padding:0 24px}
+.lx-card{position:relative;flex:0 0 100%;scroll-snap-align:center;aspect-ratio:.805;border-radius:17px;overflow:hidden;background:#1A1A1C center/cover;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.lx-card:before{content:'';position:absolute;inset:0;background:linear-gradient(transparent 46%,rgba(12,12,13,.55) 70%,rgba(12,12,13,.93) 92%)}
+.lx-card-t,.lx-card-b{position:relative;padding:15px 16px}
+.lx-card-t{display:flex;justify-content:space-between;align-items:flex-start}
+.lx-card-t span,.lx-card-t em,.lx-ser-p em,.lx-hero em{display:inline-flex;align-items:center;gap:5px;font-style:normal;font-size:14px;font-weight:500;border-radius:5px;padding:4px 9px;background:rgba(130,130,132,.62);color:#fff}
+.lx-card-t em,.lx-ser-p em,.lx-hero em{background:rgba(74,79,24,.82);color:#E1FE00}
+:is(.lx-card-t,.lx-ser-p) em svg{width:13px;height:13px;stroke-width:3;stroke:#0B0B0C;background:#E1FE00;border-radius:50%;padding:1.5px;box-sizing:border-box}
+.lx-card-b>.lx-w{display:block;font-size:28px;color:#fff;text-wrap:balance}
+.lx-card-b>span{display:block;font-size:14.5px;margin-top:14px;color:#DCDCDF}
+.lx-by{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.lx-by button{border:0;background:none;color:#B5B5BA;padding:0;min-height:44px;display:flex;align-items:center;gap:5px;font-size:14px;cursor:pointer}
+.lx-by b{color:#E1FE00;font-weight:700}.lx-by .rc-face.s{width:26px;height:26px;margin-right:4px}.lx-by svg{width:16px;height:16px}
+.lx-by .lx-dots{width:32px;justify-content:center;position:relative;color:#fff}.lx-by .lx-dots:before{content:'';position:absolute;width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(20,20,22,.6);box-sizing:border-box}.lx-dots svg{position:relative;width:20px!important;height:20px!important;stroke-width:3!important}
+/* the six glasses */
+.lx-water{display:flex;align-items:flex-start;gap:16px;overflow-x:auto;scrollbar-width:none;margin:22px -18px 0;padding:2px 16px 6px}
 .lx-water::-webkit-scrollbar{display:none}
-.lx-water-l{flex:0 0 84px;padding-top:12px}.lx-water-l b{display:block;font-size:13.5px;color:var(--lxt)}.lx-water-l span{font-size:12px;color:var(--dim)}
-.lx-water button{flex:none;border:0;background:none;padding:0;color:var(--x-wk);cursor:pointer;width:58px}
-.lx-water button span{display:grid;place-items:center;width:56px;height:56px;box-sizing:border-box;border-radius:50%;border:2.5px solid var(--x-ring);background:var(--surface)}
-.lx-water svg{width:22px;height:22px}.lx-water i{display:block;font:500 11.5px 'Inter',sans-serif;margin-top:5px;color:var(--dim)}
-.lx-water .on span{border-color:var(--lx);color:var(--lxt);background:var(--x-tint)}.lx-water .on i{color:var(--txt)}
-.lx-h{display:flex;justify-content:space-between;align-items:center;margin:26px 0 8px;min-height:32px}
-.lx-h b{font-size:18px;font-weight:600;letter-spacing:-.2px}
-.lx-h button{border:0;background:none;color:var(--lxt);font:600 14.5px 'Inter',sans-serif;cursor:pointer;padding:8px 0}
-.lx-ser{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--surface);padding-bottom:18px}
-.lx-ser-p{position:relative;color:#fff;height:190px;background:#222 center 18%/cover;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;box-sizing:border-box}
-.lx-ser-p:before{content:'';position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(11,11,13,.88))}
-.lx-ser-p.is-m{height:230px;background-position:center 72%}
-.lx-ser-p>*{position:relative}.lx-ser-p .lx-w{font-size:36px}.lx-ser-p span{font-size:13px;color:#D4D4D8;margin-top:5px}
-.lx-goal{display:flex;gap:14px;align-items:center;margin:14px;padding:14px;border-radius:18px;background:var(--x-sub)}
-.lx-goal>div{flex:1}.lx-badge{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;flex:none;color:var(--lxt);background:var(--x-tint);box-shadow:inset 0 0 0 2px var(--lx)}.lx-badge svg{width:24px;height:24px}
-.lx-goal-n{display:flex;align-items:center;gap:10px}.lx-goal-n b{font-size:15px;white-space:nowrap}.lx-goal-n i{flex:1;height:7px;border-radius:9px;background:var(--x-ring);overflow:hidden}.lx-goal-n u{display:block;height:100%;background:var(--lx);border-radius:9px}
-.lx-goal>div>span{display:block;font-size:13px;color:var(--dim);margin-top:4px}
-.lx-grid{display:grid;grid-template-columns:28px repeat(7,1fr);gap:7px;padding:0 16px;align-items:center}
-.lx-grid em{font-style:normal;font-size:12px;text-align:center;color:var(--dim)}.lx-grid span{font-size:12px;color:var(--dim)}
-.lx-grid button{aspect-ratio:1;border:0;border-radius:8px;background:var(--x-cell);cursor:pointer;padding:0}
-.lx-grid .x{background:var(--lx)}.lx-grid .now{box-shadow:inset 0 0 0 2px var(--txt)}
-/* shelves */
-.lx-row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px 4px}
-.lx-tile{position:relative;flex:0 0 168px;padding-left:22px;cursor:pointer;box-sizing:border-box}
-.lx-tile u{position:absolute;left:0;top:116px;text-decoration:none;font-size:62px;line-height:1;font-weight:800;letter-spacing:-4px;color:var(--x-num)}
-.lx-tile .ph{position:relative;display:block;height:182px;border-radius:14px;background:#222 center/cover;margin-bottom:9px;box-sizing:border-box}
-.lx-tile b{display:block;font-size:15px;font-weight:600;line-height:1.25}.lx-tile>span:not(.ph){display:block;font-size:13px;color:var(--dim);margin-top:2px}
+.lx-water-l{flex:0 0 96px}.lx-water-l svg{width:88px;height:28px;stroke-width:2.6;margin-bottom:5px}.lx-water-l b{display:block;font-size:12.5px;font-weight:600;color:var(--lxt)}.lx-water-l span{font-size:12.5px;color:var(--dim)}
+.lx-water button{position:relative;flex:none;border:0;background:none;padding:0;color:var(--x-wk);cursor:pointer;width:66px;height:72px}
+.lx-water button>svg{position:absolute;inset:0;width:66px;height:66px;stroke:var(--x-ring);stroke-width:2.9}
+.lx-water button>span{position:absolute;left:8px;top:8px;width:50px;height:50px;border-radius:50%;background:var(--surface);display:grid;place-items:center}
+.lx-water i{position:absolute;left:0;right:0;bottom:3px;width:fit-content;margin:0 auto;font-style:normal;font-size:11px;font-weight:700;color:var(--dim);background:var(--bg);border-radius:6px;padding:1px 5px}
+.lx-water .on{color:var(--lxt)}.lx-water .on>svg{stroke:var(--lx)}:root[data-ram="light"] .lx-water .on>svg{stroke:#A5BA00}.lx-water .on i{color:var(--txt)}
+/* headings, the series */
+.lx-h{display:flex;justify-content:space-between;align-items:center;margin:34px 2px 6px;min-height:36px}
+.lx-h b{font-size:17.5px;font-weight:600;letter-spacing:-.1px}
+.lx-h button{border:0;background:none;color:var(--lxt);font-size:15px;font-weight:500;cursor:pointer;padding:8px 0;min-height:40px}
+.lx-ser{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg);padding-bottom:26px;margin:0 -2px}
+.lx-ser-p{position:relative;color:#fff;height:212px;background:#55585B center 20%/cover;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:15px 16px 12px;box-sizing:border-box}
+.lx-ser-p:before{content:'';position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(20,20,22,.62))}
+.lx-ser-p>*{position:relative}.lx-ser-p em{align-self:flex-start}.lx-ser-p .lx-w{font-size:37px;position:absolute;left:0;right:0;top:46%;text-align:center;text-shadow:0 1px 14px rgba(0,0,0,.45)}
+.lx-ser-p.is-m{height:236px;background:#1C1D1F var(--p,none) center -34px/auto 236px}.lx-ser-p.is-m:before{background:linear-gradient(transparent 38%,#1C1D1F 82%)}.lx-ser-p.is-m .lx-w{top:54%}
+.lx-ser-p div{align-self:stretch;font-size:14.5px;font-weight:600}.lx-ser-p div span{font-weight:400;font-size:12px;color:#E0E0E3}.lx-ser-p div span:last-child{display:block;margin-top:1px}
+.lx-goal{display:flex;gap:12px;align-items:center;margin:24px 16px 20px;padding:15px;border-radius:9px;background:var(--x-sub)}
+.lx-goal>div{flex:1}.lx-badge{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;flex:none;color:var(--dim);background:radial-gradient(circle,transparent 58%,var(--x-ring) 59% 62%,transparent 63%);box-shadow:inset 0 0 0 2.5px var(--x-ring)}
+.lx-goal-n{display:flex;align-items:center;gap:9px}.lx-goal-n b{font-size:14px;font-weight:600;white-space:nowrap}.lx-goal-n i{flex:1;height:7px;border-radius:9px;background:var(--x-ring);overflow:hidden}.lx-goal-n u{display:block;height:100%;background:var(--lx);border-radius:9px}
+.lx-goal>div>span{display:block;font-size:13.5px;line-height:1.35;color:var(--dim);margin-top:5px}
+.lx-grid{display:grid;grid-template-columns:28px repeat(7,1fr);gap:7px 8px;padding:0 22px 0 20px;align-items:center}
+.lx-grid em{font-style:normal;font-size:12.5px;text-align:center;color:var(--txt);margin-bottom:4px}.lx-grid span{font-size:12.5px;color:var(--txt)}
+.lx-grid button{aspect-ratio:1;border:0;border-radius:5px;background:var(--x-cell);cursor:pointer;padding:0;min-width:0}
+.lx-grid .x{background:var(--lx)}.lx-grid .now{box-shadow:0 0 0 2px var(--txt)}
+.lx-out{display:block;margin:26px auto 0;min-width:138px;min-height:40px;padding:0 22px;border-radius:99px;border:1.3px solid var(--txt);background:none;color:var(--txt);font-size:13.5px;font-weight:600;letter-spacing:.2px;cursor:pointer}
+/* the library */
+.lx-lib{margin:0 -18px;padding:62px 18px 40px;background:linear-gradient(rgba(var(--x-bg),0),var(--x-lib) 300px,var(--x-lib) calc(100% - 200px),rgba(var(--x-bg),0))}
+.lx-lib-t{text-align:center}.lx-lib-t .lx-w{display:block}.lx-lib-t .s{font-size:18px}.lx-lib-t .l{font-size:47px;letter-spacing:-1.6px;margin-top:9px;background:linear-gradient(105deg,var(--txt) 22%,#77777B);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lx-lib-t p{font-size:14.5px;line-height:1.3;color:var(--dim);max-width:310px;margin:16px auto 32px}
+.lx-vibe{display:flex;align-items:center;justify-content:center;gap:7px;width:calc(100% - 14px);margin:0 auto;min-height:50px;border-radius:99px;border:1px solid var(--x-hair);background:rgba(var(--x-bg),.5);color:var(--txt);font-size:14.5px;cursor:pointer}
+.lx-vibe b{font-weight:600}.lx-vibe span{color:var(--dim);font-size:13.5px}.lx-vibe svg,.lx-find svg{width:20px;height:20px;color:var(--lxt)}
+.lx-lib .lx-h{margin-top:54px}
+.lx-row{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;margin:0 -18px;padding:0 18px 4px;scroll-padding:18px}
+.lx-tile{position:relative;flex:0 0 165px;padding-left:16px;cursor:pointer;box-sizing:border-box}.lx-tile.nn{flex-basis:149px;padding-left:0}
+.lx-tile u{position:absolute;left:-2px;top:134px;text-decoration:none;font-size:66px;line-height:1;font-weight:700;letter-spacing:-5px;background:linear-gradient(90deg,var(--txt),#8C8C90);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:6px}
+.lx-tile .ph{position:relative;display:block;height:202px;border-radius:9px;background:#1A1A1C center/cover;margin-bottom:7px;box-sizing:border-box;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.lx-tile b{display:block;font-size:14.5px;font-weight:600;line-height:1.15}.lx-tile>span:not(.ph){display:block;font-size:12.5px;letter-spacing:.1px;color:var(--dim);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* nutrition */
+.lx-fuel{border-radius:18px;margin:0 -2px;padding:46px 26px 30px;text-align:center;background:linear-gradient(#1A1A1B 45%,#23402E);cursor:pointer}
+.lx-fuel>.lx-w,.lx-nu>.lx-w{display:block;font-size:27px}.lx-fuel p{font-size:14.5px;line-height:1.4;color:var(--dim);max-width:250px;margin:14px auto 26px}
+:root[data-ram="light"] .lx-fuel{background:linear-gradient(#fff 45%,#CDEFD5)}
+.lx-wg{--g:#4BEA62;display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left;max-width:310px;margin:0 auto}
+:root[data-ram="light"] .lx-wg{--g:#23A33B}
+.lx-wg>div{position:relative;background:linear-gradient(140deg,#2B2B2C,#161617);border-radius:20px;padding:13px;min-height:128px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between}
+:root[data-ram="light"] .lx-wg>div{background:#F4F4F8}:root[data-ram="light"] #ramp .lx-wg :is(.rg circle:not(.v),.lx-wg-c rect:not(.v)){stroke:#D8D8DF}:root[data-ram="light"] #ramp .lx-wg .b0{fill:#D8D8DF}
+.lx-wg>div>svg:first-child{width:15px;height:15px;fill:currentColor;stroke:none}
+.lx-wg .lx-w{display:block;font-size:17px;letter-spacing:-.5px;text-transform:none;font-variant-numeric:tabular-nums}.lx-wg span{font-size:11.5px;color:var(--dim)}
+.lx-wg .bt{position:absolute;right:12px;bottom:12px;width:52px;height:94px;stroke:none}.lx-wg .b0{fill:#4A4A4D}.lx-wg .b1{fill:var(--g)}.lx-wg .b2{fill:#C9C9CD}.lx-wg .b3{stroke:#C9C9CD;stroke-width:2.4}
+.lx-wg .rg{position:absolute;right:12px;top:12px;width:62px;height:62px}.lx-wg .rg circle{stroke:#454548;stroke-width:6.5}.lx-wg .rg .v,.lx-wg rect.v{stroke:var(--g)}
+.lx-wg .lx-wg-c{grid-column:1/3;flex-direction:row;align-items:center;min-height:104px}.lx-wg-c svg{width:150px;height:75px}.lx-wg-c rect{stroke:#3A3A3D;stroke-width:6}.lx-wg-c text{fill:var(--txt);stroke:none;font-size:13px;font-weight:700;text-anchor:middle}
+.lx-nu{margin:0 -18px 26px;padding:22px 24px 8px;text-align:center}.lx-nu>.lx-w{margin-bottom:24px}
+#ramp.is-makan{background:radial-gradient(120% 420px at 50% 0,#4C8064,#1B3A2C 48%,rgba(17,17,18,0)) no-repeat,var(--bg)}
+:root[data-ram="light"] #ramp.is-makan{background:radial-gradient(120% 420px at 50% 0,#BDEBCB,rgba(242,242,247,0)) no-repeat,var(--bg)}
+#ramp:is(.is-makan,.is-menu,.is-air,.is-buka){--lx:#4BEA62;--lxt:#4BEA62;--x-tint:rgba(75,234,98,.13)}
+:root[data-ram="light"] #ramp:is(.is-makan,.is-menu,.is-air,.is-buka){--lxt:#17752A;--x-tint:#DDF5E2}
+.lx-nu ul{list-style:none;margin:28px 0 24px;padding:0;text-align:left}.lx-nu li{display:flex;align-items:center;gap:16px;font-size:14.5px;color:var(--txt);padding:9px 0}.lx-nu li svg{color:var(--lxt);stroke-width:2.8}
+.lx-start{display:block;width:100%;min-height:55px;border:0;border-radius:99px;background:var(--lx);color:var(--on);font-size:15.5px;font-weight:600;text-transform:uppercase;letter-spacing:.2px;cursor:pointer}
+/* the cards at the end */
+.lx-web,.lx-inv,.lx-lock{border-radius:18px;margin:0 -2px;padding:44px 24px 34px;text-align:center;cursor:pointer}
+:is(.lx-web,.lx-inv,.lx-lock) .lx-w{display:block;font-size:26px}:is(.lx-web,.lx-inv,.lx-lock) p{font-size:14.5px;line-height:1.4;margin:14px auto 24px;max-width:270px}
+.lx-web{background:linear-gradient(160deg,#fff,#D4D4D8);color:#111114}.lx-web span{display:inline-flex;align-items:center;gap:9px;background:#E1FE00;border-radius:6px;padding:10px 16px;font-size:14.5px;font-weight:600}.lx-web svg{width:16px;height:16px}
+.lx-inv{background:linear-gradient(#000 50%,#1E1E20);color:#fff}.lx-inv p{color:#B5B5BA}.lx-inv span{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;margin:0 auto;background:#E1FE00;color:#0B0B0C}
+.lx-lock{background:linear-gradient(#EDEDEF,#8E8E92);color:#19191B}.lx-lock .lx-w{font-weight:500!important}.lx-lock span{display:grid;place-items:center;width:150px;height:150px;border-radius:50%;margin:6px auto 0;background:rgba(255,255,255,.25);box-shadow:inset 0 6px 22px rgba(0,0,0,.14),0 1px 0 rgba(255,255,255,.6)}.lx-lock svg{width:66px;height:66px;color:#6B6B6F}.lx-lock rect{fill:#6B6B6F}
+.lx-photo{position:relative;height:430px;border-radius:18px;margin:0 -2px;background:#1A1A1C center top/cover;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:24px;box-sizing:border-box;overflow:hidden;cursor:pointer}
+.lx-photo.is-m{height:330px;background-position:center}
+.lx-photo:before{content:'';position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(0,0,0,.86))}.lx-photo>*{position:relative}.lx-photo .lx-w{font-size:28px}.lx-photo span{font-size:14.5px;line-height:1.4;color:#D5D5D9;margin-top:10px;max-width:270px}
 /* the bar at the bottom */
-.lx-nav{display:grid;grid-template-columns:repeat(4,1fr);max-width:414px;margin:0 auto;border-radius:99px;padding:4px;background:var(--x-nav);border:1px solid var(--line);box-shadow:var(--x-shadow)}
-.lx-nav button{border:0;background:none;color:var(--txt);border-radius:99px;min-height:54px;font:600 11.5px 'Inter',sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
-.lx-nav .on{background:var(--x-navon)}
-.lx-pill,.lx-find{display:flex;align-items:center;gap:12px;max-width:414px;box-sizing:border-box;margin:0 auto 9px;border-radius:99px;padding:7px 8px;background:var(--x-nav);border:1px solid var(--line);box-shadow:var(--x-shadow)}
-.lx-pill .ph{width:44px;height:44px;border-radius:50%;background:#333 center/cover;flex:none}
-.lx-pill>div{flex:1;min-width:0}.lx-pill b{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lx-pill div span{font-size:13px;color:var(--dim)}.lx-pill div i{font-style:normal;color:var(--lxt);font-variant-numeric:tabular-nums}
-.lx-pill button{border:0;border-radius:99px;min-height:42px;padding:0 20px;font:700 13.5px 'Inter',sans-serif;color:#fff;background:var(--x-btn);cursor:pointer}.lx-pill .go{background:var(--lx)}
-.lx-find{padding:0 18px;border:1.5px solid var(--lx);box-shadow:0 0 22px var(--x-glow)}
-.lx-find svg{color:var(--lxt);flex:none}
-#ramnav .lx-find input{flex:1;min-width:0;border:0;background:none;outline:none;color:var(--txt);font:500 16px 'Inter',sans-serif;height:52px;padding:0;-webkit-appearance:none;appearance:none}
-.lx-find input::placeholder{color:var(--dim);opacity:1}
-/* Search */
-.lx-filt{padding-top:8px}
-.lx-filt button{display:flex;align-items:center;gap:8px}
-.lx-filt svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.lx-nav,.lx-pill,.lx-find{-webkit-backdrop-filter:blur(20px) saturate(1.4);backdrop-filter:blur(20px) saturate(1.4);background:var(--x-nav);border:1px solid var(--x-hair);border-radius:99px;box-sizing:border-box;max-width:414px;margin:0 auto}
+.lx-nav{display:grid;grid-template-columns:repeat(4,1fr);padding:3px;width:calc(100% - 10px)}
+.lx-nav button{position:relative;border:0;background:none;color:var(--txt);border-radius:99px;min-height:55px;padding:0;font-size:11px;font-weight:500;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.lx-nav .on{background:var(--x-navon);font-weight:600}
+.lx-nav .dot{position:absolute;left:calc(50% + 9px);top:7px;width:9px;height:9px;border-radius:50%;background:var(--lx);box-shadow:0 0 0 2px var(--surface2)}
+.lx-pill{display:flex;align-items:center;gap:11px;margin-bottom:15px;padding:6px 15px 6px 8px}
+.lx-pill .ph{width:45px;height:45px;border-radius:50%;background:#333 center 30%/cover;flex:none}
+.lx-pill>div{flex:1;min-width:0}.lx-pill b{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lx-pill div span{font-size:13.5px;color:var(--txt)}.lx-pill div i{font-style:normal;color:var(--lxt);font-variant-numeric:tabular-nums}
+.lx-pill button{position:relative;border:0;border-radius:99px;min-height:34px;padding:0 19px;font-size:13.5px;font-weight:600;color:var(--txt);background:var(--x-btn);cursor:pointer}.lx-pill button:after{content:'';position:absolute;inset:-6px}
+/* Smart Search, with the light that travels round it */
+@property --lxa{syntax:'<angle>';inherits:false;initial-value:0deg}
+.lx-find{display:flex;align-items:center;gap:7px;padding:0 18px;border-color:transparent}
+.lx-find .gl{position:absolute;inset:-1px;border-radius:99px;padding:2px;pointer-events:none;background:conic-gradient(from var(--lxa),#4FE07A,#1F6B3A,#E1FE00,#7C8A10,#4FE07A);filter:drop-shadow(0 0 7px rgba(150,230,60,.75));-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.lx-find:before{content:'';position:absolute;inset:-3px;border-radius:99px;box-shadow:0 0 20px 3px rgba(150,230,60,.32);pointer-events:none}
+.lx-find>*:not(.gl){position:relative}.lx-find b{font-size:14.5px;font-weight:600;white-space:nowrap}
+#ramnav .lx-find input{flex:1;min-width:0;border:0;background:none;outline:none;color:var(--txt);font-size:16px;height:50px;padding:0;-webkit-appearance:none;appearance:none}
+.lx-find:has(input:focus) b,.lx-find:has(input:not(:placeholder-shown)) b{display:none}
+.lx-find input::placeholder{color:var(--dim);opacity:1;font-size:14.5px}
+/* All Workouts: a sheet over the page */
+#ramp.is-wk{background:var(--x-black);padding-top:calc(10px + env(safe-area-inset-top,0px));padding-bottom:0}
+#ramp.is-wk #ramp-body{background:var(--x-sheet);margin:0 -18px;padding:6px 18px calc(130px + env(safe-area-inset-bottom,0px));border-radius:32px 32px 0 0;min-height:100vh;box-sizing:border-box}
+#ramp.is-wk .lx-hd-c{padding-top:6px;top:env(safe-area-inset-top,0px)}#ramp.is-wk{--x-bg:26,25,27;--bg:#1A191B}:root[data-ram="light"] #ramp.is-wk{--x-bg:255,255,255;--bg:#fff;--x-black:#C9C9D0}
+.lx-grab{width:36px;height:5px;border-radius:9px;background:#5A5A5E;margin:0 auto}
+.lx-filt{margin:0 -18px;padding:10px 18px 12px}
+.lx-filt button{min-height:38px;background:none;padding:0 15px}
+.lx-filt svg{width:15px;height:15px;stroke-width:2.4}
 .lx-filt .open svg{transform:rotate(180deg)}
-.lx-filt .sel{background:var(--lx);border-color:var(--lx);color:#fff}.lx-filt .x{padding:0 10px}.lx-filt .x svg{width:18px;height:18px}
+.lx-filt .sel{background:var(--lx);border-color:var(--lx);color:var(--on)}.lx-filt .x{padding:0 10px}.lx-filt .x svg{width:17px;height:17px}
 .lx-opt{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 14px}
-.lx-opt button{border:0;border-radius:12px;background:var(--surface2);color:var(--txt);font:500 14px 'Inter',sans-serif;min-height:42px;padding:0 14px;cursor:pointer}.lx-opt .on{background:var(--txt);color:var(--bg)}
-.lx-li{display:flex;align-items:center;gap:14px;padding:9px 0;cursor:pointer}
-.lx-li .ph{width:62px;height:62px;border-radius:12px;background:#222 center/cover;flex:none}
-.lx-li>div{flex:1;min-width:0}.lx-li div i{display:block;font-style:normal;font-size:13px;color:var(--dim)}.lx-li div i em{font-style:normal;color:var(--lxt)}.lx-li div b{display:block;font-size:16px;font-weight:600;margin:1px 0}.lx-li div span{font-size:13px;color:var(--dim)}
-.lx-li u{text-decoration:none;font-size:24px;color:var(--dim)}
-.lx-0{text-align:center;padding:48px 12px}.lx-0 b{display:block;font-size:18px}.lx-0 span{display:block;color:var(--dim);font-size:14.5px;margin:6px 0 18px}.lx-0 button{border:0;border-radius:99px;background:var(--txt);color:var(--bg);font:600 14px 'Inter',sans-serif;min-height:44px;padding:0 20px;cursor:pointer}
-/* a workout */
-.lx-hero{position:relative;color:#fff;height:400px;margin:0 -18px;background:#222 center 30%/cover;display:flex;align-items:flex-end}
-.lx-hero>div{position:relative;padding:18px}.lx-hero .lx-w{display:block;font-size:31px;margin:12px 0 8px}.lx-hero>div>span:last-child{font-size:14.5px;color:#DADADE}
-.lx-facts{display:grid;grid-template-columns:repeat(4,1fr);margin:14px 0 4px}.lx-facts b{display:block;font-size:21px;font-weight:700}.lx-facts span{font-size:13px;color:var(--dim)}
+.lx-opt button{border:0;border-radius:99px;background:var(--surface2);color:var(--txt);font-size:14px;font-weight:500;min-height:42px;padding:0 16px;cursor:pointer}.lx-opt .on{background:var(--lx);color:var(--on)}
+.lx-li{display:flex;align-items:center;gap:15px;padding:12px 0;cursor:pointer}
+.lx-li .ph{width:64px;height:64px;border-radius:10px;background:#222 center 40%/cover;flex:none}
+.lx-li>div{flex:1;min-width:0}.lx-li div i{display:block;font-style:normal;font-size:13.5px;color:var(--dim)}.lx-li div i em{font-style:normal;color:var(--lxt)}.lx-li div b{display:block;font-size:15.5px;font-weight:600;margin:2px 0}.lx-li div span{font-size:13.5px;color:var(--dim)}
+.lx-0{text-align:center;padding:48px 12px}.lx-0 b{display:block;font-size:18px}.lx-0 span{display:block;color:var(--dim);font-size:14.5px;margin:6px 0 18px}.lx-0 button{border:0;border-radius:99px;background:var(--txt);color:var(--bg);font-size:14px;font-weight:600;min-height:44px;padding:0 20px;cursor:pointer}
+/* a workout: the photograph to the top edge, START at the foot of the screen */
+#ramp.is-w{background:var(--x-black);padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))}
+.lx-over{position:sticky;top:0;z-index:5;margin:0 -18px -62px;height:62px;box-sizing:border-box;padding:calc(9px + env(safe-area-inset-top,0px)) 16px 9px;pointer-events:none}.lx-over button{pointer-events:auto}
+.app:has(#ramp.is-w) .lx-over{height:calc(62px + env(safe-area-inset-top,0px));margin-bottom:calc(-62px - env(safe-area-inset-top,0px))}
+.lx-over:before{content:'';position:absolute;inset:0 0 -14px;background:linear-gradient(rgba(0,0,0,.9) 55%,rgba(0,0,0,0));opacity:0}
+@keyframes lxov{from{opacity:0}to{opacity:1}}
+@supports (animation-timeline:scroll()){.lx-over:before,#ramp.is-makan .lx-top:before{animation:lxov linear both;animation-timeline:scroll(nearest);animation-range:330px 430px}#ramp.is-makan .lx-top:before{animation-range:20px 120px}}
+.lx-over .lx-ic{background:rgba(24,24,26,.72);color:#fff;border-color:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.lx-hero{position:relative;color:#fff;height:calc(100dvh - 118px);min-height:520px;max-height:720px;margin:0 -18px 14px;background:#0B0B0C top center/100% auto no-repeat;display:flex;align-items:flex-end;overflow:hidden}
+.lx-hero:before{content:'';position:absolute;inset:0;background:linear-gradient(transparent min(62vw,250px),rgba(0,0,0,.62) min(98vw,390px),#000 min(125vw,490px))}
+:root[data-ram="light"] .lx-hero{border-radius:0 0 22px 22px}
+.lx-hero>div{position:relative;padding:0 20px 4px;width:100%;box-sizing:border-box}.lx-hero>div>span{display:block;font-size:13.5px;color:#C9C9CE;margin-top:10px}.lx-hero .lx-w{display:block;font-size:32px;margin:11px 0 13px;text-wrap:balance}.lx-hero i{font-style:normal;font-size:14.5px;font-weight:600}
+.lx-acts{display:grid;grid-template-columns:repeat(5,1fr);margin:20px -6px 10px}
+.lx-acts button{border:0;background:none;color:#A4A4AA;font-size:12px;font-weight:500;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px}
+.lx-acts span{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.12);background:rgba(28,28,30,.7);color:#fff;display:grid;place-items:center;box-sizing:border-box}
+.lx-acts .on svg{fill:#E1FE00;stroke:#E1FE00}
+.lx-facts{display:grid;grid-template-columns:repeat(4,1fr);margin:24px 0 10px;text-align:center}.lx-facts b{display:block;font-size:21px;font-weight:700}.lx-facts span{font-size:13px;color:var(--dim)}
+#ru-moves{scroll-margin-top:70px}
+/* Coach: a conversation */
+.lx-chat{padding-top:14px}.lx-who{display:flex;align-items:center;gap:14px;margin-bottom:20px}.lx-who b{display:block;font-size:20px;font-weight:700}.lx-who span:not(.rc-face){font-size:14px;color:var(--dim)}
+#ramp .rc-face.l{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--lx)}
+.lx-dayk{display:flex;align-items:center;justify-content:center;gap:12px;font-size:13px;color:var(--dim);margin-bottom:12px}.lx-dayk button{border:0;background:none;color:var(--lxt);font-size:13px;font-weight:600;min-height:40px;cursor:pointer}
+#ramp .rc-says{align-items:flex-end;gap:9px;margin:12px 0}#ramp .rc-says .rc-face{width:32px;height:32px}#ramp .rc-says>div{background:var(--surface);border-radius:20px 20px 20px 5px;padding:12px 15px;font-size:15px;max-width:300px}#ramp .rc-says b{color:var(--lxt)}
+.lx-chat .rc-chips{padding-left:41px}
+/* the sheet */
+.lx-sh{position:fixed!important;inset:0;z-index:80;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
+.lx-sh>div{width:100%;max-width:440px;background:var(--x-sheet);border-radius:28px 28px 0 0;padding:9px 18px calc(16px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
+.lx-sh .lx-grab{margin-bottom:12px}
+.lx-sh button{display:flex;align-items:center;gap:15px;width:100%;min-height:52px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--txt);font-size:16px;font-weight:500;text-align:left;padding:0 4px;cursor:pointer}
+.lx-sh .cl{justify-content:center;border:0;border-radius:99px;background:var(--surface2);margin-top:14px;font-weight:600}
+/* the first second */
+.lx-spl{position:fixed!important;inset:0;z-index:90;pointer-events:none!important;display:grid;place-items:center;background:radial-gradient(70% 45% at 100% 0,#48484A,transparent),radial-gradient(70% 45% at 0 100%,#3A3A3C,transparent),#111112;animation:lxspl .95s ease-in forwards}.lx-spl img{height:40px}
+:root[data-ram="light"] .lx-spl{background:#F2F2F7}
+@keyframes lxspl{0%,62%{opacity:1}to{opacity:0;visibility:hidden}}
 /* the older pages in this frame */
 #ramp .rf-mis{background:var(--x-tint);color:var(--x-ontint)}#ramp .ram-ico,#ramp .rf-mv{background:var(--x-tint);color:var(--lxt)}#ramp .ram-ico svg{width:19px;height:19px}
-#ramp .rf-day-k,#ramp .rf-mis b,#ramp .rf-mis span svg,#ramp .ram-bara b,#ramp .ram-opt-b em,#ramp .ram-note a,#ramp .rf-m-r i,#ramp .rf-more,#ramp .ram-timer,#ramp .rf-print-t{color:var(--lxt)}
-#ramp .ram-go,#ramp .ram-no,#ramp .ram-d.x{background:var(--lx)}#ramp .ram-go,#ramp .ram-go2{border-radius:99px;min-height:50px}
-#ramp .rc-chips .on{background:var(--txt);color:var(--bg)}#ramp .ram-sec{text-transform:none;letter-spacing:0;font-size:14px;font-weight:600;color:var(--txt)}
-#ramp .ram-lvl{background:var(--surface);color:var(--txt);border:1.5px solid var(--line)}#ramp .ram-lvl.on{border-color:var(--lx);background:var(--x-tint)}#ramp .ram-lvl-m span{background:var(--surface2)}
-#ramp .rf-wel{background:var(--x-tint);color:var(--txt)}#ramp .rf-wel-k{color:var(--lxt)}
-#ramp .ram-demo button{min-height:40px;padding:0 15px}#ramp .ram-demo button.on{background:var(--lx);border-color:var(--lx)}
-#ramp .rc-gate-g svg{stroke:var(--lxt)}#ramp .back{color:var(--lxt)}
-/* amber, green and red notes on the dark ground */
-:root:not([data-theme="light"]) #ramp .ram-warn{background:#2A2115;color:#F3D9A8}:root:not([data-theme="light"]) #ramp .ram-warn-r{background:#331114;color:#FFC9C9}
-:root:not([data-theme="light"]) #ramp :is(.ram-t-ok,.ram-t-am,.ram-t-red){background:#29292D;color:#fff}
-:root:not([data-theme="light"]) #ramp .ram-d.p{background:#4A1216;color:#fff}:root:not([data-theme="light"]) #ramp .ram-d.r{background:#15301F;color:#9FE0BC}
-:root:not([data-theme="light"]) #ramp .rc-q .ok{background:#15301F;border-color:#2E9D5B;color:#C9F2DA}:root:not([data-theme="light"]) #ramp .rc-q .no{color:#FF9A9A}
+#ramp :is(.rf-day-k,.rf-mis b,.rf-mis span svg,.ram-bara b,.ram-opt-b em,.ram-note a,.rf-m-r i,.rf-more,.ram-timer,.rf-print-t){color:var(--lxt)}
+#ramp :is(.ram-go,.ram-no,.ram-d.x,.ram-d.rx,.ram-chk.on){background:var(--lx);color:var(--on)}#ramp .ram-chk.on{border-color:var(--lx)}#ramp .ram-chk.on:after{border-color:var(--on)}
+#ramp :is(.ram-go,.ram-go2){border-radius:99px;min-height:52px}
+#ramp .rc-chips .on{background:var(--lx);border-color:var(--lx);color:var(--on)}#ramp .rc-chips button{border-radius:99px}#ramp .ram-sec{text-transform:none;letter-spacing:0;font-size:15px;font-weight:600;color:var(--txt)}
+#ramp .ram-lvl{background:var(--surface);color:var(--txt);border:1.5px solid var(--line)}#ramp .ram-lvl.on{border-color:var(--lxt);background:var(--x-tint)}#ramp .ram-lvl-m span{background:var(--surface2)}
+#ramp .ram-opt.on{border-color:var(--lxt);box-shadow:none}#ramp .ram-opt.on .ram-radio{border-color:var(--lxt)}
+#ramp .rf-wel{background:var(--x-note);color:var(--txt)}#ramp .rf-wel-k{color:var(--lxt)}
+#ramp .ram-demo button{min-height:40px;padding:0 15px}#ramp .ram-demo button.on{background:var(--lx);border-color:var(--lx);color:var(--on)}
+#ramp .rc-gate-g svg{stroke:var(--lxt)}#ramp .back{color:var(--lxt)}#ramp .ram-d.now{outline-color:var(--lxt)}#ramp .ram-ring-fg{stroke:var(--lx)}
+#ramp .rf-key .x{background:var(--lx)}#ramp .rf-key .n{box-shadow:none;border:1.5px solid var(--lxt);background:none;box-sizing:border-box}
+#ramp .rf-chips .on{background:var(--lx);border-color:var(--lx);color:var(--on)}
+:root:not([data-ram="light"]) #ramp .ram-warn{background:#2A2115;color:#F3D9A8}:root:not([data-ram="light"]) #ramp .ram-warn-r{background:#331114;color:#FFC9C9}
+:root:not([data-ram="light"]) #ramp :is(.ram-t-ok,.ram-t-am,.ram-t-red){background:#29292D;color:#fff}
+:root:not([data-ram="light"]) #ramp .ram-d.p{background:#3A4010;color:#EFFBA0}:root:not([data-ram="light"]) #ramp .ram-d.r{background:#15301F;color:#9FE0BC}
+:root:not([data-ram="light"]) #ramp .rc-q .ok{background:#15301F;border-color:#2E9D5B;color:#C9F2DA}:root:not([data-ram="light"]) #ramp .rc-q .no{color:#FF9A9A}
 @media print{html:root body.ramprint #ramp{--txt:#000;--mut:#444;--line:#999;background:#fff}}
-@media (prefers-reduced-motion:no-preference){.lx-cards{scroll-behavior:auto}.lx-tile .ph,.lx-card{transition:transform .18s}.lx-tile:active .ph,.lx-card:active{transform:scale(.98)}}
+@media (prefers-reduced-motion:no-preference){.lx-find .gl{animation:lxa 4s linear infinite}@keyframes lxa{to{--lxa:360deg}}.lx-sh>div{animation:lxup .24s ease-out}@keyframes lxup{from{transform:translateY(60px)}}.lx-tile .ph,.lx-card{transition:transform .18s}.lx-tile:active .ph,.lx-card:active{transform:scale(.98)}}
+@media (prefers-reduced-motion:reduce){.lx-spl{display:none!important}}
 #ramp .lx-note+.rf-day{margin-top:12px}
+/* the player keeps its shape; in this program its red accents are lime */
+#play.rmd .bigbtn,#play.rmd #pl-ready .bigbtn,#play.rmd #pl-rest .rs{background:#E1FE00;color:#0B0B0C !important}
+#play.rmd #pl-done .dscore{background:#22250F;box-shadow:inset 0 0 0 1px rgba(225,254,0,.3)}
+#play.rmd .pl-ph{background:#E1FE00;color:#0B0B0C;box-shadow:none}
+#play.rmd .pl-ring .fg,#play.rmd .pl-gr .cdring path,#play.rmd #pl-rest .rring path{stroke:#E1FE00;-webkit-filter:none;filter:none}
+#play.rmd .pl-lvb i.on,#play.rmd #pl-sndb .pl-eq i,#play.rmd #pl-done .dscore em,#play.rmd #pl-done .dfeel button.on,#play.rmd #pl-done .dweek .wkd i.on{background:#E1FE00;color:#0B0B0C}
+#play.rmd #pl-ready .rdk,#play.rmd .pl-pill b,#play.rmd #pl-done .dk,#play.rmd #pl-done .dscore i,#play.rmd #pl-done .hc-days{color:#E1FE00}
+#play.rmd.nomirror .pl-go2[aria-label="Play"],#play.rmd.nomirror .pl-info .pl-next.soon{background:#E1FE00;color:#0B0B0C;box-shadow:none}
+:root[data-ram="light"] #ramp.is-w{background:var(--bg)}
 
 /* The HITFAT ONE look, over the design layer. Delete this marker to go back. */
 /* ═══════════════════════════════════════════════════════════════
@@ -26081,6 +26190,7 @@ function ramFasted(){ var all=HF.data.daily||{}, b=ramBase(), n=0, i; for(i=0;i<
 function ramHomeCard(){
   if(!ramLive() || !rfOwned()) return '';
   var ph=ramPhase(); if(ph==='after' || (ph==='before' && !ramTester() && ramK()<-RAM_PREP-14)) return '';
+  try{ (new Image()).src='/img/brand/hf-mark.png'; }catch(e){} /* the first second of the program shows it */
   return '<div class="ramh">'+ramBand()+'<div class="ramh-bara" onclick="openRam()"><img src="'+ramImg(ramPose())+'" alt=""><div><b>Bara</b>'+hesc(ramBara())+'</div></div></div>';
 }
 
@@ -26115,22 +26225,23 @@ function openRam(seg){
   renderRam(); $('screen').scrollTop=0;
 }
 function ramBack(){ switchTab(curTab||'home'); }
-function ramSet(x){ if(x!==ramSeg) ramPick=x==='hari'?null:ramPick; ramSeg=x; renderRam(); try{ $('screen').scrollTop=0; }catch(e){} }
+function ramSet(x){ ruSh=''; if(x!==ramSeg && x==='hari' && ramSeg.indexOf('w:')!==0) ramPick=null; ramSeg=x; renderRam(); try{ $('screen').scrollTop=0; }catch(e){} }
 function ramRefresh(){
   if($('ramp') && $('ramp').style.display==='block') renderRam();
   if(typeof renderHome==='function' && $('home') && $('home').style.display!=='none') renderHome();
 }
 function renderRam(){
   var el=$('ramp-body'); if(!el) return;
-  $('ramp').className='pad'+(rfOwned()&&rcSex()?' lx-in':'');
+  _ruOn=true; ruPaintTheme(true);
+  $('ramp').className='pad'+(rfOwned()&&rcSex()?' lx-in is-'+(ramSeg.indexOf('w:')===0?'w':ramSeg.indexOf('g:')===0?'g':ramSeg):'');
   if(!rfOwned()){ el.innerHTML=rfSalesHTML(); ruNav(''); return; }
   if(!rcSex()){ el.innerHTML=rcGateHTML(); ruNav(''); return; }
   var h=ruHead(ramSeg);
   var sg=ramSeg;
-  h+= sg==='mula' ? rfStartHTML() : sg==='hari' ? rfTodayHTML() : sg==='wk' ? rfWorkoutsHTML() : sg.indexOf('w:')===0 ? rfWkHTML(sg.slice(2)) :
-      sg==='kal' ? ramCalHTML() : sg==='makan' ? rfNutriHTML() : sg==='menu' ? rfMenuHTML() : sg==='bahan' ? rfMatHTML() : sg==='cetak' ? rfPrintHTML() :
+  h+= sg==='mula' ? rfStartHTML() : sg==='hari' ? rfTodayHTML() : sg==='coach' ? ruCoachHTML() : sg==='wk' ? rfWorkoutsHTML() : sg.indexOf('w:')===0 ? rfWkHTML(sg.slice(2)) :
+      sg==='kal' ? ramCalHTML() : sg==='makan' ? ruNutriHTML() : sg==='menu' ? rfMenuHTML() : sg==='bahan' ? rfMatHTML() : sg==='cetak' ? rfPrintHTML() :
       sg.indexOf('g:')===0 ? rfGuideHTML(sg.slice(2)) : sg==='air' ? ramWaterHTML() : sg==='buka' ? ramIftarHTML() : ramTrainHTML();
-  if(/^(latih|hari)$/.test(sg)) h+=ramSettingsHTML();
+  if(sg==='latih') h+=ramSettingsHTML();
   el.innerHTML=h; ruNav(sg); if(sg==='hari') ruCentre();
   ramTickStart();
 }
@@ -26154,7 +26265,7 @@ function ramTrainHTML(){
       '<div class="ram-lvl-n">'+x.n+'</div><div class="ram-lvl-d">'+hesc(x.d)+'</div><div class="ram-lvl-m">'+x.m.map(function(m){ return '<span>'+m+'</span>'; }).join('')+'</div></div>';
   }).join('');
   if(t && t!=='easy'){
-    h+='<div class="ram-h" style="margin-top:20px">When will you train?</div><div class="ram-p">Pick one. You can change it any time.</div>';
+    h+='<div class="ram-h" id="ru-time" style="margin-top:20px">When will you train?</div><div class="ram-p">Pick one. You can change it any time.</div>';
     h+=RAM_SLOTS.map(function(x){
       var dis=(t==='hard' && x.k==='pre');
       return '<div class="ram-opt'+(s.k===x.k?' on':'')+'" onclick="ramSetSlot(\''+x.k+'\')"><span class="ram-radio"></span><div class="ram-opt-b"><b>'+hesc(x.t)+'</b>'+
@@ -26225,14 +26336,14 @@ function ramCalHTML(){
 function rfShort(key){ return key==='ready'?'12 min':key==='after'?'20 min':key==='stretch'?'Reset 8':key==='prep'?'Prep 5':ramTier()==='easy'?'Walk':''; }
 
 function ramBaraHTML(pose,txt){ return '<div class="ram-bara"><img src="'+ramImg(pose)+'" alt=""><div><b>Bara</b>'+hesc(txt)+'</div></div>'; }
-/* the app's own Appearance setting (Me), reachable from here; the page stays where it is */
-function ramTheme(t){ var s=$('screen'), y=s?s.scrollTop:0; setTheme(t); renderRam(); if(s) s.scrollTop=y; }
+/* the program's own light or dark; the rest of the app keeps its Appearance */
+function ramTheme(t){ var s=$('screen'), y=s?s.scrollTop:0; ramData().th=t; HF.save(); renderRam(); if(s) s.scrollTop=y; }
 function ramSettingsHTML(){
   var neg=ramNeg()[0], h='<div class="ram-set"><div class="ram-sec">Prayer times</div>'+
     '<select class="inp" onchange="ramSetNeg(this.value)">'+RAM_NEGERI.map(function(n){ return '<option value="'+n[0]+'"'+(n[0]===neg?' selected':'')+'>'+n[1]+'</option>'; }).join('')+'</select>'+
     '<div class="ram-p" style="margin-top:6px">Waktu dikira di telefon (anggaran, beza 1–2 minit). Ikut azan masjid atau JAKIM untuk waktu tepat. Tarikh Ramadhan juga anggaran sehingga pengumuman rasmi.</div>';
-  h+=rcCoachSetting()+'<div class="ram-sec">Appearance</div><div class="ram-demo">'+[['light','Light'],['dark','Dark']].map(function(x){
-    return '<button class="'+(currentTheme()===x[0]?'on':'')+'" onclick="ramTheme(\''+x[0]+'\')">'+x[1]+'</button>'; }).join('')+'</div>';
+  h+=rcCoachSetting()+'<div class="ram-sec">Appearance</div><div class="ram-demo">'+[['dark','Dark'],['light','Light']].map(function(x){
+    return '<button class="'+(ruTheme()===x[0]?'on':'')+'" onclick="ramTheme(\''+x[0]+'\')">'+x[1]+'</button>'; }).join('')+'</div>';
   if(ramTester()){
     var dm=ramData().demo;
     h+='<div class="ram-sec">Demo (testers only)</div><div class="ram-demo">'+[['Off',null],['Prep D5',-10],['Day 1',0],['Day 12',11],['Day 30',29],['Raya',30],['Syawal D8',37]].map(function(x){
@@ -26251,11 +26362,12 @@ function rfOpenDay(k){ ramPick=k; ramSeg='hari'; renderRam(); try{ $('screen').s
    out is borrowed; the names, look and words are HITFAT's. Every move plays
    the filmed HITFAT+ library clip (Seth: "kan ada video database yang
    hitfat+ sebelum ni"). ══ */
-var RF_TABS=[['mula','Start Here'],['hari','Today'],['wk','Search'],['kal','Calendar'],['makan','Nutrition'],['bahan','Materials']];
+var RF_TABS=[['mula','Start Here'],['hari','Workout'],['coach','Coach'],['wk','All Workouts'],['kal','Calendar'],['makan','Nutrition'],['bahan','Materials']];
 var RF_NUTRI_G=['sahur','porsi','bazar','manis','tidur'];
 function rfParent(sg){
   if(sg==='latih' || sg==='mula' || sg==='bahan') return 'hari';
-  if(sg.indexOf('w:')===0) return ruFrom==='hari' ? 'hari' : 'wk';
+  if(sg.indexOf('w:')===0) return ruFrom;
+  if(sg==='wk') return 'hari';
   if(sg==='air' || sg==='buka' || sg==='menu') return 'makan';
   if(sg==='cetak') return 'kal';
   if(sg.indexOf('g:')===0) return RF_NUTRI_G.indexOf(sg.slice(2))>=0 ? 'makan' : 'bahan';
@@ -26276,11 +26388,11 @@ function rfStartHTML(){
     : '<div class="rf-vcard" onclick="rfVid()"><span class="ph" style="background-image:url(\''+RF_VIDEO.pic+'\')"><i>'+glyph('play')+'</i></span><div><b>'+RF_VIDEO.t+'</b><span>'+RF_VIDEO.s+'</span></div></div>';
   h+='<div class="ram-sec">3 steps to start</div><div class="ram-card">';
   h+='<div class="ram-step" onclick="ramSet(\'latih\')"><span class="ram-no">1</span><div class="ram-li-b"><b>Pick your level and time</b><span>'+(tr?tr.n+(t!=='easy'?' · '+hesc(sl.t.toLowerCase()):''):'Move Daily, Iftar Ready 12 or After Iftar 20')+'</span></div><span class="ram-chk'+(t?' on':'')+'"></span></div>';
-  h+='<div class="ram-step" onclick="ramSet(\'hari\')"><span class="ram-no">2</span><div class="ram-li-b"><b>Open Today every day</b><span>The day’s lesson, mission and session</span></div></div>';
+  h+='<div class="ram-step" onclick="ramSet(\'hari\')"><span class="ram-no">2</span><div class="ram-li-b"><b>Train, then open Coach</b><span>The day’s session, lesson and mission</span></div></div>';
   h+='<div class="ram-step" onclick="ramSet(\'makan\')"><span class="ram-no">3</span><div class="ram-li-b"><b>Follow Nutrition</b><span>6 glasses of water, iftar in 2 steps, 30-day menu</span></div></div></div>';
   h+='<div class="ram-sec">Program Materials</div><div class="rf-mats">'+RF_MATS.slice(0,3).map(rfMatTile).join('')+'</div>';
   h+='<div class="ram-warn">☀️ Masa berpuasa, latihan ringan sahaja dan dalam rumah. Pening, loya atau berdebar: berhenti dan duduk. Ada penyakit, hamil atau makan ubat? Tanya doktor dulu. <a onclick="ramSet(\'g:selamat\')">Panduan keselamatan</a></div>';
-  return h+ramBaraHTML('walk', t?'Awak dah sedia! Jumpa di Today ya.':'Jom mula dengan pilih tahap awak dulu.');
+  return h+ramBaraHTML('walk', t?'Awak dah sedia! Jumpa di Workout ya.':'Jom mula dengan pilih tahap awak dulu.');
 }
 
 /* ── Workouts: the list, the pages and the search are in ramui.js ── */
@@ -26289,7 +26401,7 @@ function rfWk(id){ for(var i=0;i<RF_WK.length;i++) if(RF_WK[i].id===id) return R
 function rfWkName(w){ var S=RAM_SESS[w.key]; return S.n+(S.v.length>1?' '+'ABC'.charAt(w.v):''); }
 /* a woman sees, on every tile, the coach who is in her videos: stills from the
    MAK2FIT clips, not the poster's model (Seth, 23 Dec 2026: "guna wanita dalam video") */
-function rfWkPic(w){ return rcC()==='w' ? '/img/p/ram/w-'+w.w+'.jpg' : '/img/p/'+w.pic+'.jpg'; }
+function rfWkPic(w){ return rcC()==='w' ? '/img/p/ram/w-'+w.w+'.jpg' : '/img/p/ram/m-'+w.pic+'.jpg'; }
 function rfMoveRow(n){
   var e=ramEx(n,30,0);
   return '<div class="ram-li" onclick="rfPreview(\''+String(n).replace(/'/g,"\\'")+'\')"><span class="rf-mv">'+glyph('play')+'</span><div class="ram-li-b"><b>'+hesc(n)+'</b><span>'+hesc((e.m||'')+(e.eq&&e.eq!=='Bodyweight'?' · '+e.eq:''))+'</span></div></div>';
@@ -26342,7 +26454,7 @@ var RF_GUIDE={
   mula:{ic:'📘',t:'Quick Start Guide',p:'Semua yang awak perlu tahu dalam 1 minit.',L:[
     ['Pilih tahap','Move Daily (langkah sahaja), Iftar Ready 12 (3× seminggu) atau After Iftar 20 (4× seminggu). Boleh tukar bila-bila.'],
     ['Pilih waktu','Lima pilihan. Masa berpuasa, ringan sahaja. Sesi Hard hanya lepas berbuka.'],
-    ['Setiap hari','Buka Today: pelajaran, misi dan sesi. Tanda air, berbuka 2 langkah dan puasa.'],
+    ['Setiap hari','Buka Workout untuk sesi dan air. Buka Coach untuk pelajaran, misi, berbuka 2 langkah dan puasa.'],
     ['Hari rehat','Hari tanpa sesi: Terawih Reset 8 atau jalan kaki.'],
     ['Terlepas sehari?','Tak apa. Sambung esok. Kalendar kekal.'],
     ['Alat','Ruang kecil, tuala, kerusi, botol air dan beg galas.']]},
@@ -26466,7 +26578,7 @@ function rfSalesHTML(){
 
 var RC_COACH={
   w:{n:'Coach', who:'Woman coach', face:'/img/p/ram/coach-w.jpg', hero:'/img/p/ram/w-hero.jpg'},
-  m:{n:'Coach Seth', who:'Man coach', face:'/ladies/img/coach-seth.jpg', hero:'/ladies/img/coach-seth.jpg'}};
+  m:{n:'Coach Seth', who:'Man coach', face:'/ladies/img/coach-seth.jpg', hero:'/img/p/ram/m-hero.jpg'}};
 
 /* ── who the coach is ── */
 function rcSex(){
@@ -26682,7 +26794,7 @@ function rcGateHTML(){
   return '<div class="rc-gate"><div class="rc-gate-t">Who is training?</div><div class="ram-p">We match your coach and videos to you.</div><div class="rc-gate-g">'+
     [['w','I’m a woman'],['m','I’m a man']].map(function(x){
       return '<button onclick="rcSetSex(\''+x[0]+'\')"><svg viewBox="0 0 64 64" aria-hidden="true">'+RC_ICON[x[0]]+'</svg><b>'+x[1]+'</b><em>'+RC_COACH[x[0]].who+'</em></button>'; }).join('')+
-    '</div><div class="ram-note">You can switch any time at the bottom of Today.</div></div>';
+    '</div><div class="ram-note">You can switch any time at the bottom of Edit Plan.</div></div>';
 }
 function rcCoachSetting(){
   var s=rcSex(); return '<div class="ram-sec">Your coach</div><div class="ram-demo">'+['w','m'].map(function(x){
@@ -26857,26 +26969,24 @@ function rcDone(){
 function rcAfter(){ openRam('hari'); }
 
 /* ═══════════════ RAMADHAN FIT 30: ITS OWN FRAME ═══════════════
-   23 Dec 2026, Seth, with a recording of Ladder's app: "aku nak kau tiru kalau
-   boleh sebiji … UI dia warna hitam … color dia mengikut workout aku … aku suka
-   yang cari … khas untuk bulan Ramadan saja".
+   23 Dec 2026, Seth, with a recording of Ladder's app: "aku nak 100% semua sama
+   dengan video aku bagi, dan try buat darkmode balik sebijik mcm video tu".
+   So: black by default whatever the app's own theme is, a lime accent, and the
+   same screens in the same order. Light stays as a choice (foot of Edit Plan).
 
-   Later that day: "dia macam tak sesuai dark mode … dark mode tu sebagai pilihan
-   saja". So it is light, and dark for whoever picks Dark (the app's own
-   Appearance setting, also at the foot of Today and Edit Plan).
+   What is followed is the look and the order of the screens. The name, mark,
+   people, words, sessions and numbers are HITFAT's; nothing that is Ladder's
+   (logo, names, photographs, videos, texts) is in here, and nothing is made up
+   to fill a place: no invented completions, rewards or trial. Only this program
+   looks like this (design.css scopes it all to #ramp and #ramnav).
 
-   Borrowed is how the screens are laid out: a plain page, one big card for the
-   day, a week strip, shelves, a floating Start bar, a search over every
-   workout. The name, mark, red, photographs, words and sessions are HITFAT's;
-   nothing of Ladder's is copied in. Only this program is laid out like this
-   (design.css scopes it all to #ramp and #ramnav).
-
-     Header      ‹ back to HITFAT+, the program's name, the coach (Edit Plan)
-     Today       countdown · week · the day's card (swipe for the other days) ·
-                 the coach's check · water · lesson · the 30 days · shelves
-     Search      21 workouts, filters, and words typed in BM or English
-                 ("perut 8 minit", "before iftar", "letih"); also moves and guides
-     Start bar   today's session, always one tap away
+     Header      HF mark (back to HITFAT+) · Ramadhan ⌄ (everything else) · invite
+     Workout     countdown · week · the day's card · water · the 30 days ·
+                 the library: search and shelves · nutrition · coach · Raya
+     Coach       what the coach says today, how the body feels, the lesson
+     Calendar · Nutrition
+     All Workouts (a sheet)   21 workouts, filters, search in BM or English
+     A workout   full photograph, five actions, START WORKOUT
    A session that is for after iftar is never offered with a plain Start while
    the fast is on. ES5. */
 
@@ -26914,126 +27024,186 @@ var RU_WHY={
 /* ── every workout: [id, session, version, shelf, when, focus, man's picture,
    woman's picture, words the search also knows]. "post" = after iftar only ── */
 var RU_LIST=[
-  ['r0','ready',0,'pre','pre','Full Body','c1','squat','ringan light'],
-  ['r1','ready',1,'pre','pre','Full Body','m3','rlunge','ringan light'],
-  ['r2','ready',2,'pre','pre','Full Body','m2','pulse','ringan light'],
-  ['s-stand','stand',0,'pre','pre','Full Body','p32','side','berdiri tikar ringan light office pejabat'],
-  ['a0','after',0,'post','post','Full Body','bws8','hplank','berat hard peluh sweat kardio cardio kuat'],
-  ['a1','after',1,'post','post','Full Body','p5','kpush','berat hard peluh sweat kardio cardio kuat'],
-  ['a2','after',2,'post','post','Full Body','c3','curtsy','berat hard peluh sweat kardio cardio kuat'],
-  ['s-full','full',0,'post','post','Full Body','c2','plank','berat hard peluh sweat kuat'],
-  ['s-legs','legs',0,'focus','post','Legs','p33','lunge','kuat'],
-  ['s-glutes','glutes',0,'focus','post','Glutes','br-strength','bridge','kuat pinggul hip'],
-  ['s-upper','upper',0,'focus','post','Upper Body','p15','arm','kuat'],
-  ['s-core','core',0,'focus','pre','Core','p21','bike','ringan light'],
-  ['s0','stretch',0,'reset','any','Mobility','rh2','butter','ringan light tidur malam night'],
-  ['s1','stretch',1,'reset','any','Mobility','rh6','back','ringan light tidur malam night'],
-  ['s2','stretch',2,'reset','any','Mobility','rh1','arm','ringan light tidur malam night'],
-  ['s-desk','desk',0,'reset','pre','Mobility','am21','stand','ringan light office pejabat duduk meja'],
-  ['s-wake','wake',0,'reset','pre','Mobility','sig3','abs','ringan light pagi morning bangun'],
-  ['p0','prep',0,'prep','any','Full Body','p4','squat','ringan light sedia mula beginner baru'],
-  ['p1','prep',1,'prep','any','Full Body','p28','splank','ringan light sedia mula beginner baru'],
-  ['p2','prep',2,'prep','any','Full Body','p20','kpush','ringan light sedia mula beginner baru'],
-  ['s-raya','raya',0,'prep','post','Full Body','ay30','climb','syawal hari raya kardio cardio peluh sweat']];
+  ['r0','ready',0,'pre','pre','Full Body','ready-a','squat','ringan light'],
+  ['r1','ready',1,'pre','pre','Full Body','ready-b','rlunge','ringan light'],
+  ['r2','ready',2,'pre','pre','Full Body','ready-c','pulse','ringan light'],
+  ['s-stand','stand',0,'pre','pre','Full Body','stand','side','berdiri tikar ringan light office pejabat'],
+  ['a0','after',0,'post','post','Full Body','after-a','hplank','berat hard peluh sweat kardio cardio kuat'],
+  ['a1','after',1,'post','post','Full Body','after-b','kpush','berat hard peluh sweat kardio cardio kuat'],
+  ['a2','after',2,'post','post','Full Body','after-c','curtsy','berat hard peluh sweat kardio cardio kuat'],
+  ['s-full','full',0,'post','post','Full Body','full','plank','berat hard peluh sweat kuat'],
+  ['s-legs','legs',0,'focus','post','Legs','legs','lunge','kuat'],
+  ['s-glutes','glutes',0,'focus','post','Glutes','glutes','bridge','kuat pinggul hip'],
+  ['s-upper','upper',0,'focus','post','Upper Body','upper','arm','kuat'],
+  ['s-core','core',0,'focus','pre','Core','core','bike','ringan light'],
+  ['s0','stretch',0,'reset','any','Mobility','reset-a','butter','ringan light tidur malam night'],
+  ['s1','stretch',1,'reset','any','Mobility','reset-b','back','ringan light tidur malam night'],
+  ['s2','stretch',2,'reset','any','Mobility','reset-c','arm','ringan light tidur malam night'],
+  ['s-desk','desk',0,'reset','pre','Mobility','desk','stand','ringan light office pejabat duduk meja'],
+  ['s-wake','wake',0,'reset','pre','Mobility','wake','abs','ringan light pagi morning bangun'],
+  ['p0','prep',0,'prep','any','Full Body','prep-a','squat','ringan light sedia mula beginner baru'],
+  ['p1','prep',1,'prep','any','Full Body','prep-b','splank','ringan light sedia mula beginner baru'],
+  ['p2','prep',2,'prep','any','Full Body','prep-c','kpush','ringan light sedia mula beginner baru'],
+  ['s-raya','raya',0,'prep','post','Full Body','raya','climb','syawal hari raya kardio cardio peluh sweat']];
 var RU_SHELF=[['pre','Before Iftar'],['post','After Iftar'],['focus','Strength & Core'],['reset','Reset & Recovery'],['prep','Prep & Raya']];
 var RU_WHEN={pre:'Any time',post:'After iftar',any:'Any time'};
-/* pictures shot with the person at the right of a wide frame */
-var RU_RIGHT=/^(c1|p5|p32|p33|br-strength|p4|p28|p15|p20|rh2)$/;
 RF_WK=RU_LIST.map(function(x){ return {id:x[0],key:x[1],v:x[2],shelf:x[3],when:x[4],focus:x[5],pic:x[6],w:x[7],words:x[8]}; });
 
-function ruShelf(k){ return RF_WK.filter(function(w){ return w.shelf===k; }); }
-function ruShelfName(k){ for(var i=0;i<RU_SHELF.length;i++) if(RU_SHELF[i][0]===k) return RU_SHELF[i][1]; return ''; }
+function ruShelf(k){ return RF_WK.filter(function(w){ return k==='fav'?ruIsFav(w.id):w.shelf===k; }); }
+/* the workouts a member has put a heart on */
+function ruFavs(){ var r=ramData(); return r.fav||(r.fav=[]); }
+function ruIsFav(id){ return ruFavs().indexOf(id)>=0; }
+function ruFav(id){ var L=ruFavs(), i=L.indexOf(id); if(i<0) L.push(id); else L.splice(i,1); HF.save(); toast(i<0?'Added to Favorites':'Removed from Favorites'); renderRam(); }
+function ruShelfName(k){ if(k==='fav') return 'Favorites'; for(var i=0;i<RU_SHELF.length;i++) if(RU_SHELF[i][0]===k) return RU_SHELF[i][1]; return ''; }
 function ruEquip(w){ if(rcC()==='w') return 'No equipment';
   var M=RAM_SESS[w.key].v[w.v].concat(RAM_SESS[w.key].warm?RAM_WARM[w.v]:[]).join(' '), L=[]; if(/Backpack/.test(M)) L.push('Backpack'); if(/Bottle/.test(M)) L.push('Bottles'); if(/Chair/.test(M)) L.push('Chair'); return L.join(', ')||'No equipment'; }
-function ruPic(w){ return 'background-image:url(\''+rfWkPic(w)+'\')'+(rcC()!=='w'&&RU_RIGHT.test(w.pic)?';background-position:82% 50%':''); }
+function ruPic(w){ return 'background-image:url(\''+rfWkPic(w)+'\')'; }
 /* the workout of a day of the program; none on a Move Daily day */
 function ruOfDay(k){ var key=ramPhase(k)==='prep'?'prep':ramSessKey(k), i; if(!key) return null; for(i=0;i<RF_WK.length;i++) if(RF_WK[i].key===key && RF_WK[i].v===ramV(k)) return RF_WK[i]; return null; }
 /* for after iftar only, and the fast is on now */
 function ruLock(w){ return !!w && w.when==='post' && rcFasting(); }
 
-/* ── icons for the bar at the bottom, plain lines like the app's own ── */
+/* ── icons: filled for the four places at the bottom, plain lines elsewhere ── */
+var RU_FILL={
+  hari:'<circle cx="12" cy="5" r="2.6"/><path d="M8.6 9h6.8l2.1 3.2-1.5 1.2-1.3-1.5V15l1.7 6h-2.7L12 16.6 10.3 21H7.6l1.7-6v-3.1L8 13.4l-1.5-1.2z"/><rect x="1" y="10.4" width="2" height="4.6" rx="1"/><rect x="3.6" y="9.2" width="2.1" height="7" rx="1"/><rect x="18.3" y="9.2" width="2.1" height="7" rx="1"/><rect x="21" y="10.4" width="2" height="4.6" rx="1"/>',
+  coach:'<path fill-rule="evenodd" d="M12 3.2c5.4 0 9.6 3.6 9.6 8.3s-4.2 8.3-9.6 8.3c-1.1 0-2.2-.2-3.2-.5L4.3 21.4l.9-4C3.4 15.9 2.4 13.8 2.4 11.5 2.4 6.8 6.6 3.2 12 3.2zM8 10.2a1.350 1.350 0 1 0 0 2.7 1.350 1.350 0 0 0 0-2.7zm4 0a1.350 1.350 0 1 0 0 2.7 1.350 1.350 0 0 0 0-2.7zm4 0a1.350 1.350 0 1 0 0 2.7 1.350 1.350 0 0 0 0-2.7z"/>',
+  kal:'<path fill-rule="evenodd" d="M8 2.5a1 1 0 0 1 1 1V5h6V3.5a1 1 0 1 1 2 0V5h1a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h1V3.5a1 1 0 0 1 1-1zM5 10.5V18a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7.5z"/><rect x="7" y="12.5" width="4" height="4" rx="1"/>',
+  makan:'<path d="M3 4.5c5-1.7 11.3-1.3 14.7 2.3 3.3 3.5 3 8.2.7 11.3L21 20.7 19.7 22l-2.8-2.7c-3.3 1.9-7.6 1.5-10.2-1.3C3.9 15 3.6 9.7 3 4.5zm4.6 4.3 8.6 8.9.9-.9z"/>'};
 var RU_ICON={
-  hari:'<path d="M3 12h2M19 12h2M7 7v10M17 7v10M5 9v6M19 9v6M7 12h10"/>',
-  wk:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
-  kal:'<rect x="4" y="5.5" width="16" height="15" rx="3"/><path d="M4 10h16M8.5 3v4M15.5 3v4"/>',
-  makan:'<path d="M7 3v7a2.5 2.5 0 0 0 5 0V3M9.5 12.5V21M17 21v-7h-2V7c0-2 1-3.5 2-4z"/>',
-  down:'<path d="M6 9.5l6 6 6-6"/>', back:'<path d="M14.5 5.5 8 12l6.5 6.5"/>', x:'<path d="M6 6l12 12M18 6 6 18"/>', sort:'<path d="M8 5v14M8 5 5 8M8 5l3 3M16 19V5M16 19l-3-3M16 19l3-3"/>'};
-function ruI(k){ return '<svg viewBox="0 0 24 24" aria-hidden="true">'+RU_ICON[k]+'</svg>'; }
+  wk:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5M10.5 8v5M8 10.5h5"/>',
+  down:'<path d="M6 9.5l6 6 6-6"/>', back:'<path d="M14.5 5.5 8 12l6.5 6.5"/>', go:'<path d="M9.5 5.5 16 12l-6.5 6.5"/>', x:'<path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/>', sort:'<path d="M8 20V4M8 4 4.5 7.5M8 4l3.5 3.5M16 4v16M16 20l-3.5-3.5M16 20l3.5-3.5"/>',
+  up:'<circle cx="12" cy="12" r="9"/><path d="M12 16.5v-9M8.5 11 12 7.5l3.5 3.5"/>', plan:'<rect x="3.5" y="4.5" width="17" height="16" rx="3"/><path d="M3.5 9h17M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01"/>', drop:'<path d="M12 3.5c3.5 4.3 6 7.3 6 10.5a6 6 0 0 1-12 0c0-3.2 2.5-6.2 6-10.5z"/>',
+  plate:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/>', book:'<path d="M12 6.5C10 5 7 4.5 4 5v13.5c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5V20"/>', add:'<circle cx="10" cy="8" r="4"/><path d="M3 20c.5-4 3.3-6 7-6 1.3 0 2.5.2 3.5.700M18 14.5v6M15 17.5h6"/>',
+  heart:'<path d="M12 20S4 15.3 4 9.5A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 8 2.2C20 15.3 12 20 12 20z"/>', share:'<path d="M12 15V3.5M8 7l4-3.5L16 7M7 10.5H5.5v10h13v-10H17"/>', list:'<path d="M8 6.5h12M8 12h12M8 17.5h12M4 6.5h.01M4 12h.01M4 17.5h.01"/>', pen:'<path d="M4.5 19.5l1-4L16 5l3 3L8.5 18.5z"/>', dots:'<path d="M5.5 12h.01M12 12h.01M18.5 12h.01"/>', check:'<path d="M6 12.5l4 4 8-9"/>', lock:'<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>', moon:'<path d="M19.5 14.5A8 8 0 1 1 9.5 4.5a6.5 6.5 0 0 0 10 10z"/>', home:'<path d="M4 11l8-6.5 8 6.5V20h-5.5v-5h-5v5H4z"/>'};
+function ruI(k){ return RU_FILL[k]&&!RU_ICON[k] ? '<svg class="fi" viewBox="0 0 24 24" aria-hidden="true">'+RU_FILL[k]+'</svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true">'+RU_ICON[k]+'</svg>'; }
+
+/* ── light or dark is the program's own choice, black unless someone picks Light;
+   the rest of the app keeps its own Appearance ── */
+function ruTheme(){ return ramData().th==='light'?'light':'dark'; }
+function ruPaintTheme(on){
+  var d=document.documentElement, m=document.querySelector&&document.querySelector('meta[name="theme-color"]');
+  try{ if(on) d.setAttribute('data-ram',ruTheme()); }catch(e){}
+  try{ m.setAttribute('content', (on?ruTheme():currentTheme())==='dark' ? (on?'#101011':'#000000') : '#F2F2F7'); }catch(e){}
+}
+/* called by hidePanels: another page of the app is opening */
+var _ruOn=false;
+function ruLeave(){ if(!_ruOn) return; _ruOn=false; ruSh=''; ruPaintTheme(false); }
 
 /* ── the frame: what stands above and below every page ── */
-var RU_TOP={hari:1,wk:1,kal:1,makan:1}, ruFrom='hari';
+var RU_TOP={hari:1,coach:1,kal:1,makan:1}, ruFrom='hari', ruSh='', _ruSpl=false;
 function ruHead(sg){
-  if(RU_TOP[sg]) ruFrom=sg;
-  if(sg==='wk') return '<div class="lx-hd lx-hd-c ram-noprint"><button class="lx-ic" aria-label="Close" onclick="ramSet(\'hari\')">'+ruI('x')+'</button><b>All Workouts</b><button class="lx-ic" aria-label="Sort by length" onclick="ruSort()">'+ruI('sort')+'</button></div>';
+  if(RU_TOP[sg] || sg==='wk') ruFrom=sg;
+  if(sg==='wk') return '<div class="lx-grab ram-noprint"></div><div class="lx-hd lx-hd-c ram-noprint"><button class="lx-ic" aria-label="Close" onclick="ramSet(\'hari\')">'+ruI('x')+'</button><b>All Workouts</b><button class="lx-ic" aria-label="Sort by length" onclick="ruSort()">'+ruI('sort')+'</button></div>';
+  if(sg.indexOf('w:')===0) return '<div class="lx-hd lx-over ram-noprint"><button class="lx-ic rf-back" aria-label="Close" onclick="ramSet(\''+rfParent(sg)+'\')">'+ruI('x')+'</button><b></b><button class="lx-ic" aria-label="More" onclick="ruSheet(\'more\')">'+ruI('dots')+'</button></div>';
   if(!RU_TOP[sg]){ var up=rfParent(sg);
-    return '<div class="lx-hd ram-noprint"><button class="lx-ic rf-back" aria-label="Back" onclick="ramSet(\''+up+'\')">'+ruI('back')+'</button><b>'+rfTabName(up)+'</b></div>'; }
-  return '<div class="lx-hd ram-noprint"><button class="lx-ic" aria-label="Back to HITFAT+" onclick="ramBack()">'+ruI('back')+'</button><b>'+RF_NAME+'</b>'+
-      '<button class="lx-me" aria-label="Edit Plan" onclick="ramSet(\'latih\')">'+rcFace('s')+'</button></div>'+
-    (sg==='hari'?'<div class="lx-chips ram-noprint">'+[['mula','Start Here'],['latih','Edit Plan'],['air','Water'],['buka','Iftar'],['bahan','Guides']].map(function(x,i){
-      return '<button class="'+(i?'':'on')+'" onclick="ramSet(\''+x[0]+'\')">'+x[1]+'</button>'; }).join('')+'</div>':'');
+    return '<div class="lx-hd lx-sub ram-noprint"><button class="lx-ic rf-back" aria-label="Back" onclick="ramSet(\''+up+'\')">'+ruI('back')+'</button><b>'+rfTabName(up)+'</b></div>'; }
+  return '<div class="lx-top ram-noprint"><div class="lx-hd"><button class="lx-mark" aria-label="Back to HITFAT+" onclick="ramBack()"><img src="/img/brand/hf-mark.png" alt=""></button>'+
+      '<button class="lx-name" aria-label="'+RF_NAME+': menu" onclick="ruSheet(\'menu\')">Ramadhan'+ruI('down')+'</button>'+
+      '<button class="lx-ic" aria-label="Invite a friend" onclick="ruInvite()">'+ruI('add')+'</button></div>'+
+    (sg==='hari'?'<div class="lx-chips">'+[['mula','Start Here','up'],['latih','Edit Plan','plan'],['bahan','Guides','book'],['air','Water','drop'],['buka','Iftar','plate']].map(function(x,i){
+      return '<button class="'+(i?'':'on')+'" onclick="ramSet(\''+x[0]+'\')">'+ruI(x[2])+x[1]+'</button>'; }).join('')+'</div>':'')+'</div>';
 }
-/* the bar at the bottom, with today's Start above it, or the search box on Search */
+/* the bar at the bottom, with today's workout above it. All Workouts has only
+   the search box there; a workout has nothing: its START is on the page */
 function ruNav(sg){
   var el=$('ramnav'); if(!el) return;
   if(!sg){ el.innerHTML=''; return; }
-  var top=RU_TOP[sg]?sg:sg.indexOf('w:')===0?'wk':rfParent(sg), h='';
-  if(sg==='wk') h+='<label class="lx-find">'+ruI('wk')+'<input id="lx-q" type="search" enterkeyhint="search" autocomplete="off" aria-label="Search workouts" placeholder="Describe your workout" value="'+hesc(ruQ).replace(/"/g,'&quot;')+'" oninput="ruType(this.value)"></label>';
-  else if(sg==='hari' || sg==='kal') h+=ruPill();
-  h+='<div class="lx-nav">'+[['hari','Today'],['wk','Search'],['kal','Calendar'],['makan','Nutrition']].map(function(x){
-    return '<button class="'+(top===x[0]?'on':'')+'" onclick="ramSet(\''+x[0]+'\')">'+ruI(x[0])+x[1]+'</button>'; }).join('')+'</div>';
+  var top=RU_TOP[sg]?sg:rfParent(sg), h='';
+  if(sg==='wk') h+='<label class="lx-find"><span class="gl"></span>'+ruI('wk')+'<b>Smart Search.</b><input id="lx-q" type="search" enterkeyhint="search" autocomplete="off" aria-label="Search workouts" placeholder="Describe your workout" value="'+hesc(ruQ).replace(/"/g,'&quot;')+'" oninput="ruType(this.value)"></label>';
+  else if(sg.indexOf('w:')!==0){
+    if(RU_TOP[sg]) h+=ruPill();
+    h+='<div class="lx-nav">'+[['hari','Workout'],['coach','Coach'],['kal','Calendar'],['makan','Nutrition']].map(function(x){
+      return '<button class="'+(top===x[0]?'on':'')+'"'+(top===x[0]?' aria-current="page"':'')+' onclick="ramSet(\''+x[0]+'\')">'+ruI(x[0])+(x[0]==='coach'&&ruUnread()?'<i class="dot" aria-label="new"></i>':'')+x[1]+'</button>'; }).join('')+'</div>';
+  }
+  if(ruSh) h+=ruSheetHTML(sg);
+  if(!_ruSpl){ _ruSpl=true; h+='<div class="lx-spl" aria-hidden="true"><img src="/img/brand/hf-mark.png" alt=""></div>'; }
   el.innerHTML=h;
 }
+/* today's question from the coach is not answered yet */
+function ruUnread(){ var k=ramK(), p=ramPhase(); if(p!=='ram' && p!=='prep') return false; var a=rcAnswers()[k]; return !(a===0||a===1); }
 function ruPill(){
   var w=ruOfDay(ramK()), T=ramTimes(), h=ramNowH(); if(!w || ramTrained() || rcFeel()==='ill') return '';
-  var sub=ramPhase()!=='ram'?ramMinutes(w.key,w.v,rcShort())+' min · at home' : ruLock(w)?'Iftar in <i id="ru-cd">'+ramLeft(T.maghrib-h)+'</i>' : ramMinutes(w.key,w.v,rcShort())+' min · <i>'+ramClock(ramSlot().at(T))+'</i>';
+  var min=ramMinutes(w.key,w.v,rcShort()), sub=ramPhase()!=='ram'?'At home • <i>'+min+' min</i>' : ruLock(w)?'Iftar in <i id="ru-cd">'+ramLeft(T.maghrib-h)+'</i>' : min+' min • <i>'+ramClock(ramSlot().at(T))+'</i>';
   return '<div class="lx-pill"><span class="ph" style="'+ruPic(w)+'"></span><div><b>'+hesc(RAM_SESS[w.key].n)+'</b><span>'+sub+'</span></div>'+
     (ruLock(w)?'<button onclick="ramSet(\'w:'+w.id+'\')">VIEW</button>':'<button class="go" onclick="ramPlay()">START</button>')+'</div>';
 }
-/* ── Today ── */
+/* ── a sheet from the bottom: the menu behind the name, and "…" ── */
+function ruSheet(k){ ruSh=k; ruNav(ramSeg); }
+function ruShut(){ ruSh=''; ruNav(ramSeg); }
+function ruTo(sg){ ruSh=''; ramSet(sg); }
+function ruSheetHTML(sg){
+  var w=sg.indexOf('w:')===0?rfWk(sg.slice(2)):ruOfDay(ramPick===null?ramK():ramPick), today=!!w&&ruOfDay(ramK())===w, L;
+  if(ruSh==='menu') L=[['home','Back to HITFAT+','ramBack()'],['up','Start Here','ruTo(\'mula\')'],['plan','Edit Plan','ruTo(\'latih\')'],['drop','Water','ruTo(\'air\')'],['plate','Iftar in 2 Steps','ruTo(\'buka\')'],['book','Guides','ruTo(\'bahan\')'],['add','Invite a friend','ruShut();ruInvite()']];
+  else{
+    L=[]; if(w && sg.indexOf('w:')!==0) L.push(['go','Open this workout','ruTo(\'w:'+w.id+'\')']);
+    if(today && !ramTrained()) L.push(rcShort()?['pen','Full version today','ruSh=\'\';rcSetFeel(\'ok\')']:['pen','Shorter version today','ruSh=\'\';rcSetFeel(\'tired\')']);
+    if(w) L.push(['heart',ruIsFav(w.id)?'Remove from Favorites':'Add to Favorites','ruSh=\'\';ruFav(\''+w.id+'\')']);
+    L.push(['plan','Change level or time','ruTo(\'latih\')'],['share','Share','ruShut();ruInvite()']);
+  }
+  return '<div class="lx-sh" onclick="ruShut()"><div role="dialog" aria-label="Menu" onclick="event.stopPropagation()"><div class="lx-grab"></div>'+L.map(function(x){
+    return '<button onclick="'+x[2]+'">'+ruI(x[0])+x[1]+'</button>'; }).join('')+'<button class="cl" onclick="ruShut()">Close</button></div></div>';
+}
+/* the phone's own share sheet; where there is none, the link is copied */
+function ruInvite(){
+  var u='https://app.hitfat.io/', t='Jom berlatih sama-sama dengan HITFAT+ Ramadhan ini.';
+  try{ if(navigator.share){ navigator.share({title:'HITFAT+',text:t,url:u}).then(null,function(){}); return; } }catch(e){}
+  ruCopy(t+' '+u);
+}
+function ruCopy(s){ try{ navigator.clipboard.writeText(s).then(function(){ toast('Link copied'); },function(){ toast(s); }); }catch(e){ toast(s); } }
+
+/* ── Workout ── */
 function ruNote(){
   var x=ramBandData(), ph=ramPhase(), after=ph==='ram' && ramNowH()>=ramTimes().maghrib;
   var b=ph==='ram'?(after?['buka','IFTAR']:['air','WATER '+ramWaterN()+'/6']):ph==='syawal'?['kal','RAYA MODE']:['mula','START HERE'];
-  return '<div class="lx-note"><div><em>'+hesc(x.kick)+'</em><b>'+x.big+'</b><span>'+hesc(x.sub)+'</span></div><button onclick="ramSet(\''+b[0]+'\')">'+b[1]+'</button></div>';
+  return '<div class="lx-note"><div><b>'+x.big+'</b><span>'+hesc(x.kick)+'<br>'+hesc(x.sub)+'</span></div><button onclick="ramSet(\''+b[0]+'\')">'+b[1]+'</button></div>';
 }
 function ruWeekOf(k){ var s=k<0?-RAM_PREP+Math.floor((k+RAM_PREP)/7)*7:Math.floor(k/7)*7, e=Math.min(k<0?0:RAM_DAYS,s+7), L=[], i; for(i=s;i<e;i++) L.push(i); return L; }
 function ruDone(i){ var d=ramAdd(ramBase(),i); return d<=ramToday() && ramTrained(d); }
 function ruStrip(k){
   return ruWeekOf(k).map(function(i){ var d=ramDate(ramAdd(ramBase(),i)), dn=ruDone(i);
-    return '<button class="'+(i===k?'on ':'')+(i===ramK()?'now ':'')+(dn?'done':'')+'" onclick="rfOpenDay('+i+')"><i>'+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]+'</i><b>'+(dn?'✓':(i<0?RAM_PREP+i+1:i+1))+'</b></button>'; }).join('');
+    return '<button aria-label="'+(i<0?'Prep day '+(RAM_PREP+i+1):'Day '+(i+1))+(dn?', done':'')+'" class="'+(i===k?'on ':'')+(i===ramK()?'now ':'')+(dn?'done':'')+'" onclick="rfOpenDay('+i+')"><i>'+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]+'</i><b>'+(dn?ruI('check'):d.getDate())+'</b></button>'; }).join('');
 }
 function ruCard(i){
-  var w=ruOfDay(i), now=i===ramK(), d=ramDate(ramAdd(ramBase(),i)), day=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getDay()], ph=ramPhase(i);
+  var w=ruOfDay(i), now=i===ramK(), d=ramDate(ramAdd(ramBase(),i)), day=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getDay()], ph=ramPhase(i), n=ruActive();
   var easy=!w && ramTier()==='easy', sh=now&&rcShort(), t=w?RAM_SESS[w.key].n:easy?'Move Daily':'Pick your level';
-  var meta=w?ramMinutes(w.key,w.v,sh)+' min · '+w.focus+(sh?' · short version':''):easy?'6,000 steps · walks to the surau count':'Move Daily, Iftar Ready 12 or After Iftar 20';
-  var tag=ruDone(i)?'<em class="ok">✓ Done</em>':now?'<em>'+(rcFeel()==='ill'?'Rest today':'★ Today')+'</em>':'';
+  var meta=w?ramMinutes(w.key,w.v,sh)+' min • '+w.focus+(sh?' • short version':''):easy?'6,000 steps • walks to the surau count':'Move Daily, Iftar Ready 12 or After Iftar 20';
+  var tag=ruDone(i)?'<em>'+ruI('check')+'Completed</em>':now?'<em>'+(rcFeel()==='ill'?'Rest today':'★ Today')+'</em>':w&&w.when==='post'?'<em>After iftar</em>':'';
   return '<div class="lx-card'+(w?'':' none')+'" data-k="'+i+'" onclick="ramSet(\''+(w?'w:'+w.id:'latih')+'\')" style="'+(w?ruPic(w):'background-image:url(\''+rcCoach().hero+'\')')+'"><div class="lx-card-t"><span>'+day+'</span>'+tag+'</div>'+
-    '<div class="lx-card-b"><b class="lx-w">'+hesc(t)+'</b><span>'+hesc(meta)+'</span><div class="lx-by">'+rcFace('s')+'<span>With '+rcCoach().n+(w&&ph==='ram'?' · '+ramClock(ramSlot().at(ramTimes())):'')+'</span></div></div></div>';
+    '<div class="lx-card-b"><b class="lx-w">'+hesc(t)+'</b><span>'+hesc(meta)+'</span><div class="lx-by"><button onclick="event.stopPropagation();ramSet(\''+(ph==='ram'?'kal':'coach')+'\')">'+rcFace('s')+(ph==='ram'?'<b>'+n+'</b> of 30 days done':'<b>'+rcCoach().n+'</b> is with you')+ruI('go')+'</button><button class="lx-dots" aria-label="More" onclick="event.stopPropagation();'+(now?'':'ramPick='+i+';')+'ruSheet(\'more\')">'+ruI('dots')+'</button></div></div></div>';
 }
 function rfTodayHTML(){
   var now=ramK(), k=(ramPick===null?now:ramPick), ph=ramPhase(k), h='';
   if(ph==='before'){ k=-RAM_PREP; ph='prep'; }
   if(ph==='syawal' || ph==='after') return ruNote()+
     '<div class="rf-day"><div class="rf-day-k">Syawal</div><div class="rf-day-t">Selamat Hari Raya!</div><div class="rf-day-p">Awak dah habis RAMADHAN FIT 30 dengan '+ramFasted()+' hari puasa. Raya Mode dan puasa enam ada dalam Calendar.</div>'+
-    '<button class="ram-go" onclick="ramSet(\'kal\')">'+glyph('calendar')+'Open Raya Mode</button></div>'+ruShelves()+ramBaraHTML('cheer','Maaf zahir batin! Satu pinggan setiap rumah terbuka ya.');
+    '<button class="ram-go" onclick="ramSet(\'kal\')">'+glyph('calendar')+'Open Raya Mode</button></div>'+ruLibrary()+ruFuel()+ruCoachCard()+ruInviteCard();
   h+=ruNote()+'<div class="lx-week" id="lx-week">'+ruStrip(k)+'</div>';
   h+='<div class="lx-cards" id="lx-cards" data-k="'+k+'" onscroll="ruSwipe()">'+ruWeekOf(k).map(ruCard).join('')+'</div>';
-  h+='<div id="lx-day">'+ruDayHTML(k)+'</div>';
-  return h+ruSeries()+ruShelves()+ruMenuCard()+ramBaraHTML(ramPose(),ramBara());
+  if(ramPhase()==='ram') h+=ruWater();
+  return h+ruSeries()+ruLibrary()+ruFuel()+ruWeb()+ruCoachCard()+ruInviteCard()+ruRaya();
 }
-/* what belongs to the day on the card */
-function ruDayHTML(k){
-  var today=k===ramK(), ph=ramPhase(k), h='', dy=(typeof scDaily==='function')?scDaily():{};
-  if(today){ h+=ruOfDay(k) && !ramTrained() ? rcFeelHTML() : ''; h+=rcSays(rcNote(k),rcCoach().n+(ph==='prep'?' · ':' · Week '+(Math.floor(k/7)+1)+': ')+rcWeek(k).n); }
-  if(ph==='ram' && today){
-    h+='<div class="lx-water"><div class="lx-water-l"><b>Tap a glass</b><span>'+ramWaterN()+' of 6 today</span></div>'+RAM_WATER.map(function(x,i){
-      return '<button class="'+((ramDay().w||0)&(1<<i)?'on':'')+'" aria-label="'+x[0]+'" onclick="ramWaterTap('+i+')"><span>'+glyph('water')+'</span><i>'+['Wake','Sahur','Iftar','Dinner','Terawih','Bed'][i]+'</i></button>'; }).join('')+'</div>';
-    h+='<div class="ram-card"><div class="ram-li" onclick="ramSet(\'buka\')"><span class="ram-ico">'+glyph('food')+'</span><div class="ram-li-b"><b>Iftar in 2 Steps</b><span>Small bite → Maghrib → main meal</span></div><span class="ram-chk'+(((ramDay().i||0)&3)===3?' on':'')+'"></span></div>'+
+/* the six glasses, one tap each */
+function ruWater(){
+  return '<div class="lx-water"><div class="lx-water-l"><svg viewBox="0 0 96 30" aria-hidden="true"><path d="M4 20c10-14 22-18 24-10s-12 14-14 6S34 2 40 8 34 24 30 18 48 6 54 12s12 8 34 3M80 8l10 7-9 7"/></svg><b>Tap a glass</b><span>'+ramWaterN()+' of 6 today</span></div>'+RAM_WATER.map(function(x,i){ var on=!!((ramDay().w||0)&(1<<i));
+    return '<button class="'+(on?'on':'')+'" aria-pressed="'+on+'" aria-label="'+x[0]+'" onclick="ramWaterTap('+i+')"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 57.6A29 29 0 1 1 44 57.6"/></svg><span>'+(on?ruI('check'):ruI('drop'))+'</span><i>'+['Wake','Sahur','Iftar','Dinner','Terawih','Bed'][i]+'</i></button>'; }).join('')+'</div>';
+}
+
+/* ── Coach: a conversation. What the coach says, how the body feels, the day's
+   lesson and question, and what to tick today ── */
+function ruCoachHTML(){
+  var now=ramK(), k=(ramPick===null?now:ramPick), ph=ramPhase(k), h='', dy=(typeof scDaily==='function')?scDaily():{}, today;
+  if(ph==='before'){ k=-RAM_PREP; ph='prep'; }
+  today=k===now;
+  h+='<div class="lx-who">'+rcFace('l')+'<div><b>'+rcCoach().n+'</b><span>With you every day of Ramadhan</span></div></div>';
+  if(ph==='syawal' || ph==='after') return '<div class="lx-chat">'+h+rcSays('Tahniah, awak dah sampai ke Syawal. Makan perlahan, bergerak sikit setiap hari, dan sambung puasa enam bila bersedia.')+'</div>';
+  h+='<div class="lx-dayk">'+(ph==='prep'?'Prep (bonus) · Day '+(RAM_PREP+k+1)+' / '+RAM_PREP:'Day '+(k+1)+' / '+RAM_DAYS)+(today?'':'<button onclick="ramPick=null;renderRam()">Back to today</button>')+'</div>';
+  if(today){ h+=rcSays(rcNote(k),(ph==='prep'?'':'Week '+(Math.floor(k/7)+1)+': ')+rcWeek(k).n); if(ruOfDay(k) && !ramTrained()) h+=rcFeelHTML(); }
+  h+=rcLearnHTML(k);
+  if(ph==='ram' && today) h+='<div class="ram-card"><div class="ram-li" onclick="ramSet(\'buka\')"><span class="ram-ico">'+glyph('food')+'</span><div class="ram-li-b"><b>Iftar in 2 Steps</b><span>Small bite → Maghrib → main meal</span></div><span class="ram-chk'+(((ramDay().i||0)&3)===3?' on':'')+'"></span></div>'+
       '<div class="ram-li" onclick="scRamToggle();ramRefresh()"><span class="ram-ico">'+glyph('moon')+'</span><div class="ram-li-b"><b>Fasting today</b><span>Mark it once you have broken your fast</span></div><span class="ram-chk'+(dy.ram?' on':'')+'"></span></div></div>';
-  }
-  h+='<div class="lx-h"><b>'+(ph==='prep'?'Prep (bonus) · Day '+(RAM_PREP+k+1)+' / '+RAM_PREP:'Day '+(k+1)+' / '+RAM_DAYS)+'</b>'+(today?'':'<button onclick="ramPick=null;renderRam()">Back to today</button>')+'</div>';
-  return h+rcLearnHTML(k);
+  return '<div class="lx-chat">'+h+(today?ramBaraHTML(ramPose(),ramBara()):'')+'</div>';
 }
-/* the cards scroll sideways; when they stop on another day, the page under them follows */
+/* the cards scroll sideways; when they stop on another day, the week above and the Coach tab follow */
 var _ruSw=null;
 function ruSwipe(){
   if(_ruSw) clearTimeout(_ruSw);
@@ -27042,7 +27212,7 @@ function ruSwipe(){
     for(i=0;i<el.children.length;i++){ c=el.children[i]; var g=Math.abs(c.offsetLeft+c.offsetWidth/2-m); if(!best||g<best.g) best={g:g,k:+c.getAttribute('data-k')}; }
     if(!best || String(best.k)===el.getAttribute('data-k')) return;
     el.setAttribute('data-k',best.k); ramPick=best.k===ramK()?null:best.k;
-    $('lx-week').innerHTML=ruStrip(best.k); $('lx-day').innerHTML=ruDayHTML(best.k);
+    $('lx-week').innerHTML=ruStrip(best.k);
   },140);
 }
 function ruCentre(){
@@ -27053,35 +27223,58 @@ function ruCentre(){
 var RU_GOAL=20;
 function ruActive(){ var n=0,i; for(i=0;i<RAM_DAYS;i++) if(ruDone(i)) n++; return n; }
 function ruSeries(){
-  var b=ramBase(), n=ruActive(), i, wd=['Su','Mo','Tu','We','Th','Fr','Sa'], s=ramDate(b).getDay(), h='';
-  h+='<div class="lx-h"><b>Ramadhan Series</b><button onclick="ramSet(\'kal\')">Calendar</button></div><div class="lx-ser"><div class="lx-ser-p is-'+rcC()+'" style="background-image:url(\''+rcCoach().hero+'\')"><b class="lx-w">30 DAYS</b><span>'+ramNice(b)+' – '+ramNice(ramAdd(b,RAM_DAYS-1))+' · estimated</span></div>';
-  h+='<div class="lx-goal"><span class="lx-badge">'+glyph('moon')+'</span><div><div class="lx-goal-n"><b>'+n+' / '+RU_GOAL+'</b><i><u style="width:'+Math.min(100,n/RU_GOAL*100)+'%"></u></i></div><span>'+(n>=RU_GOAL?'Goal reached. Keep the rhythm to Syawal.':'Train on '+RU_GOAL+' of the 30 days.')+'</span></div></div><div class="lx-grid"><span></span>';
+  var b=ramBase(), n=ruActive(), i, wd=['Su','Mo','Tu','We','Th','Fr','Sa'], s=ramDate(b).getDay(), ph=ramPhase(), h='';
+  h+='<div class="lx-h"><b>Ramadhan Series</b><button onclick="ramSet(\'mula\')">Learn More</button></div><div class="lx-ser"><div class="lx-ser-p is-'+rcC()+'" style="background-image:url(\''+rcCoach().hero+'\')"><em>'+(n>=RU_GOAL?ruI('check')+'Completed':ph==='ram'?'★ In progress':'Starts '+ramNice(b))+'</em><b class="lx-w">30 Days</b><div>'+ramNice(b)+' – '+ramNice(ramAdd(b,RAM_DAYS-1))+' <span>(estimated)</span><span>Train on '+RU_GOAL+' of the 30 days of Ramadhan.</span></div></div>';
+  h+='<div class="lx-goal"><span class="lx-badge">'+ruI('moon')+'</span><div><div class="lx-goal-n"><b>'+n+' / '+RU_GOAL+'</b><i><u style="width:'+Math.min(100,n/RU_GOAL*100)+'%"></u></i></div><span>'+(n>=RU_GOAL?'Goal reached. Keep the rhythm to Syawal.':'Train on '+RU_GOAL+' days during the Ramadhan Series.')+'</span></div></div><div class="lx-grid"><span></span>';
   for(i=0;i<7;i++) h+='<em>'+wd[(s+i)%7]+'</em>';
-  for(i=0;i<RAM_DAYS;i++){ if(i%7===0) h+='<span>W'+(i/7+1)+'</span>'; h+='<button aria-label="Day '+(i+1)+'" class="'+(ruDone(i)?'x ':'')+(i===ramK()?'now':'')+'" onclick="rfOpenDay('+i+')"></button>'; }
-  return h+'</div></div>';
+  for(i=0;i<RAM_DAYS;i++){ if(i%7===0) h+='<span>W'+(i/7+1)+'</span>'; h+='<button aria-label="Day '+(i+1)+(ruDone(i)?', done':'')+'" class="'+(ruDone(i)?'x ':'')+(i===ramK()?'now':'')+'" onclick="rfOpenDay('+i+')"></button>'; }
+  return h+'</div><button class="lx-out" onclick="ramSet(\'kal\')">VIEW CALENDAR</button></div>';
 }
 function ruTile(w,i){
-  return '<div class="lx-tile" onclick="ramSet(\'w:'+w.id+'\')">'+(i==null?'':'<u>'+(i+1)+'</u>')+'<span class="ph" style="'+ruPic(w)+'"></span><b>'+hesc(rfWkName(w))+'</b><span>'+ramMinutes(w.key,w.v)+' min · '+w.focus+'</span><span>'+ruEquip(w)+'</span></div>';
+  return '<div class="lx-tile'+(i==null?' nn':'')+'" onclick="ramSet(\'w:'+w.id+'\')">'+(i==null?'':'<u>'+(i+1)+'</u>')+'<span class="ph" style="'+ruPic(w)+'"></span><b>'+hesc(rfWkName(w))+'</b><span>'+ramMinutes(w.key,w.v)+' min • '+w.focus+'</span><span>'+ruEquip(w)+'</span></div>';
 }
-function ruShelves(){
-  return RU_SHELF.map(function(s){ var L=ruShelf(s[0]);
-    return '<div class="lx-h"><b>'+hesc(s[1])+'</b><button onclick="ruOpenShelf(\''+s[0]+'\')">View All ('+L.length+')</button></div><div class="lx-row">'+L.map(ruTile).join('')+'</div>'; }).join('');
+/* the library: its name, the search, the shelves. The first shelf has no numbers */
+function ruLibrary(){
+  var S=(ruFavs().length?[['fav','Favorites']]:[]).concat(RU_SHELF);
+  return '<div class="lx-lib"><div class="lx-lib-t"><b class="lx-w s">Ramadhan</b><b class="lx-w l">Library</b><p>Light workouts while you fast, stronger ones after iftar. Little to no equipment needed.</p></div>'+
+    '<button class="lx-vibe" onclick="ruGoSearch()">'+ruI('wk')+'<b>Smart Search.</b><span>Describe your workout</span></button>'+
+    S.map(function(s,j){ var L=ruShelf(s[0]);
+      return '<div class="lx-h"><b>'+hesc(s[1])+'</b><button onclick="ruOpenShelf(\''+s[0]+'\')">View All ('+L.length+')</button></div><div class="lx-row">'+L.map(function(w,i){ return ruTile(w,j?i:null); }).join('')+'</div>'; }).join('')+'</div>';
 }
+function ruGoSearch(){ ruF={}; ruQ=''; ruOpen=''; ramSet('wk'); try{ $('lx-q').focus(); }catch(e){} }
 function ruOpenShelf(k){ ruF={shelf:k}; ruQ=''; ruOpen=''; ramSet('wk'); try{ $('screen').scrollTop=0; }catch(e){} }
-function ruMenuCard(){
-  var d=Math.min(RAM_DAYS-1,Math.max(0,ramK())), m=rfMenuDay(d);
-  return '<div class="lx-h"><b>Nutrition</b><button onclick="ramSet(\'makan\')">Open</button></div><div class="rf-menu1" onclick="ramSet(\'menu\')"><div class="rf-wel-k">Menu day '+(d+1)+'</div><div class="rf-m-r"><i>Sahur</i>'+hesc(m[0])+'</div><div class="rf-m-r"><i>Iftar</i>'+hesc(m[1]+' → '+m[2])+'</div></div>';
+
+/* ── nutrition: water, the fast and steps, from what the member really did ── */
+function ruHM(h){ var m=Math.max(0,Math.round(h*60)); return Math.floor(m/60)+'h '+('0'+m%60).slice(-2)+'m'; }
+function ruWidgets(){
+  var n=ramWaterN(), T=ramTimes(), t=ramNowH(), f=rcFasting(), p=f?Math.min(1,(t-T.imsak)/(T.maghrib-T.imsak)):0, dy=(typeof scDaily==='function')?scDaily():{}, st=dy.steps||0, sp=Math.min(1,st/RAM_STEPS), C=2*Math.PI*24, y=62-46*n/6;
+  return '<div class="lx-wg"><div class="lx-wg-a">'+ruI('drop')+'<div><b class="lx-w">'+n+' / 6</b><span>glasses today</span></div><svg class="bt" viewBox="0 0 40 72" aria-hidden="true"><defs><clipPath id="ru-bt"><path d="M7 14h26l-3 50a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4z"/></clipPath></defs><g clip-path="url(#ru-bt)"><rect width="40" height="72" class="b0"/><rect y="'+y.toFixed(1)+'" width="40" height="72" class="b1"/></g><rect x="4" y="8" width="32" height="6" rx="2.5" class="b2"/><path d="M22 8V1" class="b3"/></svg></div>'+
+    '<div class="lx-wg-b">'+ruI('moon')+'<svg class="rg" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="24"/><circle cx="30" cy="30" r="24" class="v" stroke-dasharray="'+(C*p).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 30 30)"'+(p>0?'':' style="display:none"')+'/></svg><div><b class="lx-w">'+(f?ruHM(T.maghrib-t):'—')+'</b><span>'+(f?'to iftar':'not fasting now')+'</span></div></div>'+
+    '<div class="lx-wg-c"><div><span>Steps</span><b class="lx-w">'+st.toLocaleString('en-US')+'</b><span>of '+RAM_STEPS.toLocaleString('en-US')+' today</span></div><svg viewBox="0 0 120 60" aria-hidden="true"><rect x="8" y="8" width="104" height="44" rx="22"/><rect x="8" y="8" width="104" height="44" rx="22" class="v" pathLength="100" stroke-dasharray="'+(sp*100).toFixed(1)+' 100"'+(sp?'':' style="display:none"')+'/><text x="60" y="35">'+Math.round(sp*100)+'%</text></svg></div></div>';
 }
+function ruFuel(){
+  return '<div class="lx-h"><b>Ramadhan Nutrition</b></div><div class="lx-fuel" onclick="ramSet(\'makan\')"><b class="lx-w">Fuel your<br>fast</b><p>Water, iftar in 2 steps and a 30-day Malaysian menu.</p>'+ruWidgets()+'</div>';
+}
+/* the Nutrition tab opens with the same three, then the day's menu and the guides */
+function ruNutriHTML(){
+  return '<div class="lx-nu"><b class="lx-w">Fuel your<br>fast</b>'+ruWidgets()+'<ul>'+['6 glasses, from sahur to bedtime','Iftar in 2 steps, no calorie counting','A 30-day menu of everyday Malaysian food'].map(function(x){ return '<li>'+ruI('check')+x+'</li>'; }).join('')+'</ul>'+
+    '<button class="lx-start" onclick="openScan(\'meal\')">Scan my meal</button></div>'+rfNutriHTML();
+}
+/* ── the cards at the end of the page ── */
+function ruWeb(){ return '<div class="lx-h"><b>HITFAT+ on the Web</b></div><div class="lx-web" onclick="ruCopy(\'https://app.hitfat.io\')"><b class="lx-w">Bigger screen</b><p>The same workouts and the same plan, on your laptop.</p><span>'+ruI('share')+'app.hitfat.io</span></div>'; }
+function ruCoachCard(){ var w=rcC()==='w'; return '<div class="lx-h"><b>Your Coach</b></div><div class="lx-photo is-'+rcC()+'" style="background-image:url(\''+(w?'/img/p/ram/w-curtsy.jpg':rcCoach().hero)+'\')" onclick="ramSet(\'coach\')"><b class="lx-w">'+(w?'Your coach':'Coach Seth')+'</b><span>Notes, lessons and a check on how you feel, every day.</span></div>'; }
+function ruInviteCard(){ return '<div class="lx-h"><b>Invite</b></div><div class="lx-inv" onclick="ruInvite()"><b class="lx-w">Train with<br>a friend.</b><p>Send HITFAT+ to someone you want beside you this Ramadhan.</p><span>'+ruI('share')+'</span></div>'; }
+function ruRaya(){ return '<div class="lx-h"><b>After Ramadhan</b></div><div class="lx-lock" onclick="toast(\'Raya Mode opens on 1 Syawal\')"><b class="lx-w">Raya Mode</b><p>Open houses and puasa enam. Opens on 1 Syawal.</p><span>'+ruI('lock')+'</span></div>'; }
 
 /* ── Search ── */
 var ruF={}, ruQ='', ruOpen='', ruAsc=0;
 var RU_FILT=[
-  ['shelf','Category',RU_SHELF],
+  ['shelf','Category',[['fav','Favorites']].concat(RU_SHELF)],
   ['when','Time',[['pre','While fasting'],['post','After iftar']]],
   ['focus','Focus',[['Full Body','Full Body'],['Legs','Legs'],['Glutes','Glutes'],['Upper Body','Upper Body'],['Core','Core'],['Mobility','Mobility']]],
   ['len','Length',[['5','5 min or less'],['10','6–10 min'],['20','11–20 min']]]];
 function ruPass(w){
-  var m; if(ruF.shelf && w.shelf!==ruF.shelf) return false;
+  var m; if(ruF.shelf && (ruF.shelf==='fav'?!ruIsFav(w.id):w.shelf!==ruF.shelf)) return false;
   if(ruF.when && !(ruF.when==='pre'?w.when!=='post':w.when==='post'||w.when==='any')) return false;
   if(ruF.focus && w.focus!==ruF.focus) return false;
   if(ruF.len){ m=ramMinutes(w.key,w.v); if(ruF.len==='5'?m>5:ruF.len==='10'?(m<6||m>10):m<11) return false; }
@@ -27110,7 +27303,7 @@ function ruFind(q){
 }
 function ruRow(w){
   var tk=ruOfDay(ramK());
-  return '<div class="lx-li" onclick="ramSet(\'w:'+w.id+'\')"><span class="ph" style="'+ruPic(w)+'"></span><div><i>'+hesc(ruShelfName(w.shelf))+(tk===w?' · <em>Today</em>':'')+'</i><b>'+hesc(rfWkName(w))+'</b><span>'+ramMinutes(w.key,w.v)+' min · '+ruEquip(w)+'</span></div><u>›</u></div>';
+  return '<div class="lx-li" onclick="ramSet(\'w:'+w.id+'\')"><span class="ph" style="'+ruPic(w)+'"></span><div><i>'+hesc(ruShelfName(w.shelf))+(tk===w?' · <em>Today</em>':'')+'</i><b>'+hesc(rfWkName(w))+'</b><span>'+ramMinutes(w.key,w.v)+' min · '+ruEquip(w)+'</span></div>'+ruI('go')+'</div>';
 }
 function ruResHTML(){
   var q=ruQ.trim(), P=ruParse(q), R=ruFind(q), L=R[0].slice(), h='', mv=[], gd=[];
@@ -27142,16 +27335,25 @@ function ruSort(){ ruAsc=ruAsc===1?-1:1; ruPaint(); toast(ruAsc===1?'Shortest fi
 function rfWorkoutsHTML(){ return '<div id="lx-f">'+ruFiltHTML()+'</div><div id="lx-res">'+ruResHTML()+'</div>'; }
 
 /* ── one workout ── */
+function ruActs(w){
+  return '<div class="lx-acts">'+[['heart','Favorite','ruFav(\''+w.id+'\')'],['plan','Schedule','ruSched()'],['share','Share','ruInvite()'],['list','Moves','ruMoves()'],['pen','Edit','ramSet(\'latih\')']].map(function(x,i){
+    var on=!i&&ruIsFav(w.id); return '<button class="'+(on?'on':'')+'"'+(i?'':' aria-pressed="'+on+'"')+' onclick="'+x[2]+'"><span>'+ruI(x[0])+'</span>'+x[1]+'</button>'; }).join('')+'</div>';
+}
+function ruInto(id){ try{ $(id).scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){} }
+function ruMoves(){ ruInto('ru-moves'); }
+function ruSched(){ ramSet('latih'); ruInto('ru-time'); }
 function rfWkHTML(id){
   var w=rfWk(id); if(!w) return rfWorkoutsHTML();
   var S=RAM_SESS[w.key], today=ruOfDay(ramK())===w, sh=today&&rcShort(), lock=ruLock(w), ill=today&&rcFeel()==='ill', mn=ramMinutes(w.key,w.v,sh), go=today?'ramPlay()':'rfPlayWk(\''+w.id+'\')', h='';
-  h+='<div class="lx-hero" style="'+ruPic(w)+'"><div><span class="lx-tag">'+(today?'★ Today':hesc(ruShelfName(w.shelf)))+'</span><b class="lx-w">'+hesc(rfWkName(w))+'</b><span>'+mn+' min · '+w.focus+' · '+ruEquip(w)+(sh?' · short version':'')+'</span></div></div>';
-  h+='<div class="lx-facts"><div><b>'+mn+'</b><span>min</span></div><div><b>'+Math.max(1,S.r-(sh?1:0))+'</b><span>'+(S.r-(sh?1:0)>1?'sets':'set')+'</span></div><div><b>'+S.w+'s</b><span>work</span></div><div><b>'+S.rest+'s</b><span>rest</span></div></div>';
+  h+='<div class="lx-hero" style="'+ruPic(w)+'"><div><em>'+(today?'★ Today':w.when==='post'?'After iftar':hesc(ruShelfName(w.shelf)))+'</em><span>'+(today?ramDate(ramToday()).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short',year:'numeric'}):hesc(ruShelfName(w.shelf)))+' • '+mn+' min'+(sh?' • short version':'')+'</span><b class="lx-w">'+hesc(rfWkName(w))+'</b><i>'+ruEquip(w)+'</i>'+ruActs(w)+'</div></div>';
   if(ill) h+=rcSays(rcFeelLine());
-  else if(lock) h+=rcSays('Awak masih berpuasa. Sesi ini berat, kita tunggu lepas berbuka supaya awak boleh minum. Kalau nak bergerak sekarang, pilih yang ringan.')+
-    '<button class="ram-go" onclick="ruF={when:\'pre\'};ruQ=\'\';ramSet(\'wk\')">Light workouts for now</button><button class="ram-go2" onclick="'+go+'">I am not fasting today · Start</button>';
-  else h+='<button class="ram-go" onclick="'+go+'">'+glyph('play')+'Start · '+mn+' min</button>';
-  h+='<div style="height:14px"></div>'+rcBlocksHTML(w.key,w.v,sh);
+  else if(lock) h+='<button class="lx-start" onclick="ruF={when:\'pre\'};ruQ=\'\';ramSet(\'wk\')">Light workouts for now</button>'+
+    rcSays('Awak masih berpuasa. Sesi ini berat, kita tunggu lepas berbuka supaya awak boleh minum. Kalau nak bergerak sekarang, pilih yang ringan.')+
+    '<button class="ram-go2" onclick="'+go+'">I am not fasting today · Start</button>';
+  else h+='<button class="lx-start" onclick="'+go+'">Start workout</button>';
+  if(today && !ramTrained()) h+=rcFeelHTML();
+  h+='<div class="lx-facts"><div><b>'+mn+'</b><span>min</span></div><div><b>'+Math.max(1,S.r-(sh?1:0))+'</b><span>'+(S.r-(sh?1:0)>1?'sets':'set')+'</span></div><div><b>'+S.w+'s</b><span>work</span></div><div><b>'+S.rest+'s</b><span>rest</span></div></div>';
+  h+='<div id="ru-moves"></div>'+rcBlocksHTML(w.key,w.v,sh);
   return h+'<div class="ram-note">Tap ▶ to watch a move first.'+(w.when==='post'?' Sesi ini untuk lepas berbuka sahaja: boleh minum air sepanjang sesi.':'')+'</div>';
 }
 /* ═══════════════ MONTHLY CHALLENGE ═══════════════
@@ -31833,7 +32035,7 @@ function doneToday(){ const t=iso(0); return Object.values(HF.data.sessions).som
 
 /* ── PANELS — never hand-write a hide list ── */
 const PANELS=['home','train','eat','progress','me','progdetail','daydetail','library','mealplan','store','monthly','club','t42','aicoach','academy','d6c','ifp','ramp','kelas','recipes','myweek'];
-function hidePanels(){ if(typeof lbLang==='function') lbLang(false); PANELS.forEach(id=>{ const e=$(id); if(e) e.style.display='none'; }); }
+function hidePanels(){ if(typeof ruLeave==='function') ruLeave(); if(typeof lbLang==='function') lbLang(false); PANELS.forEach(id=>{ const e=$(id); if(e) e.style.display='none'; }); }
 let curTab='home';
 function switchTab(tab){
   curTab=tab; hidePanels();
