@@ -208,7 +208,7 @@ function scBurnIsPlan(){ return !scPlanNext() && typeof wlOwned==='function' && 
 function scPlanHTML(){
   /* (26 Nov 2026) Ramadhan HITFAT's red band sits right above the plan */
   var ramTop=(typeof ramHomeCard==='function')?ramHomeCard():'';
-  var rows=[], dy=scDaily(), pn=scPlanNext(), p=pn&&pn.p, gi=pn&&pn.gi, at=pn&&pn.at;
+  var rows=[], mt=null, dy=scDaily(), pn=scPlanNext(), p=pn&&pn.p, gi=pn&&pn.gi, at=pn&&pn.at;
   if(scBurnIsPlan())
     return '<div class="scx-plan">'+ramTop+fsec("Today's Plan",'')+wlHomeCard()+
       '<button class="scx-alt" onclick="'+(typeof openFinder==='function'?'openFinder()':"switchTab('train')")+'">Or find a plan matched to your goal →</button>'+
@@ -219,6 +219,9 @@ function scPlanHTML(){
   if(pn && !strip)
     rows.push({ic:'workout', t:(at.day.name||'Workout'), s:'Day '+(gi+1)+' of '+progDays(p)+' · '+p.name+' · '+p.dur+' min', done:scWorkouts(iso(0))>0, go:"openDay('"+p.id+"',"+gi+")", b:'Start'});
   /* (9 Nov 2026) not for someone with one program and no HITFAT+: her program's card is right below, and the finder leads to HITFAT+ */
+  else if(!pn && !(typeof packProg==='function' && packProg()) && (mt=(typeof fqMatch==='function')?fqMatch():null))
+    /* (23 Dec 2026) the plan their own answers point to, not the same four questions again */
+    rows.push({ic:'target', t:mt.p.name, s:mt.why[0]+' · '+mt.p.weeks.length+' weeks · '+planPerWeek(mt.p)+' days a week', done:scWorkouts(iso(0))>0, go:"openProgram('"+mt.p.id+"')", b:ownsProgram(mt.p)?'Start':'View'});
   else if(!pn && !(typeof packProg==='function' && packProg())) rows.push({ic:'target', t:'Find your first plan', s:'Four questions, matched to your goal and level', done:scWorkouts(iso(0))>0, go:(typeof openFinder==='function'?'openFinder()':"switchTab('train')"), b:'Find'});
   /* (26 Nov 2026) Ramadhan HITFAT brings its own rows: water, iftar, the session, fasting today */
   var ramRows=(typeof ramPlanRows==='function')?ramPlanRows():[];
@@ -229,9 +232,10 @@ function scPlanHTML(){
     var w=ifWindow(), f=HF.data.ifs||{};
     rows.push({ic:'clock', t:'Eat '+scClock(w.start)+' – '+scClock(w.end), s:f.active?'Fasting now · end it in IF HITFAT':'Then fast for '+ifProto().f+' hours', done:false, go:f.active?'openIF()':'scFastTap()', b:f.active?'View':'Start'});
   }
-  return '<div class="scx-plan">'+ramTop+fsec("Today's Plan",'')+strip+'<div class="scx-rows'+(rows.length?'':' empty')+'">'+rows.map(function(r){
+  return '<div class="scx-plan">'+ramTop+fsec("Today's Plan",mt?'Matched to your answers.':'')+strip+'<div class="scx-rows'+(rows.length?'':' empty')+'">'+rows.map(function(r){
     return '<div class="scx-row'+(r.done?' done':'')+'" onclick="'+r.go+'"><span class="ic">'+glyph(r.ic)+'</span><div class="tx"><b>'+hesc(r.t)+'</b><span>'+hesc(r.s)+'</span></div>'+
       (r.done?'<span class="ok">✓</span>':(r.b?'<button onclick="event.stopPropagation();'+r.go+'">'+r.b+'</button>':''))+'</div>'; }).join('')+'</div>'+
+    (mt?'<button class="scx-alt" onclick="fqMore()">See other matches →</button>':'')+
     (typeof ckPlanHTML==='function'?ckPlanHTML():'')+'</div>';
 }
 

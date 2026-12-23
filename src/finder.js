@@ -136,8 +136,61 @@ function fqScore(p){
   return {s, why:why.slice(0,3)};
 }
 
-function fqResult(){
-  const scored=PROGRAMS.map(p=>({p, ...fqScore(p)}))
+/* ── the match, from the answers already given (23 Dec 2026) ──
+   Build Your Plan asks for the goal, level, days and equipment; Home then
+   sent a new member to the finder to answer the same four again. This scores
+   the plans on the saved answers instead. */
+function fqFromPrefs(){
+  const p=HF.data.prefs||{}, e=p.equip;
+  return {step:0, joint:null, days:p.days||3, level:p.level||'Beginner',
+    /* Move better leads to Recovery, which is Coming soon: a gentle start until then */
+    goal:({'Lose fat':'fat','Get stronger':'strong','Move better':RECOVERY_LIVE?'move':'start','Get started':'start'})[p.goal]||null,
+    equip:e==='Dumbbell / Kettlebell'?'weights':'none'};
+}
+/* a plan made for one group is only offered to someone we know is in it */
+function fqSuits(p){
+  const n=HF.data.nutrition||{};
+  if(p.id==='lad4') return n.gender==='female';
+  if(p.id==='men6') return n.gender==='male';
+  if(p.id==='f40')  return Number(n.a)>=40;
+  return true;
+}
+/* every move of the first week can be done with what they said they have */
+function fqHasKit(p,equip){
+  if(equip==='Dumbbell / Kettlebell') return true;
+  const no=equip==='Home basics'?/dumbbell|kettlebell/i:/dumbbell|kettlebell|chair|towel|bottle/i;
+  return !p.weeks[0].days.some(d=>!d.rest && pickEx(d.ex||[],progEq(p)).some(e=>e && no.test(e.eq||'')));
+}
+/* every plan that fits the saved answers, best first */
+function fqRank(){
+  const pr=HF.data.prefs||{}, keep=fq, out=[];
+  if(!pr.goal) return out;
+  fq=fqFromPrefs();
+  try{
+    PROGRAMS.forEach(p=>{
+      /* hubs (THE START, BURN30...) are sold on their own and have their own
+         posters; a one-week plan is over before it is a habit */
+      if(!p.weeks || p.weeks.length<2 || p.hub || p.id==='custom' || progDone(p.id)>0) return;
+      /* never a harder plan for a beginner, even when its days fit better */
+      if(fq.level==='Beginner' && p.level!=='Beginner') return;
+      if(!progClipsReady(p) || !fqSuits(p) || !fqHasKit(p,pr.equip)) return;
+      const r=fqScore(p); if(r.why.length) out.push({p, s:r.s, why:r.why});
+    });
+  } finally { fq=keep; }
+  return out.sort((a,b)=>b.s-a.s);
+}
+let _fqM={key:'',m:null};
+function fqMatch(){
+  const pr=HF.data.prefs||{}, n=HF.data.nutrition||{};
+  const key=JSON.stringify([pr.goal,pr.level,pr.days,pr.equip,n.gender,n.a,HF.data.progress,PROGRAMS.length]);
+  if(_fqM.key!==key) _fqM={key, m:fqRank()[0]||null};   /* Home draws often */
+  return _fqM.m;
+}
+/* the same match, with the runners-up under it */
+function fqMore(){ fqResult(fqRank()); }
+
+function fqResult(ranked){
+  const scored=ranked || PROGRAMS.map(p=>({p, ...fqScore(p)}))
     .filter(x=>x.s>0).sort((a,b)=>b.s-a.s);
   closeFinder();
   hidePanels(); $('store').style.display='block';
