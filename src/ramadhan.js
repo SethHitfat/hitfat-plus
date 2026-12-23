@@ -91,12 +91,18 @@ var RAM_NEGERI=[
   ['lbn','Labuan',5.280,115.241]];
 
 /* the five times to train. "at" turns today's prayer times into the hour of the session */
+/* `at` is when the workout starts, not the azan. Seth, 23 Dec 2026: "magrib dalam pukul 7-7.20, ko rasa
+   sesuai ke?": twenty minutes was too tight for dates, water and solat, so it is thirty now */
 var RAM_SLOTS=[
-  {k:'pre',     t:'30–45 min before iftar', s:'Dalam rumah, ringan sahaja. Berbuka terus lepas habis.', tag:'Light', c:'am', at:function(T){ return T.maghrib-0.75; }},
-  {k:'maghrib', t:'After Maghrib',               s:'Buka kecil dulu (kurma + air), solat, latih, baru makan utama.', tag:'Recommended', c:'ok', at:function(T){ return T.maghrib+0.33; }},
-  {k:'iftar2h', t:'1–2 hours after iftar',       s:'Paling selesa kalau tak ke terawih. Makan sederhana dulu.', tag:'Recommended', c:'ok', at:function(T){ return T.maghrib+1.5; }},
-  {k:'terawih', t:'After terawih',               s:'Sesi pendek sebelum tidur. Jangan potong tidur terlalu banyak.', tag:'Popular', c:'red', at:function(T){ return T.isyak+1.5; }},
-  {k:'sahur',   t:'Before sahur',                s:'Untuk yang memang biasa bangun awal. Sahur jadi makan lepas latihan.', tag:'Early', c:'gr', at:function(T){ return T.imsak-1.25; }}];
+  {k:'pre',     t:'30–45 min before iftar', s:'Dalam rumah, ringan sahaja. Berbuka terus lepas habis.', tag:'Light', w:'Before iftar', y:'Light only, then break your fast', c:'am', at:function(T){ return T.maghrib-0.75; }},
+  {k:'maghrib', t:'After Maghrib',               s:'Buka kecil dulu (kurma + air), solat, latih, baru makan utama.', tag:'Best for most', w:'After Maghrib', y:'Dates, solat, then train', c:'ok', at:function(T){ return T.maghrib+0.5; }},
+  {k:'iftar2h', t:'1–2 hours after iftar',       s:'Paling selesa kalau tak ke terawih. Makan sederhana dulu.', tag:'No terawih', w:'Later at night', y:'Eat first, if you skip terawih', c:'gr', at:function(T){ return T.maghrib+1.5; }},
+  {k:'terawih', t:'After terawih',               s:'Sesi pendek sebelum tidur. Jangan potong tidur terlalu banyak.', tag:'Popular', w:'After terawih', y:'Short, then sleep', c:'red', at:function(T){ return T.isyak+1.5; }},
+  {k:'sahur',   t:'Before sahur',                s:'Untuk yang memang biasa bangun awal. Sahur jadi makan lepas latihan.', tag:'Early', w:'Before sahur', y:'Train, then eat', c:'gr', at:function(T){ return T.imsak-1.25; }}];
+/* the times to plan with: until Ramadhan comes, those of its first day (Maghrib is about 15 minutes later in
+   February than in December) */
+function ramPlanDay(){ var p=ramPhase(); return p==='before'||p==='prep' ? ramBase() : ramToday(); }
+function ramSlotAt(x){ return Math.round(x.at(ramTimes(ramPlanDay()))*12)/12; }   /* to five minutes */
 
 /* the three levels. Easy has no session: the day's steps are its training */
 var RAM_TIERS=[
@@ -215,7 +221,7 @@ function ramPlay(){
 }
 function ramTrained(d){ return typeof scWorkouts==='function' && scWorkouts(d||ramToday())>0; }
 function ramSetTier(t){ ramData().tier=t; HF.save(); toast(t==='easy'?'Move Daily: 6,000 langkah sehari 🚶':'Tahap disimpan: '+RAM_TIERS.filter(function(x){ return x.k===t; })[0].n); ramRefresh(); }
-function ramSetSlot(s){ ramData().slot=s; HF.save(); var T=ramTimes(); toast('Training time: '+ramClock(ramSlot().at(T))); ramRefresh(); }
+function ramSetSlot(s){ ramData().slot=s; HF.save(); toast('Training time: about '+ramClock(ramSlotAt(ramSlot()))); ramRefresh(); }
 function ramSetNeg(v){ ramData().neg=v; HF.save(); ramRefresh(); }
 
 /* ── water: each point is one glass in the HITFAT Score ── */
@@ -304,7 +310,7 @@ function ramPlanRows(){
   var wn=ramWaterN();
   rows.push({ic:'water', t:'Water '+wn+' / 6', s:wn<6?'Next: '+RAM_WATER[ramNextWater()][0].toLowerCase():'All six done', done:wn>=6, go:"openRam('air')", b:'Open'});
   rows.push({ic:'food', t:'Iftar in 2 Steps', s:'Small bite → Maghrib → main meal', done:((ramDay().i||0)&3)===3, go:"openRam('buka')", b:'Open'});
-  if(key) rows.push({ic:'workout', t:RAM_SESS[key].n, s:ramMinutes(key,k)+' min · '+ramClock(sl.at(T))+' · '+sl.t.toLowerCase(), done:ramTrained(), go:'ramPlay()', b:'Start'});
+  if(key) rows.push({ic:'workout', t:RAM_SESS[key].n, s:ramMinutes(key,k)+' min · '+ramClock(ramSlotAt(sl))+' · '+sl.t.toLowerCase(), done:ramTrained(), go:'ramPlay()', b:'Start'});
   else rows.push({ic:'steps', t:'Steps '+(dy.steps||0).toLocaleString('en-US')+' / '+RAM_STEPS.toLocaleString('en-US'), s:ramTier()?'Walking to the surau counts':'Pick your Ramadhan level', done:(dy.steps||0)>=RAM_STEPS, go:"openRam('latih')", b:ramTier()?'':'Pick'});
   rows.push({ic:'moon', t:dy.ram?'Fasting today ✓':'Fasting today', s:'Mark it once you have broken your fast', done:!!dy.ram, go:'scRamToggle()', b:dy.ram?'':'Mark'});
   return rows;
@@ -354,7 +360,7 @@ function ramTickStart(){
 }
 
 function ramTrainHTML(){
-  var t=ramTier(), s=ramSlot(), T=ramTimes(), k=ramK(), key=ramSessKey(k), h='';
+  var t=ramTier(), s=ramSlot(), k=ramK(), key=ramSessKey(k), h='';
   h+='<div class="ram-h">Ramadhan Training</div><div class="ram-p">30 days · pick your level</div>';
   h+=RAM_TIERS.map(function(x){
     return '<div class="ram-lvl ram-'+x.c+(t===x.k?' on':'')+'" onclick="ramSetTier(\''+x.k+'\')"><div class="ram-lvl-e">'+x.e+(t===x.k?' · YOUR LEVEL':'')+'</div>'+
@@ -365,7 +371,7 @@ function ramTrainHTML(){
     h+=RAM_SLOTS.map(function(x){
       var dis=(t==='hard' && x.k==='pre');
       return '<div class="ram-opt'+(s.k===x.k?' on':'')+'" onclick="ramSetSlot(\''+x.k+'\')"><span class="ram-radio"></span><div class="ram-opt-b"><b>'+hesc(x.t)+'</b>'+
-        '<span>'+hesc(dis?'After Iftar 20 tak dibuat masa berpuasa. Waktu ni awak dapat Iftar Ready 12.':x.s)+'</span><em>'+ramClock(x.at(T))+' today (estimated)</em></div><span class="ram-tag ram-t-'+x.c+'">'+x.tag+'</span></div>';
+        '<span>'+hesc(dis?'After Iftar 20 tak dibuat masa berpuasa. Waktu ni awak dapat Iftar Ready 12.':x.s)+'</span><em>'+'Start about '+ramClock(ramSlotAt(x))+'</em></div><span class="ram-tag ram-t-'+x.c+'">'+x.tag+'</span></div>';
     }).join('');
   }
   h+='<div class="ram-warn">☀️ Cuaca Malaysia panas. Masa berpuasa, jangan latihan berat dan jangan latih di luar. Kalau tak boleh sebut satu ayat penuh, perlahankan. Rasa pening, loya atau berdebar: berhenti, duduk, dan berbuka jika perlu. Ada sakit atau ubat? Tanya doktor dulu.</div>';

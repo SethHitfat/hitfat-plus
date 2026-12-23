@@ -166,7 +166,7 @@ function rrNext(){
 }
 var RR_TIER={easy:['stand','stand','6,000 steps','Every day'],medium:['ready-a','squat','12 min · light','3× a week'],hard:['after-a','hplank','20 min · strong','4× a week']};
 function rfStartHTML(){
-  var t=ramTier(), T=ramTimes(), w=rcC()==='w', pic=function(a,b){ return 'background-image:url(\'/img/p/ram/'+(w?'w-'+b:'m-'+a)+'.jpg\')'; }, h='';
+  var t=ramTier(), T, w=rcC()==='w', pic=function(a,b){ return 'background-image:url(\'/img/p/ram/'+(w?'w-'+b:'m-'+a)+'.jpg\')'; }, h='';
   if(rrStep===2 && t==='easy') rrStep=1;
   if(rfVidOn) return '<div class="rr-pg"><div class="rf-vid"><iframe title="'+RF_VIDEO.t+'" src="'+(typeof acVimeo==='function'?acVimeo(RF_VIDEO.v):'https://player.vimeo.com/video/'+RF_VIDEO.v)+'&autoplay=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div></div>';
   if(!rrStep) return '<div class="rr-pg rr-p0" style="'+pic('raya','hero')+'"><div><b class="lx-w">Ready<br>for Raya?</b><div class="rr-tags"><span>30 days</span><span>5–20 min</span><span>At home</span></div>'+
@@ -176,9 +176,13 @@ function rfStartHTML(){
       return '<button class="'+(on?'on':'')+'" aria-pressed="'+on+'" onclick="ramSetTier(\''+x.k+'\')" style="'+pic(q[0],q[1])+'"><span><i>'+x.e.charAt(0)+x.e.slice(1).toLowerCase()+'</i><b>'+x.n+'</b>'+q[2]+' · '+q[3]+'</span>'+(on?'<em>'+ruI('check')+'</em>':'')+'</button>'; }).join('')+'</div>'+
     '<div class="ram-note">Ada penyakit, hamil atau makan ubat? Tanya doktor dulu. <a onclick="ramSet(\'g:selamat\')">Panduan keselamatan</a></div></div>';
   if(rrStep===2){
-    h='<div class="rr-pg"><b class="lx-w">When suits<br>you?</b><div class="rr-when">'+['sahur','pre','maghrib','iftar2h','terawih'].map(function(k){ var x=RAM_SLOTS.filter(function(s){ return s.k===k; })[0], on=ramSlot().k===k, c=ramClock(x.at(T)).split(' ');
-      return '<button class="'+(on?'on':'')+'" aria-pressed="'+on+'" onclick="ramSetSlot(\''+k+'\')"><b>'+c[0]+'<i>'+c[1]+'</i></b><span>'+hesc(x.t)+'<em>'+x.tag+'</em></span>'+(on?ruI('check'):'')+'</button>'; }).join('')+'</div>';
-    return h+'<div class="ram-note">'+(t==='hard'&&ramSlot().k==='pre'?'Sebelum berbuka, sesi awak jadi versi ringan. Yang kuat hanya lepas berbuka.':'Waktu anggaran untuk hari ini. Boleh tukar bila-bila masa.')+'</div></div>';
+    T=ramTimes(ramPlanDay());
+    h='<div class="rr-pg"><b class="lx-w">When will<br>you train?</b><div class="rr-when">'+['sahur','pre','','maghrib','iftar2h','terawih'].map(function(k){
+      if(!k) return '<div class="rr-azan">'+ruI('moon')+'<span>Maghrib <b>'+ramClock(T.maghrib)+'</b></span></div>';   /* the azan, so the times read as start times */
+      var x=RAM_SLOTS.filter(function(s){ return s.k===k; })[0], on=ramSlot().k===k, c=ramClock(ramSlotAt(x)).split(' ');
+      return '<button class="'+(on?'on':'')+'" aria-pressed="'+on+'" onclick="ramSetSlot(\''+k+'\')"><b>'+c[0]+'<i>'+c[1]+'</i></b><span>'+x.w+'<em>'+x.y+'</em></span>'+(on?ruI('check'):k==='maghrib'?'<u>'+x.tag+'</u>':'')+'</button>'; }).join('')+'</div>';
+    return h+'<div class="rr-neg"><label>'+(ramPhase()==='ram'?'Today':'Ramadhan Day 1')+'<select aria-label="Your state" onchange="ramSetNeg(this.value)">'+RAM_NEGERI.map(function(n){ return '<option value="'+n[0]+'"'+(n[0]===ramNeg()[0]?' selected':'')+'>'+n[1]+'</option>'; }).join('')+'</select></label></div>'+
+      '<div class="ram-note">'+(t==='hard'&&ramSlot().k==='pre'?'Sebelum berbuka, sesi awak jadi versi ringan. Yang kuat hanya lepas berbuka.':'Waktu mula latihan (anggaran).')+'</div></div>';
   }
   return '<div class="rr-pg"><b class="lx-w">Your road<br>to Raya</b><div class="rr-road">'+RR.map(function(s,i){ return '<div class="'+(rrShut(i)?'shut':'')+'" style="'+rrPic(i)+'"><em>'+(rrShut(i)?ruI('lock')+ramNice(rrDay(i)):'Open')+'</em><span><b class="lx-w">'+s.d+'</b>days</span><b class="lx-w">'+s.n+'</b></div>'; }).join('')+'</div>'+
     '<div class="rr-say">'+rcFace()+'<span>Setiap peringkat dibuka ikut tarikh, dengan workout baru. Kita sampai ke '+ramNice(rrRaya())+' sama-sama.</span></div></div>';
