@@ -26,7 +26,7 @@
 
 var RC_COACH={
   w:{n:'Coach', who:'Woman coach', face:'/img/p/ram/coach-w.jpg', hero:'/img/p/ram/w-hero.jpg'},
-  m:{n:'Coach Seth', who:'Man coach', face:'/ladies/img/coach-seth.jpg', hero:'/ladies/img/coach-seth.jpg'}};
+  m:{n:'Coach Seth', who:'Man coach', face:'/ladies/img/coach-seth.jpg', hero:'/img/p/ram/m-hero.jpg'}};
 
 /* ── who the coach is ── */
 function rcSex(){
@@ -242,7 +242,7 @@ function rcGateHTML(){
   return '<div class="rc-gate"><div class="rc-gate-t">Who is training?</div><div class="ram-p">We match your coach and videos to you.</div><div class="rc-gate-g">'+
     [['w','I’m a woman'],['m','I’m a man']].map(function(x){
       return '<button onclick="rcSetSex(\''+x[0]+'\')"><svg viewBox="0 0 64 64" aria-hidden="true">'+RC_ICON[x[0]]+'</svg><b>'+x[1]+'</b><em>'+RC_COACH[x[0]].who+'</em></button>'; }).join('')+
-    '</div><div class="ram-note">You can switch any time at the bottom of Today.</div></div>';
+    '</div><div class="ram-note">You can switch any time at the bottom of Edit Plan.</div></div>';
 }
 function rcCoachSetting(){
   var s=rcSex(); return '<div class="ram-sec">Your coach</div><div class="ram-demo">'+['w','m'].map(function(x){
