@@ -13,3 +13,8 @@
   Cache-Control: no-cache
 /firebase-messaging-sw.js
   Cache-Control: no-cache
+
+# The app's code and CSS (24 Dec 2026): the name changes whenever the contents
+# do (src/build.py), so a phone never has to ask for the same file twice.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

@@ -1,7 +1,12 @@
 # HITFAT+ · sources
 
-The app ships as one self-contained `index.html`. **Never edit that file.**
-Edit a part here, run the build, and it writes `../index.html` for you.
+The app ships as a small `index.html` with its code and CSS in `assets/`
+(24 Dec 2026; it was one 4 MB file). **Never edit those files.** Edit a part
+here, run the build, and it writes them for you. Commit `assets/` too: the names
+change with the contents, and the old files are removed.
+
+The build shrinks both with esbuild when the machine has it (`brew install
+esbuild`, or `ESBUILD=/path`). Without it everything still works, only heavier.
 
 ```bash
 cd src
@@ -19,7 +24,8 @@ cd .. && git commit -am "..." && git push               # Netlify deploys from m
 - the scroller still carries `class="screen"`
 - prices in `store.js` match `deploy/_shared/catalogue.ts`
 
-`jsc run_plus.js` runs 698 assertions against the assembled body.
+`jsc run_plus.js` runs the assertions against the assembled body, `plus_body.js`
+(the readable code, before it is shrunk).
 
 ## Layout
 
