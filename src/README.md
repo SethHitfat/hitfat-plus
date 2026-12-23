@@ -39,6 +39,10 @@ is the edge function and `deploy/64-plus-bara.sql` its table. Hidden
 listed accounts see it, and only the ids in `plus_settings.bara_admin_ids` may
 use it. No payment is wired; the three prices are samples.
 
+Bara speaks first: one tap on how the body feels (Coach or Home) gives TRAIN,
+RINGAN or REHAT, worked out in `baraVerdict()` with no message used. After a
+session `baraRate()` sets the rounds of the next ones, 2 to 4.
+
 To put it live for the admins, in this order: run `64-plus-bara.sql`, deploy
 the `bara` function (it uses the `ANTHROPIC_API_KEY` already set), then publish
 the app. After changing the tags in `parts/baradata.js`, run
