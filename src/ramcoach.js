@@ -286,8 +286,8 @@ function rcCoachSetting(){
 /* a session laid out in its blocks */
 function rcBlocksHTML(key,v,short){
   var s=RAM_SESS[key], M=rcMoves(key,v), at=0, sets=Math.max(1,s.r-(short?1:0)), h='';
-  function blk(t,sub,why,L){ return '<div class="rc-blk"><div class="rc-blk-h"><b>'+t+'</b><span>'+sub+'</span></div><p>'+hesc(why)+'</p>'+L.map(rfMoveRow).join('')+'</div>'; }
-  if(s.warm) h+=blk('Warm-up','30 s each',RC_BLOCK_WHY.warm,rcWarm(v));
+  function blk(t,sub,why,L,plain){ return '<div class="rc-blk"><div class="rc-blk-h"><b>'+t+'</b><span>'+sub+'</span></div><p>'+hesc(why)+'</p>'+L.map(function(n){ return rfMoveRow(n,plain); }).join('')+'</div>'; }
+  if(s.warm) h+=blk('Warm-up','30 s each',RC_BLOCK_WHY.warm,rcWarm(v),true);
   RC_BLOCK[key].forEach(function(c,b){ h+=blk('Block '+(b+1)+' · '+RC_BLOCK_N[key][b],sets+(sets>1?' sets · ':' set · ')+s.w+' s',RC_BLOCK_WHY[key][b],M.slice(at,at+c)); at+=c; });
   return h;
 }
@@ -337,9 +337,10 @@ function rcLineAt(ex,el){
   if(T[3] && el>=half && el<half+5) return 'Tukar sisi sekarang.';
   /* the talk test, once a block, only while the fast is on */
   if(ex.rs===2 && el>=12 && el<20 && rcFasting() && pl.exs[pl.i-1] && pl.exs[pl.i-1].rs===1) return RC_TALK;
+  var lv=rlLine(ex,el); if(lv!==null) return lv;   /* by level: ramlevel.js */
   if(ex.rs>1) return el<8?rcWeek(ramK()).f+'.':'';
   if(ex.dur<40) return el<9?T[0]:el<18?T[1]:'';
-  return el<7?T[0]:el<16?T[1]:el<23?'Elak: '+T[2]:'';
+  return el<7?T[0]:el<16?T[1]:el<23?'Jaga: '+T[2]:'';
 }
 function rcPaintLine(){
   var ex=pl.exs[pl.i], t=rcLineAt(ex,Math.max(0,(pl.len||0)-pl.left)), el=$('pl-learn');
@@ -352,22 +353,22 @@ function rcPl(stage,arg){
   if(!rcOn()) return;
   var ex=pl.exs[pl.i], nx, a, set=function(id,t){ var e=$(id); if(e) e.textContent=t; };
   if(stage==='work'){
-    set('pl-ph',ex.mfw==='warm'?'Warm-up':'Block '+ex.rb);
-    set('pl-mv',ex.mfw==='warm'?'':'Set '+ex.rs+' / '+ex.rn);
+    set('pl-ph',ex.mfw==='warm'?'Warm-up':pl.meta.uji?'Count':ex.rb?'Block '+ex.rb:'');
+    set('pl-mv',ex.mfw==='warm'||pl.meta.uji||!ex.rb?'':'Set '+ex.rs+' / '+ex.rn);
     a=plNextIndex(); if($('pl-next')) $('pl-next').innerHTML=a?'Next: <b>'+hesc(pl.exs[a.i].n)+'</b>':'Last move!';
     if($('pl-segs')) $('pl-segs').innerHTML=rcSegs();
     rc.say=null; rcPaintLine();
   } else if(stage==='tick') rcPaintLine();
   else if(stage==='rest'){
     nx=pl.exs[arg.i];
-    set('pl-restmeta',(nx.mfw==='warm'?'Warm-up':'Block '+nx.rb+' · set '+nx.rs+' / '+nx.rn)+' · '+nx.dur+' s');
+    set('pl-restmeta',(nx.mfw==='warm'?'Warm-up':pl.meta.uji?'Count your squats':'Block '+nx.rb+' · set '+nx.rs+' / '+nx.rn)+' · '+nx.dur+' s');
     if($('pl-resttip')) $('pl-resttip').innerHTML=rcBub(rcRestLine());
     a=document.querySelector('#pl-rest .rph'); if(a) a.textContent='Rest';
     a=document.querySelector('#pl-rest .rnk'); if(a) a.textContent='Up next';
     a=document.querySelector('#pl-rest .rs'); if(a) a.textContent='Skip';
   } else if(stage==='count'){ if($('pl-cdx')) $('pl-cdx').innerHTML='<span>Starting with</span><b>'+hesc(ex.n)+'</b>'; a=document.querySelector('#pl-cd .cdk'); if(a) a.textContent='Get ready!'; }
   else if(stage==='ready'){
-    a=document.querySelector('#pl-ready .rdk'); if(a) a.textContent=pl.meta.ram==='one'?'Watch the move':'With '+rcCoach().n;
+    a=document.querySelector('#pl-ready .rdk'); if(a) a.textContent=pl.meta.uji?'Count every squat':pl.meta.ram==='one'?'Watch the move':'With '+rcCoach().n;
     nx=Math.max(1,Math.round(pl.exs.reduce(function(s,e){ return s+e.dur+plRestOf(e); },0)/60));
     set('pl-rdm',pl.meta.ram==='one'?'':(rcShort()?'Short version · ':'')+'about '+nx+' min');
     if($('pl-rds')) $('pl-rds').innerHTML='';
@@ -441,14 +442,15 @@ function rcExit(){ rc.cb=null; rcBriefEnd(); rc.say=''; }
 
 /* the end: the coach's word, and tomorrow */
 function rcDone(){
-  var j=$('rc-dn'), at=$('pl-dn-date'), k=ramK(), a, m={easy:'Easy',right:'Just right',hard:'Hard'}, tk=ramSessKey(k+1);
+  var j=$('rc-dn'), at=$('pl-dn-date'), k=ramK(), a, m={easy:'Too easy',right:'Just right',hard:'Too hard'}, tk=ramSessKey(k+1);
   if(!j && at && at.insertAdjacentHTML){ at.insertAdjacentHTML('afterend','<div id="rc-dn"></div>'); j=$('rc-dn'); }
   if(!j) return;
   if(at) at.textContent=ramDate(ramToday()).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
   j.innerHTML=pl.meta.ram==='one'?'':rcBub((rcFasting()?'Siap. Duduk sekejap dan sejukkan badan. Air tunggu azan, ya.':'Siap. Minum sedikit demi sedikit dan rehat.')+
     (tk?' Esok: '+RAM_SESS[tk].n+'.':'')+' Beritahu saya macam mana rasanya tadi.');
   a=document.querySelector('#pl-done .dk'); if(a) a.textContent='Session done!';
+  if(pl.meta.uji && $('pl-dn-feel')) $('pl-dn-feel').innerHTML='';   /* a test is counted, not rated */
   a=document.querySelector('#pl-dn-feel .fk'); if(a) a.textContent='How was it?';
   Array.prototype.forEach.call(document.querySelectorAll('#pl-dn-feel button')||[],function(b){ var w=m[b.getAttribute('data-f')]; if(w) b.textContent=w; });
 }
-function rcAfter(){ openRam('hari'); }
+function rcAfter(){ var to=rlBack||'hari'; rlBack=''; openRam(to); }
