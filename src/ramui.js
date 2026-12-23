@@ -127,7 +127,7 @@ function ruHead(sg){
   if(sg.indexOf('w:')===0) return '<div class="lx-hd lx-over ram-noprint"><button class="lx-ic rf-back" aria-label="Close" onclick="ramSet(\''+rfParent(sg)+'\')">'+ruI('x')+'</button><b></b><button class="lx-ic" aria-label="More" onclick="ruSheet(\'more\')">'+ruI('dots')+'</button></div>';
   if(!RU_TOP[sg]){ var up=rfParent(sg);
     return '<div class="lx-hd lx-sub ram-noprint"><button class="lx-ic rf-back" aria-label="Back" onclick="ramSet(\''+up+'\')">'+ruI('back')+'</button><b>'+rfTabName(up)+'</b></div>'; }
-  return '<div class="lx-top ram-noprint"><div class="lx-hd"><button class="lx-mark" aria-label="Back to HITFAT+" onclick="ramBack()"><img src="/img/brand/hf-mark.png" alt=""></button>'+
+  return '<div class="lx-top ram-noprint"><div class="lx-hd"><button class="lx-mark" aria-label="Back to HITFAT+" onclick="ramBack()"><img src="/img/brand/hfplus-duo.png" alt=""></button>'+
       '<button class="lx-name" aria-label="'+RF_NAME+': menu" onclick="ruSheet(\'menu\')">Ramadhan'+ruI('down')+'</button>'+
       '<button class="lx-ic" aria-label="Invite a friend" onclick="ruInvite()">'+ruI('add')+'</button></div>'+
     (sg==='hari'?'<div class="lx-chips">'+[['mula','Start Here','up'],['latih','Edit Plan','plan'],['bahan','Guides','book'],['air','Water','drop'],['buka','Iftar','plate']].map(function(x,i){
@@ -146,7 +146,7 @@ function ruNav(sg){
       return '<button class="'+(top===x[0]?'on':'')+'"'+(top===x[0]?' aria-current="page"':'')+' onclick="ramSet(\''+x[0]+'\')">'+ruI(x[0])+(x[0]==='coach'&&ruUnread()?'<i class="dot" aria-label="new"></i>':'')+x[1]+'</button>'; }).join('')+'</div>';
   }
   if(ruSh) h+=ruSheetHTML(sg);
-  if(!_ruSpl){ _ruSpl=true; h+='<div class="lx-spl" aria-hidden="true"><img src="/img/brand/hf-mark.png" alt=""></div>'; }
+  if(!_ruSpl){ _ruSpl=true; h+='<div class="lx-spl" aria-hidden="true"><img src="/img/brand/hfplus-duo.png" alt=""></div>'; }
   el.innerHTML=h;
 }
 /* today's question from the coach is not answered yet */
@@ -189,12 +189,12 @@ function ruMoon(d){
   var p=((d%29.53)+29.53)%29.53/29.53, k=Math.cos(2*Math.PI*p), r=30, wan=p>.5; if(k>0) k*=.9;
   return '<svg class="lx-moon" viewBox="-36 -36 72 72" aria-hidden="true"><circle r="'+r+'" class="d"/><g transform="rotate('+(wan?-50:50)+')'+(wan?' scale(-1 1)':'')+'"><path d="M0 -'+r+'A'+r+' '+r+' 0 0 1 0 '+r+'A'+(Math.abs(k)*r).toFixed(2)+' '+r+' 0 0 '+(k>0?0:1)+' 0 -'+r+'z"/></g></svg>';
 }
-var RU_LINE='<svg class="lx-town" viewBox="0 0 390 74" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 74V58h22l12-9 12 9h16V46h26v12h14l9-7 9 7h10V40l3-5 3 5v18h12V36l4-2V20l3-9 3 9v14l4 2v14h8v-6h6c0-13 11-17 19-25l1-7 1 7c8 8 19 12 19 25h6v6h8V36l4-2V20l3-9 3 9v14l4 2v22h16l11-8 11 8h14V48h22v10h16l12-9 12 9h20v16z"/></svg>';
+var RU_LINE='<svg class="lx-town" viewBox="0 0 390 74" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 74V58h22l12-9 12 9h16V46h26v12h14l9-7 9 7h10V40l3-5 3 5v18h12V36l4-2V20l3-9 3 9v14l4 2v14h8v-6h6c0-13 11-17 19-25l1-7 1 7c8 8 19 12 19 25h6v6h8V36l4-2V20l3-9 3 9v14l4 2v22h16l11-8 11 8h14V48h22v10h16l12-9 12 9H390v16z"/></svg>';
 function ruBarP(T,h){ return Math.max(0,Math.min(100,(h-T.imsak)/(T.maghrib-T.imsak)*100)); }
 function ruNote(){
   var x=ramBandData(), T=ramTimes(), h=ramNowH(), ph=ramPhase(), k=ramK(), f=ph==='ram'&&h>=T.imsak&&h<T.maghrib, p=f?ruBarP(T,h):0;
   return '<div class="lx-sky s-'+ruSkyOf(h,T)+'" aria-hidden="true"><i></i>'+RU_LINE+'</div>'+
-    '<div class="lx-note"><div><span>'+hesc(x.kick)+'</span><b>'+x.big.replace(' 🌙','')+'</b>'+(f?'':'<span>'+hesc(x.sub)+'</span>')+'</div>'+ruMoon(ph==='ram'?k+1:1)+'</div>'+
+    '<div class="lx-note"><div><span>'+hesc(x.kick)+'</span><b>'+x.big.replace(' 🌙','').replace(/ days$/,'&nbsp;days')+'</b>'+(f?'':'<span>'+hesc(x.sub)+'</span>')+'</div>'+ruMoon(ph==='ram'?k+1:1)+'</div>'+
     (f?'<div class="lx-fast"><i><u id="ru-bar" style="width:'+p.toFixed(1)+'%"></u></i><span>Imsak '+ramClock(T.imsak)+'</span><span>Maghrib '+ramClock(T.maghrib)+'</span></div>':'');
 }
 function ruWeekOf(k){ var s=k<0?-RAM_PREP+Math.floor((k+RAM_PREP)/7)*7:Math.floor(k/7)*7, e=Math.min(k<0?0:RAM_DAYS,s+7), L=[], i; for(i=s;i<e;i++) L.push(i); return L; }

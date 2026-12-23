@@ -286,7 +286,7 @@ function ramFasted(){ var all=HF.data.daily||{}, b=ramBase(), n=0, i; for(i=0;i<
 function ramHomeCard(){
   if(!ramLive() || !rfOwned()) return '';
   var ph=ramPhase(); if(ph==='after' || (ph==='before' && !ramTester() && ramK()<-RAM_PREP-14)) return '';
-  try{ (new Image()).src='/img/brand/hf-mark.png'; }catch(e){} /* the first second of the program shows it */
+  try{ (new Image()).src='/img/brand/hfplus-duo.png'; }catch(e){} /* the first second of the program shows it */
   return '<div class="ramh">'+ramBand()+'<div class="ramh-bara" onclick="openRam()"><img src="'+ramImg(ramPose())+'" alt=""><div><b>Bara</b>'+hesc(ramBara())+'</div></div></div>';
 }
 
