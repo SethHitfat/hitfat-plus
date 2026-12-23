@@ -8453,8 +8453,8 @@ html body #ramp :is(.ram-h,.rf-day-t,.rf-wel-t,.rc-blk-h b,.ram-lvl-n,.ram-timer
 .lx-hd-c,.lx-sub{position:sticky;top:0;z-index:5;margin:0 -18px;padding:calc(8px + env(safe-area-inset-top,0px)) 14px 10px}
 #ramp.lx-in:not(.is-hari,.is-coach,.is-makan,.is-wk,.is-w) .lx-hd+*,#ramp.is-kal .lx-top+*{padding-top:16px}
 .lx-hd-c>b{text-align:center}
-.lx-mark{border:0;background:none;padding:0 0 0 2px;width:34px;height:44px;display:grid;place-items:center;cursor:pointer}.lx-mark img{height:31px;width:auto}
-:root[data-ram="light"] :is(.lx-mark,.lx-spl) img{filter:invert(1)}
+.lx-mark{border:0;background:none;padding:0 0 0 2px;width:38px;height:44px;display:grid;place-items:center;cursor:pointer}.lx-mark img{height:36px;width:auto}
+:root[data-ram="light"] :is(.lx-mark,.lx-spl) img{content:url("/img/brand/hfplus-duo-dark.png")}
 .lx-name{flex:1;border:0;background:none;color:var(--txt);display:flex;align-items:center;gap:7px;padding:0;min-height:44px;font-size:24px;font-weight:700;letter-spacing:-.4px;cursor:pointer;text-align:left}
 .lx-name svg{width:19px;height:19px}
 .lx-ic{width:44px;height:44px;border-radius:50%;border:1px solid var(--x-hair);background:var(--x-nav);color:var(--txt);display:grid;place-items:center;cursor:pointer;flex:none;padding:0}
@@ -8639,7 +8639,7 @@ html body #ramp :is(.ram-h,.rf-day-t,.rf-wel-t,.rc-blk-h b,.ram-lvl-n,.ram-timer
 .lx-sh button{display:flex;align-items:center;gap:15px;width:100%;min-height:52px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--txt);font-size:16px;font-weight:500;text-align:left;padding:0 4px;cursor:pointer}
 .lx-sh .cl{justify-content:center;border:0;border-radius:99px;background:var(--surface2);margin-top:14px;font-weight:600}
 /* the first second */
-.lx-spl{position:fixed!important;inset:0;z-index:90;pointer-events:none!important;display:grid;place-items:center;background:radial-gradient(70% 45% at 100% 0,#48484A,transparent),radial-gradient(70% 45% at 0 100%,#3A3A3C,transparent),#111112;animation:lxspl .95s ease-in forwards}.lx-spl img{height:40px}
+.lx-spl{position:fixed!important;inset:0;z-index:90;pointer-events:none!important;display:grid;place-items:center;background:radial-gradient(70% 45% at 100% 0,#48484A,transparent),radial-gradient(70% 45% at 0 100%,#3A3A3C,transparent),#111112;animation:lxspl .95s ease-in forwards}.lx-spl img{height:56px}
 :root[data-ram="light"] .lx-spl{background:#F2F2F7}
 @keyframes lxspl{0%,62%{opacity:1}to{opacity:0;visibility:hidden}}
 /* the older pages in this frame */
