@@ -1,13 +1,17 @@
-/* ═══════════════ RAMADHAN FIT 30: THE BLACK LOOK ═══════════════
+/* ═══════════════ RAMADHAN FIT 30: ITS OWN FRAME ═══════════════
    23 Dec 2026, Seth, with a recording of Ladder's app: "aku nak kau tiru kalau
    boleh sebiji … UI dia warna hitam … color dia mengikut workout aku … aku suka
    yang cari … khas untuk bulan Ramadan saja".
 
-   Borrowed is how the screens are laid out: black page, one big card for the
+   Later that day: "dia macam tak sesuai dark mode … dark mode tu sebagai pilihan
+   saja". So it is light, and dark for whoever picks Dark (the app's own
+   Appearance setting, also at the foot of Today and Edit Plan).
+
+   Borrowed is how the screens are laid out: a plain page, one big card for the
    day, a week strip, shelves, a floating Start bar, a search over every
    workout. The name, mark, red, photographs, words and sessions are HITFAT's;
-   nothing of Ladder's is copied in. Only this program looks like this; the rest of
-   HITFAT+ keeps its own theme (design.css scopes it all to #ramp and #ramnav).
+   nothing of Ladder's is copied in. Only this program is laid out like this
+   (design.css scopes it all to #ramp and #ramnav).
 
      Header      ‹ back to HITFAT+, the program's name, the coach (Edit Plan)
      Today       countdown · week · the day's card (swipe for the other days) ·
@@ -127,10 +131,6 @@ function ruPill(){
   return '<div class="lx-pill"><span class="ph" style="'+ruPic(w)+'"></span><div><b>'+hesc(RAM_SESS[w.key].n)+'</b><span>'+sub+'</span></div>'+
     (ruLock(w)?'<button onclick="ramSet(\'w:'+w.id+'\')">VIEW</button>':'<button class="go" onclick="ramPlay()">START</button>')+'</div>';
 }
-/* the phone's own bar goes black with the page, and back when it is left */
-function ruBar(on){ try{ var m=document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute('content', on||currentTheme()==='dark'?'#0B0B0D':'#F2F2F7'); }catch(e){} }
-function ruLeave(){ var e=$('ramp'); if(e && e.style.display==='block') ruBar(false); }
-
 /* ── Today ── */
 function ruNote(){
   var x=ramBandData(), ph=ramPhase(), after=ph==='ram' && ramNowH()>=ramTimes().maghrib;
@@ -196,7 +196,7 @@ var RU_GOAL=20;
 function ruActive(){ var n=0,i; for(i=0;i<RAM_DAYS;i++) if(ruDone(i)) n++; return n; }
 function ruSeries(){
   var b=ramBase(), n=ruActive(), i, wd=['Su','Mo','Tu','We','Th','Fr','Sa'], s=ramDate(b).getDay(), h='';
-  h+='<div class="lx-h"><b>Ramadhan Series</b><button onclick="ramSet(\'kal\')">Calendar</button></div><div class="lx-ser"><div class="lx-ser-p lx-'+rcC()+'" style="background-image:url(\''+rcCoach().hero+'\')"><b class="lx-w">30 DAYS</b><span>'+ramNice(b)+' – '+ramNice(ramAdd(b,RAM_DAYS-1))+' · estimated</span></div>';
+  h+='<div class="lx-h"><b>Ramadhan Series</b><button onclick="ramSet(\'kal\')">Calendar</button></div><div class="lx-ser"><div class="lx-ser-p is-'+rcC()+'" style="background-image:url(\''+rcCoach().hero+'\')"><b class="lx-w">30 DAYS</b><span>'+ramNice(b)+' – '+ramNice(ramAdd(b,RAM_DAYS-1))+' · estimated</span></div>';
   h+='<div class="lx-goal"><span class="lx-badge">'+glyph('moon')+'</span><div><div class="lx-goal-n"><b>'+n+' / '+RU_GOAL+'</b><i><u style="width:'+Math.min(100,n/RU_GOAL*100)+'%"></u></i></div><span>'+(n>=RU_GOAL?'Goal reached. Keep the rhythm to Syawal.':'Train on '+RU_GOAL+' of the 30 days.')+'</span></div></div><div class="lx-grid"><span></span>';
   for(i=0;i<7;i++) h+='<em>'+wd[(s+i)%7]+'</em>';
   for(i=0;i<RAM_DAYS;i++){ if(i%7===0) h+='<span>W'+(i/7+1)+'</span>'; h+='<button aria-label="Day '+(i+1)+'" class="'+(ruDone(i)?'x ':'')+(i===ramK()?'now':'')+'" onclick="rfOpenDay('+i+')"></button>'; }
