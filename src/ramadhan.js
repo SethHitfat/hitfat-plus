@@ -342,13 +342,13 @@ function ramRefresh(){
 function renderRam(){
   var el=$('ramp-body'); if(!el) return;
   _ruOn=true; ruPaintTheme(true);
-  $('ramp').className='pad'+(rfOwned()&&rcSex()?' lx-in is-'+(ramSeg.indexOf('w:')===0?'w':ramSeg.indexOf('g:')===0?'g':ramSeg):'');
+  $('ramp').className='pad'+(rfOwned()&&rcSex()?' lx-in is-'+(ramSeg.indexOf(':')>0?ramSeg.split(':')[0]:ramSeg):'');
   if(!rfOwned()){ el.innerHTML=rfSalesHTML(); ruNav(''); return; }
   if(!rcSex()){ el.innerHTML=rcGateHTML(); ruNav(''); return; }
   var h=ruHead(ramSeg);
   var sg=ramSeg;
   h+= sg==='mula' ? rfStartHTML() : sg==='hari' ? rfTodayHTML() : sg==='coach' ? ruCoachHTML() : sg==='wk' ? rfWorkoutsHTML() : sg.indexOf('w:')===0 ? rfWkHTML(sg.slice(2)) :
-      sg==='kal' ? ramCalHTML() : sg==='makan' ? ruNutriHTML() : sg==='menu' ? rfMenuHTML() : sg==='bahan' ? rfMatHTML() : sg==='siapa' ? rcWhoHTML() : sg==='uji' ? rlTestHTML() : sg==='cetak' ? rfPrintHTML() :
+      sg==='kal' ? ramCalHTML() : sg==='makan' ? rnTodayHTML() : sg==='menu' ? rnMenuHTML() : sg==='beli' ? rnBuyHTML() : sg==='panduan' ? rnGuidesHTML() : sg.indexOf('d:')===0 ? rnDishHTML(sg.slice(2)) : sg.indexOf('sw:')===0 ? rnSwapHTML(sg.slice(3)) : sg==='bahan' ? rfMatHTML() : sg==='siapa' ? rcWhoHTML() : sg==='uji' ? rlTestHTML() : sg==='cetak' ? rfPrintHTML() :
       sg.indexOf('g:')===0 ? rfGuideHTML(sg.slice(2)) : sg==='air' ? ramWaterHTML() : sg==='buka' ? ramIftarHTML() : ramTrainHTML();
   if(sg==='latih') h+=ramSettingsHTML();
   el.innerHTML=h; ruNav(sg); if(sg==='hari') ruCentre();
@@ -449,13 +449,14 @@ function rfOpenDay(k){ ramPick=k; ramSeg='hari'; renderRam(); try{ $('screen').s
    out is borrowed; the names, look and words are HITFAT's. Every move plays
    the filmed HITFAT+ library clip (Seth: "kan ada video database yang
    hitfat+ sebelum ni"). ══ */
-var RF_TABS=[['mula','Start Here'],['hari','Workout'],['coach','Coach'],['wk','All Workouts'],['kal','Calendar'],['makan','Nutrition'],['bahan','Materials']];
+var RF_TABS=[['mula','Start Here'],['hari','Workout'],['coach','Coach'],['wk','All Workouts'],['kal','Calendar'],['makan','Nutrition'],['bahan','Materials'],['menu','30-day menu']];
 var RF_NUTRI_G=['sahur','porsi','kawal','garam','bazar','manis','timbang','tidur'];
 function rfParent(sg){
   if(sg==='latih' || sg==='mula' || sg==='bahan') return 'hari';
   if(sg.indexOf('w:')===0) return ruFrom;
   if(sg==='wk') return 'hari';
-  if(sg==='air' || sg==='buka' || sg==='menu') return 'makan';
+  if(sg.indexOf('d:')===0 || sg.indexOf('sw:')===0) return rnFrom;
+  if(sg==='air' || sg==='buka' || sg==='menu' || sg==='beli' || sg==='panduan') return 'makan';
   if(sg==='cetak' || sg==='uji') return 'kal';
   if(sg==='siapa') return 'coach';
   if(sg.indexOf('g:')===0) return RF_NUTRI_G.indexOf(sg.slice(2))>=0 ? 'makan' : 'bahan';
@@ -482,48 +483,7 @@ function rfMoveRow(n,plain){
 function rfPreview(n){ var e=ramEx(n,30,0); if(!e.v){ toast('Video coming soon'); return; } startWorkout([e],{rounds:1, name:n, key:'ramx-'+n+'-'+ramToday(), ram:'one'}); }
 function rfPlayWk(id){ var w=rfWk(id); if(!w || rrSealed(w)) return; startWorkout(ramExercises(w.key,w.v),{rounds:1, name:rfWkName(w), key:'ram-'+w.id+'-'+ramToday(), ram:1, rk:w.key, rv:w.v}); }
 
-/* ── Nutrition ── */
-function rfNutriHTML(){
-  var day=Math.min(RAM_DAYS-1,Math.max(0,ramK())), m=rfMenuDay(day), h='';
-  h+='<div class="ram-h">Nutrition</div><div class="ram-p">Tak perlu kira kalori. Ikut susunan berbuka, air dan pinggan, dengan makanan biasa Malaysia.</div>';
-  h+='<div class="rf-menu1" onclick="ramSet(\'menu\')"><div class="rf-wel-k">Menu hari '+(day+1)+'</div><div class="rf-m-r"><i>Sahur</i>'+hesc(m[0])+'</div><div class="rf-m-r"><i>Berbuka</i>'+hesc(m[1]+' → '+m[2])+'</div><div class="rf-m-r"><i>Malam</i>'+hesc(m[3])+'</div><span class="rf-more">Menu 30 hari ›</span></div>';
-  h+='<div class="rf-mats">'+[
-    ['buka','🍽️','Iftar in 2 Steps','Buka kecil, Maghrib, makan utama'],
-    ['air','💧','Water 6 points','Dari sahur sampai tidur'],
-    ['g:sahur','🍳','Sahur Kilat','5 pilihan siap dalam 10 minit'],
-    ['g:porsi','✋','Porsi 3 cara','Tapak tangan, pinggan, sukatan'],
-    ['g:kawal','⏱️','Makan secukupnya','20 minit, bufet, separuh'],
-    ['g:garam','🧂','Masin & haus','Kenapa cepat dahaga'],
-    ['g:bazar','🛍️','Bazar & moreh','Peraturan Satu'],
-    ['g:manis','🧋','Kurangkan manis','Pelan 2 minggu sebelum puasa'],
-    ['g:timbang','⚖️','Berat & air','Turun cepat, naik semula'],
-    ['g:tidur','😴','Tidur & rehat','Bila sahur dan terawih potong tidur']].map(function(x){
-      return '<div class="rf-mat" onclick="ramSet(\''+x[0]+'\')"><span>'+x[1]+'</span><b>'+x[2]+'</b><em>'+x[3]+'</em></div>'; }).join('')+'</div>';
-  return h+ramBaraHTML('meal','Satu pinggan, makan perlahan. Bara pun ikut!');
-}
-/* the 30-day menu: everyday Malaysian food, one plate. Four lists turned at
-   different steps so no two days are the same */
-var RF_M_SAHUR=['Nasi 1 genggam, telur dadar sayur, air kosong','Roti mil 2 keping, telur rebus 2 biji, pisang','Oat susu, kurma 2 biji, segenggam kacang','Nasi 1 genggam, ayam masak halia, timun',
-  'Bubur nasi ayam, telur rebus','Nasi 1 genggam, ikan kukus, bayam','Lempeng pisang, telur, susu suam','Nasi 1 genggam, tempe, sup sayur','Sandwic tuna, epal','Nasi 1 genggam, ikan bakar, ulam'];
-var RF_M_BUKA=['Kurma 3 biji, air kosong','Kurma 2 biji, air, sup kosong','Kurma 2 biji, tembikai','Kurma 2 biji, air, bubur kacang hijau (mangkuk kecil)','Kurma 1 biji, air, betik','Kurma 2 biji, air, sup sayur'];
-var RF_M_MAIN=['Nasi, ayam panggang, ulam','Nasi, ikan bakar, kangkung','Mi sup ayam','Nasi, daging masak merah (sedikit kuah), sayur','Nasi, asam pedas ikan, timun','Nasi, gulai ayam (kuah sedikit), sayur',
-  'Nasi, ikan kukus halia, sawi','Nasi, tauhu sumbat, sup sayur','Bihun sup','Nasi, udang masak merah, taugeh','Nasi, sotong sambal kurang minyak, kacang panjang','Nasi, ayam masak halia, kailan',
-  'Nasi, telur bistik, sayur','Nasi ayam, sup','Nasi, sup daging, sayur'];
-var RF_M_MALAM=['Betik sepotong','Susu suam segelas','Yogurt asli','Jagung rebus','Ubi keledek rebus','Kurma 2 biji, air','Moreh: satu kuih sahaja','Tembikai sepotong'];
-function rfMenuDay(i){ return [RF_M_SAHUR[(i*3)%10], RF_M_BUKA[i%6], RF_M_MAIN[(i*7)%15], RF_M_MALAM[(i*5)%8]]; }
-var rfMenuPick=null;
-function rfMenuGo(i){ rfMenuPick=i; renderRam(); }
-function rfMenuHTML(){
-  var now=Math.min(RAM_DAYS-1,Math.max(0,ramK())), d=(rfMenuPick===null?now:rfMenuPick), m=rfMenuDay(d), h='', i;
-  h+='<div class="ram-h">Menu 30 hari</div><div class="ram-p">Satu pinggan setiap kali makan: separuh sayur, suku nasi (1 genggam), suku lauk (1 tapak tangan).</div><div class="rf-chips">';
-  for(i=0;i<RAM_DAYS;i++) h+='<button class="'+(i===d?'on':'')+(i===now?' now':'')+'" onclick="rfMenuGo('+i+')">'+(i+1)+'</button>';
-  h+='</div><div class="ram-card">'+[['🌙','Sahur',m[0]],['🌅','Buka kecil',m[1]],['🍽️','Lepas Maghrib',m[2]],['🌃','Malam / moreh',m[3]]].map(function(x){
-    return '<div class="ram-li"><span class="ram-ico">'+x[0]+'</span><div class="ram-li-b"><b>'+x[1]+'</b><span>'+hesc(x[2])+'</span></div></div>'; }).join('')+'</div>';
-  h+='<div class="ram-note">Air: 6 titik sehari (tab Water). Air manis? Satu gelas, kurang manis. <a onclick="ramSet(\'g:barang\')">Senarai barang dapur</a></div>';
-  h+='<button class="ram-go2" onclick="openScan(\'meal\')">'+glyph('photo')+' Scan pinggan saya</button>';
-  return h;
-}
-
+/* ── Nutrition: ramnutri.js ── */
 /* ── guides: Nutrition and Materials. HITFAT's own words, no health claims ── */
 var RF_GUIDE={
   mula:{ic:'📘',t:'Quick Start Guide',p:'Semua yang awak perlu tahu dalam 1 minit.',L:[
@@ -574,12 +534,6 @@ var RF_GUIDE={
     ['Lelap sekejap','Kalau boleh, lelap 15–20 minit selepas Zohor.'],
     ['Hari letih','Pilih Terawih Reset 8 atau jalan sahaja. Itu pun dikira.'],
     ['10 malam terakhir','Tidur kurang? Pilih sesi pendek. Tak apa.']]},
-  barang:{ic:'🛒',t:'Senarai barang dapur',p:'Untuk menu 30 hari. Beli ikut keperluan seminggu.',L:[
-    ['Protein','Telur, ayam, ikan, tuna tin (dalam air), tempe, tauhu, susu, yogurt asli.'],
-    ['Nasi & karbohidrat','Beras, roti mil, oat, bihun atau mi, ubi keledek, jagung.'],
-    ['Sayur','Bayam, kangkung, sawi, kailan, kacang panjang, taugeh, timun, tomato, ulam.'],
-    ['Buah','Kurma, tembikai, betik, pisang, epal.'],
-    ['Lain-lain','Kacang tanah atau badam, sup kosong, botol air untuk terawih.']]},
   garam:{ic:'🧂',t:'Masin & haus',p:'Kenapa ada hari awak dahaga dari pagi lagi.',L:[
     ['Kenapa masin buat haus?','Bila garam dalam badan naik, badan minta air untuk seimbangkan semula. Masa puasa, kita tak boleh minum.'],
     ['Kurangkan masa sahur','Ikan masin, telur masin, mi segera, kicap, sos, keropok dan sup kiub.'],
@@ -634,8 +588,8 @@ function rfGuideHTML(id){
 }
 
 /* ── Materials ── */
-var RF_MATS=[['g:mula','📘','Quick Start Guide','Cara guna dalam 1 minit'],['cetak','🗓️','Kalendar cetak','Tampal di peti ais'],['g:barang','🛒','Senarai barang','Untuk menu 30 hari'],
-  ['g:selamat','🛟','Panduan keselamatan','Bila perlu berhenti'],['menu','🍽️','Menu 30 hari','Sahur, berbuka, malam'],['g:faq','❓','Soal jawab','20 soalan, jawapan ringkas']];
+var RF_MATS=[['g:mula','📘','Quick Start Guide','Cara guna dalam 1 minit'],['cetak','🗓️','Kalendar cetak','Tampal di peti ais'],['beli','🛒','Shopping list','Ikut menu dan porsi awak'],
+  ['g:selamat','🛟','Panduan keselamatan','Bila perlu berhenti'],['menu','🍽️','30-day menu','Sahur, berbuka, malam'],['g:faq','❓','Soal jawab','20 soalan, jawapan ringkas']];
 function rfMatTile(x){ return '<div class="rf-mat" onclick="ramSet(\''+x[0]+'\')"><span>'+x[1]+'</span><b>'+x[2]+'</b><em>'+x[3]+'</em></div>'; }
 function rfMatHTML(){
   return '<div class="ram-h">Program Materials</div><div class="ram-p">Panduan program. Semua boleh dibaca dalam app.</div><div class="rf-mats">'+RF_MATS.map(rfMatTile).join('')+'</div>'+
