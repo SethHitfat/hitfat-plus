@@ -526,7 +526,9 @@ function stall(){
 /* ── the screens ── */
 function idle(){
   var r=S&&S.m==='ready', w=S&&S.co==='w'; show('idle'); if(!r) stopClips();
-  $('ibg').style.backgroundImage='url(/img/p/ram/'+(w?'w':'m')+'-hero.jpg)';
+  /* Seth, 24 Dec 2026: on the TV a man sees Coach Seth and a woman sees a new, neat coach.
+     She is drawn by AI and is nobody real; the clips are still the trainer who filmed them. */
+  $('ibg').style.backgroundImage='url(/img/p/ram/tv-'+(w?'w':'m')+'.jpg)';
   txt('it',r?S.t:name?'Hi, '+name+'!':'Your TV is ready');
   txt('ip',r?(S.sub?S.sub.charAt(0).toUpperCase()+S.sub.slice(1)+'. ':'')+'Press Start on your phone.':'Open a workout in HITFAT+ on your phone. It plays here.');
 }
@@ -539,7 +541,7 @@ function paint(){
   clip(S.c,S.nc);
   txt('ph',m==='brief'?'Briefing':m==='count'?'Get ready':m==='rest'?'Rest':S.ph); txt('sb',m==='brief'||m==='count'?'':S.sub);
   txt('n',m==='brief'?S.h:m==='rest'?'Next: '+S.n:S.n); $('n').className='w'+($('n').textContent.length>24?' long':'');
-  $('say').className=S.say?'':'no'; txt('st',S.say); var f='/img/p/ram/coach-'+(S.co==='w'?'w':'m')+'.jpg'; if($('fc').getAttribute('src')!==f) $('fc').setAttribute('src',f);
+  $('say').className=S.say?'':'no'; txt('st',S.say); var f='/img/p/ram/'+(S.co==='w'?'tv-w-face':'coach-m')+'.jpg'; if($('fc').getAttribute('src')!==f) $('fc').setAttribute('src',f);
   if(m==='count') txt('t',S.cd);
   if(m==='brief'){ var L=$('ls'); L.innerHTML=''; (S.L||[]).slice(0,8).forEach(function(x,i){
     var d=document.createElement('div'), a=document.createElement('i'), b=document.createElement('b'), c=document.createElement('span');
