@@ -141,6 +141,7 @@ function plWake(){
   const el=$('play'); if(!el) return;
   el.classList.remove('idle');
   if(plIdleT){ clearTimeout(plIdleT); plIdleT=null; }
+  if(tvLive()) return;                          /* the TV has the picture; here the buttons stay */
   if(pl && pl.running) plIdleT=setTimeout(()=>{ if(pl && pl.running) el.classList.add('idle'); },3000);
 }
 function plTap(e){
@@ -315,6 +316,8 @@ function startWorkout(exs,meta){
   $('play').classList.toggle('tst', tst);
   if(typeof mfPlLabels==='function') mfPlLabels(tst);
   $('play').classList.toggle('rmd', !!(meta && meta.ram));
+  /* Play on TV (ramtv.js): the Ramadhan program, testers only while it is tried */
+  $('play').classList.toggle('tvc', !!(meta && meta.ram && tvCan()));
   $('play').classList.toggle('rmw', !!(meta && meta.ram && rcC()==='w'));
   plCam.off=false; $('play').classList.remove('camoff');
   plSetMode(plCam.mode);

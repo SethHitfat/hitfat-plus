@@ -103,6 +103,7 @@ var RU_FILL={
   makan:'<path d="M3 4.5c5-1.7 11.3-1.3 14.7 2.3 3.3 3.5 3 8.2.7 11.3L21 20.7 19.7 22l-2.8-2.7c-3.3 1.9-7.6 1.5-10.2-1.3C3.9 15 3.6 9.7 3 4.5zm4.6 4.3 8.6 8.9.9-.9z"/>'};
 var RU_ICON={
   wk:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5M10.5 8v5M8 10.5h5"/>',
+  tv:'<rect x="3" y="4.500" width="18" height="12.500" rx="2.500"/><path d="M8.500 20.500h7M12 17v3.500"/>',
   down:'<path d="M6 9.5l6 6 6-6"/>', back:'<path d="M14.5 5.5 8 12l6.5 6.5"/>', go:'<path d="M9.5 5.5 16 12l-6.5 6.5"/>', x:'<path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/>', sort:'<path d="M8 20V4M8 4 4.5 7.5M8 4l3.5 3.5M16 4v16M16 20l-3.5-3.5M16 20l3.5-3.5"/>',
   up:'<circle cx="12" cy="12" r="9"/><path d="M12 16.5v-9M8.5 11 12 7.5l3.5 3.5"/>', plan:'<rect x="3.5" y="4.5" width="17" height="16" rx="3"/><path d="M3.5 9h17M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01"/>', drop:'<path d="M12 3.5c3.5 4.3 6 7.3 6 10.5a6 6 0 0 1-12 0c0-3.2 2.5-6.2 6-10.5z"/>',
   plate:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/>', book:'<path d="M12 6.5C10 5 7 4.5 4 5v13.5c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5V20"/>', add:'<circle cx="10" cy="8" r="4"/><path d="M3 20c.5-4 3.3-6 7-6 1.3 0 2.5.2 3.5.700M18 14.5v6M15 17.5h6"/>',
@@ -172,7 +173,7 @@ function ruTo(sg){ ruSh=''; ramSet(sg); }
 function ruSheetHTML(sg){
   if(ruSh.indexOf('k:')===0) return rkSheetHTML();
   var w=sg.indexOf('w:')===0?rfWk(sg.slice(2)):ruOfDay(ramPick===null?ramK():ramPick), today=!!w&&ruOfDay(ramK())===w, L;
-  if(ruSh==='menu') L=[['home','Back to HITFAT+','ramBack()'],['up','Start Here','ruTo(\'mula\')'],['plan','Edit Plan','ruTo(\'latih\')'],['drop','Water','ruTo(\'air\')'],['plate','Iftar in 2 Steps','ruTo(\'buka\')'],['book','Guides','ruTo(\'bahan\')'],['add','Invite a friend','ruShut();ruInvite()'],['moon','Raya Mode','ruRaya()'],['share','Use it on a laptop','ruShut();ruCopy(\'https://app.hitfat.io\')']];
+  if(ruSh==='menu') L=[['home','Back to HITFAT+','ramBack()'],['up','Start Here','ruTo(\'mula\')'],['plan','Edit Plan','ruTo(\'latih\')']].concat(tvCan()?[['tv','Play on TV','ruShut();tvOpen()']]:[],[['drop','Water','ruTo(\'air\')'],['plate','Iftar in 2 Steps','ruTo(\'buka\')'],['book','Guides','ruTo(\'bahan\')'],['add','Invite a friend','ruShut();ruInvite()'],['moon','Raya Mode','ruRaya()'],['share','Use it on a laptop','ruShut();ruCopy(\'https://app.hitfat.io\')']]);
   else{
     L=[]; if(w && sg.indexOf('w:')!==0) L.push(['go','Open this workout','ruTo(\'w:'+w.id+'\')']);
     if(today && !ramTrained()) L.push(rcShort()?['pen','Full version today','ruSh=\'\';rcSetFeel(\'ok\')']:['pen','Shorter version today','ruSh=\'\';rcSetFeel(\'tired\')']);

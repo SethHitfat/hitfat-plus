@@ -349,12 +349,13 @@ function rcPl(stage,arg){
     a=document.querySelector('#pl-rest .rs'); if(a) a.textContent='Skip';
   } else if(stage==='count'){ if($('pl-cdx')) $('pl-cdx').innerHTML='<span>Starting with</span><b>'+hesc(ex.n)+'</b>'; a=document.querySelector('#pl-cd .cdk'); if(a) a.textContent='Get ready!'; }
   else if(stage==='ready'){
+    tvReady();
     a=document.querySelector('#pl-ready .rdk'); if(a) a.textContent=pl.meta.uji?'Count every squat':pl.meta.ram==='one'?'Watch the move':'With '+rcCoach().n;
     nx=Math.max(1,Math.round(pl.exs.reduce(function(s,e){ return s+e.dur+plRestOf(e); },0)/60));
     set('pl-rdm',pl.meta.ram==='one'?'':(rcShort()?'Short version · ':'')+'about '+nx+' min');
     if($('pl-rds')) $('pl-rds').innerHTML='';
     set('pl-rdgo','Start');
-    if($('pl-rdf')) $('pl-rdf').innerHTML=pl.meta.ram==='one'?'':rcBub(rcFasting()?'Awak sedang berpuasa. Ikut rentak yang awak masih boleh berbual, dan berhenti kalau pening.':'Letak telefon supaya awak nampak saya. Kita mula perlahan.');
+    if($('pl-rdf')) $('pl-rdf').innerHTML=pl.meta.ram==='one'?'':rcBub(rcFasting()?'Awak sedang berpuasa. Ikut rentak yang awak masih boleh berbual, dan berhenti kalau pening.':tvLive()?'Tengok saya di TV. Kita mula perlahan.':'Letak telefon supaya awak nampak saya. Kita mula perlahan.');
   } else if(stage==='done') rcDone();
 }
 /* one bar for each block, as long as the block */
