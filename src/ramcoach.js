@@ -26,7 +26,7 @@
 
 var RC_COACH={
   w:{n:'Coach', who:'Woman coach', face:'/img/p/ram/coach-w.jpg', hero:'/img/p/ram/w-hero.jpg'},
-  m:{n:'Coach Seth', who:'Man coach', face:'/ladies/img/coach-seth.jpg', hero:'/img/p/ram/m-hero.jpg'}};
+  m:{n:'Coach Seth', who:'Man coach', face:'/img/p/ram/coach-m.jpg', hero:'/img/p/ram/m-hero.jpg'}};
 
 /* ── who the coach is ── */
 function rcSex(){
