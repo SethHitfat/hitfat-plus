@@ -224,19 +224,6 @@ var RC_LEARN_PREP=[
 function rcLearnOf(k){ return k<0?RC_LEARN_PREP[((k%7)+7)%7]:RC_LEARN[Math.min(k,RAM_DAYS-1)]; }
 function rcAnswers(){ var r=ramData(); return r.q||(r.q={}); }
 function rcAnswer(k,i){ rcAnswers()[k]=i; HF.save(); renderRam(); }
-function rcLearnHTML(k){
-  var L=rfLessonOf(k), Q=rcLearnOf(k), a=rcAnswers()[k], ans=(a===0||a===1), h='';
-  h+='<div class="rf-day"><div class="rf-day-k">Today’s lesson</div><div class="rf-day-t">'+hesc(L[0])+'</div><div class="rf-day-p">'+hesc(L[1])+'</div>'+
-    '<div class="rc-why"><b>Why?</b>'+hesc(Q[0])+'</div>'+
-    '<div class="rf-mis"><span>'+glyph('target')+'</span><div><b>Today’s mission</b>'+hesc(L[2])+'</div></div>'+
-    '<div class="rc-q"><b>Quick check</b><p>'+hesc(Q[1])+'</p>';
-  h+=[Q[2],Q[3]].map(function(t,i){
-    var c=!ans?'':i===Q[4]?'ok':i===a?'no':'off';
-    return '<button class="'+c+'"'+(ans?' disabled':'')+' onclick="rcAnswer('+k+','+i+')">'+hesc(t)+'</button>'; }).join('');
-  if(ans) h+='<div class="rc-ans">'+rcFace('s')+'<span>'+(a===Q[4]?'Betul. ':'Belum tepat. ')+hesc(Q[5])+'</span></div>';
-  return h+'</div></div>';
-}
-
 /* ── which one are you: four people of HITFAT's own, and what the coach tells each.
    [key, icon, name, in their words, the coach's answer, three steps [title, text, page], a line a day] ── */
 var RC_WHO=[
@@ -250,7 +237,7 @@ var RC_WHO=[
     [['Pilih waktu yang betul','Sesi berat selepas berbuka sahaja.','latih'],['Ujian bercakap','Tak habis sebut satu ayat? Perlahankan.','g:selamat'],['Rehat pun latihan','Terawih Reset 8 pada hari antara sesi.','wk']],
     ['Hari ini kemas dulu, bukan berat. Turun kira sampai tiga.','Sebelum berbuka, awak patut boleh berbual masa bergerak.','Tidur kurang semalam? Versi pendek pun kira menang.']],
   ['henti','🌱','Mira','Minggu pertama semangat. Minggu ketiga, hilang.','Ramai macam awak, dan itu bukan sebab malas. Selalunya sasaran terlalu besar. Kita kecilkan sampai awak boleh buat walaupun letih.',
-    [['Ada versi pendek','Tekan Tired, saya pendekkan sesi.','coach'],['Pangkah kalendar','Satu kotak sehari, tampal di peti ais.','cetak'],['Satu tabiat dulu','Enam titik air pun dah cukup baik.','air']],
+    [['Ada versi pendek','Tekan Tired, saya pendekkan sesi.','dm'],['Pangkah kalendar','Satu kotak sehari, tampal di peti ais.','cetak'],['Satu tabiat dulu','Enam titik air pun dah cukup baik.','air']],
     ['Tak ada masa? Jalan 10 minit pun dikira.','Terlepas semalam? Jangan ganti. Buat yang hari ini sahaja.','Pangkah satu kotak hari ini. Itu sahaja kerja awak.']]];
 function rcWho(){ var w=ramData().who, i; for(i=0;i<RC_WHO.length;i++) if(RC_WHO[i][0]===w) return RC_WHO[i]; return null; }
 function rcSetWho(w){ ramData().who=w; HF.save(); renderRam(); }
@@ -261,12 +248,6 @@ function rcWhoHTML(){
     (on?rcSays(x[4])+'<div class="ram-card">'+x[5].map(function(s,i){ return '<div class="ram-step" onclick="ramSet(\''+s[2]+'\')"><span class="ram-no">'+(i+1)+'</span><div class="ram-li-b"><b>'+hesc(s[0])+'</b><span>'+hesc(s[1])+'</span></div></div>'; }).join('')+'</div>':''); }).join('');
   return h+'</div><div class="ram-note">You can change this any time.</div>';
 }
-/* its row on the Coach tab, with the 20 questions under it */
-function rcWhoRow(){
-  var w=rcWho(); return '<div class="ram-card"><div class="ram-li" onclick="ramSet(\'siapa\')"><span class="ram-ico">'+(w?w[1]:'🙋')+'</span><div class="ram-li-b"><b>Which one are you?</b><span>'+(w?'Macam '+w[2]+' · tekan untuk pelan awak':'Empat orang, empat masalah. Pilih satu.')+'</span></div></div>'+
-    '<div class="ram-li" onclick="ramSet(\'g:faq\')"><span class="ram-ico">❓</span><div class="ram-li-b"><b>Questions</b><span>'+RF_GUIDE.faq.L.length+' soalan, jawapan ringkas</span></div></div></div>';
-}
-
 /* ── asked once, when the app doesn't know ── */
 /* two plain line icons, no photographs (Seth, 23 Dec 2026: "gambar tu tak perlu … macam icon") */
 var RC_ICON={

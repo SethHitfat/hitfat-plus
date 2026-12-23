@@ -347,11 +347,11 @@ function renderRam(){
   if(!rcSex()){ el.innerHTML=rcGateHTML(); ruNav(''); return; }
   var h=ruHead(ramSeg);
   var sg=ramSeg;
-  h+= sg==='mula' ? rfStartHTML() : sg==='hari' ? rfTodayHTML() : sg==='coach' ? ruCoachHTML() : sg==='wk' ? rfWorkoutsHTML() : sg.indexOf('w:')===0 ? rfWkHTML(sg.slice(2)) :
+  h+= sg==='mula' ? rfStartHTML() : sg==='hari' ? rfTodayHTML() : sg==='coach' ? rkHubHTML() : sg==='chat' || sg.indexOf('t:')===0 ? rkRoomHTML() : sg==='kata' ? rkKataHTML() : sg==='dm' ? rkDmHTML() : sg==='wk' ? rfWorkoutsHTML() : sg.indexOf('w:')===0 ? rfWkHTML(sg.slice(2)) :
       sg==='kal' ? ramCalHTML() : sg==='makan' ? rnTodayHTML() : sg==='menu' ? rnMenuHTML() : sg==='beli' ? rnBuyHTML() : sg==='panduan' ? rnGuidesHTML() : sg.indexOf('d:')===0 ? rnDishHTML(sg.slice(2)) : sg.indexOf('sw:')===0 ? rnSwapHTML(sg.slice(3)) : sg==='bahan' ? rfMatHTML() : sg==='siapa' ? rcWhoHTML() : sg==='uji' ? rlTestHTML() : sg==='cetak' ? rfPrintHTML() :
       sg.indexOf('g:')===0 ? rfGuideHTML(sg.slice(2)) : sg==='air' ? ramWaterHTML() : sg==='buka' ? ramIftarHTML() : ramTrainHTML();
   if(sg==='latih') h+=ramSettingsHTML();
-  el.innerHTML=h; ruNav(sg); if(sg==='hari') ruCentre();
+  el.innerHTML=h; ruNav(sg); if(sg==='hari') ruCentre(); rkShown(sg);
   ramTickStart();
 }
 function ramTickStart(){
@@ -449,7 +449,7 @@ function rfOpenDay(k){ ramPick=k; ramSeg='hari'; renderRam(); try{ $('screen').s
    out is borrowed; the names, look and words are HITFAT's. Every move plays
    the filmed HITFAT+ library clip (Seth: "kan ada video database yang
    hitfat+ sebelum ni"). ══ */
-var RF_TABS=[['mula','Start Here'],['hari','Workout'],['coach','Coach'],['wk','All Workouts'],['kal','Calendar'],['makan','Nutrition'],['bahan','Materials'],['menu','30-day menu']];
+var RF_TABS=[['mula','Start Here'],['hari','Workout'],['coach','Chat'],['wk','All Workouts'],['kal','Calendar'],['makan','Nutrition'],['bahan','Materials'],['menu','30-day menu']];
 var RF_NUTRI_G=['sahur','porsi','kawal','garam','bazar','manis','timbang','tidur'];
 function rfParent(sg){
   if(sg==='latih' || sg==='mula' || sg==='bahan') return 'hari';
@@ -458,7 +458,8 @@ function rfParent(sg){
   if(sg.indexOf('d:')===0 || sg.indexOf('sw:')===0) return rnFrom;
   if(sg==='air' || sg==='buka' || sg==='menu' || sg==='beli' || sg==='panduan') return 'makan';
   if(sg==='cetak' || sg==='uji') return 'kal';
-  if(sg==='siapa') return 'coach';
+  if(sg==='siapa' || sg==='g:faq' || sg==='chat' || sg==='kata' || sg==='dm') return 'coach';
+  if(sg.indexOf('t:')===0) return 'chat';
   if(sg.indexOf('g:')===0) return RF_NUTRI_G.indexOf(sg.slice(2))>=0 ? 'makan' : 'bahan';
   return sg;
 }
