@@ -660,6 +660,8 @@ const BUY_GO={lad4:function(){ openProgram(LB30_ID); if(typeof lbBuy==='function
               tebus_sync30:function(){ if(typeof syTebus==='function') syTebus(0); },
               /* RAMADHAN FIT 30 (24 Dec 2026): ?beli=ramfit opens its page, or the program if she has it */
               ramfit:function(){ openRam(); },
+              /* the QR on a TV (24 Dec 2026): ?tv=ABC234, ramtv.js */
+              tv:function(){ tvFromQR(); },
               /* ?beli=affiliate (26 Oct 2026): the /affiliate page's Mohon button. Me, and
                  the ask if she is not one yet (her status and links are on Me otherwise) */
               affiliate:function(){ switchTab('me'); _aff=undefined; affLoad();

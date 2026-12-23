@@ -11121,6 +11121,21 @@ html body #ramp .rk-post h3{margin:20px 0 13px;font-size:22px;line-height:1.13;l
 .rs-fine{margin:16px 0 0;font-size:13px;line-height:1.45;color:var(--dim)}
 #ramp.is-jual{padding-bottom:calc(122px + env(safe-area-inset-bottom,0px))!important}
 
+/* Play on TV (ramtv.js, 24 Dec 2026) */
+.pl-rdtv{display:none}
+#play.tvc .pl-rdtv{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px auto 0;min-height:48px;padding:0 20px;border:0;border-radius:99px;background:rgba(255,255,255,.14);color:#fff;font:600 15px var(--font);cursor:pointer}
+.pl-rdtv svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#play.tvlive .pl-rdtv{background:#E1FE00;color:#0B0B0C}
+#tvm{display:none}#tvm.on{display:flex;position:fixed;inset:0;z-index:100000;background:rgba(0,0,0,.6);align-items:flex-end;justify-content:center;color:#fff}
+#tvm>div{width:100%;max-width:440px;max-height:92dvh;overflow:auto;box-sizing:border-box;background:#1C1C1F;border-radius:28px 28px 0 0;padding:9px 22px calc(18px + env(safe-area-inset-bottom,0px))}
+.tv-t{display:block;margin:16px 0 10px;font-size:23px;font-weight:700;letter-spacing:-.4px}
+#tvm p{margin:0 0 12px;font-size:16px;line-height:1.45;color:#E4E4E8}#tvm .tv-s{font-size:14px;color:#B4B4BA}#tvm .tv-e{color:#FFB4A8;font-weight:600;font-size:14.5px;margin:10px 2px 0}
+#tvm ol{list-style:none;counter-reset:t;margin:0 0 16px;padding:0}#tvm li{counter-increment:t;display:flex;gap:13px;padding:8px 0;font-size:16px;line-height:1.4;color:#E4E4E8}#tvm li b{color:#fff;white-space:nowrap}
+#tvm li:before{content:counter(t);flex:none;width:25px;height:25px;border-radius:50%;background:#E1FE00;color:#0B0B0C;font:800 14px/25px var(--font);text-align:center}
+#tv-in{display:block;width:100%;height:66px;box-sizing:border-box;border:1.5px solid #55555C;border-radius:18px;background:#0B0B0C;color:#fff;font:800 28px var(--font);letter-spacing:5px;text-align:center;text-transform:uppercase}#tv-in:focus{outline:0;border-color:#E1FE00}#tv-in::placeholder{color:#6E6E76;font-weight:700}
+.tv-go,.tv-x{display:block;width:100%;min-height:54px;border:0;border-radius:99px;font:800 16px var(--font);cursor:pointer}.tv-go{margin-top:16px;background:#E1FE00;color:#0B0B0C}.tv-x{margin-top:6px;background:none;color:#fff;font-weight:600}
+.tv-go+.tv-s{margin:14px 2px 0!important}.tv-sp{margin:34px auto!important}
+
 /* The HITFAT ONE look, over the design layer. Delete this marker to go back. */
 /* ═══════════════════════════════════════════════════════════════
    HITFAT+ · the dark theme, after Apple Fitness+, in HITFAT red
@@ -11718,6 +11733,7 @@ html body #ramp .rk-post h3{margin:20px 0 13px;font-size:22px;line-height:1.13;l
       <div class="pl-modes" id="pl-modes"></div>
       <button class="bigbtn" id="pl-rdgo" onclick="plBegin()">Let's Go</button>
       <button class="pl-rdsnd" id="pl-rdsnd" onclick="coPanel()"></button>
+      <button class="pl-rdtv" id="pl-rdtv" onclick="tvOpen()"></button>
       <div class="pl-busy" id="pl-rdbusy">
         <button class="bigbtn" style="margin:0;" onclick="plRetryCam()">Retry Camera</button>
         <button class="bigbtn sec" style="margin:0;" onclick="plNoCam()">Train Without It</button>
@@ -27070,12 +27086,13 @@ function rcPl(stage,arg){
     a=document.querySelector('#pl-rest .rs'); if(a) a.textContent='Skip';
   } else if(stage==='count'){ if($('pl-cdx')) $('pl-cdx').innerHTML='<span>Starting with</span><b>'+hesc(ex.n)+'</b>'; a=document.querySelector('#pl-cd .cdk'); if(a) a.textContent='Get ready!'; }
   else if(stage==='ready'){
+    tvReady();
     a=document.querySelector('#pl-ready .rdk'); if(a) a.textContent=pl.meta.uji?'Count every squat':pl.meta.ram==='one'?'Watch the move':'With '+rcCoach().n;
     nx=Math.max(1,Math.round(pl.exs.reduce(function(s,e){ return s+e.dur+plRestOf(e); },0)/60));
     set('pl-rdm',pl.meta.ram==='one'?'':(rcShort()?'Short version · ':'')+'about '+nx+' min');
     if($('pl-rds')) $('pl-rds').innerHTML='';
     set('pl-rdgo','Start');
-    if($('pl-rdf')) $('pl-rdf').innerHTML=pl.meta.ram==='one'?'':rcBub(rcFasting()?'Awak sedang berpuasa. Ikut rentak yang awak masih boleh berbual, dan berhenti kalau pening.':'Letak telefon supaya awak nampak saya. Kita mula perlahan.');
+    if($('pl-rdf')) $('pl-rdf').innerHTML=pl.meta.ram==='one'?'':rcBub(rcFasting()?'Awak sedang berpuasa. Ikut rentak yang awak masih boleh berbual, dan berhenti kalau pening.':tvLive()?'Tengok saya di TV. Kita mula perlahan.':'Letak telefon supaya awak nampak saya. Kita mula perlahan.');
   } else if(stage==='done') rcDone();
 }
 /* one bar for each block, as long as the block */
@@ -27262,6 +27279,7 @@ var RU_FILL={
   makan:'<path d="M3 4.5c5-1.7 11.3-1.3 14.7 2.3 3.3 3.5 3 8.2.7 11.3L21 20.7 19.7 22l-2.8-2.7c-3.3 1.9-7.6 1.5-10.2-1.3C3.9 15 3.6 9.7 3 4.5zm4.6 4.3 8.6 8.9.9-.9z"/>'};
 var RU_ICON={
   wk:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5M10.5 8v5M8 10.5h5"/>',
+  tv:'<rect x="3" y="4.500" width="18" height="12.500" rx="2.500"/><path d="M8.500 20.500h7M12 17v3.500"/>',
   down:'<path d="M6 9.5l6 6 6-6"/>', back:'<path d="M14.5 5.5 8 12l6.5 6.5"/>', go:'<path d="M9.5 5.5 16 12l-6.5 6.5"/>', x:'<path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/>', sort:'<path d="M8 20V4M8 4 4.5 7.5M8 4l3.5 3.5M16 4v16M16 20l-3.5-3.5M16 20l3.5-3.5"/>',
   up:'<circle cx="12" cy="12" r="9"/><path d="M12 16.5v-9M8.5 11 12 7.5l3.5 3.5"/>', plan:'<rect x="3.5" y="4.5" width="17" height="16" rx="3"/><path d="M3.5 9h17M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01"/>', drop:'<path d="M12 3.5c3.5 4.3 6 7.3 6 10.5a6 6 0 0 1-12 0c0-3.2 2.5-6.2 6-10.5z"/>',
   plate:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/>', book:'<path d="M12 6.5C10 5 7 4.5 4 5v13.5c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5V20"/>', add:'<circle cx="10" cy="8" r="4"/><path d="M3 20c.5-4 3.3-6 7-6 1.3 0 2.5.2 3.5.700M18 14.5v6M15 17.5h6"/>',
@@ -27331,7 +27349,7 @@ function ruTo(sg){ ruSh=''; ramSet(sg); }
 function ruSheetHTML(sg){
   if(ruSh.indexOf('k:')===0) return rkSheetHTML();
   var w=sg.indexOf('w:')===0?rfWk(sg.slice(2)):ruOfDay(ramPick===null?ramK():ramPick), today=!!w&&ruOfDay(ramK())===w, L;
-  if(ruSh==='menu') L=[['home','Back to HITFAT+','ramBack()'],['up','Start Here','ruTo(\'mula\')'],['plan','Edit Plan','ruTo(\'latih\')'],['drop','Water','ruTo(\'air\')'],['plate','Iftar in 2 Steps','ruTo(\'buka\')'],['book','Guides','ruTo(\'bahan\')'],['add','Invite a friend','ruShut();ruInvite()'],['moon','Raya Mode','ruRaya()'],['share','Use it on a laptop','ruShut();ruCopy(\'https://app.hitfat.io\')']];
+  if(ruSh==='menu') L=[['home','Back to HITFAT+','ramBack()'],['up','Start Here','ruTo(\'mula\')'],['plan','Edit Plan','ruTo(\'latih\')']].concat(tvCan()?[['tv','Play on TV','ruShut();tvOpen()']]:[],[['drop','Water','ruTo(\'air\')'],['plate','Iftar in 2 Steps','ruTo(\'buka\')'],['book','Guides','ruTo(\'bahan\')'],['add','Invite a friend','ruShut();ruInvite()'],['moon','Raya Mode','ruRaya()'],['share','Use it on a laptop','ruShut();ruCopy(\'https://app.hitfat.io\')']]);
   else{
     L=[]; if(w && sg.indexOf('w:')!==0) L.push(['go','Open this workout','ruTo(\'w:'+w.id+'\')']);
     if(today && !ramTrained()) L.push(rcShort()?['pen','Full version today','ruSh=\'\';rcSetFeel(\'ok\')']:['pen','Shorter version today','ruSh=\'\';rcSetFeel(\'tired\')']);
@@ -28828,6 +28846,229 @@ function rfBuy(){
   if(!RF_PRICE){ toast(RF_NAME+': harga akan diumumkan tidak lama lagi 🌙'); return; }
   startCheckout(RF_SKU);
 }
+/* ═══ THE LINE BETWEEN A PHONE AND A TV (24 Dec 2026) ═══
+   A small ES5 client for Supabase Realtime broadcast, spoken straight over a
+   WebSocket: the TV page (/play, tvpage.html) has to run in a smart TV's own
+   browser, some of them on a Chrome from 2018, where supabase-js does not.
+   The app uses the same file, so both ends speak one language. Nothing is
+   stored on the server: a message goes to whoever is on the same topic.
+   build.py puts it in both pages. ES5 only. */
+function tvLink(url,key,topic,onMsg,onUp){
+  var L={up:false, dead:false}, ws=null, ref=0, hb=null, back=1000, wait=0, re=null, T='realtime:'+topic;
+  function raw(t,e,p){ try{ if(ws && ws.readyState===1){ ws.send(JSON.stringify({topic:t,event:e,payload:p,ref:String(++ref),join_ref:'1'})); return true; } }catch(x){} return false; }
+  function up(v){ if(L.up!==v){ L.up=v; if(onUp) onUp(v); } }
+  function drop(){
+    if(hb){ clearInterval(hb); hb=null; }
+    var w=ws; ws=null; up(false);
+    if(w){ w.onopen=w.onmessage=w.onclose=w.onerror=null; try{ w.close(); }catch(x){} }
+    if(L.dead || re) return;
+    re=setTimeout(function(){ re=null; open(); },back); back=Math.min(back*2,10000);
+  }
+  function open(){
+    if(L.dead || ws) return;
+    try{ ws=new WebSocket(url.replace(/^http/,'ws')+'/realtime/v1/websocket?vsn=1.0.0&apikey='+encodeURIComponent(key)); }catch(x){ ws=null; drop(); return; }
+    wait=0;
+    ws.onopen=function(){
+      raw(T,'phx_join',{config:{broadcast:{self:false,ack:false},presence:{key:''},postgres_changes:[],'private':false}});
+      hb=setInterval(function(){ if(wait>1) return drop(); wait++; raw('phoenix','heartbeat',{}); },15000);
+    };
+    ws.onmessage=function(e){
+      var m; try{ m=JSON.parse(e.data); }catch(x){ return; }
+      wait=0;
+      if(m.topic!==T) return;
+      if(m.event==='phx_reply' && !L.up){ if(m.payload && m.payload.status==='ok'){ back=1000; up(true); } else drop(); return; }
+      if(m.event==='phx_error' || m.event==='phx_close') return drop();
+      if(m.event==='broadcast' && m.payload && !L.dead) onMsg(String(m.payload.event||''),m.payload.payload||{});
+    };
+    ws.onclose=ws.onerror=drop;
+  }
+  L.send=function(ev,p){ return L.up && raw(T,'broadcast',{type:'broadcast',event:ev,payload:p||{}}); };
+  L.close=function(){ L.dead=true; onUp=null; if(re){ clearTimeout(re); re=null; } drop(); };
+  /* a phone that has slept holds a line that looks open and is not */
+  L.fresh=function(){ if(L.dead) return; back=1000; if(re){ clearTimeout(re); re=null; } if(ws){ L.dead=true; drop(); L.dead=false; } open(); };
+  open();
+  return L;
+}
+var TV_ABC='23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+function tvRand(n,abc){
+  var s='', i, a=null, c=(typeof window!=='undefined')&&(window.crypto||window.msCrypto);
+  try{ a=new Uint8Array(n); c.getRandomValues(a); }catch(x){ a=null; }
+  for(i=0;i<n;i++) s+=abc.charAt(a?a[i]%abc.length:Math.floor(Math.random()*abc.length));
+  return s;
+}
+/* what someone typed, as a code: spaces and small letters are fine. 0, 1, O and I are never in one */
+function tvCode(s){ s=String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,''); return s.length===6 && /^[2-9A-HJ-NP-Z]{6}$/.test(s) ? s : ''; }
+/* ═══ PLAY ON TV: THE PHONE'S SIDE (24 Dec 2026) ═══
+   Seth: "aku nak try apps ni kat tv". A smart TV opens app.hitfat.io/play
+   (tvpage.html) and shows a QR code and a six-letter code; a phone that is
+   signed in scans one or types the other. From then on the player on the
+   phone runs as it always has (the clock, the coach's voice, the rests, the
+   log), and the TV shows the same moment big: the clip, the move, the time,
+   what is next. The TV can pause and skip; only the phone can start, because
+   a phone lets a page speak only after a tap on it.
+   The code pairs once: the phone sends a long secret, both keep it, and all
+   that follows goes on a line only those two know. No table, no login on the
+   TV, nothing kept on the server. What is sent: the workout on the screen
+   and a first name. Testers only while it is tried (tvCan). ES5. */
+var TV_ADDR='app.hitfat.io/play';
+var tv={link:null, pair:null, on:0, st:'', msg:'', key:'', at:0, l:0, n:0, open:false, lock:null, t:null};
+function tvCan(){ return typeof ramTester==='function' && ramTester(); }
+function tvKey(){ try{ var k=localStorage.getItem('hf_tv')||''; return /^[a-z0-9]{32}$/.test(k)?k:''; }catch(e){ return ''; } }
+function tvLive(){ return !!(tv.link && tv.link.up && Date.now()-tv.on<50000); }
+
+/* ── pairing ── */
+function tvPair(code){
+  code=tvCode(code);
+  if(!code){ tv.msg='The code on the TV has 6 letters and numbers.'; return tvPaint(); }
+  tvPairStop();
+  var k=tvRand(32,'abcdefghijklmnopqrstuvwxyz234567'), n=0, me=String((HF.data.prefs&&HF.data.prefs.name)||'').trim().split(/\s+/)[0].slice(0,20);
+  tv.st='pairing'; tv.msg='';
+  tv.pair=tvLink(SUPA_URL,SUPA_KEY,'hftv-'+code,function(ev,p){
+    if(ev!=='ok' || p.k!==k) return;
+    tvPairStop();
+    try{ localStorage.setItem('hf_tv',k); }catch(e){}
+    tvDrop(); tvJoin(); tv.on=Date.now(); tv.st=''; tvPaint(); toast('Connected to your TV 📺');
+  });
+  tv.pair.t=setInterval(function(){
+    if(!tv.pair) return;
+    if(++n>12){ tvPairStop(); tv.st=''; tv.msg='No TV answered. Check the code, and that the TV still shows it.'; return tvPaint(); }
+    tv.pair.send('pair',{k:k,n:me});
+  },900);
+  tvPaint();
+}
+function tvPairStop(){ if(tv.pair){ clearInterval(tv.pair.t); tv.pair.close(); tv.pair=null; } }
+
+/* ── the line ── */
+function tvJoin(){
+  var k=tvKey(); if(!k || !tvCan()) return;
+  if(!tv.link) tv.link=tvLink(SUPA_URL,SUPA_KEY,'hftv-'+k,tvHear,function(up){ tv.key=''; if(up) tv.link.send('ask',{}); tvPaint(); });
+  else if(tv.link.up) tv.link.send('ask',{});
+  if(!tv.t) tv.t=setInterval(tvBeat,400);
+}
+function tvDrop(){ if(tv.link){ tv.link.close(); tv.link=null; } if(tv.t){ clearInterval(tv.t); tv.t=null; } tv.on=0; tv.key=''; tvLock(false); }
+function tvHear(ev,p){
+  var was=tvLive();
+  if(ev==='bye'){ try{ localStorage.removeItem('hf_tv'); }catch(e){} tvDrop(); tvPaint(); toast('TV disconnected'); return; }
+  tv.on=Date.now();
+  if(ev==='here'){ if(p.want) tv.key=''; }
+  else if(ev==='c') tvCmd(String(p.a||''));
+  if(!was) tvPaint();
+}
+function tvOff(){ if(tv.link) tv.link.send('bye',{}); try{ localStorage.removeItem('hf_tv'); }catch(e){} setTimeout(function(){ tvDrop(); tvPaint(); },250); }
+/* the TV's own remote */
+function tvCmd(a){
+  if(!pl || pl.finished || !pl.started || document.hidden) return;
+  var P=$('play'), why=$('pl-why');
+  if(P.classList.contains('counting') || (why && why.classList.contains('on'))) return;
+  if(P.classList.contains('briefing')){ if(a!=='prev') rcBriefEnd(); }
+  else if(pl.resting){ if(a!=='prev') plSkipRest(); }
+  else if(a==='toggle') plToggle();
+  else if(a==='next') plNext();
+  else if(a==='prev') plPrev();
+  tvBeat();
+}
+
+/* ── what the TV shows ── */
+function tvTxt(id){ var e=$(id); return e?String(e.textContent||'').trim():''; }
+function tvClip(v){ var i; for(i=0;pl&&i<pl.exs.length;i++) if(pl.exs[i].v===v) return [String(v),String(pl.exs[i].h||'')]; return null; }
+function tvSnap(){
+  var s={m:'idle',co:rcC()}, P, ex, n, nx, x;
+  if(!pl) return s;
+  P=$('play'); ex=pl.exs[pl.i]; n=plNextIndex(); nx=n?pl.exs[n.i]:null;
+  s.t=(pl.meta&&pl.meta.name)||ex.n;
+  if(pl.finished){ s.m='done'; s.min=tvTxt('pl-dn-min'); s.mv=pl.exs.length; s.kc=plKcal(); return s; }
+  s.c=tvClip(pl.clip);
+  if(!pl.started){ s.m='ready'; s.sub=tvTxt('pl-rdm'); s.n=ex.n; return s; }
+  if(P.classList.contains('briefing') && rc.B){
+    x=rc.B.lines[rc.i]||{}; s.m='brief'; s.h=rc.B.title; s.say=x.t||''; s.on=typeof x.m==='number'?x.m:-1;
+    s.L=rc.B.moves.map(function(e){ return [e.n,(e.rn>1?e.rn+' × ':'')+e.dur+' s']; }); return s;
+  }
+  if(P.classList.contains('counting')){ s.m='count'; s.n=ex.n; s.cd=tvTxt('pl-cdn'); return s; }
+  s.tot=plTotalLeft(); s.sg=tvSegs();
+  if(pl.resting && pl.rest){
+    x=pl.exs[pl.rest.n.i]; s.m='rest'; s.l=pl.rest.left; s.len=pl.rest.total; s.run=1; s.n=x.n; s.sub=tvTxt('pl-restmeta'); s.say=rcOn()?rcRestLine():plCue(x); return s;
+  }
+  s.m='work'; s.l=pl.left; s.len=pl.len; s.run=pl.running?1:0; s.wait=pl.waiting?1:0; s.n=ex.n; s.ph=tvTxt('pl-ph'); s.sub=tvTxt('pl-mv');
+  s.say=rcOn()?(rc.say||''):plCue(ex); s.nx=nx?nx.n:''; if(nx && nx.v) s.nc=[String(nx.v),String(nx.h||'')];
+  return s;
+}
+/* one bar a block, as on the phone: [how long, how much of it is done] */
+function tvSegs(){
+  var B=[], i, e;
+  for(i=0;i<pl.exs.length;i++){ e=pl.exs[i]; if(!B.length||B[B.length-1].b!==e.rb) B.push({b:e.rb,n:0,d:0}); B[B.length-1].n++; if(i<pl.i) B[B.length-1].d++; }
+  return B.slice(0,12).map(function(b){ return [b.n,Math.round(b.d/b.n*100)]; });
+}
+/* Sent when something changes, not every second: the TV counts by itself and
+   is put right when it drifts. Every message is paid for on the server's plan. */
+function tvBeat(){
+  if(!tv.link || !tv.link.up) return;
+  var s, now=Date.now(), k, drift;
+  try{ s=tvSnap(); }catch(e){ return; }
+  if(document.hidden) s.hid=1;
+  k=JSON.stringify([s.m,s.t,s.n,s.c,s.nc,s.ph,s.sub,s.say,s.on,s.h,s.cd,s.run,s.wait,s.len,s.sg,s.hid,s.co,s.min]);
+  drift=typeof s.l==='number' ? Math.abs((s.run?tv.l-(now-tv.at)/1000:tv.l)-s.l)>1.6 : false;
+  if(k===tv.key && !drift && now-tv.at<(pl?10000:3e7)) return tvKeep(now);
+  if(tv.link.send('s',s)){ tv.key=k; tv.at=now; tv.l=s.l||0; }
+  tvKeep(now);
+}
+function tvKeep(now){
+  if((pl||tv.open) && now-tv.n>20000){ tv.n=now; tv.link.send('ask',{}); }
+  var live=tvLive(); tvLock(!!pl && live && !document.hidden);
+  if(live!==tv.was){ tv.was=live; tvPaint(); if(pl && !pl.started) plSkin('ready'); }
+}
+/* nobody touches the phone while the TV is on, and a phone that sleeps pauses the workout */
+function tvLock(on){
+  if(on===!!tv.lock) return;
+  if(!on){ var l=tv.lock; tv.lock=null; try{ if(l && l.release) l.release(); }catch(e){} return; }
+  tv.lock={};
+  try{ navigator.wakeLock.request('screen').then(function(l){ if(!tv.lock) return l.release(); tv.lock=l; l.addEventListener('release',function(){ if(tv.lock===l) tv.lock=null; }); }).catch(function(){}); }catch(e){}
+}
+
+/* ── the sheet ── */
+function tvOpen(){ if(!tvCan()) return; tv.open=true; tv.msg=''; tvJoin(); tvPaint(); }
+function tvClose(){ tv.open=false; tvPairStop(); tv.st=''; tvPaint(); }
+function tvGo(){ var i=$('tv-in'); tvPair(i?i.value:''); }
+function tvPaint(){
+  var b=$('pl-rdtv'), P=$('play'), live=tvLive(), o=$('tvm'), h, typed=$('tv-in');
+  if(b) b.innerHTML=(typeof ruI==='function'?ruI('tv'):'')+(live?'Playing on your TV':'Play on TV');
+  if(P){ P.classList.toggle('tvlive',live); if(live && pl) plWake(); }
+  if(!o){ if(!tv.open || !document.body || !document.body.appendChild) return; o=document.createElement('div'); o.id='tvm'; o.onclick=function(e){ if(e.target===o) tvClose(); }; document.body.appendChild(o); }
+  o.className=tv.open?'on':'';
+  if(!tv.open){ o.innerHTML=''; return; }
+  typed=typed?typed.value:'';
+  if(live) h='<b class="tv-t">Connected to your TV</b><p>'+(pl?'Press Start here. The workout plays on the TV, and this phone is the remote.':'Open a workout and press Start. It plays on the TV.')+'</p>'+
+      '<p class="tv-s">Keep HITFAT+ open on this phone. The coach\'s voice and the music come from here.</p>'+
+      '<button class="tv-go" onclick="tvClose()">'+(pl?'Back to the workout':'Done')+'</button><button class="tv-x" onclick="tvOff()">Disconnect TV</button>';
+  else if(tv.st==='pairing') h='<b class="tv-t">Looking for your TV</b><div class="rk-spin tv-sp"></div><button class="tv-x" onclick="tvClose()">Cancel</button>';
+  else h='<b class="tv-t">Play on TV</b><ol><li><span>Open the browser on your TV and go to <b>'+TV_ADDR+'</b></span></li><li><span>Type the code the TV shows</span></li></ol>'+
+      '<input id="tv-in" type="text" inputmode="text" maxlength="8" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" placeholder="ABC 234" aria-label="Code on the TV" value="'+hesc(typed)+'" onkeydown="if(event.key===\'Enter\')tvGo()">'+
+      (tv.msg?'<p class="tv-e" role="alert">'+hesc(tv.msg)+'</p>':'')+
+      '<button class="tv-go" onclick="tvGo()">Connect</button>'+(tvKey()?'<p class="tv-s">Used this TV before? Open the same page on it and it connects by itself.</p>':'')+
+      '<button class="tv-x" onclick="tvClose()">Close</button>';
+  o.innerHTML='<div role="dialog" aria-label="Play on TV"><div class="lx-grab"></div>'+h+'</div>';
+}
+/* the player's first screen (rcPl 'ready') */
+function tvReady(){ if(tvCan()){ if(tvKey()) tvJoin(); tvPaint(); } }
+
+/* ── the QR: app.hitfat.io/?tv=ABC234, kept through the sign-in like ?beli= (store.js) ── */
+function tvParam(){
+  try{
+    var c=tvCode(new URLSearchParams(location.search).get('tv')); if(!c) return;
+    localStorage.setItem('hf_tvc',c+'.'+Date.now()); localStorage.setItem('hf_buy','tv');
+    history.replaceState(null,'',location.pathname+location.hash);
+  }catch(e){}
+}
+function tvFromQR(){
+  var v=''; try{ v=localStorage.getItem('hf_tvc')||''; localStorage.removeItem('hf_tvc'); }catch(e){}
+  if(!tvCan()) return;
+  openRam('hari'); tv.open=true; tvPaint();
+  if(Date.now()-(+v.split('.')[1]||0)<9e5) tvPair(v.split('.')[0]);
+}
+if(typeof document!=='undefined' && document.addEventListener) document.addEventListener('visibilitychange',function(){
+  if(!tv.link) return;
+  if(!document.hidden) tv.link.fresh();
+  tvBeat();
+});
 /* ═══════════════ MONTHLY CHALLENGE ═══════════════
    FitON keeps people coming back by having something new every month. The
    cheapest honest way to do that is a calendar rotation: twelve challenges,
@@ -30482,6 +30723,8 @@ const BUY_GO={lad4:function(){ openProgram(LB30_ID); if(typeof lbBuy==='function
               tebus_sync30:function(){ if(typeof syTebus==='function') syTebus(0); },
               /* RAMADHAN FIT 30 (24 Dec 2026): ?beli=ramfit opens its page, or the program if she has it */
               ramfit:function(){ openRam(); },
+              /* the QR on a TV (24 Dec 2026): ?tv=ABC234, ramtv.js */
+              tv:function(){ tvFromQR(); },
               /* ?beli=affiliate (26 Oct 2026): the /affiliate page's Mohon button. Me, and
                  the ask if she is not one yet (her status and links are on Me otherwise) */
               affiliate:function(){ switchTab('me'); _aff=undefined; affLoad();
@@ -32614,6 +32857,7 @@ function plWake(){
   const el=$('play'); if(!el) return;
   el.classList.remove('idle');
   if(plIdleT){ clearTimeout(plIdleT); plIdleT=null; }
+  if(tvLive()) return;                          /* the TV has the picture; here the buttons stay */
   if(pl && pl.running) plIdleT=setTimeout(()=>{ if(pl && pl.running) el.classList.add('idle'); },3000);
 }
 function plTap(e){
@@ -32788,6 +33032,8 @@ function startWorkout(exs,meta){
   $('play').classList.toggle('tst', tst);
   if(typeof mfPlLabels==='function') mfPlLabels(tst);
   $('play').classList.toggle('rmd', !!(meta && meta.ram));
+  /* Play on TV (ramtv.js): the Ramadhan program, testers only while it is tried */
+  $('play').classList.toggle('tvc', !!(meta && meta.ram && tvCan()));
   $('play').classList.toggle('rmw', !!(meta && meta.ram && rcC()==='w'));
   plCam.off=false; $('play').classList.remove('camoff');
   plSetMode(plCam.mode);
@@ -47871,6 +48117,7 @@ function boot(){
   setTimeout(hideSplash,4500);
   captureKelasParam();
   if(typeof pushCaptureGo==='function') pushCaptureGo();
+  if(typeof tvParam==='function') tvParam();
   if(typeof captureBuyParam==='function') captureBuyParam();
   capturePaidParam();      // before auth — an OAuth redirect would otherwise drop it
   HF.load();

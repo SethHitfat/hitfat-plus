@@ -5821,6 +5821,20 @@ print("\n── RAMADHAN HITFAT 2027 ──");
   ok("30 lessons, each with a lesson and a mission; 7 Prep lessons", RF_LESSON.length===30 && RF_LESSON.every(function(l){ return l[0] && l[1].length>40 && l[2]; }) && RF_PREP.length===7);
   ok("RM79 now, RM99 after the launch, the same item at checkout", RF_PRICE===79 && RF_WAS===99 && checkoutItem('prog_ramfit').price===79 && checkoutItem('prog_ramfit').name===RF_NAME);
   openRam('latih'); rfPeekGo(); ok("a tester can look at the sales page and come back", (document.getElementById('ramp-body').innerHTML||'').indexOf('rs-hero')>0 && (rfShopX(), (document.getElementById('ramp-body').innerHTML||'').indexOf('rs-hero')<0));
+  /* Play on TV (24 Dec 2026, ramtv.js): testers only, and the TV is told what the phone shows */
+  { const rt=ramTester, tl=tvLink, sent=[]; let L=null; tvLink=function(u,k,t,m,up){ L={up:true,topic:t,m:m,send:(e,p)=>{ sent.push([L.topic,e,p]); return true; },close(){},fresh(){}}; return L; };
+    ok("a code as someone types it", tvCode(' ab3 c9k')==='AB3C9K' && tvCode('AB3C9')==='' && tvCode('ABOC9K')==='' && tvCode(null)==='');
+    ramTester=()=>false; tv.open=false; tvOpen(); ok("Play on TV is shut to everyone but the testers", !tvCan() && !tv.open);
+    ramTester=()=>true; const ex=ramExercises('after',4,false), w0=ex.findIndex(e=>e.rb===1);
+    $('play').classList.remove('counting'); keepSW(ex,{rounds:1,name:'Test',key:'tvtest',ram:1,rk:'after',rv:0});
+    ok("...before Start the TV shows the workout and waits", tvSnap().m==='ready' && tvSnap().t==='Test');
+    pl.started=true; plGo({i:w0,round:1}); let z=tvSnap();
+    ok("...a set: the move, the time, what is next, one bar a block", z.m==='work' && z.n===ex[w0].n && z.l===ex[w0].dur && z.nx===ex[w0+1].n && z.sg.length>1 && z.c[0]===String(ex[w0].v));
+    plRest({i:w0+1,round:1}); z=tvSnap(); ok("...a rest: the next move and the seconds", z.m==='rest' && z.n===ex[w0+1].n && z.l===pl.rest.left); stopTick(); pl.resting=false; pl.rest=null;
+    tv.link=tvLink('','','x',tvHear); tv.key=''; sent.length=0; pl.running=true; tvBeat(); tvBeat(); ok("...a message only when something changed", sent.filter(m=>m[1]==='s').length===1);
+    pl.running=true; tvHear('c',{a:'toggle'}); ok("...the TV's OK button pauses", pl.running===false);
+    pl.finished=true; const d0=pl.done; tvHear('c',{a:'next'}); ok("...and can do nothing to a finished workout", pl.done===d0 && tvSnap().m==='done');
+    exitPlayer(); ok("...between workouts the TV rests", tvSnap().m==='idle'); tvDrop(); tvLink=tl; ramTester=rt; }
   ok("a tester has it as if bought: no tile in the Program row", rfOwned() && rfHomeTile()==='');
   ramSetDemo(11); openRam(); var pg=document.getElementById('ramp-body').innerHTML||'';
   ok("opens on Workout: the day's card, the week and water", ramSeg==='hari' && pg.indexOf('RAMADHAN FIT 30')>0 && pg.indexOf('Day 12 / 30')>0 && pg.split('lx-card-t"').length-1===7 && pg.split('ramWaterTap(').length-1===6 && pg.split('aria-label="Day ').length-1===7, pg.split('lx-card-t"').length+' '+pg.split('ramWaterTap(').length+' '+pg.split('aria-label="Day ').length);

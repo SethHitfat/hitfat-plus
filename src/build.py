@@ -3,7 +3,7 @@ shell=open('shell2.html').read()
 def rd(p): return open(p).read()
 subs=[('/*__CSS__*/','parts/hybrid-red.css'),('/*__MASCOTCSS__*/','parts/hitfat-mascot.css'),('/*__DESIGN__*/','parts/design.css'),('/*__BRAND__*/','parts/brand.css'),('<!--__AUTH__-->','auth.html'),('<!--__SCANUI__-->','scanui.html'),
  ('/*__MASCOT__*/','parts/hitfat-mascot.js'),('/*__MASCOTGLUE__*/','mascot.js'),('/*__BELL__*/','bell.js'),('/*__SCORE__*/','score.js'),('/*__SCORE2__*/','score2.js'),('/*__CHECKIN__*/','checkin.js'),('/*__MEALREPORT__*/','mealreport.js'),('/*__DRINKS__*/','drinks.js'),('/*__PUSH__*/','push.js'),('/*__I18N__*/','i18n.js'),('/*__DB__*/','parts/db.js'),('/*__PROGRAMS_MULTI__*/','parts/programs_multi.js'),
- ('/*__PROGRAMS__*/','parts/programs.js'),('/*__REHABLIB__*/','parts/rehablib.js'),('/*__BARLIB__*/','parts/barlib.js'),('/*__PLANS__*/','plans2.js'),('/*__BARPLANS__*/','barplans.js'),('/*__REHABPLANS__*/','rehabplans.js'),('/*__WL30__*/','wl30.js'),('/*__LB30__*/','ladies30.js'),('/*__AY30__*/','ayah30.js'),('/*__MF__*/','mula.js'),('/*__SYNC__*/','sync30.js'),('/*__D6DATA__*/','parts/diet6data.js'),('/*__D6__*/','diet6.js'),('/*__HYROXDATA__*/','parts/hyroxdata.js'),('/*__HYROX__*/','hyrox.js'),('/*__IFAST__*/','ifast.js'),('/*__RAMADHAN__*/','ramadhan.js'),('/*__RAMCOACH__*/','ramcoach.js'),('/*__RAMUI__*/','ramui.js'),('/*__RAMROAD__*/','ramroad.js'),('/*__RAMLEVEL__*/','ramlevel.js'),('/*__RAMPRINT__*/','ramprint.js'),('/*__RAMNUTRI__*/','ramnutri.js'),('/*__RAMCHAT__*/','ramchat.js'),('/*__RAMSHOP__*/','ramshop.js'),('/*__MONTHLY__*/','monthly.js'),('/*__AICOACH__*/','aicoach.js'),('/*__ACADEMY__*/','academy.js'),('/*__STORE__*/','store.js'),('/*__FINDER__*/','finder.js'),('/*__MEALDB__*/','parts/mealdb.js'),('/*__RECIPES__*/','content/recipes.js'),('/*__MYWEEK__*/','content/myweek.js'),('/*__MEALPLAN__*/','mealplan.js'),('/*__CUSTOM__*/','custom.js'),('/*__PLAYER__*/','player.js'),('/*__CHALLENGES__*/','parts/challenges.js'),('/*__ICONS__*/','icons.js'),('/*__CLUB__*/','club.js'),('/*__KELAS__*/','kelas.js'),('/*__KPLAN__*/','kplan.js'),('/*__SOUND__*/','sound.js'),('/*__COACH__*/','coach.js'),('/*__T42__*/','t42.js'),('/*__T42DEMO__*/','t42demo.js'),
+ ('/*__PROGRAMS__*/','parts/programs.js'),('/*__REHABLIB__*/','parts/rehablib.js'),('/*__BARLIB__*/','parts/barlib.js'),('/*__PLANS__*/','plans2.js'),('/*__BARPLANS__*/','barplans.js'),('/*__REHABPLANS__*/','rehabplans.js'),('/*__WL30__*/','wl30.js'),('/*__LB30__*/','ladies30.js'),('/*__AY30__*/','ayah30.js'),('/*__MF__*/','mula.js'),('/*__SYNC__*/','sync30.js'),('/*__D6DATA__*/','parts/diet6data.js'),('/*__D6__*/','diet6.js'),('/*__HYROXDATA__*/','parts/hyroxdata.js'),('/*__HYROX__*/','hyrox.js'),('/*__IFAST__*/','ifast.js'),('/*__RAMADHAN__*/','ramadhan.js'),('/*__RAMCOACH__*/','ramcoach.js'),('/*__RAMUI__*/','ramui.js'),('/*__RAMROAD__*/','ramroad.js'),('/*__RAMLEVEL__*/','ramlevel.js'),('/*__RAMPRINT__*/','ramprint.js'),('/*__RAMNUTRI__*/','ramnutri.js'),('/*__RAMCHAT__*/','ramchat.js'),('/*__RAMSHOP__*/','ramshop.js'),('/*__TVLINK__*/','tvlink.js'),('/*__RAMTV__*/','ramtv.js'),('/*__MONTHLY__*/','monthly.js'),('/*__AICOACH__*/','aicoach.js'),('/*__ACADEMY__*/','academy.js'),('/*__STORE__*/','store.js'),('/*__FINDER__*/','finder.js'),('/*__MEALDB__*/','parts/mealdb.js'),('/*__RECIPES__*/','content/recipes.js'),('/*__MYWEEK__*/','content/myweek.js'),('/*__MEALPLAN__*/','mealplan.js'),('/*__CUSTOM__*/','custom.js'),('/*__PLAYER__*/','player.js'),('/*__CHALLENGES__*/','parts/challenges.js'),('/*__ICONS__*/','icons.js'),('/*__CLUB__*/','club.js'),('/*__KELAS__*/','kelas.js'),('/*__KPLAN__*/','kplan.js'),('/*__SOUND__*/','sound.js'),('/*__COACH__*/','coach.js'),('/*__T42__*/','t42.js'),('/*__T42DEMO__*/','t42demo.js'),
  ('/*__VIEWS__*/','views2.js'),('/*__EAT__*/','eat2.js'),('/*__PROG__*/','prog2.js'),
  ('/*__TRAIN__*/','train2.js'),('/*__BADGES__*/','badges.js'),('/*__AUTHJS__*/','authjs.js'),('/*__USAGE__*/','usage.js')]
 for k,f in subs:
@@ -90,6 +90,17 @@ if 'class="screen" id="screen"' not in shell: sys.exit('scroller lost its .scree
 # gets skipped at midnight.
 open('../index.html','w').write(shell)
 open('plus_body.js','w').write(shell.split('<script>')[-1].split('</script>')[0])
+# ── the TV's page, app.hitfat.io/play (24 Dec 2026) ──
+# Its line to the phone and its QR code are the app's own files, so the two ends cannot drift apart.
+_tv=rd('tvpage.html'); _club=rd('club.js')
+_conf=dict(re.findall(r"const (SUPA_URL|SUPA_KEY)='([^']+)'",shell))
+for _k,_v in [('/*__QR__*/',_club[_club.index('var QR_EXP'):_club.index("'<path d=\"'+d+'\" fill=\"#000\"/></svg>';")]+"'<path d=\"'+d+'\" fill=\"#000\"/></svg>';\n}\n"),
+              ('/*__TVLINK__*/',rd('tvlink.js')),('__SUPA_URL__',_conf['SUPA_URL']),('__SUPA_KEY__',_conf['SUPA_KEY'])]:
+    if _tv.count(_k)!=1: sys.exit('tvpage.html: marker '+_k)
+    _tv=_tv.replace(_k,_v)
+_old=re.search(r'=>|`|\?\.[a-z(\[]|\b(?:let|const|async|await)\b',re.sub(r'<!--.*?-->|/\*.*?\*/','',_tv,flags=re.S))
+if _old: sys.exit('the TV page must stay ES5: '+_old.group(0))
+os.makedirs('../play',exist_ok=True); open('../play/index.html','w').write(_tv)
 # ── prices must match the server's catalogue ──
 # store.js decides what the buyer is shown; deploy/_shared/catalogue.ts decides
 # what they are charged. A price changed in one and not the other means the app
