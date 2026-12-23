@@ -86,10 +86,9 @@ function ecta(o){
     '<div class="go">'+o.btn+'</div>'+(o.note?'<div class="lock">'+o.note+'</div>':'')+'</div>';
 }
 
-/* The date small, the title large — the Home header's shape. */
+/* the large title; the date is on Home only (24 Dec 2026) */
 function eatHead(){
-  const d=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}).toUpperCase();
-  return '<div class="hsum"><div class="hsum-l"><div class="k">'+d+'</div><div class="t">Eat</div></div></div>';
+  return '<div class="hsum"><div class="hsum-l"><div class="t">Eat</div></div></div>';
 }
 function renderEat(){
   const n=HF.data.nutrition||{};

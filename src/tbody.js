@@ -329,9 +329,12 @@ print("\n── PROGRESS ──");
 HF.apply(null); HF.data.onboarded=true;
 noThrow("empty progress renders", function(){ switchTab('progress'); });
 ok("empty state offers measurement logging", document.getElementById('prog-body').innerHTML.indexOf('Log Measurements')>0);
-ok("progress leads with the date and a large title", document.getElementById('prog-body').innerHTML.indexOf('hsum')>0);
-ok("the score is the HITFAT Score, with what lies under it in plain lines", document.getElementById('prog-body').innerHTML.indexOf('class="pgsk"')>0 &&
+ok("progress leads with a large title", document.getElementById('prog-body').innerHTML.indexOf('hsum')>0);
+ok("nothing logged yet: one thing to do, not a chart of zeros (24 Dec 2026)", document.getElementById('prog-body').innerHTML.indexOf('pgsk-0')>0 && document.getElementById('prog-body').innerHTML.indexOf('pgsk-chart')<0);
+scSet('water',3); renderProgress();
+ok("the score is the HITFAT Score, with what lies under it in plain lines", document.getElementById('prog-body').innerHTML.indexOf('class="pgsk"')>0 && document.getElementById('prog-body').innerHTML.indexOf('pgsk-chart')>0 &&
    document.getElementById('prog-body').innerHTML.indexOf('Training')>0 && document.getElementById('prog-body').innerHTML.indexOf('class="pgpart"')<0);
+scSet('water',0);
 ok("a trend is never drawn in the accent colour", document.getElementById('prog-body').innerHTML.indexOf("var(--hitfat)')")<0);
 logWeight(82); 
 ok("weight stored",  weightLog().length===1 && weightLog()[0].kg===82, JSON.stringify(weightLog()));
@@ -498,7 +501,7 @@ ok("Build Your Own on its own card", _ph.indexOf('fcustom')>0 && _ph.indexOf('Bu
    for the top match, then each plan exactly once in its goal's row */
 ok("every plan once, in its goal's row of posters", ['Lose fat','Build strength','Core'].every(function(k){ return _ph.indexOf('>'+k+'<')>0; }) &&
    (_ph.match(/class="hpo[ "]/g)||[]).length===trainingPlans().filter(function(p){return p.id!=='custom';}).length+1 && _ph.indexOf('class="nrow"')<0);
-ok("the posters' words are live text, the athlete a masked photo", _ph.indexOf('class="hpo-t')>0 && _ph.indexOf('/img/p/mask/')>0);
+ok("the posters' words are live text over the photo as it was shot (24 Dec 2026)", _ph.indexOf('class="hpo-t')>0 && /hpo-ph" style="background-image:url\('\/img\/p\/[\w-]+\.jpg/.test(_ph) && _ph.indexOf('/img/p/mask/')<0);
 ok("no unverifiable 'Top 10 in Malaysia' claim", _ph.indexOf('Top 10 in Malaysia')<0);
 ok("Recovery stays in its own tab, not in Plans", _ph.indexOf('Knee Prehab')<0 && _ph.indexOf('Desk Reset')<0);
 ok("...and the billboard is a training plan", trainingPlans().every(function(p){ return !p.rehab; }));
@@ -1542,7 +1545,7 @@ ok("every segment has a handler", EAT_SEGS.every(function(s){
     return document.getElementById('eat-segs').innerHTML.indexOf("setEatSeg('"+s[0]+"')")>0; }));
 ok("Today is the default",        eatSeg==='today');
 ok("hero renders: the calorie ring and three macro bars", document.getElementById('eat-body').innerHTML.indexOf('ehero')>0 && document.getElementById('eat-body').innerHTML.indexOf('nring')>0 && (document.getElementById('eat-body').innerHTML.match(/class="emb"/g)||[]).length===3);
-ok("Eat leads with the date and a large title", document.getElementById('eat-segs').innerHTML.indexOf('hsum')>0);
+ok("Eat leads with a large title, the date on Home only", document.getElementById('eat-segs').innerHTML.indexOf('class="k"')<0 &&  document.getElementById('eat-segs').innerHTML.indexOf('hsum')>0);
 ok("all four slots shown",        SLOTS.every(function(s){
     return document.getElementById('eat-body').innerHTML.indexOf("openManualAt('"+s.k+"')")>0; }));
 ok("macros render",               document.getElementById('eat-body').innerHTML.indexOf('Protein')>0 &&
@@ -4911,7 +4914,7 @@ print("\n── HOME · SIMPLE STYLE + CHECK-IN ──");
   ok("Bell stands on the page, not in a card", h.indexOf('sc sc-page')>0);
   ok("the mission and the check-in are swipe cards", (h.match(/class="sc-sl"/g)||[]).length>=2 && h.indexOf('TODAY\'S MISSION')>0 && h.indexOf('CHECK-IN')>0);
   ok("...with a dot for each", (h.match(/<i class="(on)?" onclick="scCarGo\(/g)||[]).length===(h.match(/class="sc-sl"/g)||[]).length);
-  ok("Today's Plan follows the cards", h.indexOf("Today's Plan")>h.indexOf('sc-car'));
+  ok("Today's Plan sits right under Bara, before the cards (24 Dec 2026)", h.indexOf("Today's Plan")>h.indexOf('sc-hs') && h.indexOf("Today's Plan")<h.indexOf('class="sc-car"'));
   ok("Bell's card leads, with one thing to do now", h.indexOf('scx-bell')>0 && h.indexOf('scx-bell')<h.indexOf('TODAY\'S MISSION') && /class="scx-act" onclick="(scTap|scWaterTap|scSheet)/.test(h));
   ok("each ring says what it is in words", h.indexOf('0/1 workout')>0 && h.indexOf('0/8 glasses')>0 && h.indexOf('0/8k steps')>0);
   ok("the score and the streak are pills up top", /<b>\d+<\/b><\/button>/.test(scPills()) && scPills().indexOf('sc-chip')>0);
@@ -4958,7 +4961,7 @@ print("\n── BURN30: PICTURES AND FOOD IN MALAY ──");
 print("\n── PICTURES INSIDE MATCH THE COVERS ──");
 (function(){
   var sig=PROGRAMS.filter(function(p){ return p.id==='sig1'; })[0];
-  ok("a program row shows the cover's look, not a raw photo", frow(sig).indexOf('hpo hpo-art')>0 && frow(sig).indexOf('mask/sig1.png')>0);
+  ok("a program row shows the cover's look", frow(sig).indexOf('hpo hpo-art')>0 && frow(sig).indexOf('/img/p/sig1.jpg')>0 && frow(sig).indexOf('mask/')<0);
   ok("...and so does a Related card", flandCard(sig).indexOf('hpo hpo-art')>0);
   ok("the big picture inside is the cover, big", pdxHero(sig,'program','x','','',null).indexOf('pdx-hpo')>0 && pdxHero(sig,'program','x','','',null).indexOf('hpo-hero')>0);
   ok("a picture shot lying sits in a band", pdxArt({id:'p17',goal:'Strength',name:'Glute Focus'}).indexOf('land')>0);

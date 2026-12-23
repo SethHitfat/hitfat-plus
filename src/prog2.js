@@ -167,9 +167,7 @@ function renderProgress(){
   const fSeries=bodySeries('bf'), waistSeries=bodySeries('waist');
   const goal=(HF.data.nutrition&&HF.data.nutrition.goal)||'lose';
   const goodDown=(goal!=='muscle'&&goal!=='bulk');
-  /* The date small, the title large — the Home header's shape. */
-  const dl=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}).toUpperCase();
-  let h='<div class="hsum"><div class="hsum-l"><div class="k">'+dl+'</div><div class="t">Progress</div></div></div>';
+  let h='<div class="hsum"><div class="hsum-l"><div class="t">Progress</div></div></div>';
   /* The window for the whole page, as a Fitness+ segmented control at the
      top rather than a pair of chips halfway down. */
   h+='<div class="obseg pgper">'+
@@ -281,6 +279,11 @@ function pgScoreCard(sc){
   const dn=d=>new Date(d+'T00:00:00').toLocaleDateString('en-GB',{weekday:'short'}).slice(0,2);
   const bars=ds.map(x=>'<div class="pgsk-b'+(x.iso===iso(0)?' now':'')+'"><i style="height:'+Math.max(3,x.v)+'%;background:'+(x.v?scColor(x.v):'transparent')+'"></i>'+
      (wk?'<span>'+dn(x.iso)+'</span>':'')+'</div>').join('');
+  /* (24 Dec 2026) nothing logged in the window: one thing to do, not a page of zeros */
+  if(!ds.some(x=>x.v) && !st) return fsec('HITFAT Score','')+
+    '<div class="pgsk pgsk-0"><img src="'+(typeof bellPoster==='function'?bellPoster(1):scPoseSrc('comel'))+'" alt="" onerror="this.remove()"><b>Your score starts with one log</b>'+
+    '<span>A workout, a meal, a glass of water or a walk. Each one adds to today, out of 100.</span>'+
+    '<button class="bigbtn" onclick="switchTab(\'home\')">Start today</button></div>';
   return fsec('HITFAT Score',(wk?'Each day this week':'Each day, the last 30 days')+', out of 100.')+
     '<div class="pgsk"><div class="pgsk-top"><div class="pgsk-avg"><b style="color:'+scColor(avg)+'">'+avg+'</b><span>average</span></div>'+
     '<div class="pgsk-st"><div><b>🔥 '+st+'</b><span>streak</span></div><div><b>'+padu+'</b><span>strong days</span></div>'+
