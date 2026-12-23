@@ -20,6 +20,10 @@ import { createClient } from 'jsr:@supabase/supabase-js@2';
 import { createHmac } from 'node:crypto';
 import { CATALOGUE, CHANNELS, BC_API, SITE, CORS, json, t42Slug } from '../_shared/catalogue.ts';
 
+/* Sold on its own: All Access and HITFAT+ do not open it, so owning the bundle
+   must not stop someone buying it (24 Dec 2026). */
+const SOLO = ['prog_ramfit'];
+
 Deno.serve(async (req: Request) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: CORS });
   if (req.method !== 'POST')    return json({ error: 'Method not allowed' }, 405);
@@ -87,7 +91,7 @@ Deno.serve(async (req: Request) => {
         .select('id').eq('user_id', user.id).eq('sku', sku).maybeSingle();
       if (had) return json({ error: 'You already own this.', code: 'already_owned' }, 409);
 
-      if (sku !== 'bundle_all') {
+      if (sku !== 'bundle_all' && SOLO.indexOf(sku) < 0) {
         const { data: bundle } = await admin
           .from('plus_entitlements')
           .select('id').eq('user_id', user.id).eq('sku', 'bundle_all').maybeSingle();

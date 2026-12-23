@@ -498,6 +498,7 @@ function checkoutItem(sku){
   const sc=SCAN_PRODUCTS.filter(x=>x.sku===sku)[0];
   if(sc) return {name:'Meal '+sc.name, line:sc.note+' · no auto-renew', price:sc.price};
   if(sku===BUNDLE_SKU) return {name:'All Access', line:'Every program, yours for good', price:BUNDLE_PRICE};
+  if(sku===RF_SKU) return RF_PRICE ? {name:RF_NAME, line:'30 days · one payment', price:RF_PRICE} : null;
   const p=PROGRAMS.filter(x=>'prog_'+x.id===sku)[0];
   if(p && p.oneTime) return {name:p.name, line:p.sub+' · yours for good', price:programPrice(p)};
   return p ? {name:p.name, line:wks(p.weeks.length)+' program', price:programPrice(p)} : null;
@@ -629,6 +630,11 @@ function coConfirm(state){
   if(state==='ok' && typeof LB30_ID!=='undefined' && _paySku==='prog_'+LB30_ID)
     v=lbFirst()==='plan' ? ['co-ok','Pembayaran berjaya 🎉','MAK2FIT 30 dah terbuka. Jom bina pelan anda dulu, 2 minit, lepas tu terus Hari 1.','Bina Pelan Saya','closeProduct();openProgram(LB30_ID);lbGo()']
       : ['co-ok','Pembayaran berjaya 🎉','MAK2FIT 30 dah terbuka. Jom mula Hari 1.','Mula Hari 1','closeProduct();openProgram(LB30_ID);lbGo()'];
+  /* RAMADHAN FIT 30 (24 Dec 2026): labels English, the words Malay, as in the program */
+  if(_paySku===RF_SKU) v={
+    wait:['co-wait','Confirming your payment','Sekejap ya, biasanya beberapa saat. Biarkan skrin ini terbuka.','',''],
+    ok:['co-ok','You’re in 🌙',RF_NAME+' dah terbuka. Jom jumpa coach awak.','Start Here','closeProduct();openRam()'],
+    late:['co-late','Not confirmed yet','Bank belum sahkan. Program terbuka sendiri sebaik sahaja disahkan, tak perlu bayar lagi.','OK','closeProduct()']}[state];
   if(!v || !$('pw-body')) return;
   $('pw-body').innerHTML='<div class="co co-done">'+
     (state==='wait'?'':'<div class="pwtop cotop"><span></span><button class="pwx" aria-label="Close" onclick="closeProduct()">✕</button></div>')+
@@ -652,6 +658,8 @@ const BUY_GO={lad4:function(){ openProgram(LB30_ID); if(typeof lbBuy==='function
               tebus_mula:function(){ if(typeof mfTebus==='function') mfTebus(0); },
               /* HITFAT SYNC 30 (24 Nov 2026): app.hitfat.io/sync, paid there (?tebus=sync30, sync30.js syTebus) */
               tebus_sync30:function(){ if(typeof syTebus==='function') syTebus(0); },
+              /* RAMADHAN FIT 30 (24 Dec 2026): ?beli=ramfit opens its page, or the program if she has it */
+              ramfit:function(){ openRam(); },
               /* ?beli=affiliate (26 Oct 2026): the /affiliate page's Mohon button. Me, and
                  the ask if she is not one yet (her status and links are on Me otherwise) */
               affiliate:function(){ switchTab('me'); _aff=undefined; affLoad();
