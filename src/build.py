@@ -88,8 +88,30 @@ if 'class="screen" id="screen"' not in shell: sys.exit('scroller lost its .scree
 # Straight to the file that ships. The old flow wrote here and relied on me
 # remembering to copy it up a level, which is exactly the kind of step that
 # gets skipped at midnight.
-open('../index.html','w').write(shell)
-open('plus_body.js','w').write(shell.split('<script>')[-1].split('</script>')[0])
+# (24 Dec 2026) Three files, not one: a small page with the splash, and the app's
+# CSS and code beside it in assets/. The name carries a hash of the contents, so a
+# phone keeps them until they really change, and never pairs a new page with old
+# code. plus_body.js is the readable code, for the tests.
+import hashlib as _hl, glob as _gl
+sys.path.insert(0,'tools'); from minify import minify as _min
+_js=shell.split('<script>')[-1].split('</script>')[0]
+open('plus_body.js','w').write(_js)
+_sp0,_sp1=css.index('/* >>> splash */'),css.index('/* <<< splash */')
+_css=css[:_sp0]+css[_sp1+len('/* <<< splash */'):]
+if '@import' in _css: sys.exit('no @import in the CSS: the fonts are linked in shell2.html')
+os.makedirs('../assets',exist_ok=True)
+def _asset(name,ext,text):
+    b=_min(text,ext).encode(); f='assets/%s-%s.%s'%(name,_hl.sha256(b).hexdigest()[:10],ext)
+    for old in _gl.glob('../assets/%s-*.%s'%(name,ext)): os.remove(old)
+    open('../'+f,'wb').write(b); return '/'+f
+_jsf,_cssf=_asset('app','js',_js),_asset('app','css',_css)
+_page=shell.replace('<style>'+css+'</style>','<style>'+_min(css[_sp0:_sp1],'css')+'</style>')
+_page,_n1=re.subn(r'<!-- >>> the app.s own CSS goes here.*?-->',lambda m:'<link rel="stylesheet" href="%s" onerror="hfAgain(this.href)">'%_cssf,_page)
+_page=_page.replace('<script>'+_js+'</script>','<script src="%s" onerror="hfAgain(this.src)"></script>'%_jsf)
+if _n1!=1 or _page.count('<style>')!=1 or len(_page)>200000: sys.exit('index.html was not split as expected')
+_page=re.sub(r'<!--.*?-->\n?','',_page,flags=re.S)
+open('../index.html','w').write(_page)
+print('page %d KB, code %d KB, css %d KB'%tuple(os.path.getsize('../'+f.lstrip('/'))//1024 for f in ('index.html',_jsf,_cssf)))
 # ── the TV's page, app.hitfat.io/play (24 Dec 2026) ──
 # Its line to the phone and its QR code are the app's own files, so the two ends cannot drift apart.
 _tv=rd('tvpage.html'); _club=rd('club.js')
