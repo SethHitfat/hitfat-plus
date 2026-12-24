@@ -74,8 +74,10 @@ function dayStatus(kcal){
    gradient and type; swap in photos when the shoot happens.                   */
 
 let eatSeg='today';
-const EAT_SEGS=[['today','Today'],['plan','Plan'],['log','Log'],['journal','Journal'],['learn','Learn']];
-function setEatSeg(s){ eatSeg=s; renderEat(); $('screen').scrollTop=0; }
+/* Log joined Today (24 Dec 2026): both added food and both listed the day's.
+   'log' still arrives from older links, and lands on Today. */
+const EAT_SEGS=[['today','Today'],['plan','Plan'],['journal','Journal'],['learn','Learn']];
+function setEatSeg(s){ eatSeg=s==='log'?'today':s; renderEat(); $('screen').scrollTop=0; }
 
 function egrad(c1,c2,ac){
   return 'radial-gradient(circle at 80% 10%,'+hexA(ac,.35)+',transparent 58%),linear-gradient(158deg,'+c1+','+c2+' 82%)';
@@ -96,7 +98,6 @@ function renderEat(){
   $('eat-segs').innerHTML=eatHead()+'<div class="obseg eseg">'+EAT_SEGS.map(s=>
     '<button class="'+(eatSeg===s[0]?'on':'')+'" onclick="setEatSeg(\''+s[0]+'\')">'+s[1]+'</button>').join('')+'</div>';
   if(eatSeg==='plan') return eatPlan();
-  if(eatSeg==='log')  return eatLog();
   if(eatSeg==='journal') return eatJournal();
   if(eatSeg==='learn') return eatLearn();
   eatToday();
@@ -212,15 +213,24 @@ function eUsuals(){
   return fsec('Your usuals','One tap logs it.')+'<div class="hscroll efits us">'+favs.map((f,i)=>{ const ph=eDishPic(f.bm||f.name);
     return '<button class="efit'+(ph?'':' np')+'" onclick="logFav('+i+')"'+(ph?' style="background-image:url(\''+ph+'\')"':'')+'><span class="ov"></span><span class="ad">'+glyph('plus')+'</span><span class="tx"><b>'+hesc(f.bm||f.name)+'</b><em>'+f.kcal+' kcal</em></span></button>'; }).join('')+'</div>';
 }
+/* a meal tapped opens under its row: its dishes, to add to or take out */
+let _eOpen='';
+function eKeep(){ const y=$('screen').scrollTop; renderEat(); $('screen').scrollTop=y; }
+function eOpenSlot(k){ _eOpen=_eOpen===k?'':k; eKeep(); }
+function eSlotPanel(s){
+  const rows=mealsFor().map((m,i)=>({m,i})).filter(x=>(x.m.slot||'snack')===s.k); if(!rows.length) return '';
+  return '<div class="elslot"><div class="els-h" onclick="openManualAt(\''+s.k+'\')"><b>'+s.n+'</b><span>'+rows.reduce((a,x)=>a+(x.m.kcal||0),0).toLocaleString()+' kcal</span>'+
+    '<button class="nadd" aria-label="Add to '+s.n+'" onclick="event.stopPropagation();openManualAt(\''+s.k+'\')">'+glyph('plus')+'</button></div>'+rows.map(x=>journalCard(x.m,iso(0),x.i,1)).join('')+'</div>';
+}
 function eMealCard(s,items,n){
   const kc=items.reduce((a,m)=>a+(m.kcal||0),0), aim=Math.round((n.cal||0)*SLOT_SHARE[s.k]/10)*10;
   const mk=E_MW[s.k], pl=(typeof mwGet==='function')?mwGet((new Date().getDay()+6)%7,mk,0):null,
         ate=pl&&!!((HF.data.myWeek||{}).ate||{})[iso(0)+':'+mk], add='event.stopPropagation();openManualAt(\''+s.k+'\')';
   if(items.length){
     const wp=items.filter(m=>mealPhoto(m)), ph=wp.length?mealPhoto(wp[wp.length-1]):'', lead=wp.length?wp[wp.length-1]:items[items.length-1];
-    return '<div class="emeal on'+(ph?'':' np')+'" onclick="setEatSeg(\'log\')"'+(ph?' style="background-image:url(\''+ph.replace(/'/g,'%27')+'\')"':'')+'><span class="ov"></span>'+
+    return '<div class="emeal on'+(ph?'':' np')+(_eOpen===s.k?' sel':'')+'" role="button" aria-expanded="'+(_eOpen===s.k)+'" onclick="eOpenSlot(\''+s.k+'\')"'+(ph?' style="background-image:url(\''+ph.replace(/'/g,'%27')+'\')"':'')+'><span class="ov"></span>'+
       '<span class="em-k">'+s.n+'</span><button class="nadd" aria-label="Add to '+s.n+'" onclick="'+add+'">'+glyph('plus')+'</button>'+
-      '<div class="ths"><b>'+hesc(lead.bm||lead.name||s.n)+'</b><span>'+kc.toLocaleString()+' kcal'+(items.length>1?' · '+items.length+' items':'')+'</span></div></div>';
+      '<div class="ths"><b>'+hesc(lead.bm||lead.name||s.n)+'</b><span>'+kc.toLocaleString()+' kcal'+(items.length>1?' · '+items.length+' items':'')+(_eOpen===s.k?'':' ›')+'</span></div></div>';
   }
   if(pl&&!ate) return '<div class="emeal pl" onclick="openManualAt(\''+s.k+'\')" style="background-image:url(\''+pl.r.img+'\')"><span class="ov"></span><span class="em-k">'+s.n+'</span>'+
     '<div class="ths"><small>Planned · My Week</small><b>'+hesc(pl.r.n)+'</b><button onclick="event.stopPropagation();ePlanLog(\''+mk+'\')">'+glyph('check')+'Log '+pl.r.k+' kcal</button></div></div>';
@@ -295,13 +305,14 @@ function eatToday(){
 
   let h=(typeof packStrip==='function'?packStrip('eat'):'')+eHero(n,t,budget,st)+
     '<div class="emacs">'+eMac('Protein',t.p,n.pt,'pr')+eMac('Carbs',t.c,n.ct,'')+eMac('Fat',t.f,n.ft,'')+'</div>'+
-    '<div class="eqks">'+eQuick('photo','Scan',contentOpen()?'':scanLeft()+' free left','openScan()',1)+eQuick('pencil','Type it','','openManual()')+eQuick('bottle','Drink','','drOpen()')+
-      eQuick('run','Exercise',burned?'+'+burned.toLocaleString()+' kcal':'','openBurn()')+'</div>';
+    '<div class="eqks five">'+eQuick('photo','Scan','','openScan()',1)+eQuick('qr','Barcode','',"openScan('barcode')")+eQuick('pencil','Type it','','openManual()')+eQuick('bottle','Drink','','drOpen()')+
+      eQuick('run','Exercise',burned?'+'+burned.toLocaleString()+' kcal':'','openBurn()')+'</div><div class="eqn">'+hesc(scanAccess().label)+'</div>';
 
   h+=eUsuals();
 
   h+=fsec('Meals',logged?t.kcal.toLocaleString()+' of '+budget.toLocaleString()+' kcal.':'Tap one to fill it.');
-  h+='<div class="emeals">'+SLOTS.map(s=>eMealCard(s,bySlot[s.k]||[],n)).join('')+'</div>'+(typeof drToday==='function'&&drToday().length?drRowHTML():'');
+  h+='<div class="emeals">'+[0,2].map(i=>{ const two=SLOTS.slice(i,i+2), op=two.filter(s=>s.k===_eOpen)[0];
+    return two.map(s=>eMealCard(s,bySlot[s.k]||[],n)).join('')+(op?eSlotPanel(op):''); }).join('')+'</div>'+(typeof drToday==='function'&&drToday().length?drRowHTML():'');
 
   /* more that fits, from the recipe books */
   if(left>=90){
@@ -481,31 +492,6 @@ function eatPlan(){
   const st=$('ewds'), td=st&&st.querySelector&&st.querySelector('.now'); if(td) st.scrollLeft=Math.max(0,td.offsetLeft-18);
 }
 
-/* ── LOG ── */
-function eatLog(){
-  const list=mealsFor(), n=HF.data.nutrition||{}, sa=scanAccess(), tot=mealTotals().kcal;
-  /* the scan as a camera held over a plate; the other ways under it */
-  let h='<div class="eph elscan" style="background-image:url(\'/ladies/img/menu/n06.jpg\')" onclick="openScan()"><span class="ov"></span><span class="vf"><i></i><i></i><i></i><i></i></span>'+
-     '<div class="eph-t"><div class="eh-t">Snap your plate</div><div class="eh-s">AI reads the food and the portions.</div></div>'+
-     '<div class="eph-b"><button class="shut" aria-label="Scan a meal" onclick="event.stopPropagation();openScan()"><span>'+glyph('photo')+'</span></button><div class="eh-s">'+hesc(sa.label)+'</div></div></div>'+
-     '<div class="eqks">'+eQuick('qr','Barcode','',"openScan('barcode')")+eQuick('pencil','Type it','','openManual()')+eQuick('bottle','Drink','','drOpen()')+eQuick('run','Exercise','','openBurn()')+'</div>';
-  h+=eUsuals();
-  h+=fsec("Today's log",list.length?list.length+(list.length>1?' meals':' meal')+' so far.':'Nothing logged yet today.');
-  if(n.cal){
-    const left=n.cal-tot, pct=Math.min(100,Math.round(tot/n.cal*100));
-    h+='<div class="elsum"><div class="elsum-h"><b>'+tot.toLocaleString()+'</b><span> / '+n.cal.toLocaleString()+' kcal</span>'+
-       '<em class="'+(left<0?'over':'')+'">'+(left<0?(-left).toLocaleString()+' over':left.toLocaleString()+' left')+'</em></div>'+
-       '<div class="emb-t"><i style="width:'+pct+'%;background:'+(left<0?'#8A0A10':'#E30613')+'"></i></div></div>';
-  }
-  /* every meal, its dishes with their pictures; the delete keeps the dish's index in the day (delMeal) */
-  SLOTS.forEach(s=>{
-    const rows=list.map((m,i)=>({m,i})).filter(x=>(x.m.slot||'snack')===s.k), kc=rows.reduce((a,x)=>a+(x.m.kcal||0),0), aim=n.cal?Math.round(n.cal*SLOT_SHARE[s.k]/10)*10:0;
-    h+='<div class="elslot'+(rows.length?' on':'')+'"><div class="els-h" onclick="openManualAt(\''+s.k+'\')"><b>'+s.n+'</b><span>'+(rows.length?kc.toLocaleString()+' kcal':aim?'Aim for '+aim.toLocaleString()+' kcal':'Nothing yet')+'</span>'+
-       '<button class="nadd" aria-label="Add to '+s.n+'" onclick="event.stopPropagation();openManualAt(\''+s.k+'\')">'+glyph('plus')+'</button></div>'+
-       rows.map(x=>journalCard(x.m,iso(0),x.i,1)).join('')+'</div>';
-  });
-  $('eat-body').innerHTML=h;
-}
 function logFav(i){
   const f=(HF.data.favs||[])[i]; if(!f) return;
   const b=typeof mrBefore==='function'?mrBefore():0;
@@ -564,7 +550,7 @@ function logMeal(m){
   if(typeof scMealLogged==='function') scMealLogged(m);
   return id;
 }
-function delMeal(i){ const d=iso(0); (HF.data.meals[d]||[]).splice(i,1); HF.save(); renderEat(); }
+function delMeal(i){ const d=iso(0); (HF.data.meals[d]||[]).splice(i,1); HF.save(); eKeep(); }
 
 /* ── ACTIVITY BURN ── */
 function openBurn(){ $('burnsheet').classList.add('on'); $('sheetbg').classList.add('on'); renderBurn(); }
