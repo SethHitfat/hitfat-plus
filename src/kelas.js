@@ -1988,7 +1988,7 @@ function kelasMeRow(){
     const m=kelasMain();
     return grow('qr','HITFAT Class', kelasActive()&&m?'Until '+kelasDate(m.end_date):'Ended','openKelas()');
   }
-  return grow('building','HITFAT HQ class member?','Connect','openKelasLink()');
+  return grow('building','Class member?','Connect','openKelasLink()');
 }
 function kelasPaywallLine(){
   if(!KELAS_LIVE || kelasLinked()) return '';

@@ -773,54 +773,55 @@ function progClipsReady(p){
   return (_clipsReady[p.id]=ok);
 }
 
-/* ── ME ── */
+/* ── ME ──
+   The person first (24 Dec 2026): who they are with today's Bara, the plan as
+   a picture with their week on it, then the rows. The membership sits in the
+   profile card; someone without one gets the offer as a poster. */
+const ME_PIC={'Lose fat':['br-fatloss','br-beginner'],'Get stronger':['br-strength','br-equipment'],'Move better':['br-core','br-recovery'],'Get started':['br-quick','br-beginner']};
+const ME_SAY=['','Jom gerak!','Sikit lagi!','Dah panas!','Padu!'];
+function meWoman(){ return ((HF.data.nutrition||{}).gender)==='female'; }
+/* Edit Plan, opened on the part that was tapped */
+function meEdit(tab){ startOnboarding(); _obTab=tab; renderOb(); }
+function meSwitch(on,go,label){
+  return '<button class="mesw'+(on?' on':'')+'" role="switch" aria-checked="'+(!!on)+'" aria-label="'+label+'" onclick="'+go+'"><i></i></button>';
+}
+function meSince(){
+  const d=Object.values(HF.data.sessions||{}).map(s=>s&&s.date).filter(Boolean).sort()[0];
+  return d?'Training since '+fmtDate(d):'Your first workout starts your story';
+}
+function meHero(tier,until){
+  const p=HF.data.prefs||{}, name=(p.name||'').trim(), st=(typeof scStreak==='function')?scStreak().n:liveStreak(), n=pgWorkoutsAll(), m=pgMinsAll();
+  const lv=typeof scScore==='function'?scLevel(scScore(iso(0),scWorkoutDays())):2;
+  const stat=(v,l)=>'<div onclick="switchTab(\'progress\')"><b>'+v+'</b><span>'+l+'</span></div>';
+  return '<div class="mehr"><div class="mehr-top"><button class="meav" onclick="_mePhoto=!_mePhoto;renderMe()" aria-label="Profile photo">'+avatarHTML(88)+'<span class="meav-cam">'+glyph('photo')+'</span></button>'+
+      '<div class="mehr-b" onclick="switchTab(\'home\')" role="button" aria-label="Bara today"><span data-noi18n>'+ME_SAY[lv]+'</span><img src="/img/mascot/m'+lv+'.png" alt=""></div></div>'+
+    '<div class="mehr-n"'+(name?'':' onclick="meEdit(\'goal\')"')+'>'+hesc(name||'Set your name')+'</div>'+
+    '<div class="mehr-s">'+meSince()+'</div>'+mePhotoHTML()+
+    '<div class="mehr-st">'+stat(st,'day streak')+stat(n,n===1?'workout':'workouts')+(m>=60?stat(pg1(m/60),'hours'):stat(m,'minutes'))+'</div>'+
+    '<div class="mehr-m" onclick="openStore()"><div><b>'+(tier==='coach'?'HITFAT+ Coach':tier?'HITFAT+ Member':'Free account')+'</b><span>'+
+      (tier?(until?'Until '+fmtDate(until):'All Access'):'3 free scans a month')+'</span></div><i>'+(tier?'Manage':'See plans')+'</i></div></div>';
+}
+function mePlan(){
+  const p=HF.data.prefs||{}, pic=(ME_PIC[p.goal]||ME_PIC['Get started'])[meWoman()?1:0];
+  const list=(Array.isArray(p.dayList)&&p.dayList.length)?p.dayList:obDefaultDays(p.days||3);
+  const done=typeof scWorkoutDays==='function'?scWorkoutDays():{}, today=(new Date().getDay()+6)%7;
+  const chip=(v,tab)=>v?'<button onclick="event.stopPropagation();meEdit(\''+tab+'\')">'+hesc(v)+'</button>':'';
+  return fsec('Your plan','')+'<div class="mepl" onclick="meEdit(\'goal\')"><div class="mepl-p" style="background-image:url(/img/p/'+pic+'.jpg)"><div class="ov"></div>'+
+      '<div class="mepl-t">'+hesc(p.goal||'Pick your goal')+'</div>'+
+      '<div class="mepl-c">'+chip(p.level,'goal')+chip(p.equip,'equip')+'</div></div>'+
+    '<div class="mepl-d" onclick="event.stopPropagation();meEdit(\'schedule\')"><b>'+list.length+(list.length===1?' day':' days')+' a week</b><div class="mepl-w">'+OB_DAY_NAMES.map((d,i)=>{
+      const ok=i<=today&&done[iso(i-today)], on=list.indexOf(i)>=0;
+      return '<div class="'+(ok?'ok':on?'on':'')+(i===today?' now':'')+'" aria-label="'+d+(ok?', trained':on?', training day':', rest')+'"><i>'+(ok?glyph('check'):'')+'</i><span>'+d.slice(0,2)+'</span></div>'; }).join('')+'</div></div>'+
+    '<button class="mepl-e">'+glyph('pencil')+'Edit Plan</button></div>';
+}
 function renderMe(){
-  const p=HF.data.prefs||{}, streak=liveStreak();
-  const w=(HF.data.weight||[]).slice(-1)[0];
-  const signedIn=!!(sb&&HF.userId);
-
-  /* The Fitness+ account sheet: the person in the middle, large, with the
-     one thing they are most likely to change right under their name. */
-  /* one profile card (16 Oct): the avatar, the name, the email and the
-     membership as a chip, Edit Plan beside it, and the three numbers as a
-     strip along the bottom; the streak is the HITFAT Score's, as Progress */
-  const tier=memberTier(), until=memberUntil();
-  const st=(typeof scStreak==='function')?scStreak().n:streak;
-  let h='<div class="hsum"><div class="hsum-l"><div class="t">Me</div></div></div>'+
-    '<div class="meprof mecard"><div class="mec-top"><button class="meav" onclick="_mePhoto=!_mePhoto;renderMe()" aria-label="Profile photo">'+avatarHTML(60)+'<span class="meav-cam">'+glyph('photo')+'</span></button>'+
-    '<div class="mec-tx"><div class="n">'+hesc((p.name||'').trim()||'Set your name')+'</div>'+
-    '<div class="s">'+hesc(HF.email||'Not signed in')+'</div>'+
-    '<span class="mec-chip'+(tier?' on':'')+'">'+(tier==='coach'?'HITFAT+ Coach':tier?'HITFAT+ Member':'Free')+'</span></div>'+
-    '<button class="meedit" onclick="startOnboarding()">Edit Plan</button></div>'+
-    mePhotoHTML()+
-    '<div class="mec-stats">'+
-    '<div onclick="switchTab(\'progress\')"><b>🔥 '+st+'</b><span>'+(st===1?'day streak':'day streak')+'</span></div>'+
-    '<div onclick="switchTab(\'progress\')"><b>'+HF.count()+'</b><span>sessions</span></div>'+
-    '<div onclick="switchTab(\'progress\')"><b>'+(w?w.kg+'<i> kg</i>':'—')+'</b><span>'+(w?'weight':'no weigh-in')+'</span></div></div></div>';
-
-  h+=fsec('Your Plan','')+'<div class="glist">'+
-    grow('target','Goal', p.goal||'Not set', 'startOnboarding()')+
-    grow('chart','Level', p.level||'Not set', 'startOnboarding()')+
-    grow('calendar','Days a week', p.days?p.days+' days':'Not set', 'startOnboarding()')+
-    grow('workout','Equipment', p.equip||'Not set', 'startOnboarding()')+
-    '</div>';
-
-  /* Everything else this account can open, in one place. */
-  /* The membership first — what this account can open, and until when. */
-  if(tier){
-    /* the membership as a brand card, not a row (16 Oct) */
-    h+=fsec('Membership','')+'<div class="memem" onclick="openStore()"><div class="pw-mark">HITFAT<span>+</span></div>'+
-      '<div class="t">'+(tier==='coach'?'Coach member':'Member')+'</div>'+
-      '<div class="s">'+(until?'Until '+fmtDate(until):'All Access')+' · every program, scans and meal plans</div>'+
-      '<span class="memem-b">Manage ›</span></div>'+
-      (AICOACH_LIVE?'<div class="glist">'+grow('spark','AI Coach',(typeof aicPlan==='function'&&aicPlan())?'Your plan':'Get your plan','openAICoach()')+'</div>':'');
-  } else {
-    /* Not a member: the offer, as a poster, not a grey row that says no. */
-    h+='<div class="mepromo" onclick="openStore()"><div class="pw-mark">HITFAT<span>+</span></div>'+
+  const signedIn=!!(sb&&HF.userId), tier=memberTier(), until=memberUntil();
+  let h='<div class="hsum"><div class="hsum-l"><div class="t">Me</div></div></div>'+meHero(tier,until)+mePlan();
+  if(!tier) h+='<div class="mepromo" style="background-image:url(/img/p/'+(meWoman()?'p10':'m3')+'.jpg)" onclick="openStore()"><div class="ov"></div><div class="pw-mark">HITFAT<span>+</span></div>'+
       '<div class="t">Train with everything</div>'+
       '<div class="s">Every program, unlimited meal scans and 14-day meal plans.</div>'+
       '<span class="mepromo-b">See Plans</span></div>';
-  }
+  else if(AICOACH_LIVE) h+='<div class="glist" style="margin-top:12px;">'+grow('spark','AI Coach',(typeof aicPlan==='function'&&aicPlan())?'Your plan':'Get your plan','openAICoach()')+'</div>';
   if(tier==='coach'){
     h+=fsec('Your Coach','')+'<div class="glist">'+
       grow('person','Monthly review','Message coach','coachReview()')+
@@ -839,9 +840,7 @@ function renderMe(){
 
   h+=fsec('Settings','')+'<div class="glist">'+
     '<div class="grow grow-ctl">'+ic('bell')+'<div class="grow-l">Sounds</div>'+
-    '<div class="obseg meseg">'+
-    '<button class="'+((typeof hfSoundOn==='function'&&hfSoundOn())?'on':'')+'" onclick="hfSoundSet(true)">On</button>'+
-    '<button class="'+((typeof hfSoundOn==='function'&&!hfSoundOn())?'on':'')+'" onclick="hfSoundSet(false)">Off</button></div></div>'+
+    meSwitch(typeof hfSoundOn==='function'&&hfSoundOn(),'hfSoundSet('+!(typeof hfSoundOn==='function'&&hfSoundOn())+')','Sounds')+'</div>'+
     '<div class="grow grow-ctl">'+ic('palette')+'<div class="grow-l">Appearance</div>'+
     '<div class="obseg meseg">'+
     '<button class="'+(currentTheme()==='light'?'on':'')+'" onclick="setThemeLight()">Light</button>'+
@@ -854,14 +853,12 @@ function renderMe(){
     (typeof scRamRow==='function'?scRamRow():'')+
     '</div>';
 
-  h+=fsec('About','')+'<div class="glist">'+
+  h+=fsec('Account','')+'<div class="glist">'+
+    (signedIn?'<div class="grow grow-ctl">'+ic('person')+'<div class="grow-l">Signed in<div class="pu-sub">'+hesc(HF.email||'')+'</div></div><button class="pu-how" onclick="signOut()">Sign Out</button></div>':'')+
     grow('doc','Privacy Policy','',"location.href='/privacy'")+
     grow('clipboard','Terms of Use','',"location.href='/terms'")+
-    grow('card','Refund Policy','',"location.href='/refund'")+'</div>';
-
-  if(signedIn) h+='<div class="glist meact"><button class="grow grow-act" onclick="signOut()">Sign Out</button></div>';
-  h+='<div class="glist meact"><button class="grow grow-act danger" onclick="confirmReset()">Reset Progress</button></div>';
-  h+='<p class="mefoot">HITFAT+</p>';
+    grow('card','Refund Policy','',"location.href='/refund'")+'</div>'+
+    '<button class="mereset" onclick="confirmReset()">Reset Progress</button>';
   $('me-body').innerHTML=h;
 }
 
