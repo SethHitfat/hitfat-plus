@@ -673,15 +673,6 @@ html body .t42-logo, html body .t42-banner-logo, html body #splash .tg{
 :root[data-theme="light"] .hhdr .chip{background:#FFFFFF;box-shadow:var(--lift-1);}
 :root[data-theme="light"] .topbar .av2{background:#FFFFFF;box-shadow:var(--lift-1);}
 
-/* ── tab bar: frosted white glass, the active tab in ink with a red dot ── */
-:root[data-theme="light"] .tabs{background:rgba(255,255,255,.80);border:none;
-  -webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8);
-  box-shadow:0 1px 0 rgba(16,16,24,.04), 0 12px 34px rgba(16,16,24,.14);}
-:root[data-theme="light"] .tab.active:not(.tabmid){background:none;color:var(--ink);position:relative;}
-:root[data-theme="light"] .tab.active:not(.tabmid)::after{content:'';position:absolute;left:50%;bottom:1px;width:5px;height:5px;
-  margin-left:-2.5px;border-radius:50%;background:var(--hitfat);}
-:root[data-theme="light"] .tab.active .ticon{filter:none;}
-
 /* ── segments and chips: ink when chosen, white when not ── */
 :root[data-theme="light"] .seg{background:#FFFFFF;box-shadow:var(--lift-1);}
 :root[data-theme="light"] .seg.on{background:var(--ink);color:#FFFFFF;box-shadow:0 6px 14px rgba(11,11,13,.2);}
@@ -696,21 +687,7 @@ html body .t42-logo, html body .t42-banner-logo, html body #splash .tg{
 .hhdr .w2 .s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 :root[data-theme="light"] .pgscore{background:radial-gradient(110% 90% at 100% 0%, rgba(215,38,30,.38) 0%, transparent 58%), #0A0A0C;}
 
-/* ═══════════════════════════════════════════════════════════════
-   The centre tab: the HF mark, white, on a red disc
-   The mark is the HF of the new HITFAT+ logo (21 Oct 2026, the user's own
-   redraw; img/brand/hfplus-mark.png, white on clear, with its +) used as a mask, so its
-   colour is set here rather than baked into an image. A red disc reads as the one button that starts training — the
-   old near-black plate sat on the white bar like a hole.
-   ═══════════════════════════════════════════════════════════════ */
 :root{ --hf-mark:url("/img/brand/hfplus-mark.png"); }
-.tabmid .tlogo{position:relative;padding:0 !important;border:none !important;
-  background-image:linear-gradient(150deg,#FF5B47 0%,#E3291F 55%,#B8170F 100%) !important;
-  box-shadow:0 6px 16px rgba(215,38,30,.38), 0 0 0 3px var(--tabring,rgba(255,255,255,.9)) !important;}
-.tabmid .tlogo::before{content:'';position:absolute;inset:0;margin:auto;width:28px;height:30px;background:#FFFFFF;
-  -webkit-mask:var(--hf-mark) center/contain no-repeat;mask:var(--hf-mark) center/contain no-repeat;}
-.tab.active.tabmid .tlogo{box-shadow:0 8px 22px rgba(215,38,30,.5), 0 0 0 3px var(--tabring,rgba(255,255,255,.9)) !important;}
-:root:not([data-theme="light"]){ --tabring:rgba(28,28,30,.95); }
 
 /* ═══════════════════════════════════════════════════════════════
    NUTRITION — Eat, the meal-plan wizard and the plan itself
@@ -1139,15 +1116,9 @@ html body .t42-logo, html body .t42-banner-logo, html body #splash .tg{
   background:rgba(0,0,0,.34);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#FFFFFF;}
 .fglass .gly{width:17px;height:17px;stroke:currentColor;}
 .fglass:active{opacity:.7;}
-.fglass.fglass-q{margin-top:8px;color:rgba(255,255,255,.72);background:rgba(0,0,0,.22);}
 :root[data-theme="light"] .fglass{background:rgba(0,0,0,.42);color:#FFFFFF;}
 
 /* plans: the custom plan on gold */
-.fcustom{border-radius:22px;padding:20px;position:relative;overflow:hidden;
-  background:radial-gradient(120% 120% at 100% 0%,rgba(255,236,170,.55) 0%,transparent 55%),
-             linear-gradient(135deg,#3B3220 0%,#7D6A3E 48%,#C9AC6E 100%);}
-.fcustom .t{font-size:22px;font-weight:700;letter-spacing:-.4px;color:#FFFFFF;}
-.fcustom .s{font-size:15px;color:rgba(255,255,255,.86);margin-top:6px;line-height:1.45;max-width:92%;}
 /* top programs: the title block sits at the top, the count at the bottom */
 .fbig{display:block;}
 .fbig .in{position:absolute;left:0;right:0;top:0;}
@@ -3096,15 +3067,6 @@ html body .t42-logo, html body .t42-banner-logo, html body #splash .tg{
 .fmade.fmp .s .fw-lv{margin-left:0;}
 .fmade.fmp .mt{max-width:60%;}
 .fmade.fmp .fglass{align-self:flex-start;}
-.fcustom.fcx{background:#1C1C1E;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);}
-:root[data-theme="light"] .fcustom.fcx{background:#FFFFFF;box-shadow:0 6px 22px rgba(0,0,0,.06);}
-.fcustom.fcx::before,.fcustom.fcx::after{display:none;}
-.fcx-ic{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:rgba(227,6,19,.14);color:#E30613;margin-bottom:12px;}
-.fcx-ic .gly{width:22px;height:22px;}
-.fcustom.fcx .t{color:var(--txt);}
-.fcustom.fcx .s{color:var(--dim);}
-.fcustom.fcx .fglass{background:#E30613;color:#FFFFFF;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;}
-.fcustom.fcx .fglass-q{background:transparent;color:var(--dim);}
 .ncard .ic{display:none;}
 
 /* ── Plans · All Plans: chips and one list (train2.js plRow) ── */
@@ -3131,14 +3093,6 @@ html body .t42-logo, html body .t42-banner-logo, html body #splash .tg{
 
 /* ── Library (16 Oct): four catalogue tiles, the count as the hero; your own things in one card ── */
 .lib-cat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:6px;}
-.lib-t{position:relative;overflow:hidden;border-radius:18px;padding:14px;min-height:124px;cursor:pointer;color:var(--wkt);
-  background:radial-gradient(120% 80% at 100% 0%,rgba(255,255,255,.14),rgba(255,255,255,0) 55%),linear-gradient(165deg,var(--wk) 0%,color-mix(in srgb,var(--wk) 80%,#000) 100%);
-  display:flex;flex-direction:column;justify-content:flex-end;}
-.lib-t:active{transform:scale(.98);}
-.lib-t .fw-ic{right:-14px;bottom:auto;top:-10px;width:92px;height:92px;opacity:.14;}
-.lib-t b{position:relative;font-size:34px;font-weight:900;letter-spacing:-1px;line-height:1;font-variant-numeric:tabular-nums;}
-.lib-t .lt{position:relative;font-size:16px;font-weight:800;margin-top:4px;}
-.lib-t .ls{position:relative;font-size:11px;opacity:.72;margin-top:1px;}
 .lib-mine{background:var(--surface);border-radius:18px;overflow:hidden;}
 .lib-mine .row{display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;border-top:.5px solid var(--sep);}
 .lib-mine .row:first-child{border-top:0;}
@@ -3220,9 +3174,6 @@ html body .t42-logo, html body .t42-banner-logo, html body #splash .tg{
 .etile b i{font-style:normal;font-size:11px;font-weight:600;color:var(--dim2);}
 .etile span:not(.ic){display:block;font-size:11px;color:var(--dim2);margin-top:1px;}
 .etools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
-.lib-t.etool{min-height:104px;padding:12px;}
-.lib-t.etool .lt{font-size:14px;line-height:1.15;}
-.lib-t.etool .fw-ic{width:70px;height:70px;right:-10px;top:-8px;}
 /* Eat · Plan: the meal plan card on its food shot */
 .fmade.emade2{min-height:250px;}
 .emade2 .fm-ph{width:64%;background-position:70% 50%;}
@@ -3314,9 +3265,6 @@ html body .t42-logo, html body .t42-banner-logo, html body #splash .tg{
 
 /* ── Eat · Learn (16 Oct): courses as colour tiles, Academy modules as folding cards ── */
 .lcourses{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
-.lib-t.lct{margin:0;min-height:128px;}
-.lib-t.lct b i{font-style:normal;font-size:14px;font-weight:700;letter-spacing:0;opacity:.8;}
-.lib-t.lct .lt{font-size:14px;line-height:1.15;}
 .ac-in-eat .ac-hero{margin-top:0;}
 .ac-mod.acg{margin:0;border-radius:18px;background:var(--surface);overflow:hidden;}
 .ac-mod.acg + .ac-mod.acg{margin-top:10px;}
@@ -4790,9 +4738,6 @@ button.kl-tile.kl-tgo{display:block;width:100%;border:0;font:inherit;text-align:
 .fwr .th.pdx-dt,.pdx-dt{display:flex;flex-direction:column;justify-content:flex-end;padding:10px 12px;box-sizing:border-box;color:#FFFFFF;overflow:hidden;
   background:linear-gradient(155deg,var(--a) 0%,var(--b) 100%);}
 .pdx-ep .th.pdx-dt{flex:0 0 38%;width:38%;aspect-ratio:4/3;}
-.pdx-dt::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 80% 15%,rgba(255,255,255,.22),rgba(255,255,255,0) 55%);}
-.pdx-dt .dg{position:absolute;right:-12%;top:-10%;width:66%;opacity:.2;}
-.pdx-dt .dg .gly{width:100%;height:auto;stroke:#FFFFFF;stroke-width:1.4;}
 .pdx-dt .k{position:relative;font-size:11px;font-weight:800;letter-spacing:.16em;opacity:.9;}
 .pdx-dt b{position:relative;font-size:46px;font-weight:900;line-height:.95;letter-spacing:-1.5px;}
 .pdx-dt .ok{position:absolute;right:10px;bottom:10px;width:26px;height:26px;border-radius:50%;background:#FFFFFF;color:#111111;display:grid;place-items:center;}
@@ -8881,12 +8826,6 @@ html body #ramp .rk-post h3{margin:20px 0 13px;font-size:22px;line-height:1.13;l
 #mascot-home .scx-plan+.sc-car{margin-top:26px;}
 
 /* ── the shelves, the membership and the first score, quiet like the posters ── */
-.lib-cat .lib-t{background:var(--surface);color:var(--txt);border-radius:20px;padding:16px;min-height:128px;}
-.lib-cat .lib-t .fw-ic{opacity:1;width:26px;height:26px;right:16px;top:16px;color:#E30613;}
-.lib-cat .lib-t .fw-ic .gly{width:26px;height:26px;stroke:#E30613;}
-.lib-cat .lib-t b{font-size:36px;font-weight:800;letter-spacing:-1.4px;}
-.lib-cat .lib-t .lt{font-weight:600;}
-.lib-cat .lib-t .ls{font-size:13px;color:var(--dim);opacity:1;}
 .pgsk-0{display:flex;flex-direction:column;align-items:center;text-align:center;padding:20px 20px 18px;}
 .pgsk-0 img{width:128px;height:128px;object-fit:contain;}
 .pgsk-0 b{font-size:20px;font-weight:700;letter-spacing:-.4px;color:var(--txt);margin-top:8px;}
@@ -8897,10 +8836,6 @@ html body #ramp .rk-post h3{margin:20px 0 13px;font-size:22px;line-height:1.13;l
 #home,#eat,#train,#progress,#me,#progdetail,#daydetail{animation:hfPage .26s ease-out;}
 @media (prefers-reduced-motion:reduce){#home,#eat,#train,#progress,#me,#progdetail,#daydetail{animation:none}.hpo:not(.sy-hp){transition:none}.hpo:not(.hpo-art):active{transform:none}}
 /* a plan's days: dark tiles with a red mark, so the page's one red thing is Start */
-.fwr .th.pdx-dt,.pdx-dt{background:linear-gradient(155deg,#2A2A2E,#161618);border-radius:16px;}
-.pdx-dt::before{display:none;}
-.pdx-dt .dg{right:10px;top:10px;width:24px;opacity:1;}
-.pdx-dt .dg .gly{stroke:#FF4A4F;stroke-width:1.8;}
 .pdx-dt .k{font-size:12px;font-weight:600;letter-spacing:0;text-transform:capitalize;opacity:.7;}
 .pdx-dt b{font-size:40px;font-weight:800;}
 /* a poster with no photo: near black, a breath of its colour, its mark small */
@@ -9327,3 +9262,56 @@ html body #ramp .rk-post h3{margin:20px 0 13px;font-size:22px;line-height:1.13;l
 #mascot-home .scnx+.sc-car{margin-top:12px;}
 .scx-mood .scx-t b{font-size:16px;font-weight:700;color:var(--txt);}
 @media(max-width:350px){.hsum .t{font-size:26px;}}
+
+/* ═══ Train (24 Dec 2026): the Library in pictures, a plan's days in pictures ═══ */
+.lib-p{position:relative;overflow:hidden;height:132px;border-radius:20px;cursor:pointer;color:#FFFFFF;background:#161618 88% 20%/cover no-repeat;display:flex;flex-direction:column;justify-content:flex-end;padding:0 14px 12px;}
+.lib-p::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.30) 0%,rgba(0,0,0,0) 34%,rgba(0,0,0,.30) 56%,rgba(0,0,0,.84) 100%);}
+.lib-p>*{position:relative;}
+.lib-p small{position:absolute;left:14px;top:11px;font-size:12.5px;font-weight:600;}
+.lib-p b{font-size:20px;font-weight:700;letter-spacing:-.5px;line-height:1.1;}
+.lib-p span{font-size:12.5px;color:rgba(255,255,255,.86);margin-top:2px;}
+.lib-p:active{opacity:.75;}
+.lib-rec .fwr .th{flex:0 0 104px;width:104px;height:78px;border-radius:14px;background-position:50% 18%;}
+.lib-rec .fwr .t{font-size:16px;font-weight:600;}
+.lib-rec .fwr .m{line-height:1.4;}
+.wkrow-s{margin-top:10px;}
+.wkrow-s .wkc{width:128px;height:158px;border-radius:18px;}
+.wkrow-s .wkb{left:12px;right:10px;bottom:11px;}
+.wkrow-s .wkb b{font-size:15px;}
+.wkrow-s .wkb small{font-size:12px;}
+.wkrow-s .wkt{left:8px;top:8px;font-size:11.5px;padding:4px 9px;}
+.fwr .th.pdx-dt{background:#161618 50% 14%/cover no-repeat;border-radius:16px;}
+.pdx-dt::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.10) 0%,rgba(0,0,0,.18) 45%,rgba(0,0,0,.78) 100%);}
+.pdx-ep .tx .t{font-size:16px;font-weight:600;}
+.bldy-x{display:block;margin:12px auto 0;padding:8px 14px;border:0;background:none;color:var(--dim);font:600 14px/1 'Inter',system-ui,sans-serif;cursor:pointer;}
+.hpo-row{scroll-padding-left:18px;}
+/* a day done keeps its picture, darker: see-through, it went grey on the light page */
+.pdx-ep.done .th.pdx-dt{opacity:1;}
+.pdx-ep.done .pdx-dt::before{background:rgba(0,0,0,.52);}
+
+/* ═══ Tab bar (24 Dec 2026): a glass capsule, filled icons, every tab named, and a
+   soft capsule that glides to the one chosen. The user's pick, after a bar they like.
+   The HF disc in the middle never said Train. ═══ */
+.tabs{gap:0;padding:5px;border-radius:99px;background:rgba(30,30,33,.72);border:0;
+  -webkit-backdrop-filter:blur(26px) saturate(1.7);backdrop-filter:blur(26px) saturate(1.7);
+  box-shadow:inset 0 0 0 .5px rgba(255,255,255,.20),inset 0 1px 0 rgba(255,255,255,.08),0 12px 34px rgba(0,0,0,.5) !important;--ti:0;}
+.tabs:has(#tab-eat.active){--ti:1;}
+.tabs:has(#tab-train.active){--ti:2;}
+.tabs:has(#tab-progress.active){--ti:3;}
+.tabs:has(#tab-me.active){--ti:4;}
+.tabs::before{content:'';position:absolute;top:5px;bottom:5px;left:calc(5px + var(--ti) * (100% - 10px) / 5);width:calc((100% - 10px) / 5);
+  border-radius:99px;background:rgba(255,255,255,.15);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.10);
+  transition:left .42s cubic-bezier(.3,1.35,.45,1);}
+.tabs:not(:has(.tab.active))::before{opacity:0;}
+.tab,.tab.active{position:relative;flex:1 1 0;min-width:0;height:52px;padding:0;gap:3px;justify-content:center;border-radius:99px;background:none;
+  color:rgba(255,255,255,.92);font-size:11px;font-weight:600;letter-spacing:0;}
+.tab svg{width:23px;height:23px;fill:currentColor;stroke:none;transition:color .2s;}
+.tabs .tab.active{background:none !important;color:#FFFFFF !important;}   /* the gliding capsule marks it, not a box of its own */
+.tab.active svg{color:#FF3B40;}
+.tab:active{opacity:.6;}
+:root[data-theme="light"] .tabs{background:rgba(255,255,255,.74);
+  box-shadow:inset 0 0 0 .5px rgba(0,0,0,.07),inset 0 1px 0 rgba(255,255,255,.9),0 10px 30px rgba(16,16,24,.16) !important;}
+:root[data-theme="light"] .tabs::before{background:rgba(11,11,13,.08);box-shadow:none;}
+:root[data-theme="light"] .tab,:root[data-theme="light"] .tabs .tab.active{color:#1C1C1E !important;}
+:root[data-theme="light"] .tab.active svg{color:#E30613;}
+@media (prefers-reduced-motion:reduce){.tabs::before{transition:none;}}

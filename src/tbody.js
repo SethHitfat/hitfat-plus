@@ -501,7 +501,7 @@ var _pp=trainingPlans().filter(function(p){ return p.id!=='custom'; })[0];
 HF.data.progress={}; HF.data.progress[_pp.id]=2;
 setTrSeg('foryou'); _fy=document.getElementById('tr-body').innerHTML;
 ok("a member does not see the join card", _fy.indexOf('fyjoin')<0);
-ok("a member with a plan sees Your Plan", _fy.indexOf('Your Plan')>0 && _fy.indexOf('Up Next')>0);
+ok("a member with a plan sees Your Plan", _fy.indexOf('Your Plan')>0 && _fy.indexOf('Today · ')>0);
 ok("...and its next day starts from here", _fy.indexOf("openDay('"+_pp.id+"',"+nextSession(_pp)+")")>0);
 ok("short sessions as a row of posters with Start", _fy.indexOf('Quick Workouts')>0 && _fy.indexOf('class="hpo-play"')>0 && _fy.indexOf('Popular Programs')<0);
 ok("...none of them already in Explore's This Week", (function(){ var ids=trWeekIds(), sec=_fy.slice(_fy.indexOf('Quick Workouts'));
@@ -519,11 +519,11 @@ ok("Made For You leads the page, one wide poster", _ph.indexOf('Made For You')>0
    _ph.indexOf('hpo hpo-w')<_ph.indexOf('Lose fat'));
 ok("...a poster opens its plan", _ph.indexOf("openProgram('"+madeForYou()[0].id+"')")>0);
 ok("...the goal's plans first",  madeForYou()[0].goal==='Fat Loss');
-ok("Build Your Own on its own card", _ph.indexOf('fcustom')>0 && _ph.indexOf('Build Your Own')>0);
+ok("Build Your Own on its own card", _ph.indexOf('bldy')>0 && _ph.indexOf('openCustom()')>0 && _ph.indexOf('Build Your Own')>0);
 /* (16 Oct, after FIIT) every plan once, by goal, as posters: one wide poster
    for the top match, then each plan exactly once in its goal's row */
 ok("every plan once, in its goal's row of posters", ['Lose fat','Build strength','Core'].every(function(k){ return _ph.indexOf('>'+k+'<')>0; }) &&
-   (_ph.match(/class="hpo[ "]/g)||[]).length===trainingPlans().filter(function(p){return p.id!=='custom';}).length+1 && _ph.indexOf('class="nrow"')<0);
+   (_ph.match(/class="hpo[ "]/g)||[]).length===trainingPlans().filter(function(p){return p.id!=='custom';}).length+2 && _ph.indexOf('class="nrow"')<0);   /* + Made For You + Build Your Own */
 ok("the posters' words are live text over the photo as it was shot (24 Dec 2026)", _ph.indexOf('class="hpo-t')>0 && /hpo-ph" style="background-image:url\('\/img\/p\/[\w-]+\.jpg/.test(_ph) && _ph.indexOf('/img/p/mask/')<0);
 ok("no unverifiable 'Top 10 in Malaysia' claim", _ph.indexOf('Top 10 in Malaysia')<0);
 ok("Recovery stays in its own tab, not in Plans", _ph.indexOf('Knee Prehab')<0 && _ph.indexOf('Desk Reset')<0);
@@ -563,7 +563,7 @@ ok("plans lead with Made For You", _plansHtml.indexOf('Made For You')>0 && _plan
 ok("build your own still offered", _plansHtml.toLowerCase().indexOf('build your own')>0);
 setTrSeg('library');
 var lb=document.getElementById('tr-body').innerHTML;
-ok("library: four catalogue tiles and your own things", (lb.match(/class="lib-t"/g)||[]).length===4 && lb.indexOf('lib-mine')>0);
+ok("library: four catalogue tiles and your own things", (lb.match(/class="lib-p"/g)||[]).length===4 && lb.indexOf('lib-mine')>0);
 ok("the Fitness+ list: what HITFAT+ holds, with counts",
    ['Workouts','Programs','Exercises','Collections','In Progress','Saved Meals'].every(function(k){ return lb.indexOf('>'+k+'<')>0; }));
 ok("nothing trained yet: the empty state", HF.count()>0 || lb.indexOf('Your Recently Trained')>0);
@@ -1543,7 +1543,7 @@ ok("five tabs",                  ['home','eat','train','progress','me']
 ok("Train is the middle one",    (function(){
     var order=['home','eat','train','progress','me'];
     return order[2]==='train'; })());
-ok("Train carries the logo slot", !!document.getElementById('tab-train-logo'));
+ok("the tab bar has its five tabs, Train among them", ['home','eat','train','progress','me'].every(function(k){ return !!document.getElementById('tab-'+k); }));
 noThrow("every tab still switches", function(){
   ['home','eat','train','progress','me'].forEach(switchTab); });
 switchTab('home');
@@ -4663,7 +4663,11 @@ print("\n── TRAIN · TIDY (15 Oct 2026) ──");
   ok("...each in its place", PROGRAMS.filter(function(p){ return activityMatch('Fat Loss',p); }).every(function(p){
     var at="openProgram('"+p.id+"')"; return p.weeks ? before.indexOf(at)>0 : after.indexOf(at)>0; }));
   openActivity('Quick');
-  ok("Quick: single workouts of 20 minutes or less", PROGRAMS.filter(function(p){ return activityMatch('Quick',p); }).every(function(p){ return !p.weeks && p.dur<=20; }) && document.getElementById('lib-body').innerHTML.indexOf('frow')>0);
+  ok("Quick: single workouts of 20 minutes or less", PROGRAMS.filter(function(p){ return activityMatch('Quick',p); }).every(function(p){ return !p.weeks && p.dur<=20; }) && document.getElementById('lib-body').innerHTML.indexOf('hpo-sq')>0);
+  (function(){ var k=HF.data.progress, P=findProg('sig1'); HF.data.progress={sig1:10}; ok("one day number for a plan: the poster says what Home says", hpoCard(P,{}).indexOf('Day '+(nextSession(P)+1)+' of')>0);
+    var c0=contentOpen; contentOpen=function(){return true;}; trSeg='explore'; _trPick=false; trOpen(); ok("Train opens on For You with a plan under way", trSeg==='foryou'); setTrSeg('foryou'); var f=document.getElementById('tr-body').innerHTML;
+    ok("...with the days after it, each with a picture", f.split('class="wkc soon"').length===5 && f.split('/img/p/wk-').length===5);
+    HF.data.progress={}; trSeg='explore'; _trPick=false; trOpen(); ok("...and on Explore without one", trSeg==='explore'); contentOpen=c0; HF.data.progress=k; })();
   setTrSeg('explore');
   ok("Browse fills a 3 × 2 grid", RECOVERY_LIVE || document.getElementById('tr-body').innerHTML.split('class="fbr"').length-1===6);
   switchTab('train');
@@ -5015,7 +5019,7 @@ print("\n── PICTURES INSIDE MATCH THE COVERS ──");
   ok("the big picture inside is the cover, big", pdxHero(sig,'program','x','','',null).indexOf('pdx-hpo')>0 && pdxHero(sig,'program','x','','',null).indexOf('hpo-hero')>0);
   ok("a picture shot lying sits in a band", pdxArt({id:'p17',goal:'Strength',name:'Glute Focus'}).indexOf('land')>0);
   openProgram('sig1'); var h=document.getElementById('pgd-body').innerHTML;
-  ok("the days are numbered tiles in the plan's colour, no repeated photo", h.indexOf('pdx-dt')>0 && h.indexOf('<span class="k">DAY</span><b>1</b>')>0 && h.indexOf("background-image:url('/img/p/sig1.jpg');background-size")<0);
+  ok("the days are numbered tiles on a picture of their kind of training, not the plan's own photo", h.indexOf('pdx-dt')>0 && h.indexOf('/img/p/wk-')>0 && h.indexOf('<span class="k">DAY</span><b>1</b>')>0 && h.indexOf("background-image:url('/img/p/sig1.jpg');background-size")<0);
   ok("each day's focus as a glyph", pdxDayGlyph('Upper Strength')==='workout' && pdxDayGlyph('Conditioning')==='flame' && pdxDayGlyph('Core & Finisher')==='target' && pdxDayGlyph('Lower Strength')==='steps');
   ok("a program with no studio photo still gets the palette", hpoArt({id:'zz',goal:'Core',name:'x'}).indexOf('hpo-flat')>0 && hpoArt({id:'zz',goal:'Core',name:'x'}).indexOf('hpo-gly')>0);
   ok("MAK2FIT 30's cover: her photograph in its own colours, the name in live type", lbPoster('x').indexOf('lb-cover.jpg')>0 && lbPoster('x').indexOf('lb-photo')>0 && lbPoster('x').indexOf('mak2fit-logo-ww.png')>0 && lbPoster('x').indexOf('alt="MAK2FIT 30"')>0);
