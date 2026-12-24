@@ -889,7 +889,7 @@ body:has(#play.on)::before{display:none;}
   <div class="screen" id="screen">
     <div class="topbar">
       <div style="font-weight:800;font-size:20px;letter-spacing:-.3px;">HITFAT<span style="color:var(--hyrox);">+</span></div>
-      <div class="right"><div class="av2" id="topav" style="width:34px;height:34px;font-size:15px;cursor:pointer;" onclick="switchTab('me')">●</div></div>
+      <div class="right"><button class="tme" id="tab-me" aria-label="My profile" onclick="switchTab('me')"><span class="av2" id="topav"></span></button></div>
     </div>
 
     <div id="home" class="pad" style="display:none;">
@@ -1022,7 +1022,6 @@ body:has(#play.on)::before{display:none;}
     <button class="tab" id="tab-eat" onclick="switchTab('eat')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.8a.9.9 0 0 1 1.8 0v5.4h.9V2.8a.9.9 0 0 1 1.8 0v5.4h.9V2.8a.9.9 0 0 1 1.8 0v6.4a3.6 3.6 0 0 1-2.2 3.3v7.4a1.4 1.4 0 0 1-2.8 0v-7.4A3.6 3.6 0 0 1 5 9.200z"/><path d="M19 3v16.900a1.400 1.400 0 0 1-2.800 0V14.600h-1.300a.9.9 0 0 1-.9-.9c0-5.200 1.300-9.300 3.700-11.500.5-.5 1.300-.1 1.300.8z"/></svg>Eat</button>
     <button class="tab" id="tab-train" onclick="switchTab('train')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 10.600h6v2.800H9z"/><rect x="5.900" y="4.600" width="3.900" height="14.800" rx="1.500"/><rect x="14.200" y="4.600" width="3.900" height="14.800" rx="1.500"/><rect x="2.600" y="7.400" width="2.600" height="9.200" rx="1.200"/><rect x="18.800" y="7.400" width="2.600" height="9.200" rx="1.200"/><rect x=".6" y="10.500" width="2.400" height="3" rx="1"/><rect x="21" y="10.500" width="2.400" height="3" rx="1"/></svg>Train</button>
     <button class="tab" id="tab-progress" onclick="switchTab('progress')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.800" y="12.600" width="4.800" height="8.400" rx="1.500"/><rect x="9.600" y="7.800" width="4.800" height="13.200" rx="1.500"/><rect x="16.400" y="3" width="4.800" height="18" rx="1.500"/></svg>Progress</button>
-    <button class="tab" id="tab-me" onclick="switchTab('me')"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.300" r="4.500"/><path d="M12 13.600c-4.900 0-8.400 2.700-8.400 5.900 0 .9.700 1.500 1.600 1.500h13.600c.9 0 1.600-.6 1.600-1.500 0-3.200-3.500-5.900-8.400-5.900z"/></svg>Me</button>
   </div>
   <div id="ramnav"></div>
 </div>

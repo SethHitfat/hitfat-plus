@@ -150,7 +150,7 @@ function boardHTML(kind,d,opt){
      (opt.limit ? '<button onclick="openMonthly()">See the full board ›</button>'
                 : '<button onclick="setLbHide('+(!hidden)+')">'+(hidden?'Show me on the boards':'Hide me from the boards')+'</button>')+'</div>';
   if(opt.limit) return h;
-  if(!(HF.data.prefs&&HF.data.prefs.name)) h+='<div class="lb-note">You show up as "Member" until you add your first name in Me.</div>';
+  if(!(HF.data.prefs&&HF.data.prefs.name)) h+='<div class="lb-note">You show up as "Member" until you add your first name in your profile.</div>';
   if(hidden) h+='<div class="lb-note">You are hidden. Others do not see you; you still see your place.</div>';
   return h;
 }

@@ -1536,14 +1536,12 @@ ok("nothing is sold as recurring", (function(){
     return !claims && stripped.toLowerCase().indexOf('auto-renew')<0; })());
 HF.apply(null); _member(); eatSeg='today';
 
-/* Train sits in the middle of five, and carries the logo rather than a
-   line-drawing icon. */
-ok("five tabs",                  ['home','eat','train','progress','me']
-    .every(function(t){ return !!document.getElementById('tab-'+t); }));
-ok("Train is the middle one",    (function(){
-    var order=['home','eat','train','progress','me'];
-    return order[2]==='train'; })());
-ok("the tab bar has its five tabs, Train among them", ['home','eat','train','progress','me'].every(function(k){ return !!document.getElementById('tab-'+k); }));
+/* (24 Dec 2026) four tabs at the foot; Me opens from the profile in the top bar */
+ok("the tabs, and the profile for Me", ['home','eat','train','progress','me'].every(function(k){ return !!document.getElementById('tab-'+k); }));
+(function(){ var p=HF.data.prefs, n=p&&p.name; HF.data.prefs=p||{}; HF.data.prefs.name=''; updateAvatar();
+  ok("no name yet: the profile shows a person, not a dot", document.getElementById('topav').innerHTML.indexOf('av-none')>0 && document.getElementById('topav').innerHTML.indexOf('●')<0);
+  HF.data.prefs.name='Seth'; updateAvatar(); ok("...with a name, its first letter", document.getElementById('topav').innerHTML.indexOf('S')===0);
+  HF.data.prefs=p; if(p) p.name=n; updateAvatar(); })();
 noThrow("every tab still switches", function(){
   ['home','eat','train','progress','me'].forEach(switchTab); });
 switchTab('home');
