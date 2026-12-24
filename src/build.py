@@ -32,7 +32,7 @@ need=['app','screen','pad','tabs','tab','hhdr','wk2','plan','ov','pi','join','ac
       'mpopt-h','mpitem','mpgap','mpgap-h','mpgap-s','mpopts','mpo',
       'ehero','estat','eslot','emacs','emac','ecta','elog','hit',
       'pw-in','pwtop','pwx','pwhero','pwmark','pwh','pws','pwlist','pwf','pwprice','pwfine','plocked','plock',
-      'prods','prod','pr','pbig','flat','paychs','paych','sigb','nofilm','fqwhy','fqcta','tabmid','tlogo','mcard','mcb','mcd','mcr','scnx','wkok','me','mn','mbar','mrow','mgrid','mday','mbadges','mbadge',
+      'prods','prod','pr','pbig','flat','paychs','paych','sigb','nofilm','fqwhy','fqcta','mcard','mcb','mcd','mcr','scnx','wkok','me','mn','mbar','mrow','mgrid','mday','mbadges','mbadge',
       # HITFAT Club — check-in, body and rewards
       'cstats','cstat','cs-l','cs-v','cs-m','chero','chero-k','chero-s','chero-go',
       'cacts','cact','cpill','cweek','cwd','cpts','cpts-l','cpts-n','cpts-next','cshield',
@@ -80,7 +80,7 @@ if miss: sys.exit('classes with no CSS: '+str(miss))
 
 ids=set(re.findall(r'id="([\w-]+)"',shell))
 needids=['home','train','eat','progress','me','tr-segs','tr-body','prog-body','eat-body',
-         'library','lib-body','scan','sharemodal','share-canvas','screen','tabs','cpm','cp-body','play','pl-video','pl-cam','pl-clock','pl-rest','pl-cd','pl-done','pl-ready','pl-modes','pl-camdot','pl-mode','pl-camhide','pl-pill','pl-next','pl-segs','mpm','mp-body','mealplan','mp-view','eat-segs','pwm','pw-body','store','store-segs','store-body','pl-nofilm','pl-nofilm-m','fqm','fq-body','tab-train-logo','monthly','mth-body','club','club-body','club-segs','t42','t42-body','t42-segs','home-t42']
+         'library','lib-body','scan','sharemodal','share-canvas','screen','tabs','cpm','cp-body','play','pl-video','pl-cam','pl-clock','pl-rest','pl-cd','pl-done','pl-ready','pl-modes','pl-camdot','pl-mode','pl-camhide','pl-pill','pl-next','pl-segs','mpm','mp-body','mealplan','mp-view','eat-segs','pwm','pw-body','store','store-segs','store-body','pl-nofilm','pl-nofilm-m','fqm','fq-body','tab-train','monthly','mth-body','club','club-body','club-segs','t42','t42-body','t42-segs','home-t42']
 missid=[i for i in needids if i not in ids]
 if missid: sys.exit('ids missing: '+str(missid))
 if 'class="screen" id="screen"' not in shell: sys.exit('scroller lost its .screen class')

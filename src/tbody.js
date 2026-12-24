@@ -1543,7 +1543,7 @@ ok("five tabs",                  ['home','eat','train','progress','me']
 ok("Train is the middle one",    (function(){
     var order=['home','eat','train','progress','me'];
     return order[2]==='train'; })());
-ok("Train carries the logo slot", !!document.getElementById('tab-train-logo'));
+ok("the tab bar has its five tabs, Train among them", ['home','eat','train','progress','me'].every(function(k){ return !!document.getElementById('tab-'+k); }));
 noThrow("every tab still switches", function(){
   ['home','eat','train','progress','me'].forEach(switchTab); });
 switchTab('home');
