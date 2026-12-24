@@ -3,13 +3,20 @@
    copies: sampler strip, activity tiles, big programs, gradient browse tiles,
    and a workout list. Content is HITFAT+'s own.                               */
 
-let trSeg='explore';
+let trSeg='explore', _trPick=false, _trAuto=false;
+/* (24 Dec 2026) with a plan under way the first look at Train is For You, where that plan is; without one, Explore.
+   Once a pill is tapped the choice is theirs. */
+function trOpen(){
+  if(_trPick || trSeg!=='explore') return;
+  if(contentOpen() && trainingPlans().some(p=>progDone(p.id)>0&&progDone(p.id)<progDays(p))){ trSeg='foryou'; _trPick=_trAuto=true; }
+}
 const TR_SEGS=[['foryou','For You'],['explore','Explore'],['plans','Plans'],['recovery','Recovery'],['bar','HITFAT BAR'],['library','Library']]
   .filter(s=>BAR_ENABLED || s[0]!=='bar');
 function setTrSeg(s){
   /* Remember where we came from BEFORE overwriting trSeg — openStore() runs
      after this assignment and would only ever see 'store'. */
   if(s==='store' && trSeg!=='store') _storeBackSeg=trSeg;
+  _trPick=true; _trAuto=false;
   trSeg=s; renderTrain(); $('screen').scrollTop=0;
 }
 
@@ -190,7 +197,9 @@ const HPO_MASK=new Set(('wl30 sig1 sig2 sig3 sig4 fl30 lad4 men6 f40 core14 bws8
   'kb1 kb2 kb3 db1 db2 db3 bt1 bt2 ch1 ch2 tw1 tw2 p1 p2 p4 p5 p6 p7 p9 p10 p11 p12 p13 p14 p15 p16 p17 p18 p19 p20 '+
   'p21 p22 p23 p24 p25 p26 p27 p28 p29 p30 p31 p32 p33 p34 c1 c2 c3 hx12 hx8 hxft mula').split(' '));
 function hpoPic(p){ return String(progImg(p)).split('/').pop().replace(/\.\w+(\?.*)?$/,''); }
-function hpoLen(p){ return p.len ? p.len : typeof p.days==='number' ? p.days+' days' : p.oneTime ? progDays(p)+' days' : p.weeks ? (p.weeks.length===1?'1 week':p.weeks.length+' weeks') : p.dur+' min'; }
+function hpoLen(p){ return p.len ? String(p.len).replace(/ sesi$/,' sessions') : typeof p.days==='number' ? p.days+' days' : p.oneTime ? progDays(p)+' days' : p.weeks ? (p.weeks.length===1?'1 week':p.weeks.length+' weeks') : p.dur+' min'; }
+/* the day a plan is on: the next one to train, as Home says it. Counting the days ticked off said Day 11 here and Day 12 there, around a rest day (24 Dec 2026) */
+function hpoDay(p,done){ const gi=p.weeks?nextSession(p):-1; return gi>=0?gi+1:done+1; }
 function hpoCard(p,o){
   o=o||{};
   const c=hpoPal(p), pic=hpoPic(p), cut=hasPhoto(p) && HPO_MASK.has(pic);
@@ -200,7 +209,7 @@ function hpoCard(p,o){
     (hasPhoto(p)?'<div class="hpo-fig"><div class="hpo-ph" style="background-image:url(\''+progImg(p)+'\')'+(pos?';'+pos:'')+'"></div></div>':'')+
     (function(){ const L=o.len!==undefined?o.len:hpoLen(p), k=[o.kick,L].filter(Boolean).join(' · '); return k?'<span class="hpo-len">'+hesc(k)+'</span>':''; })()+lockTag(p)+(o.badge?'<span class="hpo-new">'+o.badge+'</span>':'')+
     '<div class="hpo-t'+(p.name.length>14?' sm':'')+'">'+hesc(p.name)+'</div>'+
-    (going?'<div class="hpo-go"><span>'+(o.ms?(o.ms===true?'Hari':o.ms)+' '+(done+1)+' / '+tot:'Day '+(done+1)+' of '+tot)+'</span><i><b style="width:'+Math.round(done/tot*100)+'%"></b></i></div>'
+    (going?'<div class="hpo-go"><span>'+(o.ms?(o.ms===true?'Hari':o.ms)+' '+(done+1)+' / '+tot:'Day '+hpoDay(p,done)+' of '+tot)+'</span><i><b style="width:'+Math.round(done/tot*100)+'%"></b></i></div>'
           :'<span class="hpo-lv">'+(fin?'✓ Completed':(p.level||''))+'</span>')+
     (o.start||o.go?'<button class="hpo-play" aria-label="Start '+hesc(p.name)+'" onclick="event.stopPropagation();'+(o.go||'playSingle(\''+p.id+'\')')+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button>':'')+'</div>';
 }
@@ -293,6 +302,7 @@ function t42InTrain(){
   return T42_LIVE && typeof T42!=='undefined' && T42.state==='ready' && !!(T42.challenge||T42.past);
 }
 function renderTrain(){
+  trOpen();
   if(trSeg==='t42'){ trSeg='foryou'; if(typeof openT42==='function') openT42(); return; }
   const segs=(t42InTrain()?[['t42','T42']]:[]).concat(TR_SEGS.filter(s=>RECOVERY_LIVE||s[0]!=='recovery'));
   /* The large title over the pills, as Fitness+ puts its name over For You,
@@ -428,7 +438,7 @@ function chRecPick(){
 function chRecMaybe(){
   try{
     if(!contentOpen() || !HF.data.onboarded || !CHALLENGES.length) return;
-    if(CHALLENGES.some(c=>progDone(c.id)>0)) return;
+    if(_trAuto || CHALLENGES.some(c=>progDone(c.id)>0)) return;   /* not on opening Train: only once they tap For You */
     const last=HF.data.chOffer; if(last && Date.now()-last<14*864e5) return;
     if(!$('train') || $('train').style.display==='none' || trSeg!=='foryou') return;
     chRecShow();
@@ -454,6 +464,13 @@ function chRecJoin(id){
   const c=findProg(id); if(!c) return;
   const gi=typeof nextSession==='function'?nextSession(c):0;
   if(gi>=0) openDay(id,gi); else openProgram(id);
+}
+/* the days after the next one, small, under the plan's poster: the line above promises the rest of the week */
+function trNextDays(p,today){
+  const gi=nextSession(p), tot=progDays(p); let out='', i, at;
+  if(gi<0) return '';
+  for(i=gi+1;i<tot&&i<gi+5;i++){ at=sessionAt(p,i); if(!at) break; out+=wkCard(p,i,{at:at,cls:'soon',tag:i===gi+1&&!today?'Tomorrow':'Upcoming'}); }
+  return out?'<div class="wkrow wkrow-s">'+out+'</div>':'';
 }
 function trForYou(){
   const goal=(HF.data.prefs&&HF.data.prefs.goal)||'';
@@ -492,10 +509,12 @@ function trForYou(){
   if(t42InTrain()) h+=t42HomeCard();
 
   if(going.length){
+    const today=scWorkouts(iso(0))>0;
     h+=fsec('Your Plan',going.length>1?'You have '+going.length+' plans going.':'Today, and the rest of the week.');
     /* (16 Oct, after FIIT) the plan under way is its poster: where it is, and the next day starts from the button */
     h+='<div class="hpo-stack">'+going.map(p=>{ const gi=nextSession(p), at=gi>=0?sessionAt(p,gi):null;
-      return hpoCard(p,{wide:true,kick:at?'Up Next · '+(at.day.name||'Day '+(gi+1)):'Every day done',go:at?"openDay('"+p.id+"',"+gi+")":''}); }).join('')+'</div>';
+      return hpoCard(p,{wide:true,len:'',kick:at?(going.length>1?'Up Next · ':today?'Trained today ✓ · Next: ':'Today · ')+(at.day.name||'Day '+(gi+1)):'Every day done',go:at?"openDay('"+p.id+"',"+gi+")":''}); }).join('')+'</div>';
+    if(going.length===1) h+=trNextDays(going[0],today);
   } else {
     h+=fsec('Find Your Plan','Four questions, one match.');
     h+=fqCard();
@@ -644,7 +663,7 @@ function trPlans(){
   let h='';
   const mfy=madeForYou();
   h+=fsec('Made For You','Matched to your goal and level.');
-  if(mfy[0]) h+=hpoCard(mfy[0],{wide:true,kick:'For you'});
+  if(mfy[0]){ const p=mfy[0], gi=progDone(p.id)>0?nextSession(p):-1; h+=hpoCard(p,{wide:true,kick:gi>=0?'Your plan now':'For you',go:gi>=0?"openDay('"+p.id+"',"+gi+")":''}); }
   /* every plan once, by goal, as posters (16 Oct, after FIIT) */
   [['Lose fat','Fat Loss'],['Build strength','Strength'],['Core','Core']].forEach(r=>{
     const ps=multi.filter(p=>p.goal===r[1]); if(!ps.length) return;
@@ -654,16 +673,14 @@ function trPlans(){
   const other=multi.filter(p=>['Fat Loss','Strength','Core'].indexOf(p.goal)<0);
   if(other.length){ h+=fsec('More plans',''); h+='<div class="hscroll hpo-row">'+other.map(p=>hpoCard(p)).join('')+'</div>'; }
 
-  /* Build Your Own: the custom plan, on the gold card */
-  h+=fsec('Build Your Own','Choose the activities and set your schedule.');
-  h+='<div class="fcustom fcx"><span class="fcx-ic">'+glyph('target')+'</span>'+
-     '<div class="t">'+(hasCustom()?'Your Custom Plan':'Custom Plan')+'</div>'+
-     '<div class="s">'+(hasCustom()
-        ? 'Change the activities, days, length or equipment any time — your progress carries over.'
-        : 'Your activities, workout length, days of the week and the equipment you have.')+'</div>'+
-     '<button class="fglass" onclick="openCustom()">'+(hasCustom()?'Edit My Plan':'Build Your Own')+'</button>'+
-     (hasCustom()?'<button class="fglass fglass-q" onclick="cpDelete()">Delete it</button>':'')+
-     '</div>';
+  /* Build Your Own: the custom plan, a poster like the plans above it (24 Dec 2026) */
+  const own=hasCustom(), cc=HPO_PAL.charcoal;
+  h+=fsec('Build Your Own',own?'Change it any time. Your progress carries over.':'Your activities, your days, your equipment.');
+  h+='<div class="hpo hpo-w bldy" onclick="openCustom()" style="--a:'+cc[0]+';--b:'+cc[1]+';--rim:'+cc[3]+'">'+
+     '<div class="hpo-fig"><div class="hpo-ph" style="background-image:url(\'/img/p/br-'+(meWoman()?'equipment':'strength')+'.jpg\');background-position:80% 22%"></div></div>'+
+     '<div class="hpo-t">'+(own?'Your Custom Plan':'Custom Plan')+'</div><span class="hpo-lv">'+(own?'Edit My Plan':'Pick what you like, we build the weeks')+'</span>'+
+     '<button class="hpo-play hpo-btn" aria-label="'+(own?'Edit my plan':'Build your own plan')+'" onclick="event.stopPropagation();openCustom()">'+glyph('sliders')+'</button></div>'+
+     (own?'<button class="bldy-x" onclick="cpDelete()">Delete this plan</button>':'');
 
   /* (16 Oct) the goal rows above hold every plan once; the old All Plans list
      with its filters (plChipsHTML, plListHTML) is no longer shown here */
@@ -680,15 +697,15 @@ function trLibrary(){
   const plans=trainingPlans().filter(p=>p.id!=='custom');
   const going=trainingPlans().filter(p=>progDone(p.id)>0&&progDone(p.id)<progDays(p));
   const done=trainingPlans().filter(p=>progDone(p.id)>=progDays(p)&&progDays(p)>0);
-  /* the catalogue as four colour tiles, the count as the hero (16 Oct) */
+  /* the catalogue as four pictures, like Browse in Explore (24 Dec 2026; four grey boxes with a number until then) */
+  const w=meWoman();
   const cat=[
-    ['workout','Workouts',singles.length,'single sessions',"openLibList('workouts')",'#B3121B','#FFFFFF'],
-    ['clipboard','Programs',plans.length,'week-by-week plans',"openLibList('programs')",'#3A3A3E','#FFFFFF'],
-    ['play','Exercises',libDB().filter(hasClip).length,'moves with video',"openLibrary()",'#2F4A68','#FFFFFF'],
-    ['trophy','Collections',CHALLENGES.length,'challenges',"openLibList('collections')",'#C9962E','#1A1A1A']];
+    ['Workouts',singles.length+' sessions','One at a time',"openLibList('workouts')",w?'p30':'p27'],
+    ['Programs',plans.length+' plans','Week by week',"openLibList('programs')",w?'p14':'p32'],
+    ['Exercises',libDB().filter(hasClip).length+' moves','Each with a video',"openLibrary()",w?'rh3':'p28'],
+    ['Collections',CHALLENGES.length+' challenges','With a finish line',"openLibList('collections')",w?'rh4':'p33']];
   let h='<div class="lib-cat">'+cat.map(c=>
-    '<div class="lib-t" onclick="'+c[4]+'" style="--wk:'+c[5]+';--wkt:'+c[6]+'"><span class="fw-ic">'+glyph(c[0])+'</span>'+
-    '<b>'+c[2]+'</b><div class="lt">'+c[1]+'</div><div class="ls">'+c[3]+'</div></div>').join('')+'</div>';
+    '<div class="lib-p" onclick="'+c[3]+'" style="background-image:url(\'/img/p/'+c[4]+'.jpg\')"><small>'+c[1]+'</small><b>'+c[0]+'</b><span>'+c[2]+'</span></div>').join('')+'</div>';
   /* plans on the go, ready to pick up */
   if(going.length) h+=fsec('Continue','Pick up where you left off.')+'<div class="pl-list">'+going.map(plRow).join('')+'</div>';
   /* the member's own things */
@@ -702,20 +719,21 @@ function trLibrary(){
 
   /* what you trained last */
   const recent=Object.keys(HF.data.sessions||{}).map(k=>Object.assign({key:k},HF.data.sessions[k]))
-    .filter(x=>x&&x.date).sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,8);
+    .filter(x=>x&&x.date).sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,5);
   if(!recent.length){
     h+='<div class="flib-empty">'+glyph('clock')+'<div class="t">Your Recently Trained</div>'+
        '<div class="s">Workouts you finish will show up in your Library.</div></div>';
   } else {
     h+=fsec('Recently Trained','The last sessions you finished.');
-    h+='<div class="pdx-eps">'+recent.map(x=>{
+    h+='<div class="pdx-eps lib-rec">'+recent.map(x=>{
       const pid=String(x.key).replace(/-d\d+$/,'').replace(/-\d{4}-\d\d-\d\d$/,'');
       const p=findProg(pid);
       const when=new Date(x.date); const d=isNaN(when)?'':when.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
       return '<div class="fwr"'+(p?' onclick="openProgram(\''+p.id+'\')"':'')+'>'+
-        '<div class="th" style="background-image:url(\''+(p?progImg(p):IMG.home)+'\');'+thumbCrop(x.name||'',p)+'"></div>'+
+        /* a plan's days by the kind of training: its cover five times over said nothing (24 Dec 2026) */
+        '<div class="th" style="'+(p&&!p.weeks?'background-image:url(\''+progImg(p)+'\');'+thumbCrop(x.name||'',p):'background-image:url(\''+wkPic({name:x.name||''},0)+'\')')+'"></div>'+
         '<div class="tx"><div class="t">'+(x.name||'Workout')+'</div>'+
-        '<div class="m">'+[d, x.mins?x.mins+'min':'', p&&p.name!==x.name?p.name:''].filter(Boolean).join(' · ')+'</div></div></div>';
+        '<div class="m">'+[d, x.mins?x.mins+' min':''].filter(Boolean).join(' · ')+(p&&p.name!==x.name?'<br>'+p.name:'')+'</div></div></div>';
     }).join('')+'</div>';
   }
   $('tr-body').innerHTML=h;
@@ -832,9 +850,10 @@ function openActivity(k){
        '<div style="font-size:13px;color:#8a8a8a;margin-top:6px;line-height:1.6;">Ships with a short screening step first, because some knees should see a physio before any program.</div></div>';
   }
   if(!list.length) h+='<div class="empty">Nothing here yet.</div>';
-  else if(!split) h+=list.map(p=>frow(p)).join('');
-  else h+=fsec('Programs','Multi-week plans')+plans.map(p=>frow(p)).join('')+
-          fsec('Workouts','Single sessions')+singles.map(p=>frow(p)).join('');
+  /* (24 Dec 2026) posters, two to a row, as the Library's shelves are; what is under way full width, to carry on */
+  else if(fromLib) h+='<div class="hpo-stack">'+list.map(p=>{ const gi=k==='Started'&&p.weeks?nextSession(p):-1; return hpoCard(p,{wide:true,go:gi>=0?"openDay('"+p.id+"',"+gi+")":''}); }).join('')+'</div>';
+  else { const grid=a=>'<div class="hpo-grid">'+a.map(p=>hpoCard(p,{cls:'hpo-sq'})).join('')+'</div>';
+    h+=!split?grid(list):fsec('Programs','Multi-week plans')+grid(plans)+fsec('Workouts','Single sessions')+grid(singles); }
   if(k==='Recovery'){
     const mob=libDB().filter(e=>e.m==='Mobility'||e.t==='hold');
     h+=fsec('Mobility &amp; holds')+'<div style="display:flex;flex-direction:column;gap:9px;">'+

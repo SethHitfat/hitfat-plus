@@ -630,7 +630,7 @@ function renderProgram(){
        '<button class="pdx-morebtn" onclick="pdxToggle()">'+(pdxMore?'LESS':'MORE')+'</button>';
 
   if(multi && done>0)
-    h+='<div class="pdx-prog"><div class="pdx-prog-l">Day '+Math.min(done,tot)+' of '+tot+'</div>'+
+    h+='<div class="pdx-prog"><div class="pdx-prog-l">'+Math.min(done,tot)+' of '+tot+' days</div>'+
        '<div class="pdx-prog-r">'+pct+'%</div></div><div class="pbar"><i style="width:'+pct+'%"></i></div>';
 
   /* the sessions, as episodes */
@@ -641,18 +641,17 @@ function renderProgram(){
         '<button class="chip'+((i+1)===curWeek?' y':'')+'" onclick="curWeek='+(i+1)+';renderProgram()">Week '+(i+1)+'</button>').join('')+'</div>';
     const wk=p.weeks[curWeek-1];
     let offd=0; for(let i=0;i<curWeek-1;i++) offd+=p.weeks[i].days.length;
-    const pc=hpoPal(p);
     h+='<div class="pdx-eps">'+(wk.days||[]).map((d,di)=>{
       const gi=offd+di, isDone=gi<done;
       if(d.rest) return '<div class="pdx-rest" onclick="markRest(\''+p.id+'\','+gi+')">'+glyph('moon')+
         '<span>Day '+(gi+1)+' · Rest &amp; recover</span>'+(isDone?'<b>✓</b>':'')+'</div>';
-      /* a numbered tile in the plan's colour, the day's focus as a faint glyph
-         (18 Oct): one photo repeated down the list read as unfinished */
+      /* a numbered tile on a picture of that kind of training (24 Dec 2026), as on
+         Home. Not the plan's own photo: that one repeated down the list read as unfinished */
       return '<div class="fwr pdx-ep'+(isDone?' done':'')+'" onclick="openDay(\''+p.id+'\','+gi+')">'+
-        '<div class="th pdx-dt" style="--a:'+pc[0]+';--b:'+pc[1]+'"><span class="dg">'+glyph(pdxDayGlyph(d.name))+'</span>'+
+        '<div class="th pdx-dt" style="background-image:url(\''+wkPic(d,gi)+'\')">'+
           '<span class="k">DAY</span><b>'+(gi+1)+'</b>'+(isDone?'<span class="ok">'+glyph('check')+'</span>':'')+'</div>'+
         '<div class="tx"><div class="t">'+(d.name||'Workout')+'</div>'+
-        '<div class="m">'+(/^Day \d+$/.test(d.name||'')?'':'Day '+(gi+1)+' · ')+(d.ex?d.ex.length:0)+' exercises · '+p.dur+'min</div></div>'+
+        '<div class="m">'+(/^Day \d+$/.test(d.name||'')?'':'Day '+(gi+1)+' · ')+(d.ex?d.ex.length:0)+' exercises · '+p.dur+' min</div></div>'+
         '<span class="pdx-chev">›</span></div>';
     }).join('')+'</div>';
   } else {
