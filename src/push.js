@@ -213,9 +213,9 @@ function hfCopyLink(){
 function pushRow(){
   var st=pushState(), sub={on:'Morning, lunch, 8 pm and bedtime, only with a reason. 3 a day at most',off:'Bara nudges you to check in, log meals and keep your streak',denied:'Blocked in your phone settings',install:'Add HITFAT+ to your Home Screen first',none:'Not supported in this browser'}[st];
   var ctl=(st==='on'||st==='off')?
-    '<div class="obseg meseg"><button class="'+(st==='on'?'on':'')+'" onclick="pushEnable()">On</button><button class="'+(st==='off'?'on':'')+'" onclick="pushDisable()">Off</button></div>':
+    meSwitch(st==='on',st==='on'?'pushDisable()':'pushEnable()',"Bara's reminders"):
     st==='install'?'<button class="pu-how" onclick="pushInstallHelp()">How</button>':'';
-  return '<div class="grow grow-ctl" id="push-row">'+ic('bell')+'<div class="grow-l">Bara\'s reminders<div class="pu-sub">'+sub+'</div></div>'+ctl+'</div>';
+  return '<div class="grow grow-ctl" id="push-row"><img class="mebara" src="/img/mascot/m3.png" alt=""><div class="grow-l">Bara\'s reminders<div class="pu-sub">'+sub+'</div></div>'+ctl+'</div>';
 }
 /* the invitation under the score, once, until it is answered */
 function pushInvite(){
