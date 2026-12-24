@@ -28,7 +28,7 @@ function tabBubble(){
   var copy=function(){ var h=tabs.map(function(t){ return '<span class="tab">'+t.innerHTML+'</span>'; }).join(''); lens.forEach(function(l){ l.copy.innerHTML=h; }); };
   var draw=function(){
     var tw=W/tabs.length, sp=Math.min(Math.abs(v)*.014,20), G=Math.max(0,Math.min(1.12,g));
-    var w=tw-6*G+sp, q=(BH-H)/2, a0=(q+8)*G-sp*.17, b0=(q+DN)*G-sp*.17, h=H+a0+b0, l=x-w/2, t=-a0, r=h/2-(h/2-34)*Math.min(1,G)*.35, up=g>.02;
+    var w=tw+10-12*G+sp, q=(BH-H)/2, a0=(q+8)*G-sp*.17, b0=(q+DN)*G-sp*.17, h=H+a0+b0, l=x-w/2, t=-a0, r=h/2-(h/2-34)*Math.min(1,G)*.35, up=g>.02;
     [bub,rim].forEach(function(e){ var s=e.style; s.left=(X0+l)+'px'; s.top=(Y0+t)+'px'; s.width=w+'px'; s.height=h+'px'; s.borderRadius=r+'px'; s.opacity=on?(e===bub?1-Math.min(1,g)*.8:Math.min(1,Math.max(0,g))):0; });
     rim.style.setProperty('--d',Math.max(0,a0-q)+'px'); rim.style.setProperty('--e',Math.max(0,b0-q)+'px');
     if(!up||!on){ clip(row,''); lens.forEach(function(l){ l.el.style.visibility='hidden'; }); bar.classList.remove('tbup'); return; }
