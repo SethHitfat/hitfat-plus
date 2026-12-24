@@ -299,7 +299,7 @@ function ramHomeCard(){
 /* the Program row on Home: for someone who has not bought it */
 function rfHomeTile(){
   if(!ramLive() || rfOwned() || ramPhase()==='after') return '';
-  return typeof hpoTile==='function' ? hpoTile({t:RF_NAME, kick:RF_PRICE?'RM'+RF_PRICE:'Akan datang', lv:'30 hari · lelaki & wanita', pal:'red', glyph:'moon', go:'openRam()'}) : '';
+  return typeof hpoTile==='function' ? hpoTile({t:RF_NAME, kick:RF_PRICE?'RM'+RF_PRICE:'Coming soon', lv:'30 days · men & women', pal:'red', glyph:'moon', go:'openRam()'}) : '';
 }
 
 /* ── Today's Plan rows (score2.js scPlanHTML) ── */

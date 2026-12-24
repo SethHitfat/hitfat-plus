@@ -87,7 +87,7 @@
 :root:not([data-theme="light"]) :is(.t42-stage,.t42-banner){
   background:radial-gradient(120% 90% at 100% 0%, rgba(237,28,36,.34) 0%, transparent 58%), #1C1C1E !important;
   border:1px solid var(--one-red-line);}
-:root:not([data-theme="light"]) :is(.mcard,.sub-card,.ecta){background:#1C1C1E !important;border:none;}
+:root:not([data-theme="light"]) :is(.sub-card,.ecta){background:#1C1C1E !important;border:none;}
 
 /* ── photo cards: posters with a deep bottom fade ── */
 :root:not([data-theme="light"]) .plan{border-radius:20px;}
@@ -169,7 +169,7 @@
 :root[data-theme="light"] :is(.sub-card,.fyjoin){background:#FFFFFF !important;border:none;}
 /* the month's challenge and the campaign cards are posters with white
    type: they stay dark on the light page, as Fitness+ keeps its artwork */
-:root[data-theme="light"] :is(.mcard,.ecta){background:#1C1C1E !important;border:none;
+:root[data-theme="light"] .ecta{background:#1C1C1E !important;border:none;
   --txt:#FFFFFF; --dim:rgba(235,235,245,.72); --dim2:rgba(235,235,245,.60);}
 :root[data-theme="light"] .fyjoin-grid::after{background:linear-gradient(180deg,transparent,#FFFFFF);}
 

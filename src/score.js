@@ -168,29 +168,30 @@ function scPills(){
 /* Bara's card, first of the swipe cards: what Bara says, and the one thing to do now */
 function scAct(){
   var hs=scHabits(), i, low=null;
-  for(i=0;i<hs.length;i++) if(hs[i].v<1 && (!low || hs[i].v<low.v)) low=hs[i];
+  /* (24 Dec 2026) today's workout has its own Start right above: name the next thing, unless it is all that is left */
+  var plan=(typeof scPlanNext==='function'&&scPlanNext())||(typeof scBurnIsPlan==='function'&&scBurnIsPlan());
+  for(i=0;i<hs.length;i++) if(hs[i].v<1 && !(plan&&hs[i].k==='workout') && (!low || hs[i].v<low.v)) low=hs[i];
+  if(!low) for(i=0;i<hs.length;i++) if(hs[i].v<1) low=hs[i];
   if(!low) return null;
   /* (16 Oct) a day with nothing logged starts with the easiest thing, as the line says: a glass of water */
   if(scScore()===0 && hs.some(function(h){ return h.k==='water'; })) low={k:'water'};
   return {workout:['Start a workout',"scTap('workout')"], meal:['What did you eat?',"scTap('meal')"], water:['+1 glass of water','scWaterTap()'],
           steps:['Add steps',"scSheet('steps')"], fast:['Start your fast',"scTap('fast')"]}[low.k]||null;
 }
-/* the card says where the day stands, Simple's "Success Score" card: the
-   playful lines are Bara's, in the bubble above; this one is the plain truth */
-function scInsight(st){
-  var s=scScore(), h=scHint();
-  if(st.k) return scRustLine(st);
-  if(s>=100) return 'Full score today 🏆 Rest well. Bara will be here tomorrow.';
-  if(s>=SC_PADU) return 'Strong day! Bara is red 🔥 Go for 100: '+h.charAt(0).toLowerCase()+h.slice(1);
-  if(s===0) return 'Log one thing to wake Bara up. Even a glass of water counts.';
-  return '<b>'+(SC_PADU-s)+' points</b> to a strong day, when Bara turns red. '+hesc(h);
+/* (24 Dec 2026) one line with one button, not a card: Bara's bubble and the
+   four circles already say how the day stands. The words open Score insights. */
+function scNext(st){
+  var s=scScore();
+  if(st.k) return st.k==='rust'?['Bara is all messy 🥲','Log one thing today']:['Bara is getting dusty 😟','Log one thing today'];
+  if(s>=100) return ['Full score today 🏆','Rest well. See you tomorrow.'];
+  if(s>=SC_PADU) return ['Go for 100',(100-s)+' points to a full day'];
+  if(s===0) return ['Wake Bara up','Even water counts'];
+  return [(SC_PADU-s)+' points to go','to a strong day, when Bara turns red'];
 }
 function scBellCard(st){
-  var a=st.k?['Fluff Bara up','scWaterTap()']:scAct();
-  return '<div class="scx-coach scx-bell"><div class="scx-k"><i></i>HITFAT SCORE</div>'+
-    '<div class="scx-say" id="sc-say">'+(st.k?hesc(scInsight(st)):scInsight(st))+'</div>'+
-    '<div class="scx-btns">'+(a?'<button class="scx-act" onclick="'+a[1]+'">'+a[0]+'</button>':'')+
-    '<button class="scx-got" onclick="scInsights()">Score insights</button></div></div>';
+  var a=st.k?['Fluff Bara up','scWaterTap()']:scAct(), t=scNext(st);
+  return '<div class="scnx scx-bell"><button class="scnx-t" id="sc-say" onclick="scInsights()" aria-label="Score insights"><b>'+t[0]+'</b><span>'+t[1]+'</span></button>'+
+    (a?'<button class="scx-act" onclick="'+a[1]+'">'+a[0]+'</button>':'')+'</div>';
 }
 /* Bara's bubble, above Bara: cheeky lines, a new one every few seconds
    (Simple's mascot does this), or what was just done */
@@ -234,23 +235,22 @@ function scHTML(){
   if(st.k){ poster=SC_ART.rust||poster; if(!SC_ART.rust) fx='<span class="sc-rustfx" style="-webkit-mask-image:url('+poster+');mask-image:url('+poster+')"></span>'; }
   var img=poster?'<img class="sc-poster" src="'+poster+'" alt="Bara'+(st.k==='rust'?', messy':', level '+lv)+'">'+fx:'';
   var slides=[];
-  if(typeof scCoachHTML==='function') slides.push(scCoachHTML());
   if(typeof scMoodHTML==='function') slides.push(scMoodHTML());
+  if(typeof scCoachHTML==='function') slides.push(scCoachHTML());
   /* not on the Home Screen yet: that card, and not the reminders' (an iPhone gets them only from there) */
   var inst=(typeof hfInstallCard==='function')?hfInstallCard():'';
   var inv=(typeof pushInvite==='function')?pushInvite():'';
   if(inst && pushState()==='install') inv='';
   if(inv) slides.push('<div class="scx-coach scx-push"><div class="scx-k"><i></i>REMINDERS</div><div class="scx-t"><b>Let Bara nudge you</b></div>'+
     '<div class="scx-seth">Morning check-in, lunch, 8 pm and bedtime, only when there is a reason. 3 a day at most.</div>'+inv+'</div>');
-  slides.unshift(scBellCard(st));
-  var base=(typeof scBaseHTML==='function')?scBaseHTML():'';   /* the first 30 days, second after the score card */
-  if(base) slides.splice(1,0,base);
-  if(inst) slides.splice(base?2:1,0,inst);
+  var base=(typeof scBaseHTML==='function')?scBaseHTML():'';   /* the first 30 days, first of the swipe cards */
+  if(base) slides.unshift(base);
+  if(inst) slides.splice(base?1:0,0,inst);
   return '<div class="sc sc-page" style="--scc:'+scRGB(c)+'">'+
     '<div class="sc-stage"><div class="sc-bub" id="sc-bub">'+hesc(scBubText())+'</div>'+scArc(s)+'<div class="sc-bell '+(st.k?'sc-'+st.k:'sc-lv'+lv)+'" id="sc-bell" onclick="scPoke()" role="button" aria-label="Touch Bara">'+img+'</div></div>'+
     '<div class="sc-hs">'+scHabits().map(scRing).join('')+'</div></div>'+
     /* (24 Dec 2026) today's workout right under Bara, on the first screen; the swipe cards after it */
-    (typeof scPlanHTML==='function'?scPlanHTML():'')+scCarHTML(slides);
+    (typeof scPlanHTML==='function'?scPlanHTML():'')+scBellCard(st)+scCarHTML(slides);
 }
 var _scCheered=0;
 /* the swipe cards: their place is kept across a re-render (a tap on a mood
@@ -610,10 +610,6 @@ function scState(){
   if(today) return {k:'', idle:0, back:g>=2};
   var idle=g+1;
   return {k: idle>=3?'rust':idle===2?'dust':'', idle:idle, back:false};
-}
-function scRustLine(st){
-  if(st.k==='rust') return 'Bara is all messy 🥲 '+st.idle+' days with nothing logged. Log one thing today, even a glass of water, to fluff Bara up.';
-  return 'Bara is getting dusty... 😟 Log something today so Bara\'s fur doesn\'t get messy tomorrow.';
 }
 /* back after a rusty spell: once a day */
 function scCheckShine(){

@@ -363,13 +363,13 @@ function homeGoing(){
   const c=[], tp=(typeof scPlanNext==='function'&&scPlanNext()||{}).p, on=id=>!(tp&&tp.id===id);
   if(typeof mfLive==='function'){ mfEnsure();
     const d=mfDone(); if(on(MF_ID) && mfLive() && mfOwned() && d>0 && d<MF_N)
-      c.push(hpoCard(MF,{wide:true,ms:'Sesi',len:'',kick:'Sesi '+(d+1)+' · '+mfMinutes(mfSession(d))+' min',go:'mfOpenSession('+d+')'})); }
+      c.push(hpoCard(MF,{wide:true,ms:'Session',len:'',kick:'Session '+(d+1)+' · '+mfMinutes(mfSession(d))+' min',go:'mfOpenSession('+d+')'})); }
   if(typeof ayLive==='function'){ ayEnsure();
     const nx=ayNext(); if(on(AY30_ID) && ayLive() && ayOwned() && ayDone()>0 && nx<AY_DAYS.length)
-      c.push(hpoCard(AY30,{wide:true,ms:true,len:'',kick:'Hari '+(nx+1)+' · '+ayMinutes(ayDay(nx))+' min',go:'ayOpenDay('+nx+')'})); }
+      c.push(hpoCard(AY30,{wide:true,len:'',kick:'Day '+(nx+1)+' · '+ayMinutes(ayDay(nx))+' min',go:'ayOpenDay('+nx+')'})); }
   if(typeof wlKept==='function' && !(typeof scBurnIsPlan==='function'&&scBurnIsPlan())){
     const nx=wlNext(), tot=WL30_DAYS.length; if(on(WL30_ID) && wlKept() && wlOwned() && wlDone()>0 && nx<tot)
-      c.push(hpoCard(WL30,{wide:true,ms:true,len:'',kick:'Hari '+(nx+1)+' · '+wlMinutes(wlDay(nx))+' min',go:'wlOpenDay('+nx+')'})); }
+      c.push(hpoCard(WL30,{wide:true,len:'',kick:'Day '+(nx+1)+' · '+wlMinutes(wlDay(nx))+' min',go:'wlOpenDay('+nx+')'})); }
   if(typeof lbHomeCard==='function' && on(LB30_ID)) c.push(lbHomeCard());
   if(typeof d6HomeCard==='function') c.push(d6HomeCard());
   const h=c.join('');
@@ -382,18 +382,18 @@ function homeRow(){
   const rfT=(typeof rfHomeTile==='function')?rfHomeTile():'';   /* RAMADHAN FIT 30 (27 Nov 2026): sold on its own, so the row no longer says all of it is in HITFAT+ */
   if(rfT) t.push(rfT);
   if(typeof mfLive==='function'){ mfEnsure();
-    if(mfLive() && !mfDone()) t.push(sq(MF,mfOwned()?'Baru':'RM'+MF_PRICE,MF.len||'12 sesi')); }
+    if(mfLive() && !mfDone()) t.push(sq(MF,mfOwned()?'New':'RM'+MF_PRICE,MF_N+' sessions')); }
   if(typeof ayLive==='function' && sex!=='female'){ ayEnsure();
-    if(ayLive() && !ayDone()) t.push(sq(AY30,ayOwned()?'Baru':'RM'+AY30_PRICE,AY_DAYS.length+' hari')); }
+    if(ayLive() && !ayDone()) t.push(sq(AY30,ayOwned()?'New':'RM'+AY30_PRICE,AY_DAYS.length+' days')); }
   if(typeof wlKept==='function' && !(typeof scBurnIsPlan==='function'&&scBurnIsPlan()) && wlKept() && !wlDone())
-    t.push(sq(WL30,wlOwned()?'':'RM'+WL30_PRICE,WL30_DAYS.length+' hari'));
+    t.push(sq(WL30,wlOwned()?'':'RM'+WL30_PRICE,WL30_DAYS.length+' days'));
   if(typeof lbFull==='function' && sex!=='male' && !lbFull() && lbNext()<LB30_DAYS.length)
-    t.push(P({t:LB30_NAME,kick:'30 hari',lv:'Khas wanita · di rumah',pal:'magenta',img:'/img/p/lad4.jpg',pic:'lad4',pos:'50% 15%',go:"openProgram('"+LB30_ID+"')"}));
+    t.push(P({t:LB30_NAME,kick:'30 days',lv:'For women · at home',pal:'magenta',img:'/img/p/lad4.jpg',pic:'lad4',pos:'50% 15%',go:"openProgram('"+LB30_ID+"')"}));
   if(typeof d6Full==='function' && !d6Full() && d6Next()<D6_TOT) t.push(d6LearnCard());
   if(typeof ifLearnTile==='function') t.push(ifLearnTile());
   if(typeof acHomeCard==='function' && acHomeCard()){
     const nx=acNext(), n=acCount();
-    t.push(P({t:'Nutrition Academy',kick:'Ep '+String(acNum(nx)).padStart(2,'0'),lv:n?n+' / '+AC_EPS.length+' selesai':nx.t,pal:'green',glyph:'play',go:"acOpen('"+nx.id+"')"}));
+    t.push(P({t:'Nutrition Academy',kick:'Ep '+String(acNum(nx)).padStart(2,'0'),lv:n?n+' / '+AC_EPS.length+' done':nx.t,pal:'green',glyph:'play',go:"acOpen('"+nx.id+"')"}));
   }
   const tl=t.filter(Boolean);
   if(!tl.length) return '';
@@ -408,12 +408,12 @@ function homeCourses(){
   /* (9 Nov 2026) for someone with one program and no HITFAT+, each says whose it is */
   const T=(h,own)=>typeof packTile==='function'&&own!==null?packTile(h,own?'own':'lock'):h;
   if(typeof lbFull==='function' && !lbFull() && lbNext()<LB30_DAYS.length)
-    t.push(T(P({t:LB30_NAME,kick:'30 hari',lv:'Khas wanita · di rumah',pal:'magenta',img:'/img/p/lad4.jpg',pic:'lad4',pos:'50% 15%',go:"openProgram('"+LB30_ID+"')"}),lbOwned()));
+    t.push(T(P({t:LB30_NAME,kick:'30 days',lv:'For women · at home',pal:'magenta',img:'/img/p/lad4.jpg',pic:'lad4',pos:'50% 15%',go:"openProgram('"+LB30_ID+"')"}),lbOwned()));
   if(typeof d6Full==='function' && !d6Full() && d6Next()<D6_TOT) t.push(typeof packTile==='function'?packTile(d6LearnCard(),d6Owned()?'own':'RM'+D6_PRICE):d6LearnCard());
   if(typeof ifLearnTile==='function') t.push(T(ifLearnTile(),ifOwned()));
   if(typeof acHomeCard==='function' && acHomeCard()){
     const nx=acNext(), n=acCount();
-    t.push(T(P({t:'Nutrition Academy',kick:'Ep '+String(acNum(nx)).padStart(2,'0'),lv:n?n+' / '+AC_EPS.length+' selesai':nx.t,pal:'green',glyph:'play',go:"acOpen('"+nx.id+"')"}),acLadies()?true:acLocked(nx)?false:null));
+    t.push(T(P({t:'Nutrition Academy',kick:'Ep '+String(acNum(nx)).padStart(2,'0'),lv:n?n+' / '+AC_EPS.length+' done':nx.t,pal:'green',glyph:'play',go:"acOpen('"+nx.id+"')"}),acLadies()?true:acLocked(nx)?false:null));
   }
   if(!t.length) return '';
   return fsec('Courses','Follow along, day by day.')+'<div class="hpo-grid hcourses">'+t.join('')+'</div>';

@@ -80,17 +80,22 @@ function earnedBadges(){
 }
 
 /* ── the card that lives on Home ── */
+/* (24 Dec 2026) a poster like the programs above it, with the days as a ring.
+   The picture changes with the month, a man's or a woman's. */
+const MONTH_PIC=[['quick','core','fatloss','strength'],['recovery','beginner','equipment']];
+function monthRing(pct,txt){
+  const f=Math.max(0,Math.min(100,pct))/100*359.9*Math.PI/180, r=26;
+  return '<div class="mcr"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="'+r+'" class="t"/>'+
+    (pct>0?'<path class="v" d="M30 '+(30-r)+'A'+r+' '+r+' 0 '+(f>Math.PI?1:0)+' 1 '+(30+r*Math.sin(f)).toFixed(2)+' '+(30-r*Math.cos(f)).toFixed(2)+'"/>':'')+'</svg>'+txt+'</div>';
+}
 function monthlyCard(){
-  const p=challengeProgress(), left=daysLeftInMonth();
-  const card='<div class="mcard" onclick="openMonthly()">'+
-    '<div class="mtop"><span class="me">'+glyph(p.c.e)+'</span>'+
-    '<span class="mtag">'+monthName()+' Challenge</span></div>'+
-    '<div class="mn">'+p.c.n+'</div>'+
-    '<div class="mbar"><i style="width:'+p.pct+'%"></i></div>'+
-    '<div class="mrow"><span>'+p.done+' of '+p.target+' days</span>'+
-    '<span>'+(p.complete?'Done ✓':(left+' day'+(left>1?'s':'')+' left'))+'</span></div>'+
-    '<div class="mrank" id="mcard-rank">'+monthRankLine(_lbCache.month&&_lbCache.month.v)+'</div>'+
-    '</div>';
+  const p=challengeProgress(), left=daysLeftInMonth(), L=MONTH_PIC[(typeof meWoman==='function'&&meWoman())?1:0], go=p.target-p.done;
+  const card='<div class="mcard" onclick="openMonthly()" style="background-image:url(\'/img/p/br-'+L[new Date().getMonth()%L.length]+'.jpg\')">'+
+    '<div class="mcb"><small>'+monthName()+' Challenge</small><b>'+p.c.n+'</b>'+
+    '<div class="mcd">'+monthRing(p.pct,p.complete?glyph('check'):'<b>'+p.done+'</b>')+
+    '<div><b>'+(p.complete?'Challenge done':p.done+' of '+p.target+' days')+'</b><span>'+
+    (p.complete?p.done+' days trained this month':(go>left?'':go+' more to finish · ')+left+' day'+(left>1?'s':'')+' left'+(go>left?'. Every one counts.':''))+'</span></div></div>'+
+    '<div class="mrank" id="mcard-rank">'+monthRankLine(_lbCache.month&&_lbCache.month.v)+'</div></div></div>';
   setTimeout(fillMonthRank,0);
   return card;
 }

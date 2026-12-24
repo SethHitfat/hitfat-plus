@@ -1995,5 +1995,5 @@ function lbHomeCard(){
   return '<div class="wl-poster lb-card" onclick="openProgram(\''+LB30_ID+'\')">'+lbPoster('lb-card-poster')+
     '<div class="wl-poster-b"><div class="tx"><div class="k">Day '+(nx+1)+' · '+lbMinutes(d)+' min</div>'+
     '<div class="t">'+d.n+'</div><div class="pbar lb-bar"><i style="width:'+pct+'%"></i></div></div>'+
-    '<button class="bigbtn lb-btn" onclick="event.stopPropagation();lbGo()">'+(first==='plan'?glyph('sliders')+'Bina Pelan Saya':glyph('play')+'Start Day '+(nx+1))+'</button></div></div>';
+    '<button class="bigbtn lb-btn" onclick="event.stopPropagation();lbGo()">'+(first==='plan'?glyph('sliders')+'Build My Plan':glyph('play')+'Start Day '+(nx+1))+'</button></div></div>';
 }
