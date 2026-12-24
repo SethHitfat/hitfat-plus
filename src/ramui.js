@@ -112,7 +112,7 @@ function ruI(k){ return RU_FILL[k]&&!RU_ICON[k] ? '<svg class="fi" viewBox="0 0 
 
 /* ── light or dark is the program's own choice, black unless someone picks Light;
    the rest of the app keeps its own Appearance ── */
-function ruTheme(){ return ramData().th==='light'?'light':'dark'; }
+function ruTheme(){ return hcOn ? currentTheme() : ramData().th==='light'?'light':'dark'; }
 function ruPaintTheme(on){
   var d=document.documentElement, m=document.querySelector&&document.querySelector('meta[name="theme-color"]');
   try{ if(on) d.setAttribute('data-ram',ruTheme()); }catch(e){}
@@ -143,7 +143,8 @@ function ruHead(sg){
    the search box there; a workout has nothing: its START is on the page */
 function ruNav(sg){
   var el=$('ramnav'); if(!el) return;
-  if(!sg){ el.innerHTML=''; return; }
+  if(hcOn){ hcNav(el,sg); return; }
+  el.className=''; if(!sg){ el.innerHTML=''; return; }
   var top=sg, h='', i; for(i=0;i<3&&!RU_TOP[top];i++) top=rfParent(top);
   if(sg==='wk') h+='<label class="lx-find"><span class="gl"></span>'+ruI('wk')+'<b>Smart Search.</b><input id="lx-q" type="search" enterkeyhint="search" autocomplete="off" aria-label="Search workouts" placeholder="Describe your workout" value="'+hesc(ruQ).replace(/"/g,'&quot;')+'" oninput="ruType(this.value)"></label>';
   else if(sg==='mula') h+=rrNext();

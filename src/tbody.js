@@ -6133,6 +6133,28 @@ print("\n── RAMADHAN HITFAT 2027 ──");
       hub.staff=RK.hub.staff=true; ramSet('chat'); ruSh='k:win'; h=rkSheetHTML(); ok("staff can write a question or post today's", h.indexOf("rkAs('ask')")>0 && h.indexOf('rkAskNow()')>0); rkAs('ask'); RK.draft='Apa khabar?'; calls=[]; rkSend(); ok("...sent as a question, once", calls.some(function(c){ return c[0]==='ram_chat_send' && c[1].p_kind==='ask'; }) && !RK.ask);
       ramTrained=tr; HF.data.sessions=sess; pushState=ps; pushEnable=pe; sb.rpc=old;
     })();
+    (function(){
+      /* HITFAT+'s own room, the same pages with room 'h' */
+      var old=sb.rpc, T=ramTester, tr=ramTrained, hh={ok:true,joined:false,staff:false}, L=[M(21,{name:'Lina',body:'Hai <b>semua</b>'})], late=null, rooms=function(){ return calls.map(function(c){ return c[1].p_room; }); };
+      var R=RKS.h, home=function(){ R.asked=0; return hcHomeCard(); }; RK.draft='untuk Ramadhan'; ramTrained=function(){ return false; };
+      sb.rpc=function(f,a){ if(a.p_room!=='h' && !/_(seen|react|report|delete|admin)$/.test(f)) return old(f,a); calls.push([f,a]);
+        return now(f==='ram_chat_hub'?hh:f==='ram_chat_join'?(hh={ok:true,joined:true,staff:false,room:'h',people:2,new:1,push:true,ask:{id:22,body:'Sarapan <i>apa</i>?',n:1,did:false},cheer:{n:3,left:3,got:0}}):f==='ram_chat_feed'?{room:'h',list:L.slice(),more:false}:f==='ram_chat_send'?M(29,{mine:true,body:a.p_body,kind:a.p_kind}):f==='ram_chat_team'?{list:[],me:null}:null); };
+      ramTester=function(){ return false; }; calls=[]; openHfChat(); ok("HITFAT+ Team Chat is hidden: no card, no page, no call", !HFC_LIVE && home()==='' && !hcOn && calls.length===0); ramTester=function(){ return true; };
+      R.uid=null; home(); ok("Home card: asks for its own room, offers Join", calls.length===1 && calls[0][1].p_room==='h' && hcCardHTML().indexOf('<u>Join</u>')>0 && hcCardHTML().indexOf('Question of the Day')<0 && RK===RKS.a);
+      openHfChat(); ok("...opens the rules first, in the app's words", RK===R && hcOn && pg().indexOf('rkJoin()')>0 && pg().indexOf('semua di HITFAT+')>0 && pg().indexOf('Ramadhan')<0 && nv().indexOf('rk-in')<0);
+      calls=[]; rkJoin(); RK.draft='Salam'; rkSend(); ok("...joining, reading and writing all name room h", rkIn() && pg().indexOf('&lt;b&gt;semua')>0 && calls.length>2 && calls.every(function(c){ return /_(seen)$/.test(c[0]) || c[1].p_room==='h'; }) && calls.some(function(c){ return c[0]==='ram_chat_send'; }));
+      ramSet('coach'); ok("Team Chat page: the room, the question as text, the cheers; nothing of Ramadhan's", pg().indexOf('b-hf')>0 && pg().indexOf('Sarapan &lt;i&gt;apa')>0 && pg().indexOf('3 have trained')>0 && !/Ramadhan|kata|siapa|dm'/.test(pg()) && nv().indexOf('lx-nav')<0);
+      ruSh='k:priv'; var h=rkSheetHTML(); ok("Ask Privately says HITFAT+, not the program", h.indexOf(encodeURIComponent('Saya guna HITFAT+'))>0 && h.indexOf('RAMADHAN')<0 && h.indexOf('g:faq')<0); ruSh='k:room'; ok("...and the way out is Home", rkSheetHTML().indexOf('Back to Home')>0); ruSh='k:win'; ok("...nothing to share before something is done", !/Workout done/.test(rkSheetHTML()) && rkSheetHTML().indexOf('gelas air')<0); ruSh='';
+      h=home(); ok("Home card, joined: the question opens its thread", h.indexOf("openHfChat('t:22')")>0 && h.indexOf('Sarapan &lt;i&gt;apa')>0 && h.indexOf('1 answer')>0);
+      /* an answer that comes after the other room was opened */
+      ramSet('chat'); var on=sb.rpc; sb.rpc=function(f,a){ if(f==='ram_chat_feed') return {then:function(f1){ late=f1; return {then:function(){}}; }}; return on(f,a); }; rkLoad(); sb.rpc=on; var d=RK.draft='h sahaja';
+      openRam('chat'); ok("Ramadhan's room again: its own draft, list and colour", !hcOn && RK===RKS.a && RK.draft==='untuk Ramadhan' && RKS.h.draft===d && document.getElementById('ramnav').className==='' && !RK.list.some(function(m){ return m.id===21; }));
+      calls=[]; rkSend(); ok("...and a message there never names room h", calls.length>0 && calls.every(function(c){ return c[1].p_room!=='h'; }));
+      ramTrained=function(){ return true; }; R.did=''; calls=[]; hcPaint(); hcPaint(); ok("a workout is told to the team once, from Home", calls.filter(function(c){ return c[0]==='ram_chat_done' && c[1].p_room==='h'; }).length===1);
+      pushGo('hfcheer'); ok("a notification opens the right room", hcOn && ramSeg==='cheer' && RK===R && pg().indexOf('HITFAT+ Team')>0); pushGo('ramt5'); ok("...and Ramadhan's opens Ramadhan's", !hcOn && ramSeg==='t:5' && RK===RKS.a);
+      hh={ok:false,why:'no_access'}; home(); ok("the server says no: no card", hcCardHTML()==='');
+      sb.rpc=old; ramTester=T; ramTrained=tr; rkStop();
+    })();
     Promise.resolve=keepP; rkStop(); sb=null; HF.userId='u-other'; ramSet('coach'); ok("another account: the room, the draft and the hub are gone", RK.list.length===0 && RK.draft==='' && RK.hub===null);
     delete ramDay(null,1).f; delete rcAnswers()[11]; ramSetTier('reg'); var kt2=ramTrained; ramTrained=function(){ return false; }; ramSet('dm');
     ok("the coach asks how the body feels, then the question, then is done", rkStep()==='feel' && nv().indexOf("rcSetFeel('good')")>0 && (rcSetFeel('good'),rkStep()==='q') && nv().indexOf('rcAnswer(11,1)')>0 && (rcAnswer(11,1),rkStep()==='') && nv().indexOf('Ask in Team Chat')>0);

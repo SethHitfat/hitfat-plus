@@ -28,8 +28,15 @@
    The room lives in Supabase (deploy/64, 65 and 67-ram-*.sql), read and written only
    through its functions. Until 64 is run there, the room says it opens soon; until 67
    is, there are no cheers, questions or notifications and nothing says there are.
-   ES5. */
-var RK={st:'idle',uid:null,hub:null,list:[],more:false,top:null,room:'',q:null,pins:false,draft:'',coach:false,id:0,sure:false,busy:false,n:0,tm:null,at:null,fresh:0,last:'',drawn:false,ask:false,team:null,did:''};
+   ES5.
+
+   The same room, once more, is HITFAT+'s own Team Chat (hfchat.js): rkHf() is where
+   the two read differently. */
+function rkState(is){ return {is:is,st:'idle',uid:null,hub:null,list:[],more:false,top:null,room:'',q:null,pins:false,draft:'',coach:false,id:0,sure:false,busy:false,n:0,tm:null,at:null,fresh:0,last:'',drawn:false,ask:false,team:null,did:''}; }
+/* two rooms: 'a' is this program's, 'h' the app's own (hfchat.js). RK is the one on the screen */
+var RKS={a:rkState('a'),h:rkState('h')}, RK=RKS.a;
+function rkUse(is){ if(RK===RKS[is]) return; rkStop(); RK.busy=false; RK=RKS[is]; }
+function rkHf(){ return RK.is==='h'; }
 var RK_EMO=['❤️','🔥','💪','👏','🤲','😂'];
 var RK_I={
   send:'<path d="M12 19V5.500M6 11.500l6-6 6 6"/>', find:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.500 15.500l5 5"/>', pin:'<path d="M9 3.500h6l-1 6 3.500 3.500v1.500h-11V13L10 9.500zM12 14.500V21"/>',
@@ -43,27 +50,30 @@ function rkSeth(cls){ return '<span class="rc-face'+(cls?' '+cls:'')+'" style="b
 function rkFace(){ return rcC()==='w'?'w':'m'; }
 
 /* ── the server ── */
-function rkRpc(fn,a){
-  return Promise.resolve(sb.rpc('ram_chat_'+fn,a||{})).then(function(r){ if(r && r.error) throw r.error; return r?r.data:null; });
+/* for the room on the screen; its answer is dropped when the other room is there by then. With R: for that room, wherever we are */
+function rkRpc(fn,a,R){
+  var own=!R; R=R||RK; a=a||{}; if(R.is==='h' && /^(hub|join|feed|send|team|done|cheer|push|ask)$/.test(fn)) a.p_room='h';
+  return Promise.resolve(sb.rpc('ram_chat_'+fn,a)).then(function(r){ if(r && r.error) throw r.error; return own && R!==RK ? new Promise(function(){}) : r?r.data:null; });
 }
 function rkWhy(e){ return String((e&&(e.message||e.code))||e||''); }
 /* once when the program opens; again each time Chat does */
-function rkHub(){
-  if(RK.uid!==HF.userId){ rkStop(); RK.uid=HF.userId; RK.st='idle'; RK.hub=null; RK.last=''; RK.at=null; RK.list=[]; RK.room=''; RK.draft=''; RK.coach=RK.ask=false; RK.q=null; RK.pins=false; RK.team=null; RK.did=''; }
-  if(typeof sb==='undefined' || !sb || !sb.rpc || !HF.userId){ RK.st='off'; return; }
-  if(RK.st==='load') return;
-  var was=RK.st, uid=RK.uid; if(was==='idle'||was==='off') RK.st='load';
-  rkRpc('hub').then(function(h){ if(uid===RK.uid) rkHubIs(h||{ok:false}); },function(e){
-    if(uid!==RK.uid) return;
+function rkHub(R,cb){
+  R=R||RK; var k, N;
+  if(R.uid!==HF.userId){ if(R===RK) rkStop(); N=rkState(R.is); for(k in N) if(k!=='tm' && k!=='n') R[k]=N[k]; R.uid=HF.userId; }
+  if(typeof sb==='undefined' || !sb || !sb.rpc || !HF.userId){ R.st='off'; return; }
+  if(R.st==='load') return;
+  var was=R.st, uid=R.uid; if(was==='idle'||was==='off') R.st='load';
+  rkRpc('hub',null,R).then(function(h){ if(uid===R.uid) rkHubIs(h||{ok:false},R,cb); },function(e){
+    if(uid!==R.uid) return;
     /* the functions are not in the database yet, or the phone is offline */
-    if(/PGRST202|could not find the function/i.test(rkWhy(e)+' '+(e&&e.code))) RK.st='off'; else if(was!=='ready') RK.st='err';
-    rkTell();
+    if(/PGRST202|could not find the function/i.test(rkWhy(e)+' '+(e&&e.code))) R.st='off'; else if(was!=='ready') R.st='err';
+    if(R===RK) rkTell(); if(cb) cb();
   });
 }
-function rkHubIs(h){
-  RK.hub=h; RK.st=h.ok?'ready':h.why==='banned'?'ban':'off';
-  if(!RK.room && h.room) RK.room=h.room;
-  rkDid(); rkTell();
+function rkHubIs(h,R,cb){
+  R=R||RK; R.hub=h; R.st=h.ok?'ready':h.why==='banned'?'ban':'off';
+  if(!R.room && h.room) R.room=h.room;
+  if(R===RK){ rkDid(); rkTell(); } if(cb) cb();
 }
 /* draw again only when the answer is not the one on the page: drawing the Chat
    page asks once more, so this is also what ends the asking */
@@ -81,11 +91,11 @@ function rkJoin(){
 /* ── cheers ── */
 function rkCan(){ return rkIn() && !!RK.hub.cheer; }   /* the database has them */
 /* today's session is done: say so to the team, once. A session of another program has no name here */
-function rkDid(){
-  var d=ramToday(), S, k, key=''; if(!rkCan() || RK.did===d || !ramTrained()) return; RK.did=d;
+function rkDid(R){
+  R=R||RK; var d=ramToday(), S, k, key=''; if(!(R.st==='ready' && R.hub.joined && R.hub.cheer) || R.did===d || !ramTrained()) return; R.did=d;
   S=HF.data.sessions||{}; for(k in S) if(k.indexOf('ram-')===0 && k.slice(-11)==='-'+d) key=k.slice(4,-11);
   var w=rfWk(key); if(w) key=w.key;
-  rkRpc('done',{p_key:RAM_SESS[key]?key:''}).then(rkTeamIs,function(){ RK.did=''; });
+  rkRpc('done',{p_key:RAM_SESS[key]?key:''},R).then(function(t){ if(R===RK) rkTeamIs(t); },function(){ R.did=''; });
 }
 function rkTeamIs(t){
   if(!t || !t.list) return; RK.team=t;
@@ -129,7 +139,7 @@ function rkBellSet(on){
 }
 
 /* what is on the page now: the room, a search in it, its pins, or a thread */
-function rkKey(){ return ramSeg+'|'+RK.room+'|'+(RK.q||'')+'|'+RK.pins; }
+function rkKey(){ return ramSeg+'|'+RK.is+'|'+(RK.q||'')+'|'+RK.pins; }
 function rkArgs(before){
   if(ramSeg.indexOf('t:')===0) return {p_parent:+ramSeg.slice(2)};
   var a={p_room:RK.room||null}; if(before) a.p_before=before; if(RK.pins) a.p_pins=true; if(RK.q) a.p_q=RK.q; return a;
@@ -146,7 +156,7 @@ function rkLoad(before){
     RK.top=f.top||null; RK.at=key; rkPaint(before?'keep':down?'down':'');
     if(ramSeg==='chat' && !RK.q && !RK.pins && L.length && !before && RK.room===RK.hub.room && RK.hub.seen!==L[L.length-1].id){ RK.hub.seen=L[L.length-1].id; RK.hub.new=0; rkRpc('seen',{p_id:RK.hub.seen}).then(null,function(){}); }
   },function(e){
-    if(n!==RK.n) return;
+    if(n!==RK.n || key!==rkKey()) return;
     if(/not_found/.test(rkWhy(e))){ toast('That message is gone.'); ramSet('chat'); return; }
     if(/banned/.test(rkWhy(e))){ RK.st='ban'; renderRam(); return; }
     if(RK.at!==key){ var el=$('rk-list'); if(el) el.innerHTML='<div class="rk-mt"><b>The chat did not load</b>Check your connection.<button onclick="rkLoad()">Try again</button></div>'; }
@@ -194,20 +204,20 @@ function rkListHTML(){
   var L=RK.list;
   if(RK.top) return rkRun([RK.top],true)+'<div class="rk-re">'+(L.length?L.length+(RK.top.kind==='ask'?(L.length===1?' answer':' answers'):L.length===1?' reply':' replies'):RK.top.kind==='ask'?'Be the first to answer':'No replies yet')+'</div>'+rkRun(L,true);
   if(!L.length) return RK.q?'<div class="rk-mt"><b>Nothing found</b>Try another word.</div>':RK.pins?'<div class="rk-mt"><b>No pinned messages</b>What the coach pins stays here.</div>':
-    '<div class="rk-mt">'+rkSeth('l')+'<b>Be the first to say salam</b>Bilik ini masih kosong. Kenalkan diri: nama, dari mana, dan satu perkara yang awak nak jaga Ramadhan ini.</div>';
+    '<div class="rk-mt">'+rkSeth('l')+'<b>Be the first to say salam</b>Bilik ini masih kosong. Kenalkan diri: nama, dari mana, dan satu perkara yang awak nak jaga '+(rkHf()?'bulan ini':'Ramadhan ini')+'.</div>';
   return (RK.more?'<button class="rk-old" onclick="rkLoad('+(+L[0].id)+')">Earlier messages</button>':'')+rkRun(L);
 }
 
 /* ── the head of a room ── */
 function rkHead(sg){
-  var back='<button class="lx-ic rf-back" aria-label="Back" onclick="'+(sg.indexOf('t:')===0?'ramSet(\'chat\')':'rkFind(null);ramPick=null;ramSet(\'coach\')')+'">'+ruI('back')+'</button>', who, end='';
+  var back='<button class="lx-ic rf-back" aria-label="Back" onclick="'+(sg.indexOf('t:')===0?'ramSet(\'chat\')':rkHf()&&!rkIn()?'ramBack()':'rkFind(null);ramPick=null;ramSet(\'coach\')')+'">'+ruI('back')+'</button>', who, end='';
   if(sg==='kata') who='<span class="rk-who"><img src="/img/brand/hfplus-duo.png" alt=""><span><b>Coach Updates</b></span></span>';
-  else if(sg==='cheer') who='<span class="rk-who"><span><b>Cheers</b><em>Ramadhan Team</em></span></span>';
+  else if(sg==='cheer') who='<span class="rk-who"><span><b>Cheers</b><em>'+(rkHf()?'HITFAT+':'Ramadhan')+' Team</em></span></span>';
   else if(sg==='dm') who='<span class="rk-who">'+rcFace()+'<span><b>'+hesc(rcCoach().n)+'</b><em>Your Coach</em></span></span>';
   else if(sg.indexOf('t:')===0) who='<span class="rk-who"><span><b>Thread</b><em>Team Chat</em></span></span>';
   else{
     if(RK.q!==null) return '<div class="lx-hd lx-sub rk-hd ram-noprint"><label class="rk-find">'+rkI('find')+'<input id="rk-q" type="search" enterkeyhint="search" maxlength="60" placeholder="Search the chat" aria-label="Search the chat" value="'+hesc(RK.q).replace(/"/g,'&quot;')+'" onchange="rkFind(this.value)"></label><button class="lx-ic" aria-label="Close search" onclick="rkFind(null);renderRam()">'+ruI('x')+'</button></div>';
-    who='<button class="rk-who" onclick="ruSheet(\'k:room\')">'+rkSeth()+'<span><b>Ramadhan</b><em>Team Chat</em></span>'+ruI('down')+'</button>';
+    who='<button class="rk-who" onclick="ruSheet(\'k:room\')">'+rkSeth()+'<span><b>'+(rkHf()?'HITFAT+':'Ramadhan')+'</b><em>Team Chat</em></span>'+ruI('down')+'</button>';
     if(rkIn()) end='<span class="rk-two"><button aria-label="Search" onclick="RK.q=\'\';renderRam();$(\'rk-q\').focus()">'+rkI('find')+'</button><button aria-label="Pinned messages" aria-pressed="'+RK.pins+'" class="'+(RK.pins?'on':'')+'" onclick="RK.pins=!RK.pins;renderRam()">'+rkI('pin')+'</button></span>';
   }
   return '<div class="lx-hd lx-sub rk-hd ram-noprint">'+back+who+'<b></b>'+end+'</div>';
@@ -221,12 +231,12 @@ function rkCard(go,pic,small,name,on){
   var p=typeof pic==='string'?pic:pic[rkFace()==='w'?1:0];
   return '<button class="rk-tp" onclick="'+go+'"><span class="ph" style="background-image:url(\''+p+'\')"></span><span class="rk-tp-b"><small>'+hesc(small)+'</small><b>'+hesc(name)+'</b></span><i class="'+(on?'on':'')+'">'+(on?ruI('check'):rkI('plus'))+'</i></button>';
 }
+function rkAskCard(){ var a=rkIn()&&RK.hub.ask; return (a?'<button class="rk-qd" onclick="ramSet(\'t:'+(+a.id)+'\')"><small>Question of the Day</small><b>'+hesc(a.body)+'</b><span>'+(+a.n?(+a.n)+(+a.n===1?' answer':' answers'):'No answers yet')+'<u>'+(a.did?rkI('talk')+'Read them':'Answer')+'</u></span></button>':''); }
+function rkCheerCard(){ var c=rkCan()&&RK.hub.cheer; return (c?'<button class="rk-chr" onclick="ramSet(\'cheer\')">'+rkI('fire')+'<span><b>'+(+c.got?'You got '+(+c.got)+(+c.got===1?' cheer':' cheers'):'Cheers')+'</b><em>'+(+c.n?(+c.n)+(+c.n===1?' has':' have')+' trained in the last 24 hours':'Nobody in the last 24 hours yet')+'</em></span>'+(+c.left?'<i aria-label="'+(+c.left)+' to cheer">'+(+c.left)+'</i>':ruI('go'))+'</button>':''); }
 function rkHubHTML(){
   var n=rkNew(), nk=rkKataNew(), w=rcWho();
-  var a=rkIn()&&RK.hub.ask, c=rkCan()&&RK.hub.cheer;
   return '<div class="rk-hub"><button class="rk-ban b-m" onclick="ramSet(\'chat\')"><b class="lx-w">Ramadhan<br>Team Chat</b>'+(n?'<i aria-label="'+n+' new messages">'+(n>99?'99+':n)+'</i>':'')+'</button>'+
-    (a?'<button class="rk-qd" onclick="ramSet(\'t:'+(+a.id)+'\')"><small>Question of the Day</small><b>'+hesc(a.body)+'</b><span>'+(+a.n?(+a.n)+(+a.n===1?' answer':' answers'):'No answers yet')+'<u>'+(a.did?rkI('talk')+'Read them':'Answer')+'</u></span></button>':'')+
-    (c?'<button class="rk-chr" onclick="ramSet(\'cheer\')">'+rkI('fire')+'<span><b>'+(+c.got?'You got '+(+c.got)+(+c.got===1?' cheer':' cheers'):'Cheers')+'</b><em>'+(+c.n?(+c.n)+(+c.n===1?' has':' have')+' trained in the last 24 hours':'Nobody in the last 24 hours yet')+'</em></span>'+(+c.left?'<i aria-label="'+(+c.left)+' to cheer">'+(+c.left)+'</i>':ruI('go'))+'</button>':'')+
+    rkAskCard()+rkCheerCard()+
     '<button class="rk-ban b-up" onclick="ramPick=null;ramSet(\'kata\')"><b class="lx-w">Coach<br>Updates</b><img src="/img/brand/hfplus-duo.png" alt="">'+(nk?'<i>NEW</i>':'')+'</button>'+
     '<div class="rk-ln"><span>Explore Topics</span></div>'+
     '<b class="rk-h">Which One Are You?</b><div class="rk-row">'+RC_WHO.map(function(x){ return rkCard('ramSet(\'siapa\')',RK_WHO_PIC[x[0]],w===x?'Your plan':x[5].length+' steps',x[2]+' '+x[1],w===x); }).join('')+'</div>'+
@@ -243,9 +253,10 @@ function rkRoomHTML(){
   if(RK.st==='load'||RK.st==='idle') return '<div class="rk-spin"></div>';
   if(RK.st==='ban') return '<div class="rk-mt"><b>You can’t post here</b>Akses awak ke Team Chat telah ditutup oleh coach. Kalau ini silap, hubungi HITFAT.</div>';
   if(RK.st==='err') return '<div class="rk-mt"><b>The chat did not load</b>Check your connection.<button onclick="RK.st=\'idle\';rkHub();renderRam()">Try again</button></div>';
+  if(RK.st==='off' && rkHf()) return '<div class="rk-mt">'+rkSeth('l')+'<b>Team Chat opens soon</b>Bilik sembang HITFAT+ belum dibuka.<button onclick="ramBack()">Back to Home</button></div>';
   if(RK.st==='off') return '<div class="rk-mt">'+rcFace('l')+'<b>Team Chat opens soon</b>Bilik sembang team belum dibuka. Sementara itu, coach ada di Direct Messages setiap hari.<button onclick="ramSet(\'dm\')">Message your coach</button></div>';
-  return '<div class="rk-join">'+rkSeth('l')+'<b class="lx-w">Team Chat</b><p>Satu bilik untuk semua peserta, <b>lelaki dan wanita</b>. Coach Seth ada di sini.</p><ul>'+RK_RULES.map(function(x){ return '<li>'+x+'</li>'; }).join('')+'</ul>'+
-    '<p>Nama awak di sini: <b>'+hesc(rkMyName())+'</b>. Semua peserta nampak nama, gambar profil dan mesej awak, dan bila awak siap satu sesi supaya mereka boleh beri Cheer.</p><button class="go" onclick="rkJoin()">JOIN THE CHAT</button></div>';
+  return '<div class="rk-join">'+rkSeth('l')+'<b class="lx-w">Team Chat</b><p>Satu bilik untuk '+(rkHf()?'semua di HITFAT+':'semua peserta')+', <b>lelaki dan wanita</b>. Coach Seth ada di sini.</p><ul>'+RK_RULES.map(function(x){ return '<li>'+x+'</li>'; }).join('')+'</ul>'+
+    '<p>Nama awak di sini: <b>'+hesc(rkMyName())+'</b>. '+(rkHf()?'Semua dalam bilik ini':'Semua peserta')+' nampak nama, gambar profil dan mesej awak, dan bila awak siap satu sesi supaya mereka boleh beri Cheer.</p><button class="go" onclick="rkJoin()">JOIN THE CHAT</button></div>';
 }
 /* what stands at the bottom of a room */
 function rkFoot(sg){
@@ -283,15 +294,16 @@ function rkDo(op){
 }
 /* staff: what the next message is */
 function rkAs(k){ var on=!RK[k]; RK.coach=RK.ask=false; RK[k]=on; ruShut(); $('rk-in').focus(); }
-function rkAskNow(){ var k=Math.max(-RAM_PREP,Math.min(ramK(),RAM_DAYS-1)); ruShut(); rkRpc('ask',{p_k:k}).then(function(ok){ toast(ok?'Posted':'Today already has a question'); rkLoad(); },function(){ toast('That did not work. Try again.'); }); }
+function rkAskNow(){ var k=Math.max(-RAM_PREP,Math.min(ramK(),RAM_DAYS-1)); ruShut(); rkRpc('ask',rkHf()?{}:{p_k:k}).then(function(ok){ toast(ok?'Posted':'Today already has a question'); rkLoad(); },function(){ toast('That did not work. Try again.'); }); }
 /* in a thread: their name goes in front, and they hear about it */
 function rkAt(){ var m=rkFindMsg(RK.id), a; if(!m) return; a='@'+m.name+' '; if(RK.draft.indexOf(a)!==0) RK.draft=a+RK.draft; ruShut(); a=$('rk-in'); if(a){ a.focus(); if(a.setSelectionRange) a.setSelectionRange(a.value.length,a.value.length); } }
 function rkCopy(){ var m=rkFindMsg(RK.id); ruShut(); if(m) try{ navigator.clipboard.writeText(m.body).then(function(){ toast('Copied'); },function(){}); }catch(e){} }
 /* a question for HITFAT alone. It opens WhatsApp with the first line written; the rest is theirs to type */
-var RK_WA='Assalamualaikum HITFAT. Saya peserta RAMADHAN FIT 30. Saya nak tanya secara peribadi: ';
+function rkWa(){ return 'Assalamualaikum HITFAT. '+(rkHf()?'Saya guna HITFAT+':'Saya peserta RAMADHAN FIT 30')+'. Saya nak tanya secara peribadi: '; }
 function rkPriv(){ ruSheet('k:priv'); }
 /* today, as it is written down: nothing to share until something is done */
 function rkWins(){
+  if(rkHf()) return hcWins();
   var k=ramK(), d=ramPhase()==='ram'?' · Day '+(k+1)+' / '+RAM_DAYS:ramPhase()==='prep'?' · Prep':'', w=ruOfDay(k), L=[];
   if(ramTrained()) L.push((w?RAM_SESS[w.key].n:'Workout')+' done'+d+' 💪');
   if(rkCan() && +RK.hub.cheer.got) L.push('Got '+(+RK.hub.cheer.got)+(+RK.hub.cheer.got===1?' cheer':' cheers')+' today. Thank you, team 🔥');
@@ -304,7 +316,7 @@ function rkSheetHTML(){
   if(ruSh==='k:win'){
     var W=rkWins(); h='<b class="rk-sh-t">Share today</b>';
     L=W.map(function(t,i){ return [rkI('cup'),hesc(t),'rkSend(rkWins()['+i+'])']; });
-    if(!W.length) h+='<p>Belum ada yang boleh dikongsi hari ini. Siapkan sesi atau enam gelas air dulu, ia akan muncul di sini.</p>';
+    if(!W.length) h+='<p>Belum ada yang boleh dikongsi hari ini. Siapkan '+(rkHf()?'satu sesi':'sesi atau enam gelas air')+' dulu, ia akan muncul di sini.</p>';
     if(st && ramSeg==='chat'){ L.push([rkI('flag'),RK.coach?'Write as a normal message':'Write an announcement','rkAs(\'coach\')']);
       if(rkCan()) L.push([rkI('ask'),RK.ask?'Write as a normal message':'Write a question','rkAs(\'ask\')'],[rkI('talk'),'Post today’s written question now','rkAskNow()']); }
   } else if(ruSh==='k:bell'){
@@ -312,12 +324,12 @@ function rkSheetHTML(){
       (bl==='denied'||bl==='none'?'':'<ul><li>seseorang membalas mesej awak</li><li>nama awak disebut dalam thread awak</li><li>team memberi awak Cheer</li></ul>')+(bl==='off'?(pushState()==='on'?'':'<p>Ini turut menghidupkan peringatan Bara. Lepas tekan, telefon akan tanya: pilih <b>Allow</b>.</p>')+'<button class="rk-wa" onclick="rkBellSet(true)">'+rkI('bell')+'Turn on</button>':bl==='install'?'<button class="rk-wa" onclick="ruShut();pushInstallHelp()">Show me how</button>':'');
     if(bl==='on') L=[[rkI('bell'),'Turn off chat notifications','rkBellSet(false)']];
   } else if(ruSh==='k:priv'){
-    h='<b class="rk-sh-t">Ask Privately</b><p>Soalan ini dibuka di WhatsApp HITFAT. Peserta lain tak nampak.</p><p>Yang jawab ialah team HITFAT.'+(rcC()==='w'?' Buat masa ini kami belum ada coach wanita untuk menjawab.':'')+'</p><p>Pitam, sakit dada atau berdarah banyak? Terus ke klinik atau telefon 999.</p>'+
-      '<a class="rk-wa" href="https://wa.me/'+COACH_WA+'?text='+encodeURIComponent(RK_WA)+'" target="_blank" rel="noopener" onclick="ruShut()">'+rkI('talk')+'Open WhatsApp</a>';
-    if(ramSeg!=='g:faq') L=[[rkI('ask'),'Read the common questions first','ruTo(\'g:faq\')']];
+    h='<b class="rk-sh-t">Ask Privately</b><p>Soalan ini dibuka di WhatsApp HITFAT. '+(rkHf()?'Orang lain':'Peserta lain')+' tak nampak.</p><p>Yang jawab ialah team HITFAT.'+((rkHf()?homeSex()==='female':rcC()==='w')?' Buat masa ini kami belum ada coach wanita untuk menjawab.':'')+'</p><p>Pitam, sakit dada atau berdarah banyak? Terus ke klinik atau telefon 999.</p>'+
+      '<a class="rk-wa" href="https://wa.me/'+COACH_WA+'?text='+encodeURIComponent(rkWa())+'" target="_blank" rel="noopener" onclick="ruShut()">'+rkI('talk')+'Open WhatsApp</a>';
+    if(ramSeg!=='g:faq' && !rkHf()) L=[[rkI('ask'),'Read the common questions first','ruTo(\'g:faq\')']];
   } else if(ruSh==='k:room'){
     h='<b class="rk-sh-t">Team Chat</b>'+(rkIn()&&RK.room===RK.hub.room?'<p>'+(+RK.hub.people)+(+RK.hub.people===1?' person':' people')+' in this room</p>':'')+'<ul>'+RK_RULES.map(function(x){ return '<li>'+x+'</li>'; }).join('')+'</ul>';
-    L=[[rkI('talk'),'Ask Privately','rkPriv()'],[ruI('go'),'Back to the program','ruTo(\'hari\')']];
+    L=[[rkI('talk'),'Ask Privately','rkPriv()'],rkHf()?[ruI('go'),'Back to Home','ramBack()']:[ruI('go'),'Back to the program','ruTo(\'hari\')']];
   } else{
     m=rkFindMsg(RK.id); if(!m) return '';
     h='<div class="rk-emo">'+RK_EMO.map(function(e,i){ var on=(m.r||[]).some(function(x){ return x[0]===e&&x[2]; }); return '<button class="'+(on?'on':'')+'" aria-label="React '+e+'" onclick="rkReact('+(+m.id)+','+i+')">'+e+'</button>'; }).join('')+'</div>';

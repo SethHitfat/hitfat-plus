@@ -321,7 +321,7 @@ function ramNextWater(){ var w=ramDay().w||0, i; for(i=0;i<RAM_WATER.length;i++)
 var ramSeg='hari', ramPick=null, _ramTick=null;
 function openRam(seg){
   if(!ramLive()) return;
-  hidePanels(); rfPeek=false; $('ramp').style.display='block';
+  hidePanels(); hcOn=false; rkUse('a'); rfPeek=false; $('ramp').style.display='block';
   ramSeg=seg||(ramTier()?'hari':'mula'); ramPick=null; rrStep=0; rlQ=0; rfVidOn=false;
   renderRam(); $('screen').scrollTop=0;
 }
@@ -334,6 +334,7 @@ function ramRefresh(){
 function renderRam(){
   var el=$('ramp-body'); if(!el) return;
   _ruOn=true; ruPaintTheme(true);
+  if(hcOn){ hcRender(el); return; }
   $('ramp').className='pad'+(rfShopOn()?' lx-in is-jual':rcSex()?' lx-in is-'+(ramSeg.indexOf(':')>0?ramSeg.split(':')[0]:ramSeg):'');
   if(rfShopOn()){ el.innerHTML=rfSalesHTML(); rfShopNav(); return; }
   if(!rcSex()){ el.innerHTML=rcGateHTML(); ruNav(''); return; }

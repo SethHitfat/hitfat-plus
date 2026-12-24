@@ -328,7 +328,7 @@ function renderHome(){
   /* (10 Nov 2026, Seth: StartFIT, AYAH2FIT and MAK2FIT each as a big card
      looked "serabut" for All Access) everyone else: one big card for each
      program under way, every other program and course in one swipe row */
-  if($('home-t42')) $('home-t42').innerHTML=(pk?homePack(mine):homeGoing()+homeRow())+(typeof aicHomeCard==='function'?aicHomeCard():'')+(contentOpen()?'':fyJoinCard())+renewCard()+
+  if($('home-t42')) $('home-t42').innerHTML=(typeof hcHomeCard==='function'?hcHomeCard():'')+(pk?homePack(mine):homeGoing()+homeRow())+(typeof aicHomeCard==='function'?aicHomeCard():'')+(contentOpen()?'':fyJoinCard())+renewCard()+
     ((typeof t42HomeCard==='function') ? t42HomeCard() : '');
 
   // 4) Up Next went into Today's Plan (one row: the plan's next day, or find a plan)
