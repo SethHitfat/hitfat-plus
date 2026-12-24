@@ -245,12 +245,14 @@ function rbShelf(){
       '<span class="tx"><b>Featured meal plans</b><em>'+RB_PLANS.map(function(p){ return hesc(p.t); }).join(' · ')+'</em></span><span class="go">›</span></button>':'');
 }
 function rbShow(){ hidePanels(); $('recipes').style.display='block'; renderRecipes(); $('screen').scrollTop=0; }
-function openRecipeBooks(){ rbBook=null; rbAt=-1; rbFrom=null; rbLib=true; rbShow(); }
-function openRecipeBook(id){ if($('recipes').style.display!=='block') rbLib=false; rbBook=id; rbAt=-1; rbFrom=null; rbShow(); }
+var rbEatBack=false;   /* opened from a dish on Eat: back goes there */
+function openRecipeBooks(){ rbEatBack=false; rbBook=null; rbAt=-1; rbFrom=null; rbLib=true; rbShow(); }
+function openRecipeBook(id){ rbEatBack=false; if($('recipes').style.display!=='block') rbLib=false; rbBook=id; rbAt=-1; rbFrom=null; rbShow(); }
 function openRecipe(i){ var b=rbFind(); if(!b||!b.recipes) return; if(!rbOpen(i)){ openPaywall(''); return; } rbAt=i; rbServ=1; renderRecipes(); $('screen').scrollTop=0; }
 /* a recipe from a plan or the filter: it opens in its own book, and back returns to where she was */
 function openRecipeIn(bid,i){ if(!rbOpen(i)){ openPaywall(''); return; } rbFrom={b:rbBook}; rbBook=bid; rbAt=i; rbServ=1; renderRecipes(); $('screen').scrollTop=0; }
 function rbBack(){
+  if(rbEatBack){ rbEatBack=false; eatSeg='today'; switchTab('eat'); return; }
   if(rbAt>=0){ if(rbFrom){ rbBook=rbFrom.b; rbFrom=null; } rbAt=-1; renderRecipes(); $('screen').scrollTop=0; }
   else if(rbBook && rbLib){ rbBook=null; renderRecipes(); $('screen').scrollTop=0; }
   else { eatSeg='plan'; switchTab('eat'); }
@@ -270,12 +272,12 @@ function rbAteMeal(bid,i){ var id=rbAteId(bid,i); if(!id) return null; var l=HF.
 function rbAteIs(bid,i){ return !!rbAteMeal(bid,i); }
 function rbFmtServ(n){ return (n%1?n.toFixed(1):String(n)); }
 function rbSetServ(d){ rbKeep(function(){ rbServ=Math.min(4,Math.max(0.5,rbServ+d*0.5)); }); }
-function rbToggle(bid,i,serv){
+function rbToggle(bid,i,serv,slot){
   var r=rbRec(bid,i); if(!r) return; var a=HF.data.rbAte=HF.data.rbAte||{}, k=rbAteKey(bid,i), m=rbAteMeal(bid,i);
   if(m){ var l=HF.data.meals[iso(0)]||[], j=l.indexOf(m); if(j>=0) l.splice(j,1); delete a[k]; HF.save(); toast('Removed from your log'); return; }
   var s=serv||1, id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-  logMeal({id:id, name:r.n+(s!==1?' ×'+rbFmtServ(s):''), bm:r.n+(s!==1?' ×'+rbFmtServ(s):''), kcal:Math.round(r.k*s), p:Math.round(r.p*s), c:Math.round(r.c*s), f:Math.round(r.f*s),
-    serv:s, src:'recipe', img:r.img});
+  logMeal(Object.assign(slot?{slot:slot}:{},{id:id, name:r.n+(s!==1?' ×'+rbFmtServ(s):''), bm:r.n+(s!==1?' ×'+rbFmtServ(s):''), kcal:Math.round(r.k*s), p:Math.round(r.p*s), c:Math.round(r.c*s), f:Math.round(r.f*s),
+    serv:s, src:'recipe', img:r.img}));
   var since=iso(-1); Object.keys(a).forEach(function(x){ if(x.slice(0,10)<since) delete a[x]; });
   a[k]=id; HF.save(); toast('Logged: '+r.n);
 }
