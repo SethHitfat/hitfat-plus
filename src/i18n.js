@@ -275,7 +275,7 @@ const I18N_MS={
 'Reset all progress? Sessions, programs and logs are erased. This cannot be undone.':'Set semula semua progress? Sesi, program dan log dipadam. Ini tidak boleh dibatalkan.',
 'Read from your numbers, nothing more.':'Dibaca dari nombor anda, itu sahaja.','Four parts of #, each from what you did.':'Empat bahagian #, setiap satu dari apa yang anda buat.',
 'Consistency':'Konsistensi','Leaderboard':'Leaderboard','Hide me from the boards':'Sorok saya dari papan','# people on the board':'# orang dalam papan',
-'You show up as "Member" until you add your first name in Me.':'Anda dipaparkan sebagai "Ahli" sehingga anda tambah nama pertama dalam Saya.',
+'You show up as "Member" until you add your first name in your profile.':'Anda dipaparkan sebagai "Ahli" sehingga anda tambah nama pertama dalam profil anda.',
 'Days trained this month. A workout of # minutes or more, played in the app, counts.':'Hari berlatih bulan ini. Workout # minit atau lebih, dimainkan dalam app, dikira.',
 'days trained this month':'hari berlatih bulan ini','active day':'hari aktif','Any session counts':'Semua sesi dikira','Train any HITFAT+ session to count it':'Buat mana-mana sesi HITFAT+ untuk dikira',
 'Program day, single session, recovery — all of it':'Hari program, sesi tunggal, pemulihan — semuanya',

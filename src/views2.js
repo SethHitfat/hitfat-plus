@@ -174,15 +174,17 @@ function hfPhoto(){
   return (typeof p.photo==='string' && /^https:\/\//.test(p.photo) ? p.photo : '') || HF.gphoto || '';
 }
 function avImg(src){ return src?'<img src="'+hesc(src)+'" alt="" referrerpolicy="no-referrer" onerror="this.remove()">':''; }
+/* no name and no photo yet: a person, not a dot. The top bar's is the way into Me (24 Dec 2026) */
+const AV_NONE='<svg class="av-none" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.3" r="4.5"/><path d="M12 13.6c-4.900 0-8.400 2.700-8.400 5.900 0 .9.700 1.500 1.600 1.500h13.600c.9 0 1.600-.6 1.600-1.500 0-3.200-3.500-5.900-8.400-5.900z"/></svg>';
 function updateAvatar(){
   const a=$('topav'); if(!a) return;
   const p=HF.data.prefs||{}, n=(p.name||'').trim();
-  a.innerHTML = hesc(n ? n[0].toUpperCase() : '●')+avImg(hfPhoto());
+  a.innerHTML = (n?hesc(n[0].toUpperCase()):AV_NONE)+avImg(hfPhoto());
 }
 function avatarHTML(size){
   const n=((HF.data.prefs&&HF.data.prefs.name)||'').trim();
   return '<div class="av2" style="width:'+size+'px;height:'+size+'px;font-size:'+Math.round(size*.41)+'px;">'+
-    (n?n[0].toUpperCase():'●')+avImg(hfPhoto())+'</div>';
+    (n?hesc(n[0].toUpperCase()):AV_NONE)+avImg(hfPhoto())+'</div>';
 }
 /* Me: tap the photo to change it. The picture is cut square from the
    middle, 512 px, and kept in the public 'avatars' bucket under a random
@@ -960,7 +962,7 @@ function renderOb(){
   const last=_obStep===OB_STEPS.length-1;
   let b='';
   if(_obStep===0){
-    b='<div class="obsub">What do you want most right now? You can change it later in Me.</div>'+
+    b='<div class="obsub">What do you want most right now? You can change it later in your profile.</div>'+
       '<div class="obgrid">'+
         tile('goal','Lose fat','Lose Fat','Burn more, keep muscle','flame')+
         tile('goal','Get stronger','Get Stronger','Strength you can feel','workout')+
