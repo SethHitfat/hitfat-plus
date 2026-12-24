@@ -8283,7 +8283,7 @@ button.kl-tile.kl-tgo{display:block;width:100%;border:0;font:inherit;text-align:
 .screen:has(>#ramp[style*="block"]){background:#111112}
 :root[data-ram="light"] .screen:has(>#ramp[style*="block"]){background:#F2F2F7}
 .screen:has(>#ramp[style*="block"])>.topbar{display:none}
-.app:has(#ramp.lx-in[style*="block"]) .tabs{display:none !important}
+.app:has(#ramp.lx-in[style*="block"]) :is(.tabs,.tabfade){display:none !important}
 #ramnav{display:none}
 .app:has(#ramp[style*="block"]) #ramnav:not(:empty){display:block;position:absolute;left:0;right:0;bottom:0;z-index:60;padding:34px 16px calc(18px + env(safe-area-inset-bottom,0px)*.4);pointer-events:none}
 #ramnav:before{content:'';position:absolute;inset:0;background:linear-gradient(rgba(var(--x-bg),0),rgba(var(--x-bg),.9) 62%);pointer-events:none}
@@ -9332,7 +9332,7 @@ html body #ramp .rk-post h3{margin:20px 0 13px;font-size:22px;line-height:1.13;l
 .tabs.tbon .tab:active{opacity:1;}
 .tbub,.tbrim{position:absolute;pointer-events:none;box-sizing:border-box;}
 .tbub{background:rgba(255,255,255,.17);}
-.tblens{position:absolute;inset:5px;pointer-events:none;visibility:hidden;}
+.tblens{position:absolute;inset:4px 9px;pointer-events:none;visibility:hidden;}
 .tbcopy{position:absolute;inset:0;display:flex;}
 .tbcopy svg,.tabs .tbcopy .tab svg{color:#FF3B40;}
 .tblens.fr{filter:drop-shadow(-1.3px 0 0 rgba(255,70,60,.75)) drop-shadow(1.3px 0 0 rgba(50,170,255,.75));}
@@ -9346,3 +9346,15 @@ html body #ramp .rk-post h3{margin:20px 0 13px;font-size:22px;line-height:1.13;l
 :root[data-theme="light"] .tabs .tbcopy .tab svg{color:#E30613;}
 :root[data-theme="light"] .tbrim{box-shadow:inset 0 0 0 1px rgba(255,255,255,.95),inset 0 0 0 1.5px rgba(0,0,0,.10),inset 0 10px 14px -10px rgba(255,255,255,1),inset 0 -8px 12px -8px rgba(0,0,0,.16),0 8px 22px rgba(16,16,24,.20);}
 :root[data-theme="light"] .tbrim::before,:root[data-theme="light"] .tbrim::after{background:rgba(255,255,255,.75);box-shadow:inset 0 0 0 .5px rgba(0,0,0,.10);}
+/* ── measured against the bar the user likes, on the same iPhone (24 Dec 2026): 21pt clear on three sides so it
+   sits with the screen's own corner, icons 27pt and close to a quieter label, a capsule a little wider than its
+   tab, and the page dissolving behind instead of being cut ── */
+.tabs{width:calc(100% - 42px);max-width:380px;padding:4px 9px;border:0 !important;background:rgba(37,37,39,.84) !important;
+  box-shadow:inset 0 0 0 .5px rgba(255,255,255,.24),0 10px 30px rgba(0,0,0,.42) !important;}
+.tabs::before{top:4px;bottom:4px;left:calc(4px + var(--ti) * (100% - 18px) / 4);width:calc((100% - 18px) / 4 + 10px);}
+.tab,.tab.active{height:53px;gap:2px;font-size:10.5px;line-height:12px;font-weight:500;letter-spacing:.1px;}
+.tab svg{width:28px;height:28px;}
+.tabfade{position:absolute;left:0;right:0;bottom:0;height:calc(var(--navb,21px) + 73px);z-index:59;pointer-events:none;
+  background:linear-gradient(to top,var(--bg) 0,color-mix(in srgb,var(--bg) 86%,transparent) 40%,color-mix(in srgb,var(--bg) 60%,transparent) 68%,transparent 100%);}
+:root[data-theme="light"] .tabs{background:rgba(255,255,255,.80) !important;
+  box-shadow:inset 0 0 0 .5px rgba(0,0,0,.09),inset 0 1px 0 rgba(255,255,255,1),0 8px 26px rgba(16,16,24,.15) !important;}
