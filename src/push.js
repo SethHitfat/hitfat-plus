@@ -229,6 +229,7 @@ function pushNo(){ try{ localStorage.setItem('hf_push_no','1'); }catch(e){} if(t
 function pushRefresh(){
   var r=$('push-row'); if(r && r.parentNode) r.outerHTML=pushRow();
   if(typeof scRender==='function' && $('mascot-home') && $('mascot-home').innerHTML) scRender();
+  if(typeof _ruOn!=='undefined' && _ruOn && ramSeg==='coach') renderRam();   /* the Notifications button on Chat */
 }
 
 /* a notification tapped while the app is open: sw.js says where it points
@@ -249,10 +250,13 @@ function pushGo(v){
     else if(v==='eat'){ if(typeof switchTab==='function') switchTab('eat'); }
     else if(v==='home'){ if(typeof switchTab==='function') switchTab('home'); }
     /* (11 Nov 2026) THE START's training-day reminder opens the program */
+    /* (24 Dec 2026) RAMADHAN FIT 30: a cheer, a reply in the team's chat */
+    else if(v==='ramcheer'){ if(typeof openRam==='function') openRam('cheer'); }
+    else if(/^ramt\d+$/.test(v)){ if(typeof openRam==='function') openRam('t:'+v.slice(4)); }
     else if(v==='mula'){ if(typeof switchTab==='function') switchTab('home'); if(typeof openProgram==='function') openProgram('mula'); }
   }catch(e){}
 }
-function pushGoUrl(u){ var m=String(u||'').match(/[?&]go=([a-z]+)/); if(m) pushGo(m[1]); }
+function pushGoUrl(u){ var m=String(u||'').match(/[?&]go=([a-z]+\d*)/); if(m) pushGo(m[1]); }
 function pushCaptureGo(){
   try{
     var q=new URLSearchParams(location.search);

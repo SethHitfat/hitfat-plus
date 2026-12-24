@@ -339,7 +339,7 @@ function renderRam(){
   if(!rcSex()){ el.innerHTML=rcGateHTML(); ruNav(''); return; }
   var h=ruHead(ramSeg);
   var sg=ramSeg;
-  h+= sg==='mula' ? rfStartHTML() : sg==='hari' ? rfTodayHTML() : sg==='coach' ? rkHubHTML() : sg==='chat' || sg.indexOf('t:')===0 ? rkRoomHTML() : sg==='kata' ? rkKataHTML() : sg==='dm' ? rkDmHTML() : sg==='wk' ? rfWorkoutsHTML() : sg.indexOf('w:')===0 ? rfWkHTML(sg.slice(2)) :
+  h+= sg==='mula' ? rfStartHTML() : sg==='hari' ? rfTodayHTML() : sg==='coach' ? rkHubHTML() : sg==='chat' || sg.indexOf('t:')===0 ? rkRoomHTML() : sg==='cheer' ? rkCheerHTML() : sg==='kata' ? rkKataHTML() : sg==='dm' ? rkDmHTML() : sg==='wk' ? rfWorkoutsHTML() : sg.indexOf('w:')===0 ? rfWkHTML(sg.slice(2)) :
       sg==='kal' ? ramCalHTML() : sg==='makan' ? rnTodayHTML() : sg==='menu' ? rnMenuHTML() : sg==='beli' ? rnBuyHTML() : sg==='panduan' ? rnGuidesHTML() : sg==='bazar' ? bzHTML() : sg.indexOf('d:')===0 ? rnDishHTML(sg.slice(2)) : sg.indexOf('sw:')===0 ? rnSwapHTML(sg.slice(3)) : sg==='bahan' ? rfMatHTML() : sg==='siapa' ? rcWhoHTML() : sg==='uji' ? rlTestHTML() : sg==='cetak' ? rfPrintHTML() :
       sg.indexOf('g:')===0 ? rfGuideHTML(sg.slice(2)) : sg==='air' ? ramWaterHTML() : sg==='buka' ? ramIftarHTML() : ramTrainHTML();
   if(sg==='latih') h+=ramSettingsHTML();
@@ -450,7 +450,7 @@ function rfParent(sg){
   if(sg.indexOf('d:')===0 || sg.indexOf('sw:')===0) return rnFrom;
   if(sg==='air' || sg==='buka' || sg==='menu' || sg==='beli' || sg==='panduan' || sg==='bazar') return 'makan';
   if(sg==='cetak' || sg==='uji') return 'kal';
-  if(sg==='siapa' || sg==='g:faq' || sg==='chat' || sg==='kata' || sg==='dm') return 'coach';
+  if(sg==='siapa' || sg==='g:faq' || sg==='chat' || sg==='kata' || sg==='dm' || sg==='cheer') return 'coach';
   if(sg.indexOf('t:')===0) return 'chat';
   if(sg.indexOf('g:')===0) return RF_NUTRI_G.indexOf(sg.slice(2))>=0 ? 'makan' : 'bahan';
   return sg;

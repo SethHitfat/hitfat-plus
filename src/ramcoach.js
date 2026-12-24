@@ -435,4 +435,5 @@ function rcDone(){
   a=document.querySelector('#pl-dn-feel .fk'); if(a) a.textContent='How was it?';
   Array.prototype.forEach.call(document.querySelectorAll('#pl-dn-feel button')||[],function(b){ var w=m[b.getAttribute('data-f')]; if(w) b.textContent=w; });
 }
-function rcAfter(){ var to=rlBack||'hari'; rlBack=''; openRam(to); }
+/* a finished session opens the team's cheers; a test, or no team yet, goes back where it came from */
+function rcAfter(){ var to=rlBack||(rkCan()&&ramTrained()?'cheer':'hari'); rlBack=''; openRam(to); }
