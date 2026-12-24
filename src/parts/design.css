@@ -8706,7 +8706,7 @@ html body #ramp :is(.ram-h,.rf-day-t,.rc-blk-h b,.ram-lvl-n,.ram-timer,.ram-ring
 .rk-d{position:sticky;top:calc(66px + env(safe-area-inset-top,0px));z-index:3;text-align:center;margin:10px 0 14px;pointer-events:none}.rk-d span{display:inline-block;padding:5px 11px;border-radius:99px;background:var(--surface2);font-size:12.5px;font-weight:500}
 .rk-m{position:relative;display:flex;gap:13px;margin:0 0 25px}.rk-m .b{flex:1;min-width:0}
 .rk-av,#ramp .rk-m .rc-face{position:relative;flex:none;width:40px;height:40px;border-radius:50%;overflow:hidden}.rk-av{display:grid;place-items:center;background:var(--surface2);color:var(--dim);font-size:14px;font-weight:700;font-style:italic}.rk-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.rk-m.has:before{content:'';position:absolute;left:20px;top:49px;bottom:11px;width:24px;border:solid #596300;border-width:0 0 1.5px 1.500px;border-radius:0 0 0 13px}:root[data-ram="light"] .rk-m.has:before{border-color:#B9C45A}
+.rk-m.has:before{content:'';position:absolute;left:20px;top:49px;bottom:11px;width:24px;border:solid #596300;border-width:0 0 1.5px 1.5px;border-radius:0 0 0 13px}:root[data-ram="light"] .rk-m.has:before{border-color:#B9C45A}
 .rk-m .n{display:flex;align-items:center;gap:8px;min-height:20px;font-size:13px;color:var(--dim)}.rk-m .n b{font-size:15.5px;font-weight:600;color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rk-m time{white-space:nowrap}
 .rk-m .n u{text-decoration:none;font-size:9.5px;font-weight:800;letter-spacing:.4px;padding:2px 6px;border-radius:99px;background:var(--lx);color:#0B0B0C}.rk-m .n span{display:flex;align-items:center;gap:3px;color:var(--lxt);font-weight:500;white-space:nowrap}.rk-m .n span svg{width:13px;height:13px}
 .rk-m .n button{border:0;background:none;color:var(--lxt);font:600 13px var(--font);min-height:32px;margin:-6px 0;padding:0 6px;cursor:pointer}
@@ -9323,3 +9323,26 @@ html body #ramp .rk-post h3{margin:20px 0 13px;font-size:22px;line-height:1.13;l
 :root[data-theme="light"] .topbar .tme .av2{background:#FFFFFF;color:#1C1C1E;}
 /* Home turns every span in the light top bar white, for the red behind it: not this one, on its white disc */
 :root[data-theme="light"] .screen>.topbar button.tme span#topav{color:#1C1C1E !important;}
+/* ── the glass bubble over the tabs (tabbar.js): a clear drop while a tab is pressed, the grey capsule at rest ── */
+.trow{display:flex;flex:1;min-width:0;position:relative;}
+.tabs{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}
+.tabs.tbon::before{display:none;}
+.tab svg{width:26px;height:26px;overflow:visible;}
+.tab,.tab.active{gap:2px;}
+.tabs.tbon .tab:active{opacity:1;}
+.tbub,.tbrim{position:absolute;pointer-events:none;box-sizing:border-box;}
+.tbub{background:rgba(255,255,255,.17);}
+.tblens{position:absolute;inset:5px;pointer-events:none;visibility:hidden;}
+.tbcopy{position:absolute;inset:0;display:flex;}
+.tbcopy svg,.tabs .tbcopy .tab svg{color:#FF3B40;}
+.tblens.fr{filter:drop-shadow(-1.3px 0 0 rgba(255,70,60,.75)) drop-shadow(1.3px 0 0 rgba(50,170,255,.75));}
+/* while the drop is up the red is in the glass, not on the tab it left */
+.tabs.tbup .trow .tab.active svg{color:inherit;}
+.tbrim{opacity:0;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.42),inset 0 10px 14px -10px rgba(255,255,255,.5),inset 0 -10px 14px -11px rgba(255,255,255,.32),0 8px 22px rgba(0,0,0,.34);}
+.tbrim::before,.tbrim::after{content:'';position:absolute;left:17%;right:17%;background:rgba(0,0,0,.5);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.28);}
+.tbrim::before{top:1px;height:calc(var(--d,0px) + 2px);border-radius:14px 14px 7px 7px;}
+.tbrim::after{bottom:1px;height:calc(var(--e,0px) + 2px);border-radius:7px 7px 14px 14px;}
+:root[data-theme="light"] .tbub{background:rgba(11,11,13,.09);}
+:root[data-theme="light"] .tabs .tbcopy .tab svg{color:#E30613;}
+:root[data-theme="light"] .tbrim{box-shadow:inset 0 0 0 1px rgba(255,255,255,.95),inset 0 0 0 1.5px rgba(0,0,0,.10),inset 0 10px 14px -10px rgba(255,255,255,1),inset 0 -8px 12px -8px rgba(0,0,0,.16),0 8px 22px rgba(16,16,24,.20);}
+:root[data-theme="light"] .tbrim::before,:root[data-theme="light"] .tbrim::after{background:rgba(255,255,255,.75);box-shadow:inset 0 0 0 .5px rgba(0,0,0,.10);}
