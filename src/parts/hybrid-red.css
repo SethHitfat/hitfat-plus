@@ -116,7 +116,7 @@
   .pgins small{display:block;font-size:12px;color:var(--dim);margin-top:1px;}
   /* Text over photography, and over the panels that stay dark on purpose,
      keeps light ink in both themes. */
-  .plan,.hero,.pcard,.scard,.nfcard,.nfhero,.nofilm,.tcard,.trackcard,.cdmini,.coachcard,.ehero,.klbanner,.fbig,.gcard,.ncard,.nhero,.pd-hero,.ftile,.fplan,.mcard,#tplay,#player{
+  .plan,.hero,.pcard,.scard,.nfcard,.nfhero,.nofilm,.tcard,.trackcard,.cdmini,.coachcard,.ehero,.klbanner,.fbig,.gcard,.ncard,.nhero,.pd-hero,.ftile,.fplan,#tplay,#player{
     --txt:#FFFFFF; --dim:rgba(255,255,255,.80); --dim2:rgba(255,255,255,.66);
     --ink-90:rgba(255,255,255,.90); --ink-72:rgba(255,255,255,.72);
     --ink-55:rgba(255,255,255,.70); --ink-42:rgba(255,255,255,.56);

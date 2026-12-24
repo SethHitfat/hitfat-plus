@@ -580,7 +580,7 @@ function d6HomeCard(){
   if(!d6Full()) return '';
   var nx=d6Next(), day=d6Day(nx), pct=Math.round(d6Done()/D6_TOT*100);
   return '<div class="ac-card d6-home" onclick="openD6('+nx+')"><span class="ic">'+glyph('food')+'</span><div class="tx">'+
-    '<div class="k">'+hesc(D6_NAME)+' · '+d6Done()+'/'+D6_TOT+'</div><div class="t">Sambung: Hari '+(nx+1)+'</div>'+
+    '<div class="k">'+hesc(D6_NAME)+' · '+d6Done()+'/'+D6_TOT+'</div><div class="t">Continue: Day '+(nx+1)+'</div>'+
     '<div class="s">'+hesc(day.card.title)+'</div><div class="pbar d6-bar"><i style="width:'+pct+'%"></i></div></div><span class="pdx-chev">›</span></div>';
 }
 function hubRow(){
@@ -599,6 +599,6 @@ function d6LearnCard(){
   /* (16 Oct) a poster like Train's, on Home and in Eat → Learn: the plate cut out on orange */
   var owned=d6Owned(), done=d6Done();
   if(typeof hpoTile!=='function') return '';
-  return hpoTile({t:'Diet 6 Minggu',kick:owned&&done?'Hari '+done+' / '+D6_TOT:D6_TOT+' hari',lv:'Program makan · 6KG',pal:'orange',
+  return hpoTile({t:'Diet 6 Minggu',kick:owned&&done?'Day '+done+' / '+D6_TOT:D6_TOT+' days',lv:'Meal plan · 6KG',pal:'orange',
     img:'/img/p/mealplan.jpg',pic:'mealplan',pos:'50% 50%',go:'openD6()'});
 }

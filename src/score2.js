@@ -241,25 +241,30 @@ function scPlanHTML(){
 }
 
 /* ── the week ahead, after Simple's Explore (19 Oct): Today with Start,
-   Tomorrow, then what's coming, as cards to swipe. Today's photo is the
-   plan's own; the days after are its colour with the day's glyph. A day
-   already trained shows done, and the next becomes Tomorrow. */
+   Tomorrow, then what's coming, as cards to swipe. (24 Dec 2026) every day has
+   a picture of its own kind of training, a man's or a woman's: the days after
+   today were grey boxes, and so was today once it was done, so the one who
+   trains most had the plainest Home. For a man today's photo is still the plan's own; a woman gets a woman. */
+var WK_KIND={leaf:'mob',target:'core',flame:'cardio',steps:'lower',bolt:'full',workout:'upper'};
+function wkPic(day,i){
+  var w=(typeof meWoman==='function'&&meWoman())?'w':'m', k=day.rest?'rest':(WK_KIND[pdxDayGlyph(day.name||'')]||'full');
+  return '/img/p/wk-'+w+'-'+k+(k==='rest'||k==='mob'?'':(Math.floor(i/7)%2?2:1))+'.jpg';
+}
+function wkCard(p,i,o){
+  var at=o.at, rest=at.day.rest;
+  return '<div class="wkc '+o.cls+'" onclick="openDay(\''+p.id+'\','+i+')" style="background-image:url(\''+(o.cls==='today'&&wkPic(at.day,i).indexOf('wk-w')<0?progImg(p):wkPic(at.day,i))+'\')">'+
+    '<span class="wkt">'+o.tag+'</span>'+(o.cls==='done'?'<span class="wkok" aria-hidden="true">'+glyph('check')+'</span>':'')+
+    '<div class="wkb"><small>Day '+(i+1)+(rest||o.cls==='done'?'':' · '+p.dur+' min')+'</small><b>'+hesc(rest?'Rest day':(at.day.name||'Workout'))+'</b>'+
+    (o.cls==='done'?'<em>Done. Well done 💪</em>':'')+
+    (o.cls==='today'?'<button onclick="event.stopPropagation();openDay(\''+p.id+'\','+i+')">'+glyph('play')+'Start</button>':'')+'</div></div>';
+}
 function scWeekStrip(p,gi){
   if(!p || gi<0 || typeof sessionAt!=='function') return '';
-  var tot=progDays(p), done=scWorkouts(iso(0))>0, out='', n=0, i, at, lab, cls, glyphN;
-  if(done && gi>0 && (at=sessionAt(p,gi-1)))
-    out+='<div class="wkc done" onclick="openDay(\''+p.id+'\','+(gi-1)+')"><span class="wkt">Today ✓</span>'+
-      '<div class="wkb"><small>Day '+gi+'</small><b>'+hesc(at.day.name||'Workout')+'</b><em>Done. Well done 💪</em></div></div>';
+  var tot=progDays(p), done=scWorkouts(iso(0))>0, out='', n=0, i, at;
+  if(done && gi>0 && (at=sessionAt(p,gi-1))) out+=wkCard(p,gi-1,{at:at,cls:'done',tag:'Today'});
   for(i=gi;i<tot && n<5;i++){
     at=sessionAt(p,i); if(!at) break;
-    lab=n===0?(done?'Tomorrow':'Today'):(n===1&&!done?'Tomorrow':'Upcoming');
-    cls=n===0&&!done?'today':at.day.rest?'rest':'soon';
-    glyphN=(typeof pdxDayGlyph==='function')?pdxDayGlyph(at.day.name||''):'workout';
-    out+='<div class="wkc '+cls+'" onclick="openDay(\''+p.id+'\','+i+')"'+
-      (cls==='today'?' style="background-image:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.75)),url(\''+progImg(p)+'\')"':'')+'>'+
-      '<span class="wkt">'+lab+'</span>'+(cls!=='today'?'<span class="wkg">'+glyph(at.day.rest?'moon':glyphN)+'</span>':'')+
-      '<div class="wkb"><small>Day '+(i+1)+(at.day.rest?'':' · '+p.dur+' min')+'</small><b>'+hesc(at.day.rest?'Rest day':(at.day.name||'Workout'))+'</b>'+
-      (cls==='today'?'<button onclick="event.stopPropagation();openDay(\''+p.id+'\','+i+')">'+glyph('play')+'Start</button>':'')+'</div></div>';
+    out+=wkCard(p,i,{at:at, cls:n===0&&!done?'today':'soon', tag:n===0?(done?'Tomorrow':'Today'):(n===1&&!done?'Tomorrow':'Upcoming')});
     n++;
   }
   if(!out) return '';

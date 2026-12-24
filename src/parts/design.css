@@ -640,7 +640,7 @@ html body .t42-logo, html body .t42-banner-logo, html body #splash .tg{
   box-shadow:var(--lift-1);}
 :root[data-theme="light"] .frow{box-shadow:none;}
 /* photo cards and campaign cards lift further — they are the posters */
-:root[data-theme="light"] :is(.plan,.t42-stage,.t42-banner,.ehero,.ecta,.pgscore,.mcard,.prod,.scard){
+:root[data-theme="light"] :is(.plan,.t42-stage,.t42-banner,.ehero,.ecta,.pgscore,.prod,.scard){
   box-shadow:var(--lift-2);}
 :root[data-theme="light"] .hscroll{padding-bottom:18px;margin-bottom:-8px;}
 /* the selected choice: a ring and its shadow together */
@@ -691,15 +691,6 @@ html body .t42-logo, html body .t42-banner-logo, html body #splash .tg{
 /* ── rings and bars: the brand red, a touch brighter on white ── */
 :root[data-theme="light"] .pgbar i,:root[data-theme="light"] .pbar i{background:var(--hitfat);}
 
-/* ── campaign cards share one look: black, one red light, white type ──
-   The monthly challenge was a burgundy block next to a black T42 banner;
-   two campaign styles on one screen read as two brands. */
-:root[data-theme="light"] .mcard{
-  --txt:#FFFFFF; --dim:rgba(235,235,245,.66); --tint:rgba(255,255,255,.16);
-  border:none;color:#FFFFFF;border-radius:22px;
-  background:radial-gradient(110% 90% at 100% 0%, rgba(215,38,30,.55) 0%, transparent 60%), #0A0A0C;}
-:root[data-theme="light"] .mcard .mtag{color:#FF6A5C;}
-:root[data-theme="light"] .mcard .me{color:#FF6A5C;}
 :root[data-theme="light"] .mday{border:none;box-shadow:var(--lift-1);}
 :root[data-theme="light"] .mbadge{border:none;box-shadow:var(--lift-1);}
 .hhdr .w2 .s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
@@ -1686,8 +1677,6 @@ html body .t42-logo, html body .t42-banner-logo, html body #splash .tg{
 .esave{margin-top:22px;border-radius:99px;}
 :root[data-theme="light"] #eat .obgrid .obtile.on, #eat .obgrid .obtile.on{box-shadow:inset 0 0 0 2px var(--lime);}
 
-/* The month's challenge: its kicker in sentence case like every other card. */
-.mcard .mtag{font-size:15px;font-weight:700;letter-spacing:0;}
 
 /* ═══════════════════════════════════════════════════════════════
    T42, in line: the edition beside the mark in sentence case, the
@@ -2956,8 +2945,6 @@ html body .t42-logo, html body .t42-banner-logo, html body #splash .tg{
 .scx-say b{color:#E30613;font-weight:800;}
 .scx-btns{display:flex;align-items:center;gap:8px;margin-top:14px;}
 .scx-btns .scx-act{flex:1;margin-top:0;padding:12px;font-size:15px;}
-.scx-got{flex:none;border:0;background:none;color:var(--txt);font:inherit;font-size:15px;font-weight:600;padding:12px 18px;cursor:pointer;}
-.scx-got:active{opacity:.6;}
 
 /* ── Score insights ── */
 .sci{padding:6px 2px 4px;}
@@ -3422,11 +3409,6 @@ html body .t42-logo, html body .t42-banner-logo, html body #splash .tg{
     radial-gradient(closest-side,rgba(var(--sgb),.12),rgba(var(--sgb),0)) 50% 220px/120% 420px no-repeat local,
     var(--bg);}
 
-/* Home · This Month as a light card in the light theme (16 Oct: dark blocks stacked on a light page) */
-:root[data-theme="light"] #home .mcard{--txt:#111113;--dim:rgba(60,60,67,.68);--dim2:rgba(60,60,67,.6);--tint:rgba(0,0,0,.07);
-  color:#111113;background:#FFFFFF !important;box-shadow:var(--lift-1);}
-:root[data-theme="light"] #home .mcard .mtag,:root[data-theme="light"] #home .mcard .me{color:#E30613;}
-
 /* ── Home, Simple's arc and top light (16 Oct: "bulatan separuh atas ikut gambar ni", "atas tu merah terang sikit") ── */
 #mascot-home .sc-page .sc-arc-t,.sc-arc-t{stroke:rgba(227,6,19,.16);stroke-width:9;}
 :root:not([data-theme="light"]) #mascot-home .sc-page .sc-arc-t,:root:not([data-theme="light"]) .sc-arc-t{stroke:rgba(227,6,19,.24);}
@@ -3477,7 +3459,6 @@ body:has(.screen > #home:not([style*="none"])):not(:has(.ovl.on)):not(:has(#play
 :root[data-theme="light"] #mascot-home .sc-page .sc-h:not(.full) .sc-ring-t{stroke:#F1ECEA;}
 /* 5 the score card's one action is the red button; Score insights is a quiet link */
 .scx-btns .scx-act{background:#E30613 !important;color:#FFFFFF !important;font-weight:700;}
-.scx-got{color:var(--dim);font-size:14px;font-weight:600;}
 /* 7 a shadow under Bara's feet */
 :root[data-theme="light"] #mascot-home .sc-page .sc-bell::before{background:radial-gradient(closest-side,rgba(140,20,20,.32),rgba(140,20,20,0));height:14px;}
 /* 8 the red is gone by the score card, which sits on clean white */
@@ -3528,7 +3509,7 @@ body:has(.screen > #home:not([style*="none"])):not(:has(.ovl.on)):not(:has(#play
     var(--bg);}
 /* (16 Oct) the wordmark on Home's red, light theme: HITFAT white, + a deeper red so it still reads on the red band */
 :root[data-theme="light"] .screen:has(> #home:not([style*="none"])) > .topbar > div:first-child{color:#FFFFFF;}
-:root[data-theme="light"] .screen:has(> #home:not([style*="none"])) > .topbar span{color:#A50C14 !important;}
+:root[data-theme="light"] .screen:has(> #home:not([style*="none"])) > .topbar span{color:#FFFFFF !important;}
 
 /* ── Home after Simple, round two (16 Oct) ── */
 /* 4 the bubble shows only when Bara has something to say, then fades */
@@ -3591,7 +3572,7 @@ html,body{overscroll-behavior:none;}
 :root[data-theme="light"] .screen:has(> #home:not([style*="none"])){
   background:
     radial-gradient(closest-side,#FFFFFF 0%,rgba(255,255,255,.94) 32%,rgba(255,255,255,.5) 62%,rgba(255,255,255,0) 100%) 50% 95px/360px 320px no-repeat local,
-    linear-gradient(180deg,#EC3437 0,#F04A4A 150px,#F4706C 290px,#F9AFA9 390px,#FDE6E3 440px,var(--bg) 480px) 0 0/100% 500px no-repeat local,
+    linear-gradient(180deg,#EC3437 0,#EE4244 105px,#F48480 190px,#FAC4BF 280px,#FDEBE8 360px,var(--bg) 440px) 0 0/100% 500px no-repeat local,
     linear-gradient(var(--bg),var(--bg)) 0 499px/100% 100000px no-repeat local,
     #EC3437;}
 :root:not([data-theme="light"]) .screen:has(> #home:not([style*="none"])){background-color:#000000;}
@@ -5287,21 +5268,6 @@ button.kl-tile.kl-tgo{display:block;width:100%;border:0;font:inherit;text-align:
 .wkh span{flex:none;font-size:12px;font-weight:600;color:var(--ink-55,rgba(0,0,0,.5));}
 .wkrow{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:16px;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none;}
 .wkrow::-webkit-scrollbar{display:none;}
-.wkc{position:relative;flex:none;width:148px;height:190px;border-radius:20px;overflow:hidden;scroll-snap-align:start;cursor:pointer;
-  background:linear-gradient(160deg,#F4E9E4,#E9DAD3);color:#2A1A16;}
-.wkc.today{width:200px;background-size:cover;background-position:50% 25%;color:#FFFFFF;box-shadow:0 10px 26px rgba(227,6,19,.22);}
-.wkc.rest{background:linear-gradient(160deg,#EEF1F7,#DDE3EE);}
-.wkc.done{background:linear-gradient(160deg,#E7F6EC,#CFEBD8);}
-.wkt{position:absolute;left:10px;top:10px;padding:4px 9px;border-radius:99px;background:rgba(255,255,255,.85);color:#2A1A16;font-size:11px;font-weight:800;letter-spacing:.02em;}
-.wkc.today .wkt{background:#E30613;color:#FFFFFF;}
-.wkg{position:absolute;right:12px;top:40px;opacity:.28;}
-.wkg .gly{width:54px;height:54px;}
-.wkb{position:absolute;left:12px;right:12px;bottom:12px;}
-.wkb small{display:block;font-size:11.5px;font-weight:700;opacity:.75;}
-.wkb b{display:block;font-size:15px;font-weight:800;line-height:1.2;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
-.wkb em{display:block;font-style:normal;font-size:12px;font-weight:600;margin-top:4px;color:#15803D;}
-.wkb button{margin-top:8px;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:0;border-radius:99px;background:#FFFFFF;color:#E30613;font:800 13px/1 'Inter',system-ui,sans-serif;cursor:pointer;}
-.wkb button .gly{width:13px;height:13px;}
 .scx-rows.empty{display:none;}
 
 /* the count-in lets the coach show through, Simple's way (19 Oct) */
@@ -8911,14 +8877,6 @@ html body #ramp .rk-post h3{margin:20px 0 13px;font-size:22px;line-height:1.13;l
 .hpo-br .hpo-ph{background-size:138% auto;}
 .hrow .hpo-br .hpo-ph{background-size:cover;}
 
-/* ── today's session, first on Home for someone with a plan: a poster, not a small card ── */
-.wkc{height:212px;width:150px;}
-.wkc.today{width:min(74vw,300px);background-position:50% 22%;box-shadow:none;}
-.wkc.today .wkb{left:16px;right:16px;bottom:16px;}
-.wkc.today .wkb small{font-size:13px;font-weight:500;opacity:.82;}
-.wkc.today .wkb b{font-size:25px;letter-spacing:-.7px;line-height:1.05;margin-top:3px;}
-.wkc.today .wkb button{margin-top:12px;padding:12px 20px;background:#E30613;color:#FFFFFF;font-size:15px;}
-.wkc.today .wkt{left:14px;top:14px;background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:12px;font-weight:600;}
 #mascot-home .scx-plan .fsec{margin-top:26px;}
 #mascot-home .scx-plan+.sc-car{margin-top:26px;}
 
@@ -8965,11 +8923,6 @@ html body #ramp .rk-post h3{margin:20px 0 13px;font-size:22px;line-height:1.13;l
 .pgw-empty .bigbtn{margin-top:16px;}
 .pgsk-0 span{text-wrap:balance;}
 .etools2 .hpo.hpo-br .hpo-ph{background-size:cover;}
-.wkc.today{background-position:50% 5%;}
-.wkc.today .wkb b{line-height:1.18;}
-:root:not([data-theme="light"]) .wkc:not(.today){background:linear-gradient(160deg,#242427,#161618);color:#FFFFFF;}
-:root:not([data-theme="light"]) .wkc:not(.today) .wkt{background:rgba(255,255,255,.12);color:#FFFFFF;}
-:root:not([data-theme="light"]) .wkc:not(.today) .wkb em{color:#7BE0A0;}
 .pdx-weeks{margin:0 -18px 14px;}
 #eat .eseg{margin-bottom:12px;}
 
@@ -9326,3 +9279,51 @@ html body #ramp .rk-post h3{margin:20px 0 13px;font-size:22px;line-height:1.13;l
 #me .grow-ctl .pu-how{height:36px;}
 .mereset{display:block;margin:18px auto 0;border:0;background:none;font:inherit;font-size:14px;font-weight:600;color:var(--dim);padding:12px 18px;cursor:pointer;}
 @media (max-width:350px){.mehr-n{font-size:29px;}.mehr-b img{width:92px;height:92px;}.mepl-w i{width:30px;height:30px;}.mehr-st b{font-size:27px;}.meseg{width:112px;}}
+
+/* ═══ Home, the lower half (24 Dec 2026): the week in pictures, the score in
+   one line, the month as a poster ═══ */
+.wkc{position:relative;flex:none;width:150px;height:212px;border-radius:20px;overflow:hidden;scroll-snap-align:start;cursor:pointer;color:#FFFFFF;background:#161618 50% 0/cover no-repeat;}
+.wkc::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,.34) 58%,rgba(0,0,0,.86) 100%);}
+.wkc.today{width:min(74vw,300px);background-position:50% 5%;margin:0;padding:0;border:0;}
+.wkc.done{width:196px;}
+.wkt{position:absolute;left:10px;top:10px;padding:5px 10px;border-radius:99px;background:rgba(0,0,0,.42);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#FFFFFF;font-size:12px;font-weight:600;}
+.wkok{position:absolute;right:10px;top:10px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#E30613;}
+.wkok .gly{width:17px;height:17px;stroke:#FFFFFF;stroke-width:3;}
+.wkb{position:absolute;left:14px;right:12px;bottom:13px;}
+.wkb small{display:block;font-size:12.5px;font-weight:500;color:rgba(255,255,255,.84);}
+.wkb b{font-size:17px;font-weight:700;letter-spacing:-.3px;line-height:1.18;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.wkc.done .wkb b{font-size:21px;letter-spacing:-.5px;}
+.wkc.today .wkb b{font-size:25px;letter-spacing:-.7px;}
+.wkb em{display:block;font-style:normal;font-size:13px;font-weight:500;margin-top:3px;}
+.wkb button{margin-top:12px;display:inline-flex;align-items:center;gap:6px;padding:12px 20px;border:0;border-radius:99px;background:#E30613;color:#FFFFFF;font:700 15px/1 'Inter',system-ui,sans-serif;cursor:pointer;}
+.wkb button .gly{width:13px;height:13px;}
+/* what to do now: one line, one button */
+.scnx{display:flex;align-items:center;gap:12px;margin:14px 0 0;padding:12px 12px 12px 16px;border-radius:20px;background:var(--surface);}
+:root:not([data-theme="light"]) .scnx{background:#161618;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);}
+.scnx-t{flex:1;min-width:0;border:0;padding:0;background:none;text-align:left;font:inherit;color:var(--txt);cursor:pointer;}
+.scnx-t b{display:block;font-size:16px;font-weight:700;letter-spacing:-.2px;}
+.scnx-t span{display:block;font-size:13px;line-height:1.35;color:var(--dim);margin-top:1px;}
+#mascot-home .scnx .scx-act{flex:none;width:auto;margin:0;padding:12px 16px;border:0;border-radius:99px;background:#E30613;color:#FFFFFF;font-size:14px;font-weight:700;white-space:nowrap;}
+/* the month's challenge */
+.mcard{position:relative;min-height:216px;padding:0;border:0;margin:0;display:flex;align-items:flex-end;border-radius:22px;overflow:hidden;cursor:pointer;color:#FFFFFF;background:#161618 100% 0/cover no-repeat;}
+.mcard::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.30) 52%,rgba(0,0,0,0) 78%),linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.55) 100%);}
+.mcb{position:relative;padding:18px 18px 17px;width:100%;box-sizing:border-box;}
+.mcb>small{display:block;font-size:13px;font-weight:500;color:rgba(255,255,255,.86);}
+.mcb>b{display:block;max-width:58%;font-size:28px;font-weight:800;letter-spacing:-.9px;line-height:1.05;margin-top:3px;}
+.mcd{display:flex;align-items:center;gap:12px;margin-top:18px;}
+.mcd>div:last-child b{display:block;font-size:16px;font-weight:700;}
+.mcd>div:last-child span{display:block;font-size:13px;color:rgba(255,255,255,.86);margin-top:1px;}
+.mcr{position:relative;flex:none;width:58px;height:58px;display:grid;place-items:center;}
+.mcr>svg:first-child{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke-width:6;stroke-linecap:round;}
+.mcr .t{stroke:rgba(255,255,255,.26);} .mcr .v{stroke:#E30613;}
+.mcr>b{font-size:19px;font-weight:800;}
+.mcr>.gly{width:24px;height:24px;stroke:#FFFFFF;stroke-width:3;}
+.mcard .mrank{color:#FFFFFF;font-weight:600;}
+#mascot-home .scnx .scx-act{background:#E30613;color:#FFFFFF;}
+/* the swipe cards: their dots stand clear of them, no shadow cut off by the row */
+.sc-car{margin-bottom:0;padding-bottom:0;}
+.sc-cdots{margin-top:12px;}
+:root[data-theme="light"] .sc-sl > .scx-coach{box-shadow:none;}
+#mascot-home .scnx+.sc-car{margin-top:12px;}
+.scx-mood .scx-t b{font-size:16px;font-weight:700;color:var(--txt);}
+@media(max-width:350px){.hsum .t{font-size:26px;}}
