@@ -8,11 +8,12 @@
      coach   the Team Chat page: the room, the question, the cheers
      chat, t:<id>, cheer   as in ramchat.js
 
-   Hidden: the listed testers only, and the server lets nobody but staff in. To
-   open it to everybody, both of these: HFC_LIVE=true here, and 'hf_chat_open' =
-   'all' in plus_settings. ES5. */
+   Hidden from everybody, the testers too: Seth tests Ramadhan's chat first
+   ("ko sorok dulu", 24 Dec 2026). HFC_LIVE=true here shows it, and the server
+   still lets nobody but staff in until 'hf_chat_open' = 'all' in plus_settings.
+   ES5. */
 var HFC_LIVE=false, hcOn=false;
-function hcLive(){ return HFC_LIVE || (typeof ramTester==='function' && ramTester()); }
+function hcLive(){ return HFC_LIVE; }
 function openHfChat(seg){
   if(!hcLive()) return;
   hidePanels(); $('ramp').style.display='block'; hcOn=true; rkUse('h');
