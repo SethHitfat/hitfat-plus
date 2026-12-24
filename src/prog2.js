@@ -14,12 +14,8 @@ function logWeight(kg){
   if(HF.data.nutrition&&HF.data.nutrition.cal){ HF.data.nutrition.w=Number(kg); }   // target follows the scale
   HF.save();
 }
-function askWeight(){
-  const v=prompt('Weight today (kg)'); if(v===null) return;
-  const kg=parseFloat(v);
-  if(!kg||kg<20||kg>300){ toast('Enter a weight between 20 and 300'); return; }
-  logWeight(kg); toast('Weight logged'); renderProgress();
-}
+/* after: what to do once it is saved (T42 repaints its own page) */
+function askWeight(after){ pgLogSheet(true,after); }
 
 /* window helpers — every stat below reads the same N-day window */
 function pgWindow(){ const out=[]; for(let i=pgDays()-1;i>=0;i--) out.push(iso(-i)); return out; }
@@ -104,8 +100,8 @@ function spark(series, good){
     const py=pad+(1-(x.v-lo)/rng)*(h-pad*2);
     return px.toFixed(1)+','+py.toFixed(1);
   }).join(' ');
-  return '<svg viewBox="0 0 '+w+' '+h+'" style="width:100%;height:26px;display:block;overflow:visible;">'+
-         '<polyline points="'+pts+'" fill="none" stroke="'+(good?'var(--pg-good)':'var(--pg-bad)')+
+  return '<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" style="width:100%;height:26px;display:block;overflow:visible;">'+
+         '<polyline vector-effect="non-scaling-stroke" points="'+pts+'" fill="none" stroke="'+(good?'var(--pg-good)':'var(--pg-bad)')+
          '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 }
 
@@ -156,97 +152,163 @@ function pgCalendar(){
   return '<div class="pgcal">'+names+cells+'</div>';
 }
 
+/* ── Progress, as a journey (24 Dec 2026) ─────────────────────────────
+   The page read as a report: eight cards of equal weight. It now opens with
+   how far the member has come, then the next thing to earn, and the figures
+   come after. Every number is still read from something that was logged.   */
+function pgMinsAll(){ let m=0; Object.values(HF.data.sessions||{}).forEach(s=>{ m+=(typeof s.mins==='number'?s.mins:20); }); return m; }
+function pgWorkoutsAll(){ return Object.keys(HF.data.sessions||{}).length; }
+function pg1(n){ return Math.round(n*10)/10; }
+
+/* the line from the first weigh-in to now, and dotted on to the goal */
+function pgJourney(series, goal){
+  const W=345,H=168,T=34,B=30,L=8;
+  const pts=series.length>10?movingAvg(series,7).map(x=>({iso:x.iso,v:x.v})):series;
+  const cur=series[series.length-1].v, vs=pts.map(x=>x.v).concat([cur]);
+  const ahead=goal && Math.abs(goal-cur)>=.1 && (goal-series[0].v)*(goal-cur)>0;
+  if(ahead) vs.push(goal);
+  let lo=Math.min.apply(null,vs), hi=Math.max.apply(null,vs); if(hi-lo<1){ hi+=.5; lo-=.5; }
+  const R=ahead?W*.7:W-26, tm=d=>new Date(d+'T00:00:00').getTime(), t0=tm(pts[0].iso), sp=(tm(pts[pts.length-1].iso)-t0)||1;
+  const X=d=>L+(tm(d)-t0)/sp*(R-L), Y=v=>T+(1-(v-lo)/(hi-lo))*(H-T-B), f=n=>n.toFixed(1);
+  const P=pts.map(p=>[X(p.iso),Y(p.v)]); P[P.length-1][1]=Y(cur);
+  let d='M'+f(P[0][0])+' '+f(P[0][1]);
+  for(let i=1;i<P.length;i++){ const mx=(P[i-1][0]+P[i][0])/2; d+='C'+f(mx)+' '+f(P[i-1][1])+' '+f(mx)+' '+f(P[i][1])+' '+f(P[i][0])+' '+f(P[i][1]); }
+  const e=P[P.length-1], gx=W-14, gy=ahead?Y(goal):0, up=n=>n<T+12?n+22:n-13;
+  return '<svg class="pgj" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Weight from '+pg1(series[0].v)+' to '+pg1(cur)+' kg'+(ahead?', goal '+goal+' kg':'')+'">'+
+    '<defs><linearGradient id="pgjg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF3B46" stop-opacity=".34"/><stop offset="1" stop-color="#FF3B46" stop-opacity="0"/></linearGradient></defs>'+
+    '<path d="'+d+'L'+f(e[0])+' '+(H-B+10)+'L'+f(P[0][0])+' '+(H-B+10)+'Z" fill="url(#pgjg)"/>'+
+    (ahead?'<path d="M'+f(e[0])+' '+f(e[1])+'L'+gx+' '+f(gy)+'" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round" fill="none"/>'+
+      '<circle cx="'+gx+'" cy="'+f(gy)+'" r="5" fill="none" stroke="#FFFFFF" stroke-width="2"/>'+
+      '<text x="'+(W-2)+'" y="'+f(gy-14)+'" text-anchor="end" class="g">'+goal+'</text><text x="'+(W-2)+'" y="'+(H-4)+'" text-anchor="end" class="s">Goal</text>':'')+
+    '<path class="pgj-line" d="'+d+'" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+
+    '<circle cx="'+f(P[0][0])+'" cy="'+f(P[0][1])+'" r="4" fill="#FFFFFF"/>'+
+    '<circle cx="'+f(e[0])+'" cy="'+f(e[1])+'" r="13" fill="#FF3B46" opacity=".35"/><circle cx="'+f(e[0])+'" cy="'+f(e[1])+'" r="7" fill="#FFFFFF"/>'+
+    '<text x="4" y="'+f(up(P[0][1]))+'" class="v">'+pg1(series[0].v)+'</text><text x="4" y="'+(H-4)+'" class="s">'+pgShortDate(series[0].iso)+'</text>'+
+    '<text x="'+f(e[0])+'" y="'+f(e[1]-18)+'" text-anchor="middle" class="v">'+pg1(cur)+'</text><text x="'+f(e[0])+'" y="'+(H-4)+'" text-anchor="middle" class="s">Now</text></svg>';
+}
+/* how far: weight when there is a line to draw, the work done when not */
+function pgHero(){
+  const s=weightLog().map(x=>({iso:x.iso,v:x.kg})), goal=HF.data.goalKg||0, ng=(HF.data.nutrition&&HF.data.nutrition.goal)||'lose';
+  const n=pgWorkoutsAll(), log='<button class="pghr-log" onclick="event.stopPropagation();askMeasure()">'+(s.length?'+ Log':'Log Measurements')+'</button>';
+  const wrap=(big,unit,sub,mid,foot,tap)=>'<div class="pghr'+(tap?' tap':'')+'"'+(tap?' onclick="pgOpenMetric(\'weight\')"':'')+'>'+
+    '<div class="pghr-top"><div><div class="pghr-k">Your journey</div><div class="pghr-v">'+big+(unit?'<span> '+unit+'</span>':'')+'</div><div class="pghr-s">'+sub+'</div></div>'+log+'</div>'+mid+foot+'</div>';
+  if(s.length){
+    const st=s[0].v, cur=s[s.length-1].v, df=pg1(cur-st), want=goal?Math.sign(goal-st):ng==='maintain'?0:(ng==='muscle'||ng==='bulk')?1:-1;
+    const good=df!==0 && df*want>0, left=goal?pg1(Math.abs(cur-goal)):0, there=goal && (want? (cur-goal)*want>=0 : left<.1), since='since '+pgShortDate(s[0].iso);
+    const wd=windowDelta(s,30);
+    const foot='<div class="pghr-f">'+(wd!==null?'<span>'+fmtDelta(wd,'kg')+'<small> 30 days</small></span>':'')+
+      (goal?'<span>'+(there?'Weight goal reached':left+' kg to go')+'<small> '+(there?'':'Weight goal ')+goal+' kg</small></span>':'')+
+      '<a onclick="event.stopPropagation();askGoalWeight()">'+(goal?'Edit':'+ Set a goal weight')+'</a></div>';
+    if(s.length<2) return wrap(pg1(cur),'kg','Your starting point. Weigh in next week to see the line.','',foot,true);
+    return good ? wrap(Math.abs(df)+' kg',df<0?'down':'up',since,pgJourney(s,goal),foot,true)
+                : wrap(pg1(cur),'kg',df===0?'Holding steady '+since:Math.abs(df)+' kg '+(df<0?'down':'up')+' '+since,pgJourney(s,goal),foot,true);
+  }
+  const m=pgMinsAll();
+  if(n) return wrap(n,n===1?'workout':'workouts',m>=60?pg1(m/60)+' hours of work so far':m+' minutes of work so far','<div class="pghr-n">Add your weight once a week, and your line from start to goal shows here.</div>','',false);
+  return '';
+}
+
+/* the medals: the nearest one to earn in each kind, then those earned */
+function pgBestStreak(){
+  if(typeof scScore!=='function') return 0;
+  const days=scWorkoutDays(), fz=scFrozen(); let n=0,b=0;
+  for(let i=180;i>=0;i--){ const d=iso(-i); if(scScore(d,days)>=SC_PADU){ n++; if(n>b) b=n; } else if(!fz[d] && i) n=0; }
+  return Math.max(b,scStreak().n);
+}
+function pgMedals(){
+  const s=weightLog(), ng=(HF.data.nutrition&&HF.data.nutrition.goal)||'lose', next=[], got=[];
+  const K=[['workouts','workout',pgWorkoutsAll(),[1,5,10,25,50,100,150,200,300,500]],['day streak','day streak',pgBestStreak(),[3,7,14,30,60,100]],
+           ['hours','hour',Math.floor(pgMinsAll()/60),[1,5,10,25,50,100,200]]];
+  /* kilos only for a member losing on purpose, and never past their own goal */
+  if(s.length>1 && HF.data.goalKg && HF.data.goalKg<s[0].kg && ng==='lose'){
+    const max=s[0].kg-HF.data.goalKg; K.push(['kg down','kg down',Math.max(0,pg1(s[0].kg-s[s.length-1].kg)),[1,3,5,10,15,20,30].filter(x=>x<=max)]);
+  }
+  K.forEach(k=>{ let nx=0; k[3].forEach(t=>{ if(k[2]>=t) got.push({n:t,l:t===1?k[1]:k[0]}); else if(!nx){ nx=t; next.push({n:t,l:t===1?k[1]:k[0],p:k[2]/t,left:pg1(t-k[2])}); } }); });
+  next.sort((a,b)=>b.p-a.p); got.sort((a,b)=>b.n-a.n);
+  const ch=Object.values(HF.data.badges||{}).map(b=>({n:'',l:(b&&b.name)||'Challenge',ic:1}));
+  return {next:next, got:ch.concat(got)};
+}
+function pgMedalsHTML(){
+  const m=pgMedals(); if(!m.next.length && !m.got.length) return '';
+  const C=2*Math.PI*43, one=(x,on)=>'<div class="pgm'+(on?' on':'')+'"><div class="pgm-c"><svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="43" class="t"/>'+
+    (!on&&x.p>0?'<path d="M48 5a43 43 0 1 1 0 86a43 43 0 1 1 0-86" class="p" stroke-dasharray="'+(C*x.p).toFixed(1)+' '+C.toFixed(1)+'"/>':'')+'</svg>'+
+    '<b>'+(x.ic?glyph('trophy'):x.n)+'</b></div><div class="pgm-l">'+hesc(x.l)+'</div><div class="pgm-s">'+(on?'Earned':x.left+' to go')+'</div></div>';
+  const f=m.next[0];
+  return fsec('Milestones',!f?'Every one earned.':m.got.length||f.p?'Next: '+f.n+' '+f.l+', '+f.left+' to go.':'Your first ones to earn.')+
+    '<div class="hscroll pgms">'+m.next.map(x=>one(x,0)).join('')+m.got.map(x=>one(x,1)).join('')+'</div>';
+}
+
+/* the muscles worked in the window. A session keeps what it trained from
+   24 Dec 2026 (mu, player.js); before that it is read off its program's day. */
+function pgSessWork(key,s){
+  if(s.mu) return s.mu;
+  let m=/^(.+)-d(\d+)$/.exec(key), names=null, p=null;
+  if(m && (p=PROGRAMS.find(x=>x.id===m[1])) && p.weeks){ let g=+m[2]; p.weeks.some(w=>w.days.some(d=>{ if(g--===0){ names=d.ex||null; return true; } return false; })); }
+  else if((m=/^(.+)-\d{4}-\d\d-\d\d$/.exec(key)) && (p=PROGRAMS.find(x=>x.id===m[1]))) names=p.ex||null;
+  if(!names) return null;
+  const c={}; try{ pickEx(names,progEq(p)).forEach(e=>{ if(e&&TD_MAP[e.m]) c[e.m]=(c[e.m]||0)+1; }); }catch(e){ return null; }
+  return c;
+}
+function pgMusclesHTML(){
+  const from=iso(-(pgDays()-1)), c={}; let any=0;
+  Object.keys(HF.data.sessions||{}).forEach(k=>{ const s=HF.data.sessions[k], d=sessionISO(s); if(!d||d<from) return;
+    const w=pgSessWork(k,s); if(w) Object.keys(w).forEach(g=>{ if(TD_MAP[g]){ c[g]=(c[g]||0)+w[g]; any=1; } }); });
+  if(!any) return '';
+  const r={}, z={up:0,core:0,low:0};
+  Object.keys(c).forEach(g=>{ TD_MAP[g].forEach(x=>{ r[x]=(r[x]||0)+c[g]; }); if(TD_ZONE[g]==='all'){ z.up+=c[g]/3; z.core+=c[g]/3; z.low+=c[g]/3; } else z[TD_ZONE[g]]+=c[g]; });
+  const mx=Math.max.apply(null,Object.values(r)), hit={}; Object.keys(r).forEach(x=>{ hit[x]=r[x]>=mx*.45?2:1; });
+  const tot=z.up+z.core+z.low, N={up:'Upper body',core:'Core',low:'Lower body'}, o=['up','core','low'], lo=o.slice().sort((a,b)=>z[a]-z[b])[0], hi=o.slice().sort((a,b)=>z[b]-z[a])[0];
+  return fsec('Muscles worked',z[lo]/tot<.22?N[lo]+' got the least. Worth a session next.':'A balanced '+(pgDays()===7?'week':'month')+(z[hi]/tot>.38?'. '+N[hi]+' leads.':', top to toe.'))+
+    '<div class="pgmu">'+tdBody(hit).replace(/tdc([FB])/g,'pgc$1')+
+    '<div class="pgmu-z">'+o.map(k=>'<div><span>'+N[k]+'</span><b>'+Math.round(z[k]/tot*100)+'%</b><i><u style="width:'+Math.round(z[k]/tot*100)+'%"></u></i></div>').join('')+'</div></div>';
+}
+
+/* the last seven days as a row of discs, today at the end */
+function pgStrip(tr){
+  return '<div class="pgd7">'+tr.days.map(d=>'<div class="'+(tr.byDay[d]?'on':'')+(d===iso(0)?' now':'')+'"><b>'+(tr.byDay[d]?glyph('check'):'')+'</b><span>'+
+    new Date(d+'T00:00:00').toLocaleDateString('en-GB',{weekday:'short'}).slice(0,2)+'</span></div>').join('')+'</div>';
+}
+function pgTrainHTML(tr){
+  const n=pgDays(), wk=n===7, g=HF.data.weekGoal||5;
+  let prev=0; Object.values(HF.data.sessions||{}).forEach(s=>{ const d=sessionISO(s); if(d&&d<iso(-(n-1))&&d>=iso(-(2*n-1))) prev++; });
+  const up=tr.sessions-prev, sub=wk?(tr.activeDays>=g?'Weekly goal done: '+g+' days.':(g-tr.activeDays)+' more '+(g-tr.activeDays===1?'day':'days')+' to your weekly goal of '+g+'.'):'The last 30 days.';
+  return fsec('Training',sub)+'<div class="pgtr"><div class="pgtr-h"><div><b>'+tr.sessions+'</b><span>'+(tr.sessions===1?'workout':'workouts')+'</span></div>'+
+    '<div><b>'+tr.mins+'</b><span>minutes</span></div><div><b>'+tr.activeDays+'</b><span>'+(tr.activeDays===1?'active day':'active days')+'</span></div></div>'+
+    (up>0&&prev?'<div class="pgtr-up">↑ '+up+' more than the '+(wk?'week':'month')+' before</div>':'')+
+    (wk?pgStrip(tr):pgCalendar())+'</div>';
+}
+
 function renderProgress(){
   /* One measurement open takes the whole panel — same idea as the class
      detail: the overview answers where you are, this answers which way. */
   if(pgMetric) return renderMetric();
-  /* one streak on this page: the HITFAT Score's run of hari padu */
-  const tr=pgTraining(), nu=pgNutrition(), wl=weightLog(), streak=(typeof scStreak==='function')?scStreak().n:liveStreak();
-  const sc=progressScore();
-  const wSeries=wl.map(x=>({iso:x.iso,v:x.kg}));
-  const fSeries=bodySeries('bf'), waistSeries=bodySeries('waist');
-  const goal=(HF.data.nutrition&&HF.data.nutrition.goal)||'lose';
-  const goodDown=(goal!=='muscle'&&goal!=='bulk');
-  let h='<div class="hsum"><div class="hsum-l"><div class="t">Progress</div></div></div>';
-  /* The window for the whole page, as a Fitness+ segmented control at the
-     top rather than a pair of chips halfway down. */
-  h+='<div class="obseg pgper">'+
-     '<button class="'+(pgDays()===7?'on':'')+'" onclick="setPgP(\'week\')">Week</button>'+
-     '<button class="'+(pgDays()===7?'':'on')+'" onclick="setPgP(\'month\')">Month</button></div>';
-
-  /* ── score ── one score in the app: the HITFAT Score from Home, day by
-     day over the window, with what lies under it as plain lines (the old
-     Progress Score's four parts, no second number out of 100). */
-  h+=pgScoreCard(sc);
-
-  /* ── body (16 Oct) ── weight as one card with its trend and the goal
-     inside it; body fat and waist as tiles only once entered. The streak,
-     workouts and days logged live in the score card and Training above and
-     below, so they are not repeated here. */
-  h+=fsec('Body',(pgDays()===7?'This week':'The last 30 days')+'. Tap for the full trend.');
-  if(wl.length){
-    const cur=wl[wl.length-1].kg, wd=windowDelta(wSeries,30);
-    const tone=wd===null||wd===0?'var(--dim)':((wd<0)===goodDown?'var(--pg-good)':'var(--pg-bad)');
-    h+='<div class="pgw" onclick="pgOpenMetric(\'weight\')"><div class="pgw-top"><div>'+
-       '<div class="pgw-k">Weight</div><div class="pgw-v">'+cur+'<span> kg</span></div>'+
-       (wd!==null?'<div class="pgw-d" style="color:'+tone+'">'+fmtDelta(wd,'kg')+' · 30 days</div>':'<div class="pgw-d">Weigh in again to see the trend</div>')+
-       '</div><button class="pgw-log" onclick="event.stopPropagation();askMeasure()">+ Log</button></div>'+
-       '<div class="pgw-sp">'+spark(wSeries, wd===null?false:(((wd<0)===goodDown)||wd===0))
-         .replace('<svg ','<svg preserveAspectRatio="none" ').replace('<polyline ','<polyline vector-effect="non-scaling-stroke" ')+'</div>';
-    if(HF.data.goalKg){
-      const start=wl[0].kg, target=HF.data.goalKg, span=Math.abs(start-target)||1;
-      const pct=Math.max(0,Math.min(100,Math.round(Math.abs(start-cur)/span*100)));
-      const left=Math.round(Math.abs(cur-target)*10)/10;
-      h+='<div class="pgw-goal"><div class="pgw-gh"><span><b>Weight goal</b> '+target+' kg · '+left+' kg to go</span>'+
-         '<a onclick="event.stopPropagation();askGoalWeight()">Edit</a></div>'+
-         '<div class="pgbar"><i style="width:'+pct+'%"></i></div><div class="pgw-pct">'+pct+'% of the way</div></div>';
-    } else h+='<div class="pgw-goal"><a onclick="event.stopPropagation();askGoalWeight()">+ Set a goal weight</a></div>';
-    h+='</div>';
-  } else {
-    h+='<div class="nempty pgw-empty">'+ic('scale')+'<div class="nempty-t">Log your first weigh-in</div>'+
+  const tr=pgTraining(), nu=pgNutrition(), n=HF.data.nutrition||{}, wk=pgDays()===7;
+  const fS=bodySeries('bf'), wS=bodySeries('waist'), hero=pgHero();
+  let h='<div class="hsum"><div class="hsum-l"><div class="t">Progress</div></div>'+
+     (hero?'<button class="pg-share" aria-label="Share Progress Card" onclick="openShare()">'+glyph('share')+'</button>':'')+'</div>';
+  /* nothing logged at all: where to start comes first, no window to choose */
+  const fresh=!hero && !pgBestStreak() && !pgScoreDays().some(x=>x.v);
+  const weigh=!hero?'<div class="nempty pgw-empty">'+ic('scale')+'<div class="nempty-t">Log your first weigh-in</div>'+
        '<div class="nempty-s">Once a week is enough. Weight, and body fat or waist if you have them.</div>'+
-       '<button class="bigbtn" onclick="askMeasure()">Log Measurements</button></div>';
-  }
-  const btiles=[
-    pgTile('Body fat', fSeries.length?fSeries[fSeries.length-1].v:null, '%',
-           windowDelta(fSeries,30)!==null?fmtDelta(windowDelta(fSeries,30),'%'):'', fSeries, true, 'bf'),
-    pgTile('Waist', waistSeries.length?waistSeries[waistSeries.length-1].v:null, 'cm',
-           windowDelta(waistSeries,30)!==null?fmtDelta(windowDelta(waistSeries,30),'cm'):'', waistSeries, true, 'waist')
+       '<button class="bigbtn'+(fresh?' sec':'')+'" onclick="askMeasure()">Log Measurements</button></div>':'';
+  h+=fresh?pgScoreCard()+weigh+pgMedalsHTML():hero+pgMedalsHTML();
+
+  /* everything under this follows the window */
+  if(!fresh) h+='<div class="obseg pgper"><button class="'+(wk?'on':'')+'" onclick="setPgP(\'week\')">Week</button>'+
+     '<button class="'+(wk?'':'on')+'" onclick="setPgP(\'month\')">Month</button></div>';
+  if(pgWorkoutsAll()) h+=pgTrainHTML(tr)+pgMusclesHTML();
+  if(!fresh) h+=pgScoreCard()+weigh;
+
+  /* the body and the habits as four like tiles; one with nothing entered is left out */
+  const kS=[], sS=[]; let sSum=0;
+  tr.days.forEach(d=>{ const k=mealTotals(d).kcal, dy=(HF.data.daily||{})[d]; if(k) kS.push({iso:d,v:k}); if(dy&&dy.steps){ sS.push({iso:d,v:dy.steps}); sSum+=dy.steps; } });
+  const last=s=>s.length?s[s.length-1].v:null, dl=(s,u)=>windowDelta(s,30)!==null?fmtDelta(windowDelta(s,30),u):'';
+  const tiles=[
+    pgTile('Body fat',last(fS),'%',dl(fS,'%'),fS,true,'bf'), pgTile('Waist',last(wS),'cm',dl(wS,'cm'),wS,true,'waist'),
+    nu.logged?pgHabit('Eating',nu.avgKcal.toLocaleString(),'kcal',(n.cal?'Target '+n.cal.toLocaleString():nu.logged+' of '+pgDays()+' days logged'),kS,"switchTab('eat');setEatSeg('journal')"):'',
+    sS.length?pgHabit('Steps',Math.round(sSum/sS.length).toLocaleString(),'',"a day, on average",sS,"switchTab('home')"):''
   ].filter(Boolean).join('');
-  if(btiles) h+='<div class="pggrid pgb">'+btiles+'</div>';
-
-  /* ── training ── */
-  h+=fsec('Training','Filled days are days you trained.')+
-     '<div class="acard"><div class="ah">'+ic('workout')+'<div class="t">'+(pgDays()===7?'This week':'Last 30 days')+'</div></div>'+
-     '<div class="arow pgstats">'+
-     '<div><div class="big hc-days">'+tr.sessions+'</div><div class="sub">'+(tr.sessions===1?'session':'sessions')+'</div></div>'+
-     '<div><div class="big hc-mins">'+tr.mins+'</div><div class="sub">minutes</div></div>'+
-     '<div><div class="big hc-cons">'+tr.activeDays+'</div><div class="sub">'+(tr.activeDays===1?'active day':'active days')+'</div></div></div>'+
-     pgCalendar()+
-     '<div class="pglegend"><i class="pgd on"></i><span>Trained</span><i class="pgd"></i><span>Rest</span></div>'+
-     '</div>';
-
-  /* ── nutrition ── only when there is something logged to describe; the
-     bar is green on target, yellow under, red over */
-  if(nu.logged){
-    const n=HF.data.nutrition||{};
-    const pct=n.cal?Math.min(100,Math.round(nu.avgKcal/n.cal*100)):0;
-    const bc=!n.cal?'#A1A1AA':nu.avgKcal>n.cal*1.1?'#E30613':nu.avgKcal<n.cal*0.85?'#FFC20E':'#2E9E5B';
-    h+=fsec('Nutrition','What you logged, on average.')+
-       '<div class="acard pgn" onclick="switchTab(\'eat\');setEatSeg(\'journal\')"><div class="ah">'+ic('food')+'<div class="t">Average intake</div><span class="jchev">›</span></div>'+
-       '<div style="display:flex;align-items:baseline;gap:8px;">'+
-       '<div class="big">'+nu.avgKcal.toLocaleString()+'</div><div class="sub">kcal / day'+(n.cal?' · target '+n.cal.toLocaleString():'')+'</div></div>'+
-       (n.cal?'<div class="pgbar"><i style="width:'+pct+'%;background:'+bc+'"></i></div>':'')+
-       '<div class="sub" style="margin-top:8px;">'+nu.logged+' of '+pgDays()+' days logged</div></div>';
-  }
-
-  /* ── achievements ── */
-  const badges=Object.keys(HF.data.badges||{});
-  if(badges.length){
-    h+=fsec('Achievements','')+'<div class="pggrid">'+
-       badges.slice(-6).map(k=>'<div class="pgtile" style="text-align:center;">'+
-       '<div style="font-size:26px;">'+glyph('trophy')+'</div><div class="l">'+k+'</div></div>').join('')+'</div>';
-  }
+  if(tiles) h+=fsec('Body & habits','Tap one to see more.')+'<div class="pggrid pgb">'+tiles+'</div>';
 
   /* where you stand this month, the top five and a way to the full board */
   if(typeof thisChallenge==='function')
@@ -260,6 +322,12 @@ function renderProgress(){
   $('prog-body').innerHTML=h;
   if(typeof loadBoard==='function') loadBoard('month','lb-prog',{limit:5});
 }
+/* a habit's tile: its average, and the days behind it as small bars */
+function pgHabit(label,value,unit,sub,series,go){
+  const mx=Math.max.apply(null,series.map(x=>x.v))||1;
+  return '<div class="htile pgt tap" onclick="'+go+'"><div class="l pgl">'+label+'</div><div class="v">'+value+(unit?'<span> '+unit.toUpperCase()+'</span>':'')+'</div>'+
+    '<div class="s">'+sub+'</div><div class="pgmb">'+series.map(x=>'<i style="height:'+Math.max(8,Math.round(x.v/mx*100))+'%"></i>').join('')+'</div></div>';
+}
 
 /* the HITFAT Score over the week or the month: average, streak, hari padu,
    the best day, and a bar for each day against the line at 50 */
@@ -269,7 +337,7 @@ function pgScoreDays(){
   for(let i=n-1;i>=0;i--){ const d=iso(-i); out.push({iso:d, v:scScore(d,days)}); }
   return out;
 }
-function pgScoreCard(sc){
+function pgScoreCard(){
   const ds=pgScoreDays(); if(!ds.length) return '';
   /* the average counts from the first day anything was logged, so the days
      before someone started do not pull it down */
@@ -277,56 +345,67 @@ function pgScoreCard(sc){
   const used=ds.slice(s0), wk=pgDays()===7, avg=Math.round(used.reduce((a,x)=>a+x.v,0)/used.length);
   const padu=ds.filter(x=>x.v>=SC_PADU).length, best=ds.reduce((a,x)=>x.v>a.v?x:a,ds[0]), st=scStreak().n;
   const dn=d=>new Date(d+'T00:00:00').toLocaleDateString('en-GB',{weekday:'short'}).slice(0,2);
-  const bars=ds.map(x=>'<div class="pgsk-b'+(x.iso===iso(0)?' now':'')+'"><i style="height:'+Math.max(3,x.v)+'%;background:'+(x.v?scColor(x.v):'transparent')+'"></i>'+
+  /* red is a strong day, as Bara is red from 50; the rest stay quiet (24 Dec 2026) */
+  const bars=ds.map(x=>'<div class="pgsk-b'+(x.iso===iso(0)?' now':'')+(x.v>=SC_PADU?' hi':'')+'"><i style="height:'+Math.max(3,x.v)+'%">'+(wk&&x.v?'<em>'+x.v+'</em>':'')+'</i>'+
      (wk?'<span>'+dn(x.iso)+'</span>':'')+'</div>').join('');
   /* (24 Dec 2026) nothing logged in the window: one thing to do, not a page of zeros */
   if(!ds.some(x=>x.v) && !st) return fsec('HITFAT Score','')+
     '<div class="pgsk pgsk-0"><img src="'+(typeof bellPoster==='function'?bellPoster(1):scPoseSrc('comel'))+'" alt="" onerror="this.remove()"><b>Your score starts with one log</b>'+
     '<span>A workout, a meal, a glass of water or a walk. Each one adds to today, out of 100.</span>'+
     '<button class="bigbtn" onclick="switchTab(\'home\')">Start today</button></div>';
-  return fsec('HITFAT Score',(wk?'Each day this week':'Each day, the last 30 days')+', out of 100.')+
-    '<div class="pgsk"><div class="pgsk-top"><div class="pgsk-avg"><b style="color:'+scColor(avg)+'">'+avg+'</b><span>average</span></div>'+
-    '<div class="pgsk-st"><div><b>🔥 '+st+'</b><span>streak</span></div><div><b>'+padu+'</b><span>strong days</span></div>'+
+  return fsec('HITFAT Score',SC_PADU+' or more is a strong day, when Bara turns red.')+
+    '<div class="pgsk"><div class="pgsk-top"><div class="pgsk-avg"><b>'+avg+'</b><span>average</span></div>'+
+    '<div class="pgsk-st"><div><b>'+st+'</b><span>day streak</span></div><div><b>'+padu+'</b><span>strong days</span></div>'+
     '<div><b>'+(best.v?best.v:'–')+'</b><span>best day</span></div></div></div>'+
-    '<div class="pgsk-chart'+(wk?'':' month')+'"><div class="pgsk-line" style="bottom:'+SC_PADU+'%"><span>'+SC_PADU+'</span></div>'+bars+'</div>'+
-    '<div class="pgnotes">'+sc.parts.filter(p=>p.label!=='Streak').map(p=>'<div><b>'+p.label+'</b><span>'+p.note+'</span></div>').join('')+'</div>'+
-    '<div class="pgsk-f">A strong day is a day of 50 or more. Workout, meals, water and steps make the score.</div></div>';
+    '<div class="pgsk-chart'+(wk?'':' month')+'"><div class="pgsk-line" style="bottom:'+SC_PADU+'%"></div>'+bars+'</div></div>';
 }
 
 function fmtDelta(d,unit){ return (d>0?'+':'')+d+' '+unit; }
 
+/* ── the log sheet (24 Dec 2026) ── one sheet in place of the browser's own
+   boxes, one after another. Each field is optional: left as it is or blank,
+   whatever was there before stays. */
+let _pgAfter=null;
+function pgField(id,label,unit,val,step,ph){
+  return '<div class="pgl-r"><label for="'+id+'">'+label+'</label><div class="pgl-c"><button aria-label="Less" onclick="pgNudge(\''+id+'\',-'+step+')">−</button>'+
+    '<div><input id="'+id+'" type="text" inputmode="decimal" autocomplete="off" value="'+(val===null?'':val)+'" placeholder="'+ph+'"'+(val===null?'':' data-was="'+val+'"')+'><span>'+unit+'</span></div>'+
+    '<button aria-label="More" onclick="pgNudge(\''+id+'\','+step+')">+</button></div></div>';
+}
+function pgNum(id){ const e=$(id), t=e?String(e.value||'').trim().replace(',','.'):''; return t===''?null:/^\d+(\.\d+)?$/.test(t)?Math.round(parseFloat(t)*10)/10:NaN; }
+function pgNudge(id,by){ const e=$(id); if(!e) return; const v=pgNum(id); e.value=Math.max(0,pg1((v||parseFloat(e.placeholder)||0)+by)); }
+function pgOpenSheet(title,body,btn,foot){
+  $('pw-body').innerHTML='<div class="pwtop"><span></span><button class="pwx" aria-label="Close" onclick="closeProduct()">✕</button></div>'+
+    '<div class="pgl-s"><div class="pgl-t">'+title+'</div>'+body+btn+(foot?'<div class="pgl-f">'+foot+'</div>':'')+'</div>';
+  $('pwm').classList.add('on'); try{ $('pwm').scrollTop=0; }catch(e){}
+}
+function pgLogSheet(only,after){
+  _pgAfter=typeof after==='function'?after:null;
+  const w=weightLog(), f=bodySeries('bf'), a=bodySeries('waist'), last=(s,k)=>s.length?s[s.length-1][k]:null, lw=last(w,'kg');
+  pgOpenSheet(only?'Weight today':'Log measurements',
+    pgField('pg-kg','Weight','kg',lw,.1,'70')+(only?'':pgField('pg-bf','Body fat','%',null,.1,last(f,'v')===null?'25':last(f,'v'))+pgField('pg-wa','Waist','cm',null,.5,last(a,'v')===null?'85':last(a,'v'))),
+    '<button class="bigbtn" onclick="pgLogSave()">Save</button>',
+    lw===null?'Once a week, in the morning, is enough.':'Last time: '+lw+' kg, '+pgShortDate(w[w.length-1].iso)+'.'+(only?'':' Leave body fat and waist blank to skip.'));
+}
+function pgLogSave(){
+  const kg=pgNum('pg-kg'), bf=pgNum('pg-bf'), wa=pgNum('pg-wa');
+  if(kg!==null && !(kg>=20&&kg<=300)){ toast('Enter a weight between 20 and 300'); return; }
+  if(bf!==null && !(bf>0&&bf<70)){ toast('Body fat should be between 1 and 70'); return; }
+  if(wa!==null && !(wa>40&&wa<200)){ toast('Waist should be between 40 and 200'); return; }
+  if(kg===null&&bf===null&&wa===null){ toast('Enter your weight'); return; }
+  if(kg!==null) logWeight(kg); if(bf!==null) logBody({bf:bf}); if(wa!==null) logBody({waist:wa});
+  const cb=_pgAfter; _pgAfter=null; closeProduct(); toast('Logged'); renderProgress(); if(cb) cb();
+}
 function askGoalWeight(){
-  const v=prompt('Goal weight (kg)', HF.data.goalKg||'');
-  if(v===null) return;
-  const kg=parseFloat(v);
-  if(!kg||kg<30||kg>250){ toast('Enter a goal between 30 and 250'); return; }
-  HF.data.goalKg=kg; HF.save(); toast('Goal set'); renderProgress();
+  const w=weightLog();
+  pgOpenSheet('Goal weight',pgField('pg-goal','Goal','kg',HF.data.goalKg||null,.5,w.length?w[w.length-1].kg:'65'),
+    '<button class="bigbtn" onclick="pgGoalSave()">Save</button>','Half a kilo to a kilo a week is a steady pace.');
 }
-
-/* One sheet for all three, each optional — leaving a field blank keeps
-   whatever was there before rather than wiping it. */
-function askMeasure(){
-  const w=prompt('Weight today (kg) — leave blank to skip');
-  if(w===null) return;
-  if(w.trim()){
-    const kg=parseFloat(w);
-    if(!kg||kg<20||kg>300){ toast('Enter a weight between 20 and 300'); return; }
-    logWeight(kg);
-  }
-  const bf=prompt('Body fat % — leave blank to skip');
-  if(bf!==null && bf.trim()){
-    const v=parseFloat(bf);
-    if(v>0 && v<70) logBody({bf:Math.round(v*10)/10});
-    else { toast('Body fat should be between 1 and 70'); return; }
-  }
-  const wa=prompt('Waist (cm) — leave blank to skip');
-  if(wa!==null && wa.trim()){
-    const v=parseFloat(wa);
-    if(v>40 && v<200) logBody({waist:Math.round(v*10)/10});
-    else { toast('Waist should be between 40 and 200'); return; }
-  }
-  toast('Logged'); renderProgress();
+function pgGoalSave(){
+  const kg=pgNum('pg-goal');
+  if(!(kg>=30&&kg<=250)){ toast('Enter a goal between 30 and 250'); return; }
+  HF.data.goalKg=kg; HF.save(); closeProduct(); toast('Goal set'); renderProgress();
 }
+function askMeasure(){ pgLogSheet(false); }
 
 /* Sparkline of every weigh-in — no axes, just the shape of the trend. */
 function weightChart(wl){

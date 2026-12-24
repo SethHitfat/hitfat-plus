@@ -540,7 +540,9 @@ function plFinish(){
   pl.finished=true; $('play').classList.remove('resting');
   const mins=Math.max(1,Math.round((Date.now()-pl.t0)/60000));
   const m=pl.meta||{};
-  if(m.key) HF.markDone(m.key,{name:m.name||'Workout', mins});
+  /* what it trained, kept with it: Progress lights up the body from this (24 Dec 2026) */
+  const mu={}; pl.exs.forEach(e=>{ if(e.m) mu[e.m]=(mu[e.m]||0)+1; });
+  if(m.key) HF.markDone(m.key,{name:m.name||'Workout', mins, mu});
   if(m.pid && progDone(m.pid)===m.gi){ HF.data.progress[m.pid]=m.gi+1; HF.save(); }
   /* A T42 session is logged twice on purpose: once above, in the member's
      own diary, and once on the server for the scorer. The diary is the
