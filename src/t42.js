@@ -2526,9 +2526,8 @@ function t42Change(label,n,unit,pct){
 function t42Noop(){}
 function t42LogWeight(){
   if(typeof askWeight!=='function') return;
-  askWeight();
-  /* askWeight repaints the app's own Progress tab. Ours has to be told. */
-  t42RenderProgress();
+  /* saving repaints the app's own Progress tab. Ours has to be told. */
+  askWeight(t42RenderProgress);
 }
 
 

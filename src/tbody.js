@@ -333,7 +333,7 @@ ok("progress leads with a large title", document.getElementById('prog-body').inn
 ok("nothing logged yet: one thing to do, not a chart of zeros (24 Dec 2026)", document.getElementById('prog-body').innerHTML.indexOf('pgsk-0')>0 && document.getElementById('prog-body').innerHTML.indexOf('pgsk-chart')<0);
 scSet('water',3); renderProgress();
 ok("the score is the HITFAT Score, with what lies under it in plain lines", document.getElementById('prog-body').innerHTML.indexOf('class="pgsk"')>0 && document.getElementById('prog-body').innerHTML.indexOf('pgsk-chart')>0 &&
-   document.getElementById('prog-body').innerHTML.indexOf('Training')>0 && document.getElementById('prog-body').innerHTML.indexOf('class="pgpart"')<0);
+   document.getElementById('prog-body').innerHTML.indexOf('strong days')>0 && document.getElementById('prog-body').innerHTML.indexOf('class="pgpart"')<0);
 scSet('water',0);
 ok("a trend is never drawn in the accent colour", document.getElementById('prog-body').innerHTML.indexOf("var(--hitfat)')")<0);
 logWeight(82); 
@@ -346,7 +346,30 @@ noThrow("weight hero renders", function(){ switchTab('progress'); });
    that window rather than against the first weigh-in ever. The reading 30 days
    back sits outside a 30 day window, which is why this is -2.6 and not -4.6. */
 ok("shows the change in the window", document.getElementById('prog-body').innerHTML.indexOf('-2.6 kg')>0);
-ok("draws a sparkline", document.getElementById('prog-body').innerHTML.indexOf('polyline')>0);
+ok("draws the line from start to now, and says how far (24 Dec 2026)", (function(){ var b=document.getElementById('prog-body').innerHTML;
+  return b.indexOf('pgj-line')>0 && b.indexOf('4.6 kg')>0 && b.indexOf('> down<')>0; })());
+HF.data.weight=[{iso:iso(-15),kg:80},{iso:iso(0),kg:81.2}]; renderProgress();
+ok("...a climb on a fat-loss goal is stated, not cheered", (function(){ var b=document.getElementById('prog-body').innerHTML;
+  return b.indexOf('1.2 kg up since')>0 && b.indexOf('81.2<span> kg')>0; })());
+HF.data.weight=[{iso:iso(-30),kg:86},{iso:iso(-15),kg:84},{iso:iso(0),kg:81.4}];
+ok("no kilo medal without the member's own goal", pgMedals().next.concat(pgMedals().got).every(function(x){ return x.l.indexOf('kg')<0; }));
+HF.data.goalKg=80; ok("...and none past it", pgMedals().next.concat(pgMedals().got).filter(function(x){ return x.l==='kg down'; }).every(function(x){ return x.n<=6; }) &&
+  pgMedals().got.some(function(x){ return x.l==='kg down' && x.n===3; })); delete HF.data.goalKg;
+(function(){ var kw=JSON.stringify(HF.data.weight||[]), kb=JSON.stringify(HF.data.body||null), ran=0;
+  askMeasure(); var b=document.getElementById('pw-body').innerHTML;
+  ok("logging is one sheet, not the browser's boxes", b.indexOf('id="pg-kg"')>0 && b.indexOf('id="pg-bf"')>0 && b.indexOf('id="pg-wa"')>0 &&
+     String(pgLogSave).indexOf('prompt(')<0 && String(askGoalWeight).indexOf('prompt(')<0);
+  ok("...a wrong weight is refused, a comma is read as a point", (function(){
+    var S=function(k,v){ document.getElementById(k).value=v; }, r1,r2,r3;
+    S('pg-kg','81,3'); S('pg-bf',''); S('pg-wa','abc'); r1=pgNum('pg-kg'); r2=pgNum('pg-bf'); r3=pgNum('pg-wa');
+    return r1===81.3 && r2===null && r3!==r3; })());
+  closeProduct(); })();
+(function(){ var keep=HF.data.sessions; HF.data.sessions={'sig1-d0':{date:new Date().toISOString(),name:'x',mins:20},'zz':{date:new Date().toISOString(),name:'y',mins:20,mu:{Legs:9}}};
+  var b=pgMusclesHTML(); HF.data.sessions={'zz':{date:new Date().toISOString(),name:'y',mins:20}};
+  var none=pgMusclesHTML(); HF.data.sessions=keep;
+  ok("the body lights up from what was trained", b.indexOf('tdm on')>0 && b.indexOf('Lower body')>0);
+  ok("...and stays away when that is not known", none===''); })();
+renderProgress();
 
 /* ── measurement detail ──
    Daily weight moves on water and food; the moving average is the part that
@@ -424,7 +447,7 @@ ok("the window is a segmented control at the top", document.getElementById('prog
    document.getElementById('prog-body').innerHTML.indexOf('pgper')<document.getElementById('prog-body').innerHTML.indexOf('HITFAT Score'));
 ok("one score in the app: Progress shows the HITFAT Score, not a second number out of 100",
    document.getElementById('prog-body').innerHTML.indexOf('class="pgsk"')>0 && document.getElementById('prog-body').innerHTML.indexOf('Progress Score')<0 &&
-   document.getElementById('prog-body').innerHTML.indexOf('/25')<0 && document.getElementById('prog-body').innerHTML.indexOf('pgnotes')>document.getElementById('prog-body').innerHTML.indexOf('pgsk'));
+   document.getElementById('prog-body').innerHTML.indexOf('/25')<0);
 ok("training counted", pgTraining().sessions===1, pgTraining().sessions);
 _canvas={fills:0,texts:0,strokes:0,nan:0,rects:0};
 noThrow("share card draws",      function(){ drawShareCard(); });
@@ -4648,7 +4671,7 @@ print("\n── PROGRESS MASCOT ──");
   ok("a bar for each day of the week, the line at 50", (_pb.match(/class="pgsk-b/g)||[]).length===7 && _pb.indexOf('pgsk-line')>0);
   setPgP('month'); _pb=document.getElementById('prog-body').innerHTML;
   ok("...and of the month", (_pb.match(/class="pgsk-b/g)||[]).length===30); setPgP('week');
-  ok("one streak on the page: the HITFAT Score's", String(renderProgress).indexOf('scStreak().n')>0);
+  ok("one streak on the page: the HITFAT Score's", String(pgScoreCard).indexOf('scStreak().n')>0);
   ok("the four stages use the artwork, not the placeholder", window.HFMascot.config.images.join()==='/img/mascot/m1.png,/img/mascot/m2.png,/img/mascot/m3.png,/img/mascot/m4.png');
   ok("markDone re-renders both", String(HF.markDone).indexOf('mascotDone')>0 && String(mascotDone).indexOf('logActivity')>0);
   HF.data.sessions=keepS; HF.save=keepSave; window.HFMascot._writeLog(keepLog);
