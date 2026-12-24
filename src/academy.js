@@ -211,7 +211,7 @@ function openAcademy(id){
 function renderAcademy(){
   const el=$('ac-body'); if(!el) return;
   if(acView){ const e=acEp(acView); if(e) return acEpisode(e); acView=null; }
-  el.innerHTML=academyHTML();
+  el.innerHTML=acStudioHTML(); acStripTo();
 }
 function acBack(){
   if(acView){ acView=null; acQuiz=null; renderAcademy(); $('screen').scrollTop=0; }
@@ -391,9 +391,34 @@ function acHomeWorkout(){
 /* ── Eat's Learn segment: the same course page, in place ── */
 function eatLearn(){
   const tiles=(typeof d6LearnCard==='function'?d6LearnCard():'')+(typeof ifLearnTile==='function'?ifLearnTile():'');
-  $('eat-body').innerHTML='<div class="ac-in-eat">'+
-    (tiles?fsec('Courses','Follow along, day by day.')+'<div class="hpo-grid hcourses">'+tiles+'</div>':'')+
-    '<div class="lc-gap"></div>'+academyHTML()+'</div>';
+  $('eat-body').innerHTML='<div class="ac-in-eat">'+acStudioHTML(tiles?fsec('Courses','Follow along, day by day.')+'<div class="hpo-grid hcourses">'+tiles+'</div>':'')+'</div>';
+  acStripTo();
+}
+/* the course as a place to carry on (24 Dec 2026): the next episode as one full
+   photograph, the nine modules as covers to swipe, and only the chosen
+   module's episodes under them. The programs keep academyHTML's folded list. */
+let _acSel=-1;
+function acSel(){ const nx=acNext(); return _acSel>=0?_acSel:nx?nx.m:0; }
+/* the strip on screen: Eat's Learn and the course page can both hold one */
+function acStrip(){ const box=$('academy')&&$('academy').style.display==='block'?$('ac-body'):$('eat-body'); return box&&box.querySelector?box.querySelector('.acs'):null; }
+function acPick(mi){ const st=acStrip(), x=st?st.scrollLeft:0, y=$('screen').scrollTop; _acSel=mi;
+  if($('academy')&&$('academy').style.display==='block') renderAcademy(); else renderEat();
+  const n=acStrip(); if(n) n.scrollLeft=x; $('screen').scrollTop=y; }
+function acStripTo(){ const st=acStrip(), on=st&&st.querySelector&&st.querySelector('.on'); if(on) st.scrollLeft=Math.max(0,on.offsetLeft-18); }
+function acStudioHTML(extra){
+  const n=acCount(), all=AC_EPS.length, nx=acNext(), sel=acSel(), sm=AC_MODS[sel], eps=AC_EPS.filter(e=>e.m===sel);
+  const bar='<div class="acs-p"><span class="t"><i style="width:'+Math.round(n/all*100)+'%"></i></span><span>'+n+' / '+all+' selesai</span></div>';
+  let h='<div class="eph acs-hero" style="background-image:url(\'/img/academy/m'+((nx?nx.m:8)+1)+'.jpg\')"'+(nx?' onclick="acOpen(\''+nx.id+'\')"':'')+'><span class="ov"></span><div class="eph-b">'+
+    (nx?'<div class="eh-k">Nutrition Academy · '+(n?'Seterusnya':'Mula di sini')+'</div><div class="eh-t">'+hesc(nx.t)+'</div><div class="eh-s">'+hesc(acHook(nx))+'</div>'+
+        '<div class="eh-a"><button class="go" onclick="event.stopPropagation();acOpen(\''+nx.id+'\')">'+glyph(acLocked(nx)?'lock':'play')+(acLocked(nx)?'Buka dengan HITFAT+':'Tonton'+(nx.d?' · '+acMins(nx):''))+'</button></div>'
+       :'<div class="eh-k">Nutrition Academy</div><div class="eh-t">Tahniah, semua episod dah habis</div><div class="eh-s">Ulang mana-mana episod bila perlu.</div>')+bar+'</div></div>';
+  h+=fsec(AC_MODS.length+' modul',all+' video pendek, '+acModMins(AC_EPS)+' minit semuanya.')+'<div class="hscroll acs">'+AC_MODS.map((m,mi)=>{
+    const es=AC_EPS.filter(e=>e.m===mi), d=es.filter(acDone).length;
+    return '<button class="efit'+(mi===sel?' on':'')+'" aria-pressed="'+(mi===sel)+'" onclick="acPick('+mi+')" style="background-image:url(\'/img/academy/m'+(mi+1)+'.jpg\')"><span class="ov"></span><span class="no">'+(d===es.length?glyph('check'):mi+1)+'</span>'+
+      '<span class="tx"><b>'+hesc(m[0])+'</b><em>'+(d?d+' / '+es.length+' siap':es.length+' video')+'</em></span></button>'; }).join('')+'</div>';
+  h+='<div class="acs-l"><div class="acs-h">'+(AC_LOOK[sel]||AC_LOOK[0])[2]+'</div>'+eps.map(acRow).join('')+'</div>'+(extra||'');
+  return h+'<div class="aic-fine">Kandungan ini untuk pendidikan umum, bukan nasihat perubatan. Jika ada penyakit seperti diabetes, '+
+     'darah tinggi atau buah pinggang, atau sedang hamil, rujuk doktor atau pakar dietetik dulu.</div>';
 }
 
 /* ── Home: carry on where you left off ── */
