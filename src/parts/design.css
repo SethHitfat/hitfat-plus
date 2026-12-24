@@ -9128,3 +9128,102 @@ html body #ramp .rk-post h3{margin:20px 0 13px;font-size:22px;line-height:1.13;l
 @media (max-width:350px){.pgl-t{font-size:24px;}.pgl-r{gap:6px;}.pgl-r label{font-size:15px;white-space:nowrap;}.pgl-c{gap:4px;}.pgl-c button{width:40px;height:40px;}.pgl-c>div{width:92px;}.pgl-c input{font-size:25px;padding-right:22px;}}
 .pghr-log{position:absolute;right:20px;top:20px;}
 @media (max-width:350px){.pghr-v{font-size:42px;}.pghr-v span{font-size:20px;}.pghr-log{right:14px;top:14px;height:32px;padding:0 13px;}}
+
+/* ═══ Eat, the food first (24 Dec 2026) ═══
+   The next meal as a full photograph with what is left over it, the macros as
+   three rings, four ways to log, then every meal as its own picture. */
+#eat-body .ehero{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:452px;margin-top:14px;padding:20px;border-radius:26px;overflow:hidden;color:#FFFFFF;background:#1C0F11 center 46%/cover no-repeat;box-shadow:none;cursor:pointer;}
+#eat-body .ehero .ov{position:absolute;inset:-1px;background:linear-gradient(180deg,rgba(12,6,6,.86) 0,rgba(12,6,6,.62) 20%,rgba(12,6,6,0) 42%,rgba(12,6,6,0) 48%,rgba(12,6,6,.72) 70%,rgba(12,6,6,.95) 100%);}
+#eat-body .ehero.done{min-height:290px;cursor:default;background:radial-gradient(130% 110% at 88% 0,#C50812 0,#6B0810 38%,#1C0F11 72%,#141416 100%);}
+.eh-top,.eh-b{position:relative;}
+.eh-n{font-size:58px;font-weight:800;letter-spacing:-2.8px;line-height:1;font-variant-numeric:tabular-nums;}
+.eh-n span{font-size:22px;font-weight:700;letter-spacing:-.5px;margin-left:7px;}
+.eh-st{font-size:15px;font-weight:500;color:rgba(255,255,255,.84);margin-top:7px;}
+.eh-k{font-size:14px;font-weight:600;color:rgba(255,255,255,.8);}
+.eh-t{font-size:29px;font-weight:800;letter-spacing:-.9px;line-height:1.08;margin-top:3px;text-wrap:balance;}
+.eh-s{font-size:15px;color:rgba(255,255,255,.84);margin-top:6px;font-variant-numeric:tabular-nums;line-height:1.4;}
+.eh-a{display:flex;gap:10px;margin-top:16px;}
+.eh-a button{border:0;border-radius:99px;height:50px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;}
+.eh-a .go{flex:1;background:#FFFFFF;color:#0B0B0D;}
+.eh-a .sw{flex:none;width:50px;background:rgba(255,255,255,.2);color:#FFFFFF;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);}
+.eh-a svg{width:19px;height:19px;}
+.emacs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:20px;}
+.emacs .emb{display:flex;flex-direction:column;align-items:center;text-align:center;}
+.emb-r{position:relative;width:84px;height:84px;display:grid;place-items:center;}
+.emb-r svg{position:absolute;inset:0;width:100%;height:100%;}
+.emb-r circle,.emb-r path{fill:none;stroke-width:6;stroke:var(--surface2);}
+.emb-r path{stroke:var(--txt);stroke-linecap:round;}
+.emb.pr .emb-r path{stroke:#E30613;}
+.emb-r b{position:relative;font-size:22px;font-weight:800;letter-spacing:-.8px;color:var(--txt);font-variant-numeric:tabular-nums;}
+.emb-r b i{font-style:normal;font-size:12px;font-weight:600;color:var(--dim);margin-left:1px;letter-spacing:0;}
+.emacs .emb>span{font-size:14px;font-weight:700;color:var(--txt);margin-top:8px;}
+.emacs .emb small{font-size:12.5px;color:var(--dim);margin-top:1px;font-variant-numeric:tabular-nums;}
+.eqks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:24px;}
+.eqk{border:0;background:none;padding:0;font:inherit;color:var(--txt);display:flex;flex-direction:column;align-items:center;cursor:pointer;}
+.eqk>span{width:58px;height:58px;border-radius:50%;background:var(--surface);display:grid;place-items:center;}
+.eqk.on>span{background:#E30613;color:#FFFFFF;}
+.eqk svg{width:23px;height:23px;}
+.eqk b{font-size:13px;font-weight:600;margin-top:8px;}
+.eqk small{font-size:12px;color:var(--dim);}
+/* meals: a picture each */
+#eat-body .emeals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+#eat-body .emeal{position:relative;aspect-ratio:1/1.06;border-radius:20px;overflow:hidden;background:var(--surface) center/cover no-repeat;color:#FFFFFF;cursor:pointer;}
+#eat-body .emeal .ov,.efit .ov{position:absolute;inset:-1px;background:linear-gradient(180deg,rgba(12,6,6,.6) 0,rgba(12,6,6,0) 36%,rgba(12,6,6,0) 46%,rgba(12,6,6,.86) 100%);}
+#eat-body .emeal.np .ov{background:radial-gradient(130% 110% at 88% 0,#8E0A12 0,#3A0C10 55%,#1C1416 100%);}
+#eat-body .em-k{position:absolute;left:14px;top:14px;font-size:14px;font-weight:700;}
+#eat-body .emeal .nadd{position:absolute;right:10px;top:10px;width:32px;height:32px;border:0;border-radius:50%;background:rgba(12,6,6,.5);color:#FFFFFF;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);display:grid;place-items:center;cursor:pointer;padding:0;}
+#eat-body .emeal .nadd svg{width:16px;height:16px;}
+#eat-body .emeal .ths{position:absolute;left:14px;right:12px;bottom:12px;display:block;padding:0;overflow:visible;}
+#eat-body .emeal .ths b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:16px;font-weight:700;letter-spacing:-.3px;line-height:1.15;white-space:normal;color:inherit;}
+#eat-body .emeal .ths span{display:block;font-size:13px;margin-top:3px;opacity:.86;font-variant-numeric:tabular-nums;}
+#eat-body .emeal .ths small{display:block;font-size:12px;font-weight:600;letter-spacing:0;text-transform:none;color:rgba(255,255,255,.82);margin-bottom:2px;}
+#eat-body .emeal .ths button{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 13px;margin-top:9px;border:0;border-radius:99px;background:#FFFFFF;color:#0B0B0D;font:inherit;font-size:13px;font-weight:700;cursor:pointer;}
+#eat-body .emeal .ths button svg{width:14px;height:14px;}
+#eat-body .emeal.pl{margin:0;padding:0;border:0;display:block;}
+#eat-body .emeal.no{color:var(--txt);}
+#eat-body .emeal.no .em-p{position:absolute;left:50%;top:50%;margin:-26px 0 0 -26px;width:52px;height:52px;border-radius:50%;background:var(--surface2);display:grid;place-items:center;}
+#eat-body .emeal.no .em-p svg{width:22px;height:22px;}
+#eat-body .emeal.no .ths span{color:var(--dim);opacity:1;margin:0;}
+/* dishes across */
+.efits{gap:10px;}
+.efit{position:relative;flex:0 0 158px;height:206px;border:0;padding:0;font:inherit;text-align:left;border-radius:20px;overflow:hidden;background:#1C0F11 center/cover no-repeat;color:#FFFFFF;cursor:pointer;}
+.efits.us .efit{flex-basis:138px;height:160px;}
+.efit.np .ov{background:radial-gradient(130% 110% at 88% 0,#8E0A12 0,#3A0C10 55%,#1C1416 100%);}
+.efit .ad{position:absolute;right:10px;top:10px;width:34px;height:34px;border:0;padding:0;border-radius:50%;background:#FFFFFF;color:#0B0B0D;display:grid;place-items:center;cursor:pointer;}
+.efit .ad svg{width:16px;height:16px;}
+.efit .tx{position:absolute;left:13px;right:12px;bottom:12px;}
+.efit b{display:block;font-size:16px;font-weight:700;letter-spacing:-.3px;line-height:1.15;}
+.efit em{display:block;font-style:normal;font-size:12.5px;margin-top:4px;opacity:.86;font-variant-numeric:tabular-nums;}
+.eplan{margin-top:26px;}
+.jdc .jv.under i{background:var(--dim2);}
+.jdh-t b{white-space:nowrap;}
+#eat-body .egw .egoal2{border:0;margin-top:14px;padding:14px 16px;border-radius:18px;background:var(--surface);}
+/* the week */
+#eat-body .eweek2{margin-top:0;border-radius:20px;padding:18px 16px;}
+#eat-body .eweek2 .g{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0;}
+#eat-body .eweek2 .g b{font-size:27px;letter-spacing:-1px;line-height:1.05;color:var(--txt);}
+#eat-body .eweek2 .g b i{font-size:13px;font-weight:600;letter-spacing:0;}
+#eat-body .eweek2 .g span{font-size:13px;font-weight:500;margin-top:4px;}
+#eat-body .eweek2 .days{margin-top:18px;gap:4px;}
+#eat-body .eweek2 .days>span{gap:7px;}
+#eat-body .eweek2 .days .c{width:40px;height:40px;max-width:none;border-radius:50%;display:grid;place-items:center;align-items:center;font-size:12px;font-weight:700;letter-spacing:-.3px;color:var(--txt);font-variant-numeric:tabular-nums;}
+#eat-body .eweek2 .days .c.on{background:#E30613;color:#FFFFFF;}
+#eat-body .eweek2 .days .c.on svg{width:19px;height:19px;}
+#eat-body .eweek2 .days .c.part{box-shadow:inset 0 0 0 2px rgba(227,6,19,.55);}
+#eat-body .eweek2 .days .c.over{box-shadow:inset 0 0 0 2px var(--dim2);}
+#eat-body .eweek2 .days .fut .c{opacity:.5;}
+#eat-body .eweek2 .days em{font-size:12px;font-weight:500;}
+#eat-body .eweek2 .days .now em{color:var(--txt);font-weight:700;}
+/* journal: one red family, and the food on a folded day */
+.mchart .mc-c{fill:#FF8A90;} .mrep-key i.c{background:#FF8A90;}
+.jths{display:flex;flex:none;}
+.jths i{width:42px;height:42px;border-radius:50%;background:var(--surface2) center/cover no-repeat;box-shadow:0 0 0 2.5px var(--surface);}
+.jths i+i{margin-left:-14px;}
+.jdc .jph{width:54px;height:54px;border-radius:13px;}
+.jdc .jcard::before{left:80px;}
+/* setup */
+.esetp{display:flex;gap:8px;margin:10px -18px 20px;padding:0 18px;overflow:hidden;}
+.esetp i{flex:0 0 112px;height:138px;border-radius:18px;background:var(--surface) center/cover no-repeat;}
+@media (max-width:350px){.eh-n{font-size:48px;}.eh-t{font-size:25px;}#eat-body .ehero{min-height:420px;padding:17px;}.emb-r{width:74px;height:74px;}#eat-body .eweek2 .days .c{width:34px;height:34px;font-size:11px;}#eat-body .eweek2 .g b{font-size:22px;}}
+#eat-body .ehero{border:0;}
+#eat-body .emeal.pl .ov{background:linear-gradient(180deg,rgba(12,6,6,.6) 0,rgba(12,6,6,.1) 30%,rgba(12,6,6,.72) 62%,rgba(12,6,6,.92) 100%);}

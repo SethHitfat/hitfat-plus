@@ -132,31 +132,93 @@ function eWeekDays(cal){
 function eWeekRow(n){
   const cal=n.cal||0, ds=eWeekDays(cal), lg=ds.filter(x=>x.logged), avg=k=>lg.length?Math.round(lg.reduce((a,x)=>a+x[k],0)/lg.length):0;
   const onT=lg.filter(x=>x.on).length;
-  return '<div class="eweek2" onclick="setEatSeg(\'journal\')"><div class="h"><b>This week</b><span class="chev">›</span></div>'+
-    '<div class="g"><div><b>'+lg.length+'<i>/7</i></b><span>days logged</span></div>'+
+  return fsec('This week',lg.length?(onT?onT+(onT===1?' day':' days')+' on target so far.':'A day within reach of '+cal.toLocaleString()+' kcal turns red.'):'Log your meals and your week shows here.')+
+    '<div class="eweek2" onclick="setEatSeg(\'journal\')">'+
+    '<div class="g"><div><b>'+lg.length+'<i> of 7</i></b><span>days logged</span></div>'+
     '<div><b>'+(lg.length?avg('k').toLocaleString():'–')+'</b><span>kcal a day</span></div>'+
-    '<div><b>'+(lg.length?avg('p'):'–')+'<i>g</i></b><span>protein a day</span></div>'+
-    '<div><b>'+onT+'<i>/'+lg.length+'</i></b><span>on target</span></div></div>'+
-    '<div class="days">'+ds.map(x=>'<span class="'+(x.today?'now ':'')+(x.future?'fut':'')+'"><span class="c">'+
-      (x.logged?'<i class="'+(x.on?'on':x.k>cal*1.1?'over':'part')+'" style="height:'+Math.max(6,Math.min(100,Math.round(x.k/(cal||1)*100)))+'%"></i>':'')+
-      '</span><em>'+['M','T','W','T','F','S','S'][x.i]+'</em></span>').join('')+'</div>'+
-    '<div class="s">'+(lg.length?'Average over the '+lg.length+(lg.length===1?' day':' days')+' you logged, against '+cal.toLocaleString()+' kcal a day.':'Log your meals and your week shows here.')+'</div></div>';
+    '<div><b>'+(lg.length?avg('p'):'–')+'<i> g</i></b><span>protein a day</span></div></div>'+
+    '<div class="days">'+ds.map(x=>'<span class="'+(x.today?'now ':'')+(x.future?'fut':'')+'"><span class="c '+(x.logged?(x.on?'on':x.k>cal*1.1?'over':'part'):'')+'">'+
+      (x.on?glyph('check'):x.logged?Math.floor(x.k/(cal||1)*100)+'%':'')+'</span><em>'+['Mo','Tu','We','Th','Fr','Sa','Su'][x.i]+'</em></span>').join('')+'</div></div>';
 }
 const E_MW={breakfast:'sarapan',lunch:'bekal',dinner:'keluarga',snack:'snek'};
+/* ── the food first (24 Dec 2026) ──
+   Eat was a page about food with no food on it: rings, emoji and grey boxes,
+   while the app holds a photograph of every dish in its books. It now opens on
+   the next meal, one that fits what is left, and the meals are their pictures. */
+
+/* a picture for a dish named by hand: the app's own photograph of that dish */
+const E_PIC=[[/nasi lemak/,'d03'],[/nasi kerabu/,'d20'],[/nasi impit/,'n04'],[/nasi ayam/,'n06'],[/nasi goreng|fried rice/,'d16'],[/roti canai/,'d10'],[/tosai|dosa\b/,'d09'],
+  [/tom ?yam/,'n08'],[/asam pedas/,'d21'],[/(mee|mi|mihun|bihun) goreng/,'d05'],[/(mihun|bihun) sup/,'n01'],[/(mee|mi) sup/,'d13'],[/bubur (nasi )?ayam/,'d07'],[/bubur kacang/,'n31'],
+  [/(kari|gulai) ayam|chicken curry/,'d25'],[/ayam (panggang|bakar|grill)|grill(ed)? chicken/,'d23'],[/ayam (masak )?kicap/,'d11'],[/ikan (bakar|panggang)|grilled fish/,'d12'],[/ikan kukus/,'d24'],
+  [/sotong/,'d28'],[/udang/,'d30'],[/pancake|lempeng/,'n03'],[/sandwi/,'n02'],[/\boats?\b/,'d02'],[/telur dadar|omelet/,'d04'],[/telur rebus|boiled egg/,'n32'],[/jagung/,'n20'],[/keledek/,'n21'],[/yogh?urt/,'n30'],[/^kurma|^dates/,'n18'],[/^pisang$|^banana$/,'n33'],[/^epal|^apple/,'n28']];
+let _ePic=null;
+function eDishPic(name){
+  const n=String(name||'').toLowerCase().replace(/ ×[\d.]+$/,'').trim(); if(!n) return '';
+  if(!_ePic){ _ePic={}; if(typeof RB_BOOKS!=='undefined') RB_BOOKS.forEach(b=>b.recipes.forEach(r=>{ _ePic[r.n.toLowerCase()]=r.img; })); }
+  if(_ePic[n]) return _ePic[n];
+  for(let i=0;i<E_PIC.length;i++) if(E_PIC[i][0].test(n)) return '/ladies/img/menu/'+E_PIC[i][1]+'.jpg';
+  return '';
+}
+/* the meal to think about now: this hour's, or the next one still empty */
+const E_ORDER=['breakfast','lunch','snack','dinner'];
+function eNextSlot(left){
+  const has=k=>mealsFor().some(m=>(m.slot||'snack')===k), now=slotNow(), h=new Date().getHours();
+  if(now==='snack' && (h>=22||h<5)) return !has('dinner')&&left>=350?'dinner':'snack';
+  for(let i=E_ORDER.indexOf(now);i<E_ORDER.length;i++) if(!has(E_ORDER[i])) return E_ORDER[i];
+  return 'snack';
+}
+/* dishes of a book that fit, the richest in protein first while protein is
+   short, in an order that changes by the day. What this member may open leads. */
+function eDishes(books,left,short){
+  const day=Math.floor(Date.now()/864e5), out=[];
+  books.forEach(id=>{ const b=typeof rbFind==='function'?rbFind(id):null; if(!b||!b.recipes) return;
+    b.recipes.forEach((r,i)=>{ if(r.k<=left && !rbAteIs(id,i)) out.push({b:id,i,r,open:rbOpen(i),o:((day*7+i*5+id.length*3)%11)/11+(short?r.p*4/r.k*4:0)}); }); });
+  return out.sort((x,y)=>(y.open-x.open)||(y.o-x.o));
+}
+let _eSw=0, _eHeroAt='';
+function eSwap(){ _eSw++; const y=$('screen').scrollTop; renderEat(); $('screen').scrollTop=y; }
+function eOpenDish(b,i){ if(!rbOpen(i)){ openPaywall(''); return; } openRecipeBook(b); openRecipe(i); rbEatBack=true; }
+function eTake(b,i,slot,ev){ if(ev) ev.stopPropagation(); if(!rbOpen(i)){ openPaywall(''); return; } rbToggle(b,i,1,slot); _eSw=0; const y=$('screen').scrollTop; renderEat(); $('screen').scrollTop=y; }
+
+function eHero(n,t,budget,st){
+  const left=budget-t.kcal, big='<div class="eh-n">'+Math.abs(left).toLocaleString()+'<span>'+(left<0?'kcal over':'kcal left')+'</span></div>';
+  const slot=eNextSlot(left), S=SLOTS.filter(x=>x.k===slot)[0], mk=E_MW[slot];
+  const pl=(typeof mwGet==='function')?mwGet((new Date().getDay()+6)%7,mk,0):null, ate=pl&&!!((HF.data.myWeek||{}).ate||{})[iso(0)+':'+mk];
+  const list=left>=90?eDishes([mk],left+20,t.p<n.pt*.8):[], alt=list.length||left<90?list:eDishes(['snek'],left+20,true);
+  const x=pl&&!ate&&!_eSw?{b:pl.b,i:pl.i,r:pl.r,open:true,plan:1}:alt[_eSw%(alt.length||1)];
+  _eHeroAt=x?x.b+':'+x.i:'';
+  if(!x) return '<div class="ehero done"><div class="eh-top">'+big+'</div><div class="eh-b"><div class="eh-t">'+(left<0?'A little over today':'That is your food for today')+'</div>'+
+    '<div class="eh-s">'+(left<0?'Tomorrow is a new plate. Nothing to make up for.':'Water or plain tea if you feel like something.')+'</div></div></div>';
+  const r=x.r;
+  return '<div class="ehero" onclick="eOpenDish(\''+x.b+'\','+x.i+')" style="background-image:url(\''+r.img+'\')"><span class="ov"></span>'+
+    '<div class="eh-top">'+big+'<div class="eh-st '+st.c+'">'+st.t+'</div></div>'+
+    '<div class="eh-b"><div class="eh-k">'+(x.plan?'Planned · My Week':S.n+(slot==='snack'?', if you are hungry':' idea'))+'</div><div class="eh-t">'+hesc(r.n)+'</div>'+
+    '<div class="eh-s">'+r.k+' kcal · '+r.p+' g protein · '+r.min+' min</div>'+
+    '<div class="eh-a"><button class="go" onclick="event.stopPropagation();'+(x.plan?'ePlanLog(\''+mk+'\')':'eTake(\''+x.b+'\','+x.i+',\''+slot+'\',event)')+'">'+(x.open?glyph('check')+'I ate this':glyph('lock')+'Unlock')+'</button>'+
+      (alt.length>1?'<button class="sw" aria-label="Show another dish" onclick="event.stopPropagation();eSwap()">'+glyph('repeat')+'</button>':'')+'</div></div></div>';
+}
+/* protein, carbs and fat: what is eaten in the middle, the goal under it */
+function eMac(label,v,tg,cls){
+  const p=Math.min(1,v/(tg||1)), C=2*Math.PI*33, gap=Math.max(0,(tg||0)-v);
+  return '<div class="emb '+cls+'"><div class="emb-r"><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="33" class="t"/>'+
+    (p>0?'<path d="M38 5a33 33 0 1 1 0 66a33 33 0 1 1 0-66" class="p" stroke-dasharray="'+(C*p).toFixed(1)+' '+C.toFixed(1)+'"/>':'')+'</svg><b>'+v+'<i>g</i></b></div>'+
+    '<span>'+label+'</span><small>'+(gap?gap+' g to go':'Done')+'</small></div>';
+}
+function eQuick(ic,t,s,go,on){ return '<button class="eqk'+(on?' on':'')+'" onclick="'+go+'"><span>'+glyph(ic)+'</span><b>'+t+'</b>'+(s?'<small>'+s+'</small>':'')+'</button>'; }
+
 function eMealCard(s,items,n){
   const kc=items.reduce((a,m)=>a+(m.kcal||0),0), aim=Math.round((n.cal||0)*SLOT_SHARE[s.k]/10)*10;
   const mk=E_MW[s.k], pl=(typeof mwGet==='function')?mwGet((new Date().getDay()+6)%7,mk,0):null,
-        ate=pl&&!!((HF.data.myWeek||{}).ate||{})[iso(0)+':'+mk];
-  let h='<div class="emeal"><div class="hd" onclick="openManualAt(\''+s.k+'\')"><span class="e">'+s.e+'</span>'+
-    '<div class="tx"><b>'+s.n+'</b><span>'+(items.length?kc.toLocaleString()+' kcal · '+items.length+(items.length===1?' item':' items'):'Aim for about '+aim.toLocaleString()+' kcal')+'</span></div>'+
-    '<span class="nadd" aria-label="Add">+</span></div>';
-  if(items.length) h+='<div class="ths">'+items.map(m=>{ const ph=mealPhoto(m);
-    return '<div class="th"><span class="ph"'+(ph?' style="background-image:url(\''+ph+'\')"':'')+'>'+(ph?'':glyph('food'))+'</span>'+
-      '<b>'+hesc(m.bm||m.name)+'</b><em>'+(m.kcal||0)+' kcal</em></div>'; }).join('')+'</div>';
-  if(pl&&!ate) h+='<div class="pl"><span class="ph" style="background-image:url(\''+pl.r.img+'\')"></span>'+
-    '<div class="tx"><small>Planned · My Week</small><b>'+hesc(pl.r.n)+'</b><em>'+pl.r.k+' kcal</em></div>'+
-    '<button onclick="ePlanLog(\''+mk+'\')">'+glyph('check')+'Log</button></div>';
-  return h+'</div>';
+        ate=pl&&!!((HF.data.myWeek||{}).ate||{})[iso(0)+':'+mk], add='event.stopPropagation();openManualAt(\''+s.k+'\')';
+  if(items.length){
+    const wp=items.filter(m=>mealPhoto(m)), ph=wp.length?mealPhoto(wp[wp.length-1]):'', lead=wp.length?wp[wp.length-1]:items[items.length-1];
+    return '<div class="emeal on'+(ph?'':' np')+'" onclick="setEatSeg(\'log\')"'+(ph?' style="background-image:url(\''+ph.replace(/'/g,'%27')+'\')"':'')+'><span class="ov"></span>'+
+      '<span class="em-k">'+s.n+'</span><button class="nadd" aria-label="Add to '+s.n+'" onclick="'+add+'">'+glyph('plus')+'</button>'+
+      '<div class="ths"><b>'+hesc(lead.bm||lead.name||s.n)+'</b><span>'+kc.toLocaleString()+' kcal'+(items.length>1?' · '+items.length+' items':'')+'</span></div></div>';
+  }
+  if(pl&&!ate) return '<div class="emeal pl" onclick="openManualAt(\''+s.k+'\')" style="background-image:url(\''+pl.r.img+'\')"><span class="ov"></span><span class="em-k">'+s.n+'</span>'+
+    '<div class="ths"><small>Planned · My Week</small><b>'+hesc(pl.r.n)+'</b><button onclick="event.stopPropagation();ePlanLog(\''+mk+'\')">'+glyph('check')+'Log '+pl.r.k+' kcal</button></div></div>';
+  return '<div class="emeal no" onclick="openManualAt(\''+s.k+'\')"><span class="em-k">'+s.n+'</span><span class="em-p">'+glyph('plus')+'</span><div class="ths"><span>Aim for about '+aim.toLocaleString()+' kcal</span></div></div>';
 }
 function ePlanLog(mk){ mwEat(mk); renderEat(); }
 /* ── shared pieces ──
@@ -213,59 +275,43 @@ function eatToday(){
   const n=HF.data.nutrition||{};
   const t=mealTotals(), burned=burnTotal(), budget=n.cal+burned, left=Math.max(0,budget-t.kcal);
   const pct=Math.round(t.kcal/(budget||1)*100);
-  const logged=mealsFor().length>0, score=hfScore(t.kcal,t.p,t.c,t.f);
+  const logged=mealsFor().length>0;
   const bySlot={breakfast:[],lunch:[],dinner:[],snack:[]};
   mealsFor().forEach(m=>{ (bySlot[m.slot||'snack']=bySlot[m.slot||'snack']||[]).push(m); });
 
   /* What the day says, in words. Before anything is logged there is no
      verdict — "under target" at 8am with nothing eaten is not news. */
   let st;
-  if(!logged)              st={c:'none', t:'Nothing logged yet — start with '+(SLOTS.filter(x=>x.k===slotNow())[0]||SLOTS[0]).n.toLowerCase()};
-  else if(t.kcal>budget)   st={c:'risk', t:'Over by '+(t.kcal-budget).toLocaleString()+' kcal'};
-  else if(t.kcal>=budget*.8) st={c:'ok',  t:'On track — '+left.toLocaleString()+' kcal to go'};
-  else                     st={c:'info', t:left.toLocaleString()+' kcal still to eat today'};
+  if(!logged)              st={c:'none', t:'Nothing logged yet'};
+  else if(t.kcal>budget)   st={c:'risk', t:'Over for today'};
+  else if(t.kcal>=budget*.8) st={c:'ok',  t:'On track today'};
+  else                     st={c:'info', t:t.p<n.pt*.8?(n.pt-t.p)+' g of protein to go':'Room for a good meal'};
 
-  /* One card (16 Oct): the calorie ring with what is left in the middle, and
-     the three macros as bars beside it; then Exercise and the meal balance
-     (named so since 16 Oct: "Day Score" sat beside the HITFAT Score and read as a second score). */
-  const over=t.kcal>budget;
-  const bar=(l,v,tg,c)=>{ const p=Math.min(100,Math.round(v/(tg||1)*100));
-    return '<div class="emb"><div class="emb-h"><span>'+l+'</span><b>'+v+'<i> / '+(tg||0)+' g</i></b></div><div class="emb-t"><i style="width:'+p+'%;background:'+c+'"></i></div></div>'; };
-  let h=(typeof packStrip==='function'?packStrip('eat'):'')+'<div class="ehero">'+
-      '<div class="ehero-top">'+nRing(pct,(over?'+':'')+(over?t.kcal-budget:left).toLocaleString(),over?'kcal over':'kcal left',132)+
-      '<div class="ehero-m">'+bar('Protein',t.p,n.pt,'#E30613')+bar('Carbs',t.c,n.ct,'#FFC20E')+bar('Fat',t.f,n.ft,'#A1A1AA')+'</div></div>'+
-      '<div class="ehero-f"><span>'+t.kcal.toLocaleString()+' eaten · '+budget.toLocaleString()+' target</span><span class="nstat2 '+st.c+'"><i></i>'+st.t+'</span></div>'+
-      eGoalRow()+
-    '</div>'+
-    '<div class="etiles">'+
-      '<div class="etile" onclick="openBurn()"><span class="ic" style="--c:#E30613">'+glyph('flame')+'</span><div><b>+'+burned.toLocaleString()+'<i> kcal</i></b><span>'+(burnFor().length?'Exercise · '+burnFor().length+' logged':'Exercise · tap to log')+'</span></div></div>'+
-      '<div class="etile"><span class="ic" style="--c:#C9962E">'+glyph('target')+'</span><div><b>'+(logged?score+'<i> / 100</i>':'—')+'</b><span>Meal balance</span></div></div>'+
-    '</div>';
+  let h=(typeof packStrip==='function'?packStrip('eat'):'')+eHero(n,t,budget,st)+
+    '<div class="emacs">'+eMac('Protein',t.p,n.pt,'pr')+eMac('Carbs',t.c,n.ct,'')+eMac('Fat',t.f,n.ft,'')+'</div>'+
+    '<div class="eqks">'+eQuick('photo','Scan',contentOpen()?'':scanLeft()+' free left','openScan()',1)+eQuick('pencil','Type it','','openManual()')+eQuick('bottle','Drink','','drOpen()')+
+      eQuick('run','Exercise',burned?'+'+burned.toLocaleString()+' kcal':'','openBurn()')+'</div>';
 
-  /* meals straight after the ring (25 Oct 2026): each slot with photographs of
-     what she logged, and the meal she planned in My Week, one tap to log;
-     drinks as the last row */
-  h+=fsec('Meals', 'Tap + to log, or log what you planned.');
-  h+='<div class="emeals">'+SLOTS.map(s=>eMealCard(s,bySlot[s.k]||[],n)).join('')+
-     (typeof drRowHTML==='function'?drRowHTML():'')+'</div>';
-  /* the week, Monday to Sunday, after the food */
-  h+=eWeekRow(n);
+  /* what is eaten often, one tap to log again */
+  const favs=(HF.data.favs||[]).slice(0,10);
+  if(favs.length) h+=fsec('Your usuals','One tap logs it.')+'<div class="hscroll efits us">'+favs.map((f,i)=>{ const ph=eDishPic(f.bm||f.name);
+    return '<button class="efit'+(ph?'':' np')+'" onclick="logFav('+i+')"'+(ph?' style="background-image:url(\''+ph+'\')"':'')+'><span class="ov"></span><span class="ad">'+glyph('plus')+'</span><span class="tx"><b>'+hesc(f.bm||f.name)+'</b><em>'+f.kcal+' kcal</em></span></button>'; }).join('')+'</div>';
 
-  // tools, as colour tiles (the Library's look)
-  /* (17 Oct) the tools as posters, like Train after FIIT: Scan a Meal wide
-     (the plate cut out on HITFAT red, the scans left, a camera button), then
-     Meal Plan and Log Exercise two to a row */
-  h+=fsec('Tools','Log faster, plan ahead.');
-  if(typeof hpoTile==='function'){
-    const sa=typeof scanAccess==='function'?scanAccess():null;
-    h+=hpoTile({cls:'hpo-w hpo-tool',t:'Scan a Meal',kick:'AI · reads the plate',lv:canScan()?(sa&&sa.label?sa.label:'Snap, check, log'):'Get more scans',
-      pal:'red',img:'/img/p/scanmeal.jpg',pic:'scanmeal',pos:'78% 50%',go:'openScan()',btn:{ic:'photo',go:'openScan()',label:'Scan a meal'}});
-    h+='<div class="hpo-grid etools2">'+
-      (typeof packTile==='function'?x=>packTile(x,'lock'):x=>x)(hpoTile({t:'Meal Plan',kick:contentOpen()?'Malaysian menus':'With HITFAT+',lv:'1–14 days · 51 menus',cls:'hpo-sq hpo-br hpo-mp',pal:'gold',img:'/img/p/mealplan.jpg',pic:'mealplan',pos:'130% 125%',go:"setEatSeg('plan')"}))+
-      hpoTile({t:'Log Exercise',kick:'Earn calories back',lv:'Steps, runs, classes',pal:'charcoal',img:'/img/p/br-quick.jpg',pic:'br-quick',pos:'88% 30%',go:'openBurn()'})+
-      '</div>';
+  h+=fsec('Meals',logged?t.kcal.toLocaleString()+' of '+budget.toLocaleString()+' kcal.':'Tap one to fill it.');
+  h+='<div class="emeals">'+SLOTS.map(s=>eMealCard(s,bySlot[s.k]||[],n)).join('')+'</div>'+(typeof drToday==='function'&&drToday().length?drRowHTML():'');
+
+  /* more that fits, from the recipe books */
+  if(left>=90){
+    const fit=eDishes(left>=330?['bekal','keluarga','sarapan']:['snek','sarapan'],left+20,t.p<n.pt*.8).filter(x=>x.b+':'+x.i!==_eHeroAt).slice(0,6);
+    if(fit.length>2) h+=fsec('Fits what is left','Dishes within '+left.toLocaleString()+' kcal, with the recipe.')+'<div class="hscroll efits">'+fit.map(x=>
+      '<div class="efit" role="button" tabindex="0" onclick="eOpenDish(\''+x.b+'\','+x.i+')" style="background-image:url(\''+x.r.img+'\')"><span class="ov"></span>'+
+      '<button class="ad" aria-label="'+(x.open?'I ate this':'Unlock')+'" onclick="eTake(\''+x.b+'\','+x.i+',\'\',event)">'+glyph(x.open?'plus':'lock')+'</button>'+
+      '<span class="tx"><b>'+hesc(x.r.n)+'</b><em>'+x.r.k+' kcal<br>'+x.r.p+' g protein</em></span></div>').join('')+'</div>';
   }
-
+  h+=eWeekRow(n);
+  if(typeof hpoTile==='function') h+='<div class="eplan">'+(typeof packTile==='function'?x=>packTile(x,'lock'):x=>x)(hpoTile({t:'Meal Plan',kick:contentOpen()?'Malaysian menus':'With HITFAT+',lv:'1–14 days · 51 menus',
+      cls:'hpo-w hpo-tool',pal:'gold',img:'/img/p/mealplan.jpg',pic:'mealplan',pos:'100% 60%',go:"setEatSeg('plan')"}))+'</div>';
+  h+='<div class="egw">'+eGoalRow()+'</div>';
   h+='<button class="authalt" onclick="HF.data.nutrition={};HF.save();renderEat()">Change my daily target</button>';
   $('eat-body').innerHTML=h;
 }
@@ -276,8 +322,9 @@ const MEAL_PH='hf_meal_ph_', MEAL_PH_KEEP=150;
 function mealPhotoKey(id){ return MEAL_PH+(HF.userId||'me')+'_'+id; }
 function mealPhoto(m){
   if(m && m.img) return m.img;
-  if(!m || !m.id) return '';
-  try{ return localStorage.getItem(mealPhotoKey(m.id))||''; }catch(e){ return ''; }
+  if(!m) return '';
+  let ph=''; if(m.id) try{ ph=localStorage.getItem(mealPhotoKey(m.id))||''; }catch(e){}
+  return ph || (m.src==='barcode'?'':eDishPic(m.bm||m.name));
 }
 function saveMealPhoto(id,dataUrl){
   try{
@@ -304,7 +351,7 @@ function isoBack(n){ return iso(-n); }
 function journalDayName(d){
   if(d===iso(0)) return 'Today';
   if(d===iso(-1)) return 'Yesterday';
-  return new Date(d+'T00:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short'});
+  return new Date(d+'T00:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
 }
 function weekReport(){
   const n=HF.data.nutrition||{}, days=[];
@@ -356,6 +403,9 @@ function journalTip(r){
   if(r.target && r.avgKcal<r.target*0.8) return ['info','Eating quite light',r.avgKcal.toLocaleString()+' kcal a day against '+r.target.toLocaleString()+'. Too little slows you down — make sure every meal is logged, and eat enough.'];
   return ['ok','On track','Calories and protein are where they should be. Keep it going.'];
 }
+/* a folded day shows its food */
+function jThumbs(list){ const ph=list.map(mealPhoto).filter((x,i,a)=>x&&a.indexOf(x)===i).slice(0,3);
+  return ph.length?'<span class="jths">'+ph.map(x=>'<i style="background-image:url(\''+x.replace(/'/g,'%27')+'\')"></i>').join('')+'</span>':''; }
 let _jOpen={};
 function jToggle(d){ _jOpen[d]=!jIsOpen(d); renderEat(); }
 function jIsOpen(d){ return d in _jOpen ? _jOpen[d] : (d===iso(0)||d===iso(-1)); }
@@ -380,7 +430,7 @@ function eatJournal(){
     if(d===iso(0)) v=['now','So far'];
     else if(n.cal) v=t.kcal>n.cal*1.1?['over','Over']:t.kcal<n.cal*0.85?['under','Under']:['ok','On target'];
     h+='<div class="nlist jdc'+(open?' open':'')+'"><div class="jdh" onclick="jToggle(\''+d+'\')">'+
-       '<div class="jdh-t"><b>'+journalDayName(d)+'</b><span>'+list.length+(list.length>1?' meals':' meal')+' · '+t.kcal.toLocaleString()+' kcal</span></div>'+
+       (open?'':jThumbs(list))+'<div class="jdh-t"><b>'+journalDayName(d)+'</b><span>'+list.length+(list.length>1?' meals':' meal')+' · '+t.kcal.toLocaleString()+' kcal</span></div>'+
        (v[1]?'<span class="jv '+v[0]+'"><i></i>'+v[1]+'</span>':'')+'<span class="jchev">›</span></div>'+
        (open?list.map((m,j)=>({m,j})).reverse().map(x=>journalCard(x.m,d,x.j)).join(''):'')+'</div>';
   }
@@ -510,9 +560,10 @@ function renderEatSetup(){
     '<input class="inp" id="'+id+'" type="number" inputmode="'+mode+'" placeholder="0">'+
     '<em>'+unit+'</em></label>';
   $('eat-body').innerHTML=eatHead()+
+    '<div class="esetp">'+['d20','d23','d03','d13','n06','d12'].map(x=>'<i style="background-image:url(\'/ladies/img/menu/'+x+'.jpg\')"></i>').join('')+'</div>'+
     '<div class="esetk">First, your target</div>'+
     '<div class="esett">Set Your Daily Calories</div>'+
-    '<div class="esets">Weight, height, age and goal — that is all it takes. Everything else on this tab builds itself from it.</div>'+
+    '<div class="esets">Then every day shows how much is left, and a Malaysian dish that fits.</div>'+
     '<div class="obq">About You</div>'+
     '<div class="esfields">'+fld('e-w','Weight','kg','decimal')+fld('e-h','Height','cm','decimal')+fld('e-a','Age','years','numeric')+'</div>'+
     '<div class="obq">Sex</div>'+

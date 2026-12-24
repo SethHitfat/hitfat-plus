@@ -1567,7 +1567,8 @@ ok("five segments, the journal then Learn last", EAT_SEGS.length===5 && EAT_SEGS
 ok("every segment has a handler", EAT_SEGS.every(function(s){
     return document.getElementById('eat-segs').innerHTML.indexOf("setEatSeg('"+s[0]+"')")>0; }));
 ok("Today is the default",        eatSeg==='today');
-ok("hero renders: the calorie ring and three macro bars", document.getElementById('eat-body').innerHTML.indexOf('ehero')>0 && document.getElementById('eat-body').innerHTML.indexOf('nring')>0 && (document.getElementById('eat-body').innerHTML.match(/class="emb"/g)||[]).length===3);
+ok("Eat opens on a dish that fits, what is left over it, and three macro rings (24 Dec 2026)", (function(){ var b=document.getElementById('eat-body').innerHTML;
+  return b.indexOf('class="ehero"')>=0 && b.indexOf('kcal left')>0 && b.indexOf('I ate this')>0 && b.indexOf('/ladies/img/menu/')>0 && (b.match(/class="emb /g)||[]).length===3; })());
 ok("Eat leads with a large title, the date on Home only", document.getElementById('eat-segs').innerHTML.indexOf('class="k"')<0 &&  document.getElementById('eat-segs').innerHTML.indexOf('hsum')>0);
 ok("all four slots shown",        SLOTS.every(function(s){
     return document.getElementById('eat-body').innerHTML.indexOf("openManualAt('"+s.k+"')")>0; }));
@@ -1605,7 +1606,15 @@ setEatSeg('today');
    and no score until there is something to score. */
 var _et=document.getElementById('eat-body').innerHTML;
 ok("an empty day says nothing is logged", _et.indexOf('Nothing logged yet')>0);
-ok("...and scores nothing yet",           _et.indexOf('<b>—</b><span>Meal balance')>0);
+ok("...and gives no second score",       _et.indexOf('Meal balance')<0);
+(function(){ var n=HF.data.nutrition, keep=HF.data.meals, kA=HF.data.rbAte; HF.data.meals={}; HF.data.rbAte={};
+  ok("the dish offered is within what is left", eDishes(['bekal','keluarga'],400,true).length>0 && eDishes(['bekal','keluarga'],400,true).every(function(x){ return x.r.k<=400; }));
+  var x=eDishes(['bekal'],900,true)[0]; eTake(x.b,x.i,'dinner'); var m=mealsFor();
+  ok("...eaten, it goes into that meal and is not offered again", m.length===1 && m[0].slot==='dinner' && m[0].kcal===x.r.k && !eDishes(['bekal'],900,true).some(function(y){ return y.i===x.i; }));
+  HF.data.meals={}; logMeal({name:'Kenduri',kcal:n.cal+200,p:40,c:200,f:80,slot:'dinner'}); renderEat(); var b=document.getElementById('eat-body').innerHTML;
+  ok("over for the day: no dish is pushed, and no scolding", b.indexOf('kcal over')>0 && b.indexOf('I ate this')<0 && b.indexOf('Nothing to make up for')>0 && b.indexOf('Fits what is left')<0);
+  ok("a named dish borrows its photograph; an unknown one, or a barcode, does not", eDishPic('Nasi Lemak Ayam')==='/ladies/img/menu/d03.jpg' && eDishPic('Keropok lekor')==='' && mealPhoto({name:'Oat bar',src:'barcode'})==='');
+  HF.data.meals=keep; HF.data.rbAte=kA; renderEat(); })();
 ok("each meal suggests its share",        _et.indexOf('Aim for about')>0);
 logMeal({name:'Roti canai',bm:'Roti canai',kcal:300,p:6,c:40,f:12,slot:'breakfast'});
 logMeal({name:'Nasi ayam',bm:'Nasi ayam',kcal:600,p:30,c:70,f:20,slot:'lunch'});
