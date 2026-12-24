@@ -253,6 +253,8 @@ function pushGo(v){
     /* (24 Dec 2026) RAMADHAN FIT 30: a cheer, a reply in the team's chat */
     else if(v==='ramcheer'){ if(typeof openRam==='function') openRam('cheer'); }
     else if(/^ramt\d+$/.test(v)){ if(typeof openRam==='function') openRam('t:'+v.slice(4)); }
+    else if(v==='hfcheer'){ if(typeof openHfChat==='function') openHfChat('cheer'); }
+    else if(/^hft\d+$/.test(v)){ if(typeof openHfChat==='function') openHfChat('t:'+v.slice(3)); }
     else if(v==='mula'){ if(typeof switchTab==='function') switchTab('home'); if(typeof openProgram==='function') openProgram('mula'); }
   }catch(e){}
 }
