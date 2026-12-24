@@ -3269,22 +3269,6 @@ html body .t42-logo, html body .t42-banner-logo, html body #splash .tg{
 :root[data-theme="light"] .emb-t{background:#EDEDF0;}
 
 /* ── Eat · Log (16 Oct): the scan on a studio plate, two small tiles, the day's meals as cards ── */
-.fmade.elscan{width:auto;max-width:none;min-height:230px;cursor:pointer;background:#AC0F16;}
-.fmade.elscan::before,.fmade.elscan::after{display:none;}
-.elscan .fm-ph{width:66%;background-position:75% 50%;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 50%);mask-image:linear-gradient(90deg,transparent 0%,#000 50%);}
-.elscan .t{max-width:58%;}
-.elscan .s{max-width:52%;font-size:14px;}
-.elscan .emp-chips{max-width:60%;}
-.fmade.elscan .els-go{align-self:flex-start;width:auto;height:46px;padding:0 22px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:99px;font-weight:700;background:#FFFFFF;color:#B3121B;border:0;margin-top:auto;-webkit-backdrop-filter:none;backdrop-filter:none;}
-.fmade.elscan .els-go .gly{stroke:#B3121B;}
-.elscan .fp-tag{background:rgba(0,0,0,.28);}
-:root[data-theme="light"] .fmade.elscan{background:#AC0F16;box-shadow:0 10px 28px rgba(179,18,27,.22);}
-:root[data-theme="light"] .fmade.elscan .t{color:#FFFFFF;}
-:root[data-theme="light"] .fmade.elscan .s{color:rgba(255,255,255,.82);}
-:root[data-theme="light"] .fmade.elscan .fp-tag{background:rgba(0,0,0,.25);color:#FFFFFF;}
-:root[data-theme="light"] .elscan .emp-chips span{background:rgba(0,0,0,.22);color:#FFFFFF;}
-:root[data-theme="light"] .fmade.elscan .els-go{background:#FFFFFF;color:#B3121B;}
-:root[data-theme="light"] .fmade.elscan .els-go .gly{stroke:#B3121B;}
 .eladd .etile b{font-size:15px;}
 .elsum{background:var(--n-card);border-radius:16px;padding:12px 14px;margin-bottom:10px;}
 :root:not([data-theme="light"]) .elsum{background:#1C1C1E;}
@@ -9233,22 +9217,7 @@ html body #ramp .rk-post h3{margin:20px 0 13px;font-size:22px;line-height:1.13;l
 .eph.sm{min-height:380px;}
 .eph>.ov{position:absolute;inset:-1px;background:linear-gradient(180deg,rgba(12,6,6,.18) 0,rgba(12,6,6,0) 34%,rgba(12,6,6,.74) 66%,rgba(12,6,6,.95) 100%);}
 .eph-b,.eph-t{position:relative;}
-/* log: a camera over a plate */
-.eph.elscan{justify-content:space-between;min-height:430px;align-items:stretch;text-align:center;}
-.eph.elscan>.ov{background:linear-gradient(180deg,rgba(12,6,6,.88) 0,rgba(12,6,6,.5) 22%,rgba(12,6,6,.06) 40%,rgba(12,6,6,.06) 60%,rgba(12,6,6,.86) 100%);}
-.eph.elscan .eh-t{max-width:none;}
-.eph.elscan .eh-s{max-width:none;}
-.vf{position:absolute;left:13%;right:13%;top:27%;bottom:30%;}
-.vf i{position:absolute;width:34px;height:34px;border:3.5px solid #FFFFFF;}
-.vf i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0;border-top-left-radius:16px;}
-.vf i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;border-top-right-radius:16px;}
-.vf i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;border-bottom-left-radius:16px;}
-.vf i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;border-bottom-right-radius:16px;}
-.shut{width:76px;height:76px;padding:5px;border:3.5px solid #FFFFFF;border-radius:50%;background:none;cursor:pointer;display:inline-block;}
-.shut span{width:100%;height:100%;border-radius:50%;background:#E30613;color:#FFFFFF;display:grid;place-items:center;}
-.shut svg{width:26px;height:26px;}
 #eat-body .elslot{border-radius:20px;background:var(--surface);overflow:hidden;}
-#eat-body .elslot+.elslot{margin-top:10px;}
 .els-h{display:flex;align-items:center;gap:10px;padding:13px 12px 13px 16px;cursor:pointer;}
 .els-h b{font-size:17px;font-weight:700;letter-spacing:-.3px;color:var(--txt);}
 .els-h span{flex:1;text-align:right;font-size:14px;color:var(--dim);font-variant-numeric:tabular-nums;}
@@ -9259,10 +9228,6 @@ html body #ramp .rk-post h3{margin:20px 0 13px;font-size:22px;line-height:1.13;l
 .elslot .jt,.jdc .jt{font-size:16px;font-weight:600;color:var(--txt);}
 .elslot .js,.jdc .js{font-size:13px;}
 .jk{font-variant-numeric:tabular-nums;color:var(--txt);}
-#eat-body .elsum{border-radius:20px;padding:16px;}
-#eat-body .elsum-h b{font-size:30px;letter-spacing:-1.1px;line-height:1;}
-#eat-body .elsum-h span,#eat-body .elsum-h em{font-size:14px;}
-#eat-body .elsum .emb-t{margin-top:12px;height:8px;}
 /* plan: seven plates */
 .ewds{gap:8px;}
 .ewd{position:relative;flex:0 0 118px;height:168px;border:0;padding:0;border-radius:20px;overflow:hidden;font:inherit;text-align:left;color:#FFFFFF;background:#1C0F11 center/cover no-repeat;cursor:pointer;}
@@ -9326,4 +9291,10 @@ html body #ramp .rk-post h3{margin:20px 0 13px;font-size:22px;line-height:1.13;l
 .ac-in-eat{padding-top:0;}
 .ewd .gh{position:absolute;inset:0;background:center/cover no-repeat;opacity:.3;}
 .ewd.no>b{z-index:1;}
-@media (max-width:350px){.eph{min-height:380px;padding:17px;}.jgrid{gap:4px;}.jcell b{font-size:15px;}.jcell small{font-size:10px;}#eat-body .mrep-top .big b{font-size:29px;}.shut{width:66px;height:66px;}}
+@media (max-width:350px){.eph{min-height:380px;padding:17px;}.jgrid{gap:4px;}.jcell b{font-size:15px;}.jcell small{font-size:10px;}#eat-body .mrep-top .big b{font-size:29px;}}
+/* five ways to log, and a meal opened under its row */
+.eqks.five{grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;}
+.eqn{text-align:center;font-size:13px;color:var(--dim);margin-top:12px;}
+#eat-body .emeals .elslot{grid-column:1/-1;}
+#eat-body .emeal.sel .ov{box-shadow:inset 0 0 0 3.5px #E30613;border-radius:21px;}
+@media (max-width:350px){.eqk>span{width:50px;height:50px;}.eqk b{font-size:12px;}}

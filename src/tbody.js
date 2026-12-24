@@ -1563,7 +1563,7 @@ noThrow("target saves",           function(){ saveNutrition(); });
 ok("target computed",             HF.data.nutrition.cal>1200, HF.data.nutrition.cal);
 ok("segments appear after setup", document.getElementById('eat-segs').innerHTML.indexOf('setEatSeg')>0);
 ok("...as a segmented control", document.getElementById('eat-segs').innerHTML.indexOf('obseg')>0);
-ok("five segments, the journal then Learn last", EAT_SEGS.length===5 && EAT_SEGS[3][0]==="journal" && EAT_SEGS[4][0]==="learn");
+ok("four segments, the journal then Learn last", EAT_SEGS.length===4 && EAT_SEGS[2][0]==="journal" && EAT_SEGS[3][0]==="learn");
 ok("every segment has a handler", EAT_SEGS.every(function(s){
     return document.getElementById('eat-segs').innerHTML.indexOf("setEatSeg('"+s[0]+"')")>0; }));
 ok("Today is the default",        eatSeg==='today');
@@ -1624,12 +1624,14 @@ logMeal({name:'Roti canai',bm:'Roti canai',kcal:300,p:6,c:40,f:12,slot:'breakfas
 logMeal({name:'Nasi ayam',bm:'Nasi ayam',kcal:600,p:30,c:70,f:20,slot:'lunch'});
 setEatSeg('log');
 var _el=document.getElementById('eat-body').innerHTML;
-ok("the log is grouped by meal",          _el.indexOf('<b>Breakfast</b><span>300 kcal</span>')>0 && _el.indexOf('<b>Lunch</b><span>600 kcal</span>')>0);
-ok("...every meal shows, with its + to add",  (_el.match(/class="elslot/g)||[]).length===4 && _el.indexOf("openManualAt('dinner')")>0);
-ok("...a dish named by hand shows its picture", _el.indexOf('/ladies/img/menu/d10.jpg')>0 && _el.indexOf('/ladies/img/menu/n06.jpg')>0);
-ok("...the day against the target",       _el.indexOf('class="elsum"')>0 && _el.indexOf('900</b><span> / ')>0);
-ok("...scan is the hero, barcode and typing it under it", _el.indexOf('class="eph elscan"')>0 && _el.indexOf("openScan('barcode')")>0 && _el.indexOf('Type it')>0);
+ok("Log is part of Today now, and older links to it land there", eatSeg==='today' && !EAT_SEGS.some(function(s){ return s[0]==='log'; }));
+ok("the day's meals show as pictures, closed", (_el.match(/class="emeal /g)||[]).length===4 && _el.indexOf('/ladies/img/menu/d10.jpg')>0 && _el.indexOf('/ladies/img/menu/n06.jpg')>0 && _el.indexOf('delMeal(')<0 && _el.indexOf("openManualAt('dinner')")>0);
+eOpenSlot('lunch'); _el=document.getElementById('eat-body').innerHTML;
+ok("a meal tapped opens its dishes under it, to add to or remove", (_el.match(/class="elslot"/g)||[]).length===1 && _el.indexOf('<b>Lunch</b><span>600 kcal</span>')>0 && (_el.match(/class="jcard"/g)||[]).length===1);
+ok("...the day against the target",       _el.indexOf('900 of ')>0);
+ok("...scan, barcode and typing it are all there", _el.indexOf('openScan()')>0 && _el.indexOf("openScan('barcode')")>0 && _el.indexOf('Type it')>0);
 ok("...and removing keeps the day's index", _el.indexOf('delMeal(1)')>0);
+eOpenSlot('lunch'); ok("...and closes again", document.getElementById('eat-body').innerHTML.indexOf('class="elslot"')<0);
 HF.data.meals={}; setEatSeg('today');
 
 print("\n── MEAL PLAN · guidelines ──");
