@@ -32,6 +32,16 @@ function plFrame(f,ex){
   f._pt=0;                                      /* the stall watch waits for this clip's own first playProgress */
   try{ f.setAttribute('data-v',ex.v); f.setAttribute('data-live',''); }catch(e){}
 }
+/* the move's own picture, blurred, until its clip runs: a slow line used to look at a black
+   screen. It goes by itself after eight seconds, whatever Vimeo says. */
+let plPosterT=null;
+function plPoster(ex){
+  const e=$('pl-poster'); if(!e||!e.classList) return;
+  clearTimeout(plPosterT);
+  const u=ex&&typeof mvPic==='function'?mvPic(ex):'';
+  if(u){ e.style.backgroundImage='url('+u+')'; plPosterT=setTimeout(()=>plPoster(null),8000); }
+  e.classList.toggle('on',!!u);
+}
 function plFrameV(f){ try{ return f&&f.getAttribute?f.getAttribute('data-v'):null; }catch(e){ return null; } }
 function plPreload(ex){
   const b=$('pl-video2'); if(!b||!ex||!ex.v) return;
@@ -54,6 +64,7 @@ function plVimeoMsg(e){
   if(d.event==='playProgress' || d.event==='play'){
     f._pt=Date.now();
     if(f.getAttribute('data-live')!=='1') f.setAttribute('data-live','1');
+    if(f.id==='pl-video') plPoster(null);
     if(f.id==='pl-video' && pl){ if(pl.waiting) plRelease(); else plLoadMsg(''); }
   }
 }
@@ -117,6 +128,7 @@ function setClip(ex){
      screen — it shows the wrong movement and looks deliberate. */
   if(!ex.v){
     if(pl) pl.clip=null;
+    plPoster(null);
     f.src='about:blank';
     if(nf) nf.style.display='grid';
     const t=$('pl-nofilm-m');
@@ -128,7 +140,8 @@ function setClip(ex){
   if(pl) pl.clip=ex.v;
   /* loaded ahead behind this one: swap the two frames, no wait */
   const b=$('pl-video2');
-  if(b && plFrameV(b)===ex.v){ b.id='pl-video'; f.id='pl-video2'; return; }
+  if(b && plFrameV(b)===ex.v){ b.id='pl-video'; f.id='pl-video2'; plPoster(plClipLive()?null:ex); return; }
+  plPoster(ex);
   plFrame(f,ex);
 }
 const PL_ICON_PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
@@ -352,6 +365,7 @@ function exitPlayer(){
   plStopCam();
   const f=$('pl-video'); if(f) f.src='';
   const f2=$('pl-video2'); if(f2){ f2.src=''; try{ f2.setAttribute('data-v',''); }catch(e){} }
+  plPoster(null);
   plUnwait();
   if(pl) pl.clip=null;
   pl=null;
