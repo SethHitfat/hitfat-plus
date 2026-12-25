@@ -212,7 +212,7 @@ function ruWeekOf(k){ var s=k<0?-RAM_PREP+Math.floor((k+RAM_PREP)/7)*7:Math.floo
 function ruDone(i){ var d=ramAdd(ramBase(),i); return d<=ramToday() && ramTrained(d); }
 function ruStrip(k){
   return ruWeekOf(k).map(function(i){ var d=ramDate(ramAdd(ramBase(),i)), dn=ruDone(i);
-    return '<button aria-label="'+(i<0?'Prep day '+(RAM_PREP+i+1):'Day '+(i+1))+(dn?', done':'')+'" class="'+(i===k?'on ':'')+(i===ramK()?'now ':'')+(dn?'done':'')+'" onclick="rfOpenDay('+i+')"><i>'+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]+'</i><b>'+(dn?ruI('check'):d.getDate())+'</b></button>'; }).join('');
+    return '<button aria-label="'+rrDayName(i)+(dn?', done':'')+'" class="'+(i===k?'on ':'')+(i===ramK()?'now ':'')+(dn?'done':'')+'" onclick="rfOpenDay('+i+')"><i>'+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]+'</i><b>'+(dn?ruI('check'):d.getDate())+'</b></button>'; }).join('');
 }
 function ruCard(i){
   var w=ruOfDay(i), now=i===ramK(), d=ramDate(ramAdd(ramBase(),i)), day=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getDay()], ph=ramPhase(i), n=ruActive();
@@ -224,7 +224,6 @@ function ruCard(i){
 }
 function rfTodayHTML(){
   var now=ramK(), k=(ramPick===null?now:ramPick), ph=ramPhase(k), h='';
-  if(ph==='before'){ k=-RAM_PREP; ph='prep'; }
   if(ph==='syawal' || ph==='after') return ruNote()+
     '<div class="rf-day"><div class="rf-day-k">Syawal</div><div class="rf-day-t">Selamat Hari Raya!</div><div class="rf-day-p">Awak dah habis RAMADHAN FIT 30 dengan '+ramFasted()+' hari puasa. Raya Mode dan puasa enam ada dalam Calendar.</div>'+
     '<button class="ram-go" onclick="ramSet(\'kal\')">'+glyph('calendar')+'Open Raya Mode</button></div>'+ruLibrary();
@@ -235,7 +234,7 @@ function rfTodayHTML(){
 }
 /* one word from the coach; the lesson and the rest are in Chat */
 function ruFromCoach(){
-  var k=ramK(); if(ramPhase()==='before') k=-RAM_PREP;
+  var k=ramK();
   return '<button class="lx-from" onclick="ramPick=null;ramSet(\'kata\')">'+rcFace()+'<span><b>'+hesc(rcCoach().n)+(rkKataNew()?'<i class="dot"></i>':'')+'</b>'+hesc(rcNote(k))+'<em>Today’s lesson'+ruI('go')+'</em></span></button>';
 }
 /* the six glasses, one tap each */

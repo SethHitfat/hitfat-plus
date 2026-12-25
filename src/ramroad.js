@@ -114,9 +114,10 @@ function rrBajuHTML(){
 }
 
 /* ── Calendar ── */
+function rrDayName(i){ return i<-RAM_PREP?'Early Start, '+rrN(-i,'day')+' to Ramadhan':i<0?'Prep day '+(RAM_PREP+i+1):'Day '+(i+1); }
 function rrCell(i){
   var d=ramAdd(ramBase(),i), dt=ramDate(d), key=ramSessKey(i), tr=ruDone(i), o=(HF.data.daily||{})[d], fa=!!(o&&o.ram), c=!key?'walk':/^(build|shape|shine)[HX]$|^(after|power)$/.test(key)?'hard':key==='stretch'?'rest':'light';
-  return '<button class="ram-d '+(tr?'dn ':'')+(i===ramK()?'now ':'')+(d<ramToday()?'past ':'')+(/^(build|shape|shine)/.test(key)?'new':'')+'" aria-label="'+(i<0?'Prep day '+(RAM_PREP+i+1):'Day '+(i+1))+', '+ramNice(d)+(tr?', trained':'')+(fa?', fasted':'')+'" onclick="rfOpenDay('+i+')">'+
+  return '<button class="ram-d '+(tr?'dn ':'')+(i===ramK()?'now ':'')+(d<ramToday()?'past ':'')+(/^(build|shape|shine)/.test(key)?'new':'')+'" aria-label="'+rrDayName(i)+', '+ramNice(d)+(tr?', trained':'')+(fa?', fasted':'')+'" onclick="rfOpenDay('+i+')">'+
     '<i>'+['S','M','T','W','T','F','S'][dt.getDay()]+'</i><b>'+(tr?ruI('check'):dt.getDate())+'</b><u class="t-'+c+'"></u>'+(fa?'<s>'+ruI('moon')+'</s>':'')+'</button>';
 }
 function rrStage(i){
@@ -131,6 +132,16 @@ function rrPrep(){
   return '<details class="rr-st rr-prep"'+(k<0?' open':'')+'><summary style="background-image:url(\'/img/p/ram/'+(rcC()==='w'?'w-kpush':'m-prep-a')+'.jpg\')"><span class="rr-d"><b class="lx-w">'+RAM_PREP+'</b>days</span><span class="rr-t"><b class="lx-w">Prep</b>Bonus, 5 min a day<i>'+ramNice(ramAdd(ramBase(),-RAM_PREP))+' – '+ramNice(ramAdd(ramBase(),-1))+'</i></span>'+
     '<em>'+(k<-RAM_PREP?ruI('lock')+'Starts '+ramNice(ramAdd(ramBase(),-RAM_PREP)):k<0?'Now':ruI('check')+n+' trained')+'</em></summary><div class="rr-days">'+L.join('')+'</div></details>';
 }
+/* Early Start: from the first week they trained (or this week) to the day before Prep. Gone once Ramadhan is here */
+function rrEarly(){
+  var k=ramK(), a=Math.min(k,-RAM_PREP-7), L=[], n=0, j, on=k<-RAM_PREP;
+  for(j=-RAM_EARLY;j<a;j++) if(ruDone(j)){ a=j; break; }
+  a=-RAM_PREP+Math.floor((a+RAM_PREP)/7)*7;
+  for(j=a;j<-RAM_PREP;j++){ L.push(rrCell(j)); if(ruDone(j)) n++; }
+  if(!on && !n) return '';
+  return '<details class="rr-st rr-prep"'+(on?' open':'')+'><summary style="background-image:url(\'/img/p/ram/'+(rcC()==='w'?'w-stand':'m-stand')+'.jpg\')"><span class="rr-d"><b class="lx-w">'+(on?-RAM_PREP-k:n)+'</b>'+((on?-RAM_PREP-k:n)===1?'day':'days')+'</span><span class="rr-t"><b class="lx-w">Early Start</b>5 to 10 min a day<i>Until '+ramNice(ramAdd(ramBase(),-RAM_PREP-1))+'</i></span>'+
+    '<em>'+(on?'Now':ruI('check')+n+' trained')+'</em></summary><div class="rr-days">'+L.join('')+'</div></details>';
+}
 function ramCalHTML(){
   var k=ramK(), ph=ramPhase(), n=rrLeft(), r=ramData(), six='', i, p=Math.max(0,Math.min(100,k/RAM_DAYS*100)), raya=ph==='syawal'||ph==='after', tr=ruActive(), done;
   for(i=0;i<6;i++) six+='<div class="ram-d '+(i<r.six.length?'rx':'r')+'">'+(i<r.six.length?'✓':(i+1))+'</div>';
@@ -139,7 +150,7 @@ function ramCalHTML(){
   return '<div class="rr-hero"><div>'+(raya?'<b class="lx-w rr-hn sm">Raya!</b><span>Selamat Hari Raya</span>':'<b class="lx-w rr-hn">'+n+'</b><span>'+(n===1?'day':'days')+' to Raya</span>')+'<i>'+ramDate(rrRaya()).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+' · estimated</i></div>'+ruMoon(ph==='ram'?k+1:1)+
       '<div class="rr-bar" aria-hidden="true"><u style="width:'+p.toFixed(1)+'%"></u>'+RR.map(function(s,j){ return '<i class="'+(rrShut(j)?'':'on')+'" style="left:'+(s.k/RAM_DAYS*100).toFixed(1)+'%"></i>'; }).join('')+'</div></div>'+
     '<div class="rr-tot"><div><b>'+tr+' / '+RU_GOAL+'</b><span>trained</span></div><div><b>'+ramFasted()+' / '+RAM_DAYS+'</b><span>fasted</span></div><div><b>'+(raya?r.six.length+' / 6':rrAtOpen()+' / '+RR.length)+'</b><span>'+(raya?'puasa enam':'stages open')+'</span></div></div>'+
-    (raya?done:'')+(k<0?rrPrep():'')+RR.map(function(_,j){ return rrStage(j); }).join('')+(k<0?'':rrPrep())+
+    (raya?done:'')+(k<0?rrEarly()+rrPrep():'')+RR.map(function(_,j){ return rrStage(j); }).join('')+(k<0?'':rrPrep())+
     '<div class="rr-key"><span><u class="t-light"></u>Light</span><span><u class="t-hard"></u>Strong</span><span><u class="t-rest"></u>Reset</span><span>'+ruI('moon')+'Fasted</span></div>'+
     rlTestCard()+rrBajuHTML()+(raya?'':done)+'<button class="ram-go2 ram-noprint" onclick="ramSet(\'cetak\')">Printable calendar</button>';
 }

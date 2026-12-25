@@ -5970,7 +5970,16 @@ print("\n── RAMADHAN HITFAT 2027 ──");
     String(BUY_GO.tebus_ramfit).indexOf('rfTebus(0)')>0 && String(rfTebus).indexOf('plus_claim_landing')>0 && String(rfTebus).indexOf('openRam()')>0 && String(captureBuyParam).indexOf("'/ramadhan/berjaya/'")>0 &&
     rfOrderNo(' hlabc123?payment_intent_id=1')==='HLABC123' && rfOrderNo('')==='');
   rfTebusSheet('miss','HL<b>1'); ok("...and when it is not found the order number can be typed", (document.getElementById('pw-body').innerHTML||'').indexOf('rfClaim()')>0 && (document.getElementById('pw-body').innerHTML||'').indexOf('HL<b>')<0); closeProduct();
-  kk=-30; ok("the sales page says when it starts: Prep's date before Prep", rfWhen().indexOf('Prep 2 minggu mula')===0 && rfSalesHTML().indexOf('rs-bonus')>0);
+  kk=-30; ok("the sales page says when it starts: today, with Early Start, and Prep's date before Prep", rfWhen().indexOf('Hari ini juga, dengan Early Start')===0 && rfWhen().indexOf('Prep 2 minggu mula')>0 && rfSalesHTML().indexOf('rs-bonus')>0);
+  (function(){ var keepT=ramData().tier, bad=[], i, t, w;
+    ['','walk','beg','reg','fit'].forEach(function(x){ ramData().tier=x; for(i=-RAM_EARLY;i<-RAM_PREP;i++){ w=ruOfDay(i); if(!w || ramMinutes(w.key,w.v)>10 || rrSealed(w)) bad.push(x+i); } });
+    ok("Early Start: every level has a workout of 10 minutes or less on every day before Prep", ramPhase()==='before' && !bad.length);
+    ramData().tier='beg'; t=0; for(i=-28;i<-21;i++) if(ramSessKey(i)==='first') t++;
+    ok("...the longer one on three days of the week, and Prep itself as before", t===3 && ramSessKey(-14)==='prep' && ramSessKey(-1)==='prep');
+    ok("...a habit and a question of its own each day, one for the other", RF_EARLY.length===14 && RC_LEARN_EARLY.length===14 && RF_EARLY.every(function(x){ return x.length===3; }) && RC_LEARN_EARLY.every(function(x){ return x.length===6 && (x[4]===0||x[4]===1); }) && rfLessonOf(-14)===RF_PREP[0] && rfLessonOf(-28)===RF_EARLY[0] && rcLearnOf(-28)===RC_LEARN_EARLY[0]);
+    ok("...the card on Home starts it, the coach talks, and the calendar shows it", ramBand().indexOf('ramPlay()')>0 && rkStep()==='feel' && ramCalHTML().indexOf('Early Start')>0 && rkPostHTML(-30).indexOf('Prep (bonus)')<0);
+    ramData().tier=''; ok("...and someone with no level yet picks one first", ramBand().indexOf("openRam('mula')")>0);
+    ramData().tier=keepT; })();
   kk=11; ok("...and in Ramadhan, today, with no Prep to promise", rfWhen().indexOf('Hari 12')>0 && rfSalesHTML().indexOf('rs-bonus')<0 && rfHomeTile().indexOf('RM79')>0);
   ramK=keepK;
   contentOpen=keepCO; _ent.skus=keepSk; RAM_LIVE=false;

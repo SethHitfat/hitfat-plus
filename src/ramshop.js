@@ -27,7 +27,7 @@ function rfWhen(){
   if(k>=RAM_DAYS) return 'Ramadhan tahun ini dah tamat.';
   if(k>=0) return 'Hari ini juga. Awak terus masuk Hari '+(k+1)+' bersama semua orang, dan hari sebelum ini masih boleh dibuka.';
   if(k>=-RAM_PREP) return 'Hari ini juga. Prep 2 minggu dah bermula. '+d;
-  return 'Prep 2 minggu mula '+ramNice(ramAdd(ramBase(),-RAM_PREP))+'. '+d;
+  return 'Hari ini juga, dengan Early Start: 5 hingga 10 minit sehari. Prep 2 minggu mula '+ramNice(ramAdd(ramBase(),-RAM_PREP))+'. '+d;
 }
 function rfShopQA(){ return [
   ['Bila mula?',rfWhen()],
