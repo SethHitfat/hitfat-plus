@@ -5859,6 +5859,37 @@ print("\n── MY PLAN (class members) ──");
 })();
 
 
+print("\n── HYROX RACE TEAM (preview) ──");
+(function(){
+  var keepEmail=HF.email, kp=HF.data.prefs.hxt, kl=HF.data.prefs.hxLevel, kt=ramToday, ks=HF.data.sessions, bad=[], n=0, lv;
+  HF.email='someone@example.com'; delete HF.data.prefs.hxt;
+  ok("hidden: another account has no card on Home and the page does not open", !HXT_LIVE && !hxtOn() && hxtHomeCard()==='' && (openHxt(), !(document.getElementById('hxt')||{}).innerHTML));
+  HF.email='SethNasser1991@gmail.com';
+  ok("a listed tester gets the card", hxtOn() && hxtHomeCard().indexOf('openHxt()')>0);
+  HX_LEVELS.forEach(function(l){ hxWeeks(hxtDef(),l).forEach(function(w,wi){ w.days.forEach(function(d,di){ n++; var S=hxtSteps(d.workout), T=l+' w'+(wi+1)+' d'+(di+1);
+    if(!S.length || S[0].k==='rest' || S[S.length-1].k==='rest') bad.push(T+' ends');
+    S.forEach(function(s){ if(s.k==='st' && (!s.m.name || (!HXT_X[s.m.s] && s.m.s!=='board') || (!s.m.amt && !s.m.line))) bad.push(T+' '+JSON.stringify(s.m)); if(s.k==='amrap' && !(s.sec>0 && s.mv.length)) bad.push(T+' amrap'); if(s.k==='rest' && !s.every && !(s.sec>=0)) bad.push(T+' rest'); }); }); }); });
+  ok("all 120 sessions turn into steps, none empty, none without a name or an amount", n===120 && !bad.length, n+' '+bad.slice(0,4).join(' | '));
+  var B=hxtParse('For time:\n100m sled pull\nThen 3×:\n40m DB lunge\n(20/12kg × 2)\n20 wall balls\n(9/6kg)\nRest 90 sec between rounds');
+  ok("the board is read: a block, then rounds with loads and rest", B.length===2 && B[0].mv[0].s==='pull' && B[1].n===3 && B[1].rest===90 && B[1].mv[0].load==='20/12kg × 2' && B[1].mv[1].load==='9/6kg', JSON.stringify(B));
+  ok("a line it cannot read makes it a plain list, never a guess", hxtParse('3 rounds\n400m run\nstand on your head') === null && hxtSteps('3 rounds\n400m run\nstand on your head').length===3);
+  HF.data.prefs.hxLevel='OPEN'; HF.data.prefs.hxt={race:'2027-06-12'};
+  ramToday=function(){ return '2027-05-04'; }; var A=hxtAt();
+  ok("race Sat 12 June: Tue 4 May is 39 days away, week 3, day 2", A.to===39 && A.w===2 && A.d===1 && !A.pre, JSON.stringify(A));
+  ramToday=function(){ return '2027-04-01'; }; ok("long before: it says when week 1 starts", hxtAt().pre===18 && hxtTodayHTML().indexOf('Week 1 starts')>0, hxtAt().pre);
+  ramToday=function(){ return '2027-05-08'; }; ok("Saturday is a rest day", hxtTodayHTML().indexOf('Rest day')>0);
+  ramToday=function(){ return '2027-06-12'; }; ok("race day", hxtAt().to===0 && hxtAt().w===7 && hxtTodayHTML().indexOf('Race day')>0);
+  ramToday=function(){ return '2027-06-13'; }; ok("...and the day after asks for the next race", hxtTodayHTML().indexOf('Pick next race')>0);
+  ramToday=function(){ return '2027-05-04'; }; HF.data.sessions={};
+  hxtRes={x:hxtDay(2,1),t:2778,st:[{n:'Wall Balls',s:'wall',t:200,c:2}],rds:[],laps:2,old:null}; hxtSave(1);
+  var s=HF.data.sessions['hx8-w3-d2'];
+  ok("saving keeps the time and stations under HYROX's own key", !!s && s.sec===2778 && s.res==='46:18' && s.sp[0][1]===100, JSON.stringify(s));
+  ok("...and shows in the team, marked as a preview", hxtTeamHTML().indexOf('46:18')>0 && hxtTeamHTML().indexOf('belum dihantar')>0 && hxtTeamHTML().indexOf('Contoh')>0);
+  hxtPost({m:'<img src=x onerror=1>'}); ok("a typed message is shown as text", hxtTeamHTML().indexOf('<img')<0);
+  hxtClose(); HF.email=keepEmail; ramToday=kt; HF.data.sessions=ks; if(kp===undefined) delete HF.data.prefs.hxt; else HF.data.prefs.hxt=kp; if(kl===undefined) delete HF.data.prefs.hxLevel; else HF.data.prefs.hxLevel=kl;
+  hxSync(hxtDef());
+})();
+
 print("\n── RAMADHAN HITFAT 2027 ──");
 (function(){
   var keepEmail=HF.email, keepRam=HF.data.ram, keepDaily=HF.data.daily, keepSW=startWorkout, played=null;
