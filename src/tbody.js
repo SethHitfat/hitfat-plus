@@ -1575,6 +1575,11 @@ ok("the tabs, and the profile for Me", ['home','eat','train','progress','me'].ev
 (function(){ var p=HF.data.prefs, n=p&&p.name; HF.data.prefs=p||{}; HF.data.prefs.name=''; updateAvatar();
   ok("no name yet: the profile shows a person, not a dot", document.getElementById('topav').innerHTML.indexOf('av-none')>0 && document.getElementById('topav').innerHTML.indexOf('●')<0);
   HF.data.prefs.name='Seth'; updateAvatar(); ok("...with a name, its first letter", document.getElementById('topav').innerHTML.indexOf('S')===0);
+  (function(){ var keep=memberTier, tag=function(){ return document.getElementById('toptag').textContent; };
+    memberTier=function(){ return 'plus'; }; updateAvatar(); ok("a member's photo carries the PLUS tag", tag()==='PLUS');
+    memberTier=function(){ return 'coach'; }; updateAvatar(); ok("...a Coach member's says COACH", tag()==='COACH');
+    memberTier=function(){ return null; }; updateAvatar(); ok("...a free account has no tag", tag()==='');
+    memberTier=keep; updateAvatar(); ok("...and it is drawn again when the membership loads", (String(loadEntitlement).match(/updateAvatar\(\)/g)||[]).length===2); })();
   HF.data.prefs=p; if(p) p.name=n; updateAvatar(); })();
 noThrow("every tab still switches", function(){
   ['home','eat','train','progress','me'].forEach(switchTab); });

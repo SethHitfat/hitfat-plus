@@ -180,6 +180,10 @@ function updateAvatar(){
   const a=$('topav'); if(!a) return;
   const p=HF.data.prefs||{}, n=(p.name||'').trim();
   a.innerHTML = (n?hesc(n[0].toUpperCase()):AV_NONE)+avImg(hfPhoto());
+  /* the ring and the tag say what the account is (25 Dec 2026, Seth: the profile was too small to notice) */
+  const b=$('tab-me'), t=$('toptag'), tier=typeof memberTier==='function'?memberTier():null;
+  if(b) b.classList.toggle('plus',!!tier);
+  if(t) t.textContent=tier==='coach'?'COACH':tier?'PLUS':'';
 }
 function avatarHTML(size){
   const n=((HF.data.prefs&&HF.data.prefs.name)||'').trim();
