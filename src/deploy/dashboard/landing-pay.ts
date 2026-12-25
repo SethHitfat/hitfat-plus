@@ -180,6 +180,7 @@ const LANDING: Record<string, string> = {
    price is charged; from then on `after`. Change both together. */
 const LAUNCH: Record<string, { until: string; after: number }> = {
   prog_sync30: { until: '2027-01-01T00:00:00+08:00', after: 89 },
+  prog_ramfit: { until: '2027-01-25T00:00:00+08:00', after: 99 },   // also in pay-create, the app and ramadhan/ (build.py checks)
 };
 function priceOf(sku: string): number {
   const l = LAUNCH[sku];

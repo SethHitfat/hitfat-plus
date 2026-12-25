@@ -1,7 +1,6 @@
 /* ═══════════════ RAMADHAN FIT 30 · on sale ═══════════════
    24 Dec 2026, Seth: "harga asal rm 99, sekarang rm 79". RM79 is the launch
-   price and RM99 the price after it: what is struck through here must become
-   the real price, on a date Seth chooses (as SYNC's RM59 did). The server's
+   price and RM99 the price after it, from RF_RISE (ramadhan.js). The server's
    price is in deploy/_shared/catalogue.ts; build.py refuses a difference.
 
    Sold on its own, one payment, through the app's own checkout (store.js →
@@ -13,7 +12,7 @@ function rfShopOn(){ return !rfOwned() || rfPeek; }
 function rfSelling(){ return ramK()<RAM_DAYS; }
 function rfPeekGo(){ rfPeek=true; renderRam(); try{ $('screen').scrollTop=0; }catch(e){} }
 function rfShopX(){ if(rfPeek){ rfPeek=false; ramSet('latih'); } else ramBack(); }
-function rfPriceHTML(){ return RF_PRICE ? '<b>RM'+RF_PRICE+'</b>'+(RF_WAS>RF_PRICE?'<s aria-label="Harga biasa RM'+RF_WAS+'">RM'+RF_WAS+'</s>':'') : ''; }
+function rfPriceHTML(){ var p=rfPrice(); return p ? '<b>RM'+p+'</b>'+(RF_WAS>p?'<s aria-label="Harga biasa RM'+RF_WAS+'">RM'+RF_WAS+'</s>':'') : ''; }
 
 /* [picture, title, one line]: pictures first, few words ("mcm kene baca je", 24 Dec) */
 function rfShopHas(){ return [
@@ -42,7 +41,7 @@ function rfSalesHTML(){
   return '<div class="lx-hd lx-over"><button class="lx-ic" aria-label="Close" onclick="rfShopX()">'+ruI('x')+'</button></div>'+
     '<div class="rs-hero"><i style="background-image:url(\'/img/p/ram/w-hero.jpg\')"></i><i class="m" style="background-image:url(\'/img/p/ram/m-hero.jpg\')"></i>'+
       '<div><span class="lx-w">'+RF_NAME+'</span><p>'+hesc(RF_SUB)+'. Di rumah, untuk lelaki dan wanita.</p></div></div>'+
-    (RF_PRICE?'<div class="rs-price">'+rfPriceHTML()+'<span>Harga pelancaran<br>Bayar sekali sahaja</span></div>':'')+
+    (RF_PRICE?'<div class="rs-price">'+rfPriceHTML()+'<span>'+(rfPrice()<RF_WAS?'Harga pelancaran<br>':'')+'Bayar sekali sahaja</span></div>':'')+
     '<div class="rs-facts"><div><b>30</b><span>days</span></div><div><b>'+RF_WK.length+'</b><span>workouts</span></div><div><b>3</b><span>levels</span></div></div>'+
     rfShopHas().map(function(x){ return '<div class="rs-has"><i style="background-image:url(\''+x[0]+'\')'+(x[3]?';background-position:'+x[3]:'')+'"></i><div><b>'+x[1]+'</b><span>'+x[2]+'</span></div></div>'; }).join('')+
     '<h2 class="rs-h">Pick your level</h2><div class="rs-lv">'+lv+'</div>'+
@@ -54,7 +53,7 @@ function rfSalesHTML(){
 function rfShopNav(){
   var el=$('ramnav'); if(!el) return;
   if(!rfSelling() && !rfPeek){ el.innerHTML='<button class="lx-start off" disabled>Closed for this Ramadhan</button>'; return; }
-  el.innerHTML='<button class="lx-start rs-buy" onclick="rfBuy()">'+(RF_PRICE?'Join now · RM'+RF_PRICE:rfPriceLabel())+'</button>';
+  el.innerHTML='<button class="lx-start rs-buy" onclick="rfBuy()">'+(RF_PRICE?'Join now · RM'+rfPrice():rfPriceLabel())+'</button>';
 }
 function rfBuy(){
   if(!ramLive() || (!rfSelling() && !rfPeek)) return;

@@ -37,6 +37,9 @@ var RAM_DAY1=(typeof SC_RAMADAN!=='undefined' && SC_RAMADAN[0][0]) || '2027-02-0
 var RAM_PREP=14, RAM_DAYS=30, RAM_SYAWAL=30, RAM_STEPS=6000;
 /* the program. RM79 now, RM99 after the launch (Seth, 24 Dec); 0 = not on sale. ramshop.js sells it */
 var RF_ID='ramfit', RF_NAME='RAMADHAN FIT 30', RF_SUB='30 hari kekal aktif dan sihat masa puasa', RF_SKU='prog_'+RF_ID, RF_PRICE=79, RF_WAS=99;
+/* the launch price ends when Prep starts (Seth, 25 Dec): RM99 from RF_RISE, Malaysia time. The page, landing-pay and pay-create hold the same date */
+var RF_RISE='2027-01-25';
+function rfPrice(){ return RF_PRICE && Date.now()>=Date.parse(RF_RISE+'T00:00:00+08:00') ? RF_WAS : RF_PRICE; }
 
 /* one lesson and one mission a day: [title, lesson, mission]. Plain advice, no health claims */
 var RF_LESSON=[
@@ -150,7 +153,7 @@ function ramLive(){ return RAM_LIVE || rfOwned(); }   /* whoever paid is let in,
 function ramTester(){ return RAM_TESTERS.indexOf(String(HF.email||'').toLowerCase())>=0; }
 /* sold on its own: only the purchase opens it, never HITFAT+; a tester has it as if bought */
 function rfOwned(){ return ramTester() || (typeof owns==='function' && owns('prog_'+RF_ID)); }
-function rfPriceLabel(){ return RF_PRICE ? 'RM'+RF_PRICE : 'Harga akan diumumkan'; }
+function rfPriceLabel(){ return rfPrice() ? 'RM'+rfPrice() : 'Harga akan diumumkan'; }
 function ramData(){ var r=HF.data.ram||(HF.data.ram={}); if(!r.days) r.days={}; if(!r.six) r.six=[]; return r; }
 
 /* ── dates: "k" is the day since the 1st of Ramadhan (Prep below 0, Syawal from 30) ── */
@@ -302,7 +305,7 @@ function ramHomeCard(){
    after Syawal for whoever has, as the card on top is gone by then */
 function rfHomeTile(){
   var ph=ramPhase(), own=rfOwned(); if(!ramLive() || (own ? ph!=='after' : !rfSelling())) return '';
-  return typeof hpoTile==='function' ? hpoTile({t:RF_NAME, kick:own?'Yours':RF_PRICE?'RM'+RF_PRICE:'Coming soon', lv:'30 days · men & women', pal:'red', glyph:'moon', go:'openRam()'}) : '';
+  return typeof hpoTile==='function' ? hpoTile({t:RF_NAME, kick:own?'Yours':rfPrice()?'RM'+rfPrice():'Coming soon', lv:'30 days · men & women', pal:'red', glyph:'moon', go:'openRam()'}) : '';
 }
 
 /* ── Today's Plan rows (score2.js scPlanHTML) ── */
