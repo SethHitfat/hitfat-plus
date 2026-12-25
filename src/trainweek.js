@@ -6,6 +6,21 @@
    pictures are HITFAT+'s own. The days are the same ones Home shows. */
 const TW_DAY=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 function twToday(){ return (new Date().getDay()+6)%7; }
+/* where the week starts, counted from today. Monday, but a new member's week
+   starts on the day they first trained, or today if they have not yet, so the
+   days before they joined are never shown as missed. */
+let _twNew=false;
+function twFrom(){
+  const t=twToday(), s=HF.data.sessions||{}; let first='';
+  Object.keys(s).forEach(k=>{ const d=s[k]&&s[k].date&&scDayOf(s[k].date); if(d&&(!first||d<first)) first=d; });
+  scClassDays().forEach(d=>{ if(d&&(!first||d<first)) first=d; });
+  _twNew=!first && typeof nextUp==='function' && !nextUp();
+  if(_twNew) return 0;
+  if(!first) return -t;
+  for(let i=1;i<=t;i++) if(iso(i-t)===first) return i-t;
+  return -t;
+}
+function twAt(){ return -twFrom(); }
 function twPic(kind){ return '/img/p/tw-'+((typeof meWoman==='function'&&meWoman())?'w':'m')+'-'+kind+'.jpg'; }
 function twKind(name,goal){
   const n=String(name||'');
@@ -40,22 +55,23 @@ function twPool(n){
 }
 /* the seven days: done, today, soon, rest or past */
 function twWeek(){
-  const t=twToday(), pn=typeof scPlanNext==='function'?scPlanNext():null, pr=HF.data.prefs||{};
-  const list=(Array.isArray(pr.dayList)&&pr.dayList.length)?pr.dayList:obDefaultDays(pr.days||3);
+  const t=twAt(), wd=twToday(), pn=typeof scPlanNext==='function'?scPlanNext():null, pr=HF.data.prefs||{};
+  let list=(Array.isArray(pr.dayList)&&pr.dayList.length)?pr.dayList:obDefaultDays(pr.days||3);
+  if(_twNew && list.indexOf(wd)<0) list=[wd].concat(list);   /* the first day is never a rest day */
   const pool=pn?[]:twPool(list.length), trained=scWorkouts(iso(0))>0, seen={};
-  return TW_DAY.map((nm,i)=>{
-    const o={i,nm,iso:iso(i-t),today:i===t}, did=i<=t?twDone(o.iso):null;
+  return TW_DAY.map((_,i)=>{
+    const day=((wd+i-t)%7+7)%7, nm=TW_DAY[day], o={i,nm,iso:iso(i-t),today:i===t}, did=i<=t?twDone(o.iso):null;
     if(did){
       const pid=String(did.key).replace(/-d\d+$/,'').replace(/-\d{4}-\d\d-\d\d$/,'');
       return Object.assign(o,{k:'done',name:did.name||'Workout',mins:did.mins||0,p:findProg(pid)||null,pic:twPic(twKind(did.name))});
     }
-    if(i<t) return Object.assign(o,{k:list.indexOf(i)>=0?'past':'rest',gone:true});
+    if(i<t) return Object.assign(o,{k:list.indexOf(day)>=0?'past':'rest',gone:true});
     if(pn){
       const gi=pn.gi+(i-t)-(trained?1:0), at=sessionAt(pn.p,gi);
       if(!at||at.day.rest) return Object.assign(o,{k:'rest',gi,p:at?pn.p:null});
       return Object.assign(o,{k:i===t?'today':'soon',name:at.day.name||'Workout',mins:pn.p.dur,p:pn.p,gi,week:at.week,pic:twPic(twKind(at.day.name))});
     }
-    const r=list.indexOf(i);
+    const r=list.indexOf(day);
     if(r<0||!pool[r]) return Object.assign(o,{k:'rest'});
     const p=pool[r]; let kind=twKind(p.name,p.goal);
     if(seen[kind]) kind=['full','cardio','lower','upper','core'].find(x=>!seen[x])||kind;
@@ -70,7 +86,7 @@ function twCard(d){
     const past=d.gone;
     return '<div class="twd twr'+(past?' gone':'')+'" data-i="'+d.i+'" style="background-image:url(\''+twPic(d.i%2?'mob':'rest')+'\')">'+tag+
       '<div class="twb"><b>'+(past?(d.k==='past'?'No workout':'Rested'):'Rest up')+'</b>'+
-      (past?'<p>'+(d.k==='past'?"That's okay. Today is a new one.":'Rest is part of training.')+'</p><div class="twa"><button class="gl" onclick="twGo('+twToday()+')">Go to today</button></div>'
+      (past?'<p>'+(d.k==='past'?"That's okay. Today is a new one.":'Rest is part of training.')+'</p><div class="twa"><button class="gl" onclick="twGo('+twAt()+')">Go to today</button></div>'
            :'<p>Rest today, or do something short and light.</p>'+
             '<ul><li>'+glyph('check')+'<span><b>'+quick.length+'</b> short workouts</span></li><li>'+glyph('check')+'<span>From <b>'+min+' minutes</b></span></li><li>'+glyph('check')+'<span>Most need <b>no equipment</b></span></li></ul>'+
             '<div class="twa"><button class="gl" onclick="twSearch()">'+glyph('search')+'Search</button><button class="gl" onclick="openActivity(\'Quick\')">View all</button></div>')+'</div></div>';
@@ -85,15 +101,15 @@ function twCard(d){
     (d.k==='today'?'<div class="twa"><button class="go" onclick="event.stopPropagation();'+(plan?open:"playSingle('"+d.p.id+"')")+'">'+glyph('play')+'Start</button></div>':'')+'</div></div>';
 }
 function twStrip(w){
-  return '<div class="tws" style="--i:'+twToday()+'"><i class="twsel" aria-hidden="true"></i>'+w.map(d=>{
-    const dt=new Date(); dt.setDate(dt.getDate()+d.i-twToday());
+  return '<div class="tws" style="--i:'+twAt()+'"><i class="twsel" aria-hidden="true"></i>'+w.map(d=>{
+    const dt=new Date(); dt.setDate(dt.getDate()+d.i-twAt());
     const say=d.nm+(d.today?', today':'')+(d.k==='done'?', trained':d.k==='rest'?', rest day':d.k==='past'?', no workout':', '+d.name);
     return '<button class="'+(d.today?'now ':'')+d.k+'" aria-label="'+hesc(say)+'" onclick="twGo('+d.i+')"><small>'+d.nm.slice(0,3)+'</small>'+
       (d.k==='done'?'<em>'+glyph('check')+'</em>':'<span>'+dt.getDate()+'</span>')+'</button>'; }).join('')+'</div>';
 }
 function twWeekHTML(){
   const w=twWeek(), pn=typeof scPlanNext==='function'?scPlanNext():null, n=w.filter(d=>d.k==='done').length;
-  return '<div class="tw"><div class="twh"><b>'+(pn?hesc(pn.p.name):'Your Week')+'</b><span>'+(n?n+(n===1?' workout':' workouts')+' this week':'Swipe through your days')+'</span></div>'+
+  return '<div class="tw"><div class="twh"><b>'+(pn?hesc(pn.p.name):(_twNew?'Your First Week':'Your Week'))+'</b><span>'+(n?n+(n===1?' workout':' workouts')+' this week':'Swipe through your days')+'</span></div>'+
     twStrip(w)+'<div class="twc" id="twc">'+w.map(twCard).join('')+'</div></div>';
 }
 /* the strip's marker and the cards' size follow the finger */
@@ -112,7 +128,7 @@ function twGo(i,now){
 let _twRaf=0;
 function twWire(){
   const c=$('twc'); if(!c||!c.addEventListener) return;
-  twGo(twToday(),true); twPaint();
+  twGo(twAt(),true); twPaint();
   c.addEventListener('scroll',()=>{ if(!_twRaf) _twRaf=requestAnimationFrame(()=>{ _twRaf=0; twPaint(); }); },{passive:true});
 }
 
@@ -129,7 +145,7 @@ function twGrid(p){
 }
 function twPlanCard(p,many,today){
   const gi=nextSession(p), at=gi>=0?sessionAt(p,gi):null, done=progDone(p.id), tot=progDays(p);
-  return '<div class="twp">'+hpoCard(p,{wide:true,len:'',kick:at?(many?'Up Next · ':today?'Trained today ✓ · Next: ':'Today · ')+(at.day.name||'Day '+(gi+1)):'Every day done',go:at?"openDay('"+p.id+"',"+gi+")":''})+
+  return '<div class="twp">'+hpoCard(p,{wide:true,len:'',cls:'gym',kick:at?(many?'Up Next · ':today?'Trained today ✓ · Next: ':'Today · ')+(at.day.name||'Day '+(gi+1)):'Every day done',go:at?"openDay('"+p.id+"',"+gi+")":''})+
     '<div class="twp-c">'+
     '<p>'+(at?(tot-done)+(tot-done===1?' day':' days')+' to the finish.':'Every day done. What a run.')+'</p></div>'+
     (p.hub?'':twGrid(p))+'<button class="twp-b" onclick="openProgram(\''+p.id+'\')">View Plan</button></div>';
@@ -178,7 +194,7 @@ function twResultsHTML(){
   const r=twFind(_twQ);
   if(!r.list.length) return '<p class="twq-n">Nothing for that yet. Try minutes, a body part or your equipment.</p>';
   return '<p class="twq-n">'+(r.exact?r.n+(r.n===1?' match':' matches')+(r.n>r.list.length?', the closest '+r.list.length:''):'No exact match. These come closest.')+'</p>'+
-    '<div class="pl-list twq-l">'+r.list.map(fyQuickRow).join('')+'</div>';
+    '<div class="pl-list twq-l">'+r.list.map(p=>fyQuickRow(p,true)).join('')+'</div>';
 }
 function twType(v){ _twQ=v; const el=$('twq-r'); if(el) el.innerHTML=twResultsHTML(); const x=$('twq-x'); if(x) x.style.display=v?'':'none'; }
 function twAsk(t){ const i=$('twq-i'); if(i) i.value=t; twType(t); }
@@ -198,5 +214,5 @@ function twRank(title,k){
   const top=all.map((p,i)=>[p,i]).sort((a,b)=>Math.abs((R[a[0].level]??1)-me)-Math.abs((R[b[0].level]??1)-me)||a[1]-b[1]).slice(0,5).map(x=>x[0]);
   return '<div class="twn-h"><b>'+title+'</b><button onclick="twAll(\''+k+'\')">View All ('+all.length+')</button></div>'+
     '<div class="hscroll twn">'+top.map((p,i)=>'<div class="twn-c" onclick="openProgram(\''+p.id+'\')"><span class="twn-k" aria-hidden="true">'+(i+1)+'</span>'+
-      '<div class="twn-i">'+hpoArt(p,{ar:FA.card})+lockTag(p)+'</div><b>'+hesc(p.name)+'</b><small>'+p.dur+' min · '+p.level+'</small><small>'+fweekKit(p)+'</small></div>').join('')+'</div>';
+      '<div class="twn-i">'+hpoArt(p,{ar:FA.card,cls:'gym'})+lockTag(p)+'</div><b>'+hesc(p.name)+'</b><small>'+p.dur+' min · '+p.level+'</small><small>'+fweekKit(p)+'</small></div>').join('')+'</div>';
 }
