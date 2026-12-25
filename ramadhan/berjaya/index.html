@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>RAMADHAN FIT 30 · HITFAT+</title>
+<meta name="theme-color" content="#0B0B0C">
+<link rel="icon" href="/img/icon/favicon-64.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<!-- After paying on ../index.html (25 Dec 2026). Asks landing-pay whether Bayarcash has the order paid, counts the
+     Purchase for Meta once an order (event id ramfit-<order>, the same as the server's), and opens the app at
+     ?tebus=ramfit&o=…, so the program opens on whichever account they sign in with. -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
+body{min-height:100vh;background:#0E0E0E;color:#fff;font:16px/1.5 Inter,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.top{height:min(38vh,330px);background:linear-gradient(180deg,rgba(14,14,14,.1) 40%,#0E0E0E),url(../img/team.webp) center 30%/cover}
+.w{max-width:480px;margin:-72px auto 0;padding:0 20px 40px;position:relative}
+.ic{width:72px;height:72px;border-radius:50%;background:#E1FE00;color:#0B0B0C;display:grid;place-items:center}
+.ic svg{width:38px;height:38px}.bad .ic{background:#E30613;color:#fff}.wait .ic{background:#212226;color:#fff}
+.sp{width:32px;height:32px;border-radius:50%;border:4px solid rgba(255,255,255,.2);border-top-color:#E1FE00;animation:s 1s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
+h1{margin-top:20px;font:900 31px/1.05 Archivo,Inter,sans-serif;font-stretch:125%;text-transform:uppercase;letter-spacing:-.02em}
+.lead{margin-top:10px;color:rgba(255,255,255,.75);font-size:16.5px}
+.st{margin-top:24px;border-radius:22px;background:#1F1F1F;padding:4px 18px}
+.st div{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:16px 0;border-top:1px solid rgba(255,255,255,.1)}.st div:first-child{border:0}
+.st i{font:900 24px/1.1 Archivo,Inter,sans-serif;color:#E1FE00}.st b{display:block}.st span{font-size:14.5px;color:rgba(255,255,255,.7)}
+.btn{display:flex;align-items:center;justify-content:center;min-height:58px;margin-top:22px;border-radius:999px;background:#E1FE00;color:#0B0B0C;font-weight:800;font-size:17px;text-transform:uppercase;text-decoration:none}
+.sm{margin-top:18px;text-align:center;font-size:14px;color:rgba(255,255,255,.7)}.sm a{color:#fff}.sm b{color:#fff;word-break:break-all}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.sp{animation-duration:4s}}
+</style>
+</head>
+<body class="wait">
+<div class="top" aria-hidden="true"></div>
+<main class="w">
+  <div class="ic" id="ic"><span class="sp"></span></div>
+  <div aria-live="polite"><h1 id="h">Menyemak bayaran…</h1><p class="lead" id="lead">Sekejap sahaja. Jangan tutup halaman ini.</p></div>
+  <div id="ok" hidden>
+    <div class="st">
+      <div><i>1</i><p><b>Tekan butang di bawah</b><span>App terbuka di telefon awak.</span></p></div>
+      <div><i>2</i><p><b>Log masuk</b><span>Guna emel yang sama dengan bayaran tadi.</span></p></div>
+      <div><i>3</i><p><b>Pilih coach dan tahap</b><span>Lepas tu tekan Start Here.</span></p></div>
+    </div>
+    <a class="btn" id="go" href="/?tebus=ramfit">Open the app</a>
+  </div>
+  <a class="btn" id="again" href="/ramadhan/" hidden>Try again</a>
+  <p class="sm" id="ord" hidden>No. pesanan: <b id="no"></b></p>
+  <p class="sm">Ada masalah? <a id="wa" href="#" target="_blank" rel="noopener">WhatsApp kami</a></p>
+</main>
+<script>
+var PRICE=79;   /* checked against the app by src/build.py */
+var PIXEL_ID='1860516742038949', PAY_FN='https://ercvaagznsndvrewlvgt.supabase.co/functions/v1/landing-pay';
+var $=function(i){ return document.getElementById(i); };
+/* Bayarcash adds its own "?payment_intent_id=…" after ours, so every "?" is read as "&" */
+var q=new URLSearchParams(location.search.replace(/^\?/,'').replace(/\?/g,'&')), m=/^HL[A-Z0-9]+/i.exec(q.get('order_number')||q.get('order')||''), order=m?m[0].toUpperCase():'';
+$('wa').href='https://wa.me/60178040920?text='+encodeURIComponent('Hai HITFAT, saya perlukan bantuan dengan bayaran RAMADHAN FIT 30'+(order?' (no. pesanan '+order+')':'')+'.');
+if(order){ $('ord').hidden=false; $('no').textContent=order; $('go').href='/?tebus=ramfit&o='+encodeURIComponent(order); }
+function show(c,icon,h,l){ document.body.className=c; $('ic').innerHTML=icon; $('h').textContent=h; $('lead').textContent=l; }
+var P=function(d){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>'; };
+function paid(){
+  show('',P('M5 12.5l4.5 4.5L19 7.5'),'Bayaran berjaya!','Program awak dah sedia. Resit dihantar ke emel awak.'); $('ok').hidden=false;
+  var k='hf_px_ramfit_'+order, seen=false; try{ seen=!!localStorage.getItem(k); localStorage.setItem(k,'1'); }catch(e){}
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init',PIXEL_ID); fbq('track','PageView');
+  if(!seen) fbq('track','Purchase',{value:PRICE,currency:'MYR',content_ids:['prog_ramfit'],content_type:'product'},{eventID:'ramfit-'+order});
+}
+function failed(){ show('bad',P('M7 7l10 10M17 7L7 17'),'Bayaran tak berjaya','Awak boleh cuba sekali lagi.'); $('again').hidden=false; }
+/* the bank has not told us yet: nothing is called paid before it is */
+function slow(){ show('wait',P('M12 7v5l3 2'),'Bank sedang semak','Biasanya beberapa minit. Awak boleh buka app dulu. Program terbuka selepas bank sahkan.'); $('ok').hidden=false; }
+if(!order) show('bad',P('M12 6v7M12 17.5v.1'),'Tak jumpa pesanan','Kalau awak dah bayar, WhatsApp kami dengan resit awak. Kami buka untuk awak.');
+else{ var n=0; (function ask(){
+  function more(){ if(++n<20) setTimeout(ask,3000); else slow(); }
+  fetch(PAY_FN+'?action=status&order='+encodeURIComponent(order)).then(function(r){ return r.json(); }).then(function(d){
+    if(d && d.status==='paid') paid(); else if(d && d.status==='failed') failed(); else more(); })['catch'](more);
+})(); }
+</script>
+</body>
+</html>

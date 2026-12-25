@@ -5960,6 +5960,14 @@ print("\n── RAMADHAN HITFAT 2027 ──");
   kk=-1; ok("the day before says 1 day, not 1 days", ramBandData().big==='Ramadhan in 1 day');
   kk=61; ramSet('hari'); ok("after Syawal the program still opens, from the Program row", (document.getElementById('ramp-body').innerHTML||'').indexOf('See you next Ramadhan')>0 && ramHomeCard()==='' && rfHomeTile().indexOf('Yours')>0);
   _ent.skus={}; ok("...and is not sold any more", rfHomeTile()==='' && !rfSelling());
+  /* (25 Dec 2026) paid on app.hitfat.io/ramadhan: ?tebus=ramfit */
+  (function(){ var kl=RAM_LIVE, ke=HF.email, oo=owns, own=false; RAM_LIVE=false; HF.email='buyer@example.com'; owns=function(k){ return k===RF_SKU ? own : oo(k); };
+    var hid=!ramLive(); own=true; var seen=ramLive(); owns=oo; RAM_LIVE=kl; HF.email=ke;
+    ok("before the sale opens only a tester or whoever paid gets in", hid && seen); })();
+  ok("bought on app.hitfat.io/ramadhan: ?tebus=ramfit claims the order and opens it, an order back on / goes to its own berjaya page",
+    String(BUY_GO.tebus_ramfit).indexOf('rfTebus(0)')>0 && String(rfTebus).indexOf('plus_claim_landing')>0 && String(rfTebus).indexOf('openRam()')>0 && String(captureBuyParam).indexOf("'/ramadhan/berjaya/'")>0 &&
+    rfOrderNo(' hlabc123?payment_intent_id=1')==='HLABC123' && rfOrderNo('')==='');
+  rfTebusSheet('miss','HL<b>1'); ok("...and when it is not found the order number can be typed", (document.getElementById('pw-body').innerHTML||'').indexOf('rfClaim()')>0 && (document.getElementById('pw-body').innerHTML||'').indexOf('HL<b>')<0); closeProduct();
   kk=-30; ok("the sales page says when it starts: Prep's date before Prep", rfWhen().indexOf('Prep 2 minggu mula')===0 && rfSalesHTML().indexOf('rs-bonus')>0);
   kk=11; ok("...and in Ramadhan, today, with no Prep to promise", rfWhen().indexOf('Hari 12')>0 && rfSalesHTML().indexOf('rs-bonus')<0 && rfHomeTile().indexOf('RM79')>0);
   ramK=keepK;

@@ -25,3 +25,6 @@
 
 # A gym Trial RM19 registration push (27 Nov 2026): an older service worker still lands on the Trial page in HITFAT OS
 /os-trial  https://os.hitfat.io/?v=trial  302
+
+# RAMADHAN FIT 30 (25 Dec 2026): its sales page lives at /ramadhan; the program's short name finds it too
+/ramfit  /ramadhan/  301

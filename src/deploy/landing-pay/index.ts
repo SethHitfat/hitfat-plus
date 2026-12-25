@@ -36,6 +36,7 @@ const LANDING: Record<string, string> = {
   prog_lad4: '/ladies/berjaya/',            // Ladies Burn 30, RM39
   prog_mula: '/start/berjaya/',             // THE START, RM59 (RM49 11 Nov, RM59 from 12 Nov 2026)
   prog_sync30: '/sync/berjaya/',            // HITFAT SYNC 30, RM59 (24 Nov 2026)
+  prog_ramfit: '/ramadhan/berjaya/',        // RAMADHAN FIT 30, RM79 (25 Dec 2026)
 };
 
 /* A launch price that ends on a fixed date (4 Dec 2026, Seth: "1 dlu" — SYNC's RM59 is a launch price,
@@ -47,6 +48,21 @@ const LAUNCH: Record<string, { until: string; after: number }> = {
 function priceOf(sku: string): number {
   const l = LAUNCH[sku];
   return l && Date.now() >= Date.parse(l.until) ? l.after : CATALOGUE[sku].price;
+}
+
+/* A program whose page is up before it is on sale (25 Dec 2026, Seth: "hide dlu dari user sedia ada kecuali aku").
+   The plus_settings row decides, so opening the sale needs no deploy: 'all' sells to everyone, 'uji:<code>' only to
+   the page opened with ?uji=<code> (Seth's own test payment), and no row sells to nobody. `end` closes it for good. */
+const GATE: Record<string, { key: string; end: string }> = {
+  prog_ramfit: { key: 'ramfit_sale', end: '2027-03-10T00:00:00+08:00' },
+};
+async function onSale(db: any, sku: string, uji: string): Promise<boolean> {
+  const g = GATE[sku];
+  if (!g) return true;
+  if (Date.now() >= Date.parse(g.end)) return false;
+  const { data } = await db.from('plus_settings').select('value').eq('key', g.key).maybeSingle();
+  const v = String(data?.value || '').trim();
+  return v === 'all' || (v.startsWith('uji:') && v.length >= 12 && same(v.slice(4), uji));
 }
 
 /* the "baru sertai" card counts orders paid from here on (see ?action=recent) */
@@ -101,8 +117,8 @@ function verify(p: Record<string, unknown>, secret: string): boolean {
    phone go hashed (SHA-256); no health, meal or body data. Without the
    META_CAPI_TOKEN secret this does nothing. */
 const PIXEL_ID = '1860516742038949';                  // HITFAT+ Pixel, as ladies/index.html
-const EVENT_ID: Record<string, string> = { prog_lad4: 'lad4-', prog_mula: 'mula-', prog_sync30: 'sync30-' };   // as each berjaya page's eventID
-const LANDING_PAGE: Record<string, string> = { prog_lad4: '/ladies/', prog_mula: '/start/', prog_sync30: '/sync/' };
+const EVENT_ID: Record<string, string> = { prog_lad4: 'lad4-', prog_mula: 'mula-', prog_sync30: 'sync30-', prog_ramfit: 'ramfit-' };   // as each berjaya page's eventID
+const LANDING_PAGE: Record<string, string> = { prog_lad4: '/ladies/', prog_mula: '/start/', prog_sync30: '/sync/', prog_ramfit: '/ramadhan/' };
 async function sha256(s: string): Promise<string> {
   const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
   return Array.from(new Uint8Array(d), (x) => x.toString(16).padStart(2, '0')).join('');
@@ -154,7 +170,7 @@ async function sendCapi(o: any, testCode = ''): Promise<{ ok: boolean; detail: s
    Bayarcash's receipt reached them). One email from the call that turns the
    order paid. Silent until RESEND_API_KEY is set, and it never holds up a
    purchase. RESEND_FROM names the sender, on a domain verified at Resend. */
-type Welcome = { name: string; tebus: string; color: string; ink: string; from: string; lead: string; steps: string[] };
+type Welcome = { name: string; tebus: string; color: string; ink: string; from: string; lead: string; steps: string[]; awak?: boolean };
 const WELCOME: Record<string, Welcome> = {
   prog_lad4: { name: 'MAK2FIT 30', tebus: 'lad4', color: '#C02A7C', ink: '#5E1A47', from: 'MAK2FIT 30 <hello@mail.hitfat.io>',
     lead: 'pelan 30 hari anda sedang menunggu.',
@@ -168,6 +184,10 @@ const WELCOME: Record<string, Welcome> = {
   prog_sync30: { name: 'HITFAT SYNC 30', tebus: 'sync30', color: '#E5233A', ink: '#0E0A0B', from: '"HITFAT+ SYNC" <hello@mail.hitfat.io>',
     lead: '30 sesi ikut muzik anda sedang menunggu.',
     steps: ['Pilih tahap anda: <b>Easy</b>, <b>Medium</b> atau <b>Hard</b>. Boleh tukar bila-bila masa.', 'Pakai earphone dan tekan <b>Day 1</b>: 15 minit, di rumah, tanpa alat.'] },
+  /* RAMADHAN FIT 30 (25 Dec 2026): its coach says "awak", and it is one Ramadhan's program, so no "selamanya" */
+  prog_ramfit: { name: 'RAMADHAN FIT 30', tebus: 'ramfit', color: '#0B0B0C', ink: '#0B0B0C', from: '"HITFAT+ RAMADHAN" <hello@mail.hitfat.io>', awak: true,
+    lead: 'Coach dah tunggu awak.',
+    steps: ['Pilih <b>coach</b> dan <b>tahap</b>: Beginner, Regular atau Fit. Boleh tukar bila-bila.', 'Tekan <b>Start Here</b>. Coach tunjuk apa nak buat dulu.'] },
 };
 function esc(s: unknown): string {
   return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] as string));
@@ -175,9 +195,10 @@ function esc(s: unknown): string {
 function welcomeHtml(o: any, w: Welcome, go: string): string {
   const first = esc(String(o.name || '').trim().split(/\s+/)[0]), name = w.name;
   const step = (n: number, t: string) => '<tr><td style="padding:7px 12px 7px 0;vertical-align:top;font-weight:800;color:' + w.color + '">' + n + '</td><td style="padding:7px 0;line-height:1.5">' + t + '</td></tr>';
+  const kau = w.awak ? 'awak' : 'anda';
   return '<div style="font-family:Arial,sans-serif;font-size:16px;color:#1C0814;max-width:520px;margin:0 auto;padding:8px">' +
     '<h2 style="margin:0 0 12px;color:' + w.ink + '">Selamat datang' + (first ? ', ' + first : '') + '!</h2>' +
-    '<p style="line-height:1.5;margin:0 0 14px">Bayaran anda berjaya. ' + name + ' milik anda selamanya, dan ' + w.lead + '</p>' +
+    '<p style="line-height:1.5;margin:0 0 14px">Bayaran ' + kau + ' berjaya. ' + (w.awak ? name + ' dah dibuka. ' : name + ' milik anda selamanya, dan ') + w.lead + '</p>' +
     '<p style="margin:22px 0"><a href="' + go + '" style="background:' + w.color + ';color:#ffffff;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:999px;display:inline-block">Buka ' + name + '</a></p>' +
     '<table style="border-collapse:collapse;margin:0 0 16px">' +
     step(1, 'Tekan butang di atas, dan log masuk dengan <b>' + esc(o.email) + '</b>.') +
@@ -185,7 +206,7 @@ function welcomeHtml(o: any, w: Welcome, go: string): string {
     step(3, w.steps[1]) +
     '</table>' +
     '<p style="line-height:1.5;margin:0 0 14px">Tak pasti? Tengok <a href="https://app.hitfat.io/panduan/" style="color:' + w.color + ';font-weight:700">video panduan</a>: cara simpan app di telefon, dan cara guna langkah demi langkah.</p>' +
-    '<p style="line-height:1.5;margin:0;color:#6b5a64;font-size:14px">Nombor order anda: <b>' + esc(o.order_number) + '</b>. Simpan emel ini.</p></div>';
+    '<p style="line-height:1.5;margin:0;color:#6b5a64;font-size:14px">Nombor order ' + kau + ': <b>' + esc(o.order_number) + '</b>. Simpan emel ini.</p></div>';
 }
 async function sendWelcome(o: any) {
   const key = Deno.env.get('RESEND_API_KEY'), w = WELCOME[o.sku];
@@ -244,6 +265,7 @@ Deno.serve(async (req: Request) => {
       let b: any = {}; try { b = await req.json(); } catch { /* checked below */ }
       const sku = String(b?.sku || '');
       if (!LANDING[sku] || CATALOGUE[sku]?.kind !== 'program') return json({ error: 'Produk tidak dikenali.' }, 400);
+      if (!(await onSale(admin(), sku, String(b?.uji || '').slice(0, 40)))) return json({ error: 'Jualan belum dibuka.' }, 403);
       const name = String(b?.name || '').replace(/\s+/g, ' ').trim().slice(0, 60);
       const email = String(b?.email || '').trim().toLowerCase().slice(0, 120);
       const phone = String(b?.phone || '').replace(/[^\d+]/g, '').slice(0, 16);
