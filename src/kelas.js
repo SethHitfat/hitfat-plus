@@ -322,7 +322,23 @@ function kelasHTML(){
   else if(tab==='points') h+=kelasPointsHTML()||'<div class="kl-none">Points load with your class. Pull to refresh.</div>';
   else if(tab==='group') h+=kelasGroupTab();
   else h+=kelasTodayTab();
-  return '<div class="kl-sp kl-sp-'+kelasSpace()+'">'+h+'</div>';
+  return '<div class="kl-sp kl-sp-'+kelasSpace()+'" style="--kxp:url('+kelasPic(1)+');--kxq:url('+kelasPic(2)+')">'+h+'</div>';
+}
+/* (25 Dec 2026, Seth: "kemaskan ikut style kita bincang tu") every class has
+   its picture: 1 the people training, 2 the kit on the floor, quieter, for
+   the smaller cards. HYROX borrows the Race Team's set; PT is a man with his
+   coach or a woman with hers. */
+function kelasPic(n){
+  const sp=kelasSpace(), w=((HF.data.nutrition||{}).gender||(HF.data.prefs||{}).gender)==='female';
+  if(sp==='hyrox') return '/img/p/hxt/'+(n===2?'turf':'hero')+'.jpg';
+  if(sp==='pt') return '/img/p/class/pt-'+(w?'w':'m')+'.jpg';
+  return '/img/p/class/'+(['ladies','mens'].indexOf(sp)>=0?sp:'active')+(n===2?'-2':'')+'.jpg';
+}
+/* the one big card of Today: what is next, on the class's own picture */
+function kelasHero(k,t,s,foot){
+  const a=String(t).split(' · ');
+  return '<div class="kx-h kl-next-top"><i class="kx-hp"></i><div class="kx-hb"><span class="kx-k">'+k+'</span>'+
+    '<b class="kx-t">'+hesc(a[0])+(a[1]?'<br>'+hesc(a.slice(1).join(' · ')):'')+'</b><span class="kx-s">'+s+'</span></div>'+(foot||'')+'</div>';
 }
 /* Today: the door first */
 function kelasTodayTab(){
@@ -342,31 +358,35 @@ function kelasTodayTab(){
      all seven missions. Now today is one card, the rest folds away. */
   h+='<div class="kl-greet">'+kelasGreet()+(first?', '+hesc(first):'')+'</div>'+kelasCardHTML()+
      '<div class="kl-card-act"><button class="kl-card-ci" onclick="kelasQRFull()">'+glyph('qr')+(act?' Check in':' Renewed? Show QR')+'</button>'+
-     '<button class="kl-card-sh" onclick="kelasShareCard()">'+glyph('share')+' Share my card</button></div>'+
-     '<div class="kl-bara-lite'+(hxs?' hx':lxs?' lx':mxs?' mx':pts?' pt':'')+(act?'':' off')+'">'+kelasBaraHTML()+'</div>';
-  h+=kelasGiftHTML();
+     '<button class="kl-card-sh" onclick="kelasShareCard()">'+glyph('share')+' Share my card</button></div>';
 
   /* today: their plan when they have one (it holds today's class), or the
      next class and a short way into My plan */
   const cls=kelasClasses(), n=cls.length?kelasNext():null;
   const plan=typeof kpCard==='function' && typeof kpPlan==='function' && kpSpace() && kpPlan();
+  /* (25 Dec 2026) one big picture card says what is next, with the coach's
+     workout at its foot; then Bara, the reward, the month, and what to do on
+     the days without class */
+  let wod=kelasWodHTML();
   if(plan) h+=kpCard();
-  else{
-    if(n) h+='<div class="kl-next kl-next-top"><div class="kl-nt">Next class</div>'+
-       '<div class="kl-nw">'+kelasWhen(n)+' · '+kelasClock(n.c.start)+'</div>'+
-       '<div class="kl-nn">'+hesc(n.c.name)+' · '+(n.c.min||60)+' min'+(n.c.coach?' · '+hesc(n.c.coach):'')+'</div></div>';
-    if(typeof kpCard==='function') h+=kpCard();
-  }
-
+  else if(pts) h+=kelasPtNextHTML();
+  else if(n){ h+=kelasHero('Next class',kelasWhen(n)+' · '+kelasClock(n.c.start),hesc(n.c.name)+' · '+(n.c.min||60)+' min'+(n.c.coach?' · '+hesc(n.c.coach):''),wod); wod=''; }
+  h+=wod;
+  h+='<div class="kl-bara-lite'+(hxs?' hx':lxs?' lx':mxs?' mx':pts?' pt':'')+(act?'':' off')+'">'+kelasBaraHTML()+'</div>';
+  h+=kelasGiftHTML();
+  if(kelasIsHx()) h+=kelasHxTodayHTML();
+  if(lxs||mxs) h+=kelasLxChallengeHTML(false);
+  if(pts) h+=kelasPtTodayHTML();
   /* FIRST 30: a new member's first month, mission by mission; then a
      60-day journey for the goal */
-  if(lxs) h+=kelasLxTodayHTML();
-  if(mxs) h+=kelasMxTodayHTML();
-  if(pts) h+=kelasPtTodayHTML();
   if(!hxs && !pts){ h+=kelasF30HTML(); h+=kelasJourneyHTML(); }
-  if(kelasIsHx()) h+=kelasHxTodayHTML();
-  if(hxs && typeof hxKelasCard==='function') h+=hxKelasCard();   // the HYROX programs, part of the class (19 Oct 2026)
-  h+=kelasWodHTML();
+  let btw='';
+  if(lxs) btw+=kelasLxTodayHTML();
+  if(mxs) btw+=kelasMxTodayHTML();
+  if(hxs && typeof hxKelasCard==='function') btw+=hxKelasCard();   // the HYROX programs, part of the class (19 Oct 2026)
+  if(!plan && typeof kpCard==='function') btw+=kpCard();
+  if(lxs) btw+=kelasCycHTML();
+  if(btw) h+='<div class="kx-bt">Between classes</div>'+btw;
 
   /* the timetable and the membership: one tap away, in a short list */
   const more=[];
@@ -598,19 +618,21 @@ function kelasGiftHTML(){
   if(!r.length) return '';
   return '<button class="kl-gift" onclick="kelasTab(\'points\')">'+(KL_RW_IMG[r[0].id]?kelasRwImg(r[0],'kl-gift-img'):'<span class="kl-gift-i">'+glyph('star')+'</span>')+
     '<span class="kl-gift-t"><b>'+(r.length===1?'Your reward is ready: '+hesc(r[0].name):r.length+' rewards ready, up to '+hesc(r[0].name))+'</b>'+
-    '<small>Thank you for training with us. Show your QR at the counter.</small></span><i>›</i></button>';
+    '<small>Show your QR at the counter</small></span><i>›</i></button>';
 }
 /* Progress: the week, the level, the latest class, records, history */
 function kelasProgressTab(){
   let h='';
   if(kelasIsHx()) h+=kelasHxHTML();
-  if(kelasSpace()==='ladies'||kelasSpace()==='mens') h+=kelasLxChallengeHTML(true);
-  if(kelasSpace()==='mens'||kelasSpace()==='pt') h+=kelasMxStrengthHTML();
-  h+=kelasMonthHTML();
-  h+=kelasGlanceHTML();
-  const pt=kelasSpace()==='pt';
+  const pt=kelasSpace()==='pt', lm=kelasSpace()==='ladies'||kelasSpace()==='mens';
+  h+=kelasMonthHTML();                       /* the month leads, on the class's picture (25 Dec 2026) */
+  if(lm) h+=kelasLxChallengeHTML(true);
   h+=kelasStreakHTML()+(pt?'':kelasLevelHTML());
-  if(!pt && typeof kbHTML==='function') h+=kbHTML();    /* badges (badges.js, 21 Oct 2026) */
+  h+=kelasGlanceHTML();
+  if(kelasSpace()==='mens'||pt) h+=kelasMxStrengthHTML();
+  /* badges (badges.js, 21 Oct 2026): the latest and the count; the wall, over
+     fifty of them, opens on a tap */
+  if(!pt && typeof kbHTML==='function') h+=Kelas.kbAll?kbHTML()+'<button class="kl-alt2 kx-less" onclick="Kelas.kbAll=false;renderKelas()">Show fewer badges</button>':kbFoldHTML();
   h+=kelasLatestHTML();
   h+=kelasPRHTML();
   const month=kelasThisMonth(), last=kelasLastIn();
@@ -636,8 +658,8 @@ function kelasNextReward(P){
 /* Body: InBody, the full result inline */
 function kelasBodyTab(){
   const all=kelasIBs(), lx=['ladies','mens','pt'].indexOf(kelasSpace())>=0?kelasLxBodyHTML():'';
-  if(!all.length || Kelas.ibBusy) return lx+kelasIBCard();
-  return lx+kelasIBDetail();
+  if(!all.length || Kelas.ibBusy) return kelasIBCard()+lx;
+  return kelasIBDetail()+lx;
 }
 /* 12 weeks of days, Monday at the top, this week on the right */
 function kelasGrid(){
@@ -1131,9 +1153,14 @@ function kelasIBDetail(){
   let h='<div class="ib-hero"><div class="kl-kick">InBody result</div><div class="ib-hd">'+kelasIBDate(s.scan_date)+(s.model?' · '+hesc(s.model):'')+'</div>'+
      (s.score!=null?'<div class="ib-big">'+kelasRing(s.score,150)+'<span><b>'+kelasF(s.score,0)+'</b><small>InBody score</small></span></div>':'')+
      '<div class="ib-say">'+hesc(kelasIBSay(s,prev))+'</div>'+
-     '<button class="ib-sharebtn" onclick="kelasIBShare('+i+')">'+glyph('share')+' Share my progress</button></div>';
+     '<button class="ib-sharebtn" onclick="kelasIBShare('+i+')">'+glyph('share')+' Share</button>'+
+     '<button class="ib-sharebtn ib-new" onclick="kelasIBShoot()">'+glyph('photo')+' New scan</button></div>'+
+     '<input type="file" id="kl-ibf" accept="image/*" style="display:none" onchange="kelasIBPick(this)">';
   h+='<div class="ib-sec"><div class="ib-sech"><b>Muscle and fat</b></div>'+kelasIBBar(s,'weight','Weight','kg')+kelasIBBar(s,'smm','Skeletal muscle','kg')+kelasIBBar(s,'bfm','Body fat','kg')+'</div>';
-  if(s.bmi!=null||s.pbf!=null) h+='<div class="ib-sec"><div class="ib-sech"><b>Obesity check</b></div>'+kelasIBBar(s,'bmi','BMI','')+kelasIBBar(s,'pbf','Body fat','%')+'</div>';
+  /* (25 Dec 2026) the answer first; the rest of the sheet, the charts and the
+     older scans open one at a time */
+  let sheet='';
+  if(s.bmi!=null||s.pbf!=null) sheet+='<div class="ib-sec"><div class="ib-sech"><b>Obesity check</b></div>'+kelasIBBar(s,'bmi','BMI','')+kelasIBBar(s,'pbf','Body fat','%')+'</div>';
   if(s.target_weight!=null||s.fat_control!=null||s.muscle_control!=null){
     const c=(v)=>v==null?'—':(v>0?'+':v<0?'−':'')+kelasF(Math.abs(v))+' kg';
     h+='<div class="ib-sec"><div class="ib-sech"><b>Your targets</b></div><div class="ib-goal">'+
@@ -1141,16 +1168,17 @@ function kelasIBDetail(){
       '<div><small>Fat</small><b class="'+((s.fat_control||0)<0?'good':'')+'">'+c(s.fat_control)+'</b></div>'+
       '<div><small>Muscle</small><b class="'+((s.muscle_control||0)>0?'good':'')+'">'+c(s.muscle_control)+'</b></div></div></div>';
   }
-  h+=kelasIBBody(s);
+  sheet+=kelasIBBody(s);
   const more=KL_IB_MORE.filter(m=>s[m[0]]!=null);
-  if(more.length) h+='<div class="ib-sec"><div class="ib-sech"><b>More from your sheet</b></div><div class="ib-more">'+more.map(m=>
+  if(more.length) sheet+='<div class="ib-sec"><div class="ib-sech"><b>More from your sheet</b></div><div class="ib-more">'+more.map(m=>
     '<div><small>'+m[1]+'</small><b>'+kelasF(s[m[0]],m[3])+(m[2]?' <i>'+m[2]+'</i>':'')+'</b>'+kelasDelta(m[0],s,prev)+'<p>'+m[4]+'</p></div>').join('')+'</div></div>';
-  h+=kelasIBHistory(all);
-  h+='<div class="ib-sec"><div class="ib-sech"><b>Every scan</b></div><div class="ib-list">'+all.map((x,j)=>
+  const list='<div class="ib-sec"><div class="ib-list">'+all.map((x,j)=>
     '<button class="'+(j===i?'on':'')+'" onclick="kelasIBOpen('+j+')"><span>'+kelasIBDate(x.scan_date)+'<small>'+(x.src==='staff'?'Recorded at HQ':'From your sheet')+'</small></span>'+
     '<b>'+kelasF(x.weight)+' kg · '+kelasF(x.pbf)+'%</b></button>').join('')+'</div></div>';
-  h+='<button class="bigbtn kl-go" onclick="kelasIBShoot()">'+glyph('photo')+' Scan a new sheet</button>';
-  h+='<input type="file" id="kl-ibf" accept="image/*" style="display:none" onchange="kelasIBPick(this)">';
+  const row=(k,ic,t,sub,body)=>'<div class="kl-fold">'+kelasFold(k,glyph(ic),t,sub)+(Kelas[k+'Open']?'<div class="kx-ib">'+body+'</div>':'')+'</div>';
+  h+='<div class="kl-folds kx-ibf">'+(sheet?row('ibs','scale','Your full sheet','Arms, legs, trunk, water and more',sheet):'')+
+     row('ibt','chart','Over time',all.length<2?'Starts with this scan':'The last '+Math.min(10,all.length)+' scans',kelasIBHistory(all))+
+     row('ibl','calendar','Every scan',all.length+' so far',list)+'</div>';
   h+='<div class="kl-fine2">A body composition estimate from the InBody machine, not a medical diagnosis. Your coach sees the same numbers.</div>';
   return h;
 }
@@ -1474,8 +1502,12 @@ function kelasBoardHTML(C){
   if(!top.length) return h+'<div class="kl-none">'+(kind==='streak'?'No streaks yet. Three classes this week starts one.':kind==='improved'?'Nobody has come yet this month. Be the first.':'No classes yet '+(which==='week'?'this week':'this month')+'. Be the first on the board.')+'</div></div>';
   const row=r=>'<div class="kl-br'+(r.me?' me':'')+'"><span class="kl-rk r'+r.r+'">'+r.r+'</span>'+kelasAv(r.ph,r.me&&r.name==='You'?((HF.data.prefs&&HF.data.prefs.name)||'Y'):r.name,'bd',r.me)+'<span class="kl-bn">'+hesc(r.name)+(r.me?' <i>you</i>':'')+
     (kind==='improved'&&r.was!=null?'<em>'+r.was+' → '+r.now+'</em>':'')+'</span><b>'+val(r.n)+'</b><small>'+unit(r.n)+'</small></div>';
-  h+=top.map(row).join('');
-  if(me && !top.some(r=>r.me)) h+='<div class="kl-bsep">⋯</div>'+row({r:me.r,name:'You',n:me.n,me:true,ph:me.ph});
+  /* the first five and me; everybody on a tap (25 Dec 2026) */
+  const short=top.length>6 && !Kelas.cmAll, shown=short?top.slice(0,5):top, mine=top.filter(r=>r.me)[0];
+  h+=shown.map(row).join('');
+  if(mine && shown.indexOf(mine)<0) h+='<div class="kl-bsep">⋯</div>'+row(mine);
+  if(me && !mine) h+='<div class="kl-bsep">⋯</div>'+row({r:me.r,name:'You',n:me.n,me:true,ph:me.ph});
+  if(top.length>6) h+='<button class="f30-all" onclick="Kelas.cmAll=!Kelas.cmAll;renderKelas()">'+(short?'See the top '+top.length:'Show the top 5')+'</button>';
   const more=kind==='streak'?(g=>g+' more week'+(g===1?'':'s')):kind==='improved'?(g=>g+' more class'+(g===1?'':'es')):(g=>g+' more class'+(g===1?'':'es'));
   h+='<div class="kl-bfoot">'+(me?(me.r===1?'You are top of the board. Keep it there!':(me.gap?more(me.gap)+' to move up':'Level with the next place up')+' · #'+me.r+' of '+B.people)
       :(kind==='streak'?'Three classes this week puts you on this board.':'Check in at the kiosk to get on the board.'))+'</div></div>';
@@ -2050,6 +2082,7 @@ function kelasHxPhase(d){
 }
 /* Today: a strip with the race */
 function kelasHxTodayHTML(){
+  kelasHxData();   /* the plan names the phase, the same here as on Perform */
   const d=kelasHxDays(), ph=kelasHxPhase(d), P=kelasHxPredict(kelasHxDiv());
   if(d===null||d<0) return '<button class="kl-hxt" onclick="kelasTab(\'progress\')"><span class="kl-hxt-k">HYROX</span><b>Set your race</b><small>Date and division, then log your stations</small><i>›</i></button>';
   return '<button class="kl-hxt" onclick="kelasTab(\'progress\')"><span class="kl-hxt-k">HYROX · '+hesc(kelasHxDiv()||'')+'</span>'+
@@ -2086,7 +2119,13 @@ function kelasHxHTML(){
     h+='<div class="kl-hx-pred off"><small>Predicted finish</small><b>'+P.have+'<span> / 9</span></b><em>Log your 1 km run and all 8 stations to see your race time.</em></div>';
   }
   h+='</div>';
-  return h+kelasHxPlanHTML()+kelasHxStationsHTML(div)+kelasHxPaceHTML(div);
+  /* (25 Dec 2026) the race and the stations; the plan and the paces a tap away */
+  const W=kelasHxWeek(), D=kelasHxData(), wk=W&&!W.before&&D?kelasHxPlanWeek(D,W.n):null;
+  const nd=wk?wk.days.filter((x,i)=>(prof.done||{})['w'+W.n+'d'+(i+1)]).length:0;
+  const row=(k,ic,t,s,body)=>'<div class="kl-fold">'+kelasFold(k,glyph(ic),t,s)+(Kelas[k+'Open']?'<div class="kx-hx">'+body+'</div>':'')+'</div>';
+  return h+kelasHxStationsHTML(div)+'<div class="kl-folds kx-hxf">'+
+    row('hxp','calendar','Race plan',wk?'Week '+W.n+' of 16 · '+hesc(wk.block)+' · '+nd+' of '+wk.days.length+' done':W&&W.before?'Starts '+kelasIBDate(W.from):'16 weeks to race day',kelasHxPlanHTML())+
+    row('hxg','clock','PaceMe',prof.goal?'Goal '+hesc(prof.goal):'Your goal time, as paces to hit',kelasHxPaceHTML(div))+'</div>';
 }
 function kelasHxStationsHTML(div){
   const open=Kelas.hxLog;
@@ -2184,7 +2223,7 @@ var HX_LVLS=[['Beginner','Beginner','New to lifting, 10K over 1 hour'],['OPEN','
 function kelasHxData(){
   if(Kelas.hxData || Kelas.hxDataBusy || typeof fetch!=='function') return Kelas.hxData||null;
   Kelas.hxDataBusy=true;
-  fetch('/hx/hyrox.json').then(r=>r.json()).then(d=>{ Kelas.hxData=d; }).catch(()=>{}).then(()=>{ Kelas.hxDataBusy=false; if(Kelas.tab==='progress') renderKelas(); });
+  fetch('/hx/hyrox.json').then(r=>r.json()).then(d=>{ Kelas.hxData=d; }).catch(()=>{}).then(()=>{ Kelas.hxDataBusy=false; if(Kelas.tab==='progress'||(Kelas.tab||'today')==='today'&&kelasIsHx()) renderKelas(); });
   return null;
 }
 function kelasHxLvl(){ const p=kelasHxProf(); return p.lvl||(/^Pro/.test(p.div||'')?'PRO':'OPEN'); }
@@ -2344,12 +2383,9 @@ function kelasCycToday(){
 }
 /* Today (Ladies): the cycle, MAK2FIT 30, the challenge */
 function kelasLxTodayHTML(){
-  let h=kelasCycHTML();
-  h+=kelasLxChallengeHTML(false);
   const n=typeof lbDone==='function'?lbDone():0, tot=(typeof LB30_DAYS!=='undefined'&&LB30_DAYS.length)||30;
-  h+='<button class="kl-lb" onclick="openProgram(\'lad4\')"><span class="kl-lb-ic">'+glyph('flame')+'</span><span class="kl-lb-t"><b>MAK2FIT 30</b>'+
-     '<small>For the days without class · up to 20 min at home · included with your class</small></span><em>'+(n?n+'/'+tot:'Open')+'</em></button>';
-  return h;
+  return '<button class="kl-lb" onclick="openProgram(\'lad4\')"><span class="kl-lb-ic">'+glyph('flame')+'</span><span class="kl-lb-t"><b>MAK2FIT 30</b>'+
+     '<small>At home · up to 20 min · included</small></span><em>'+(n?n+'/'+tot:'Open')+'</em></button>';
 }
 /* the month's challenge: 12 Ladies classes */
 function kelasLxChallenge(){
@@ -2366,7 +2402,8 @@ function kelasLxChallengeHTML(full){
     '<span class="kl-lxc-badge">'+(X.done?'🏅 Done':glyph('trophy'))+'</span></div>'+
     '<div class="kl-lxc-bar"><i style="width:'+pct+'%"></i></div>'+
     '<div class="kl-lxc-s">'+(X.done?'Challenge complete! Your group saw it. Keep going, every class still counts.'
-      :need+' more to go · '+X.left+' day'+(X.left===1?'':'s')+' left this month'+(need>0&&X.left>0?' · about '+Math.ceil(need/Math.max(1,X.left/7))+' a week':''))+'</div>';
+      :need>X.left+1?'Every class this month still counts · '+X.left+' day'+(X.left===1?'':'s')+' left'
+      :need+' more to go · '+X.left+' day'+(X.left===1?'':'s')+' left')+'</div>';
   if(full) h+='<div class="kl-lxc-m">'+X.months.map(x=>'<span class="'+(x.won?'won':'')+'">'+(x.won?'🏅':'○')+'<small>'+KL_MONTHS[+x.k.slice(5,7)-1].slice(0,3)+'</small></span>').join('')+
     '<span class="now'+(X.done?' won':'')+'">'+(X.done?'🏅':pct+'%')+'<small>'+X.name.slice(0,3)+'</small></span></div>';
   return h+'</div>';
@@ -2506,10 +2543,8 @@ function kelasMxList(l){ return kelasMxRes().filter(r=>r.l===l).sort((a,b)=>Stri
 function kelasMxBest(l){ const a=kelasMxList(l); return a.length?a.reduce((b,r)=>(+r.e>+b.e?r:b),a[0]):null; }
 function kelasE1rm(kg,reps){ kg=+kg; reps=+reps; return Math.round((reps===1?kg:kg*(1+reps/30))*10)/10; }
 function kelasMxTodayHTML(){
-  let h=kelasLxChallengeHTML(false);
-  h+='<button class="kl-lb mx" onclick="openProgram(\'men6\')"><span class="kl-lb-ic">'+glyph('workout')+'</span><span class="kl-lb-t"><b>Men’s Body Reset</b>'+
-     '<small>For the days without class · 6 weeks · included with your class</small></span><em>Open</em></button>';
-  return h;
+  return '<button class="kl-lb mx" onclick="openProgram(\'men6\')"><span class="kl-lb-ic">'+glyph('workout')+'</span><span class="kl-lb-t"><b>Men’s Body Reset</b>'+
+     '<small>6 weeks · included</small></span><em>Open</em></button>';
 }
 function kelasMxStrengthHTML(){
   const open=Kelas.mxLift;
@@ -2586,14 +2621,18 @@ function kelasPtWhen(at){
   const hm=kelasClock(String(t.getUTCHours()).padStart(2,'0')+':'+String(t.getUTCMinutes()).padStart(2,'0'));
   return (days===0?'today':days===1?'tomorrow':KELAS_DOW[kelasDow(t)-1]+' '+t.getUTCDate()+' '+KL_MONTHS[t.getUTCMonth()].slice(0,3))+' · '+hm;
 }
+function kelasPtNextHTML(){
+  const p=kelasPt(); if(!p) return '';
+  const N=p.next||[], nx=N[0];
+  return kelasHero('Next session',nx?kelasPtWhen(nx.at).replace(/^./,c=>c.toUpperCase()):'Not booked yet',
+    nx?(nx.coach?'with Coach '+hesc(nx.coach):'with your coach'):'Your coach books it at HQ',
+    N.length>1?'<div class="kl-pt-up"><small>Then</small>'+N.slice(1,3).map(x=>'<span>'+hesc(kelasPtWhen(x.at))+'</span>').join('')+'</div>':'');
+}
 function kelasPtTodayHTML(){
   const p=kelasPt(); if(!p) return '';
-  const total=+p.total||0, used=+p.used||0, left=Math.max(0,total-used), nx=(p.next||[])[0];
+  const total=+p.total||0, used=+p.used||0, left=Math.max(0,total-used);
   const daysEnd=p.end?Math.round((Date.parse(p.end)-Date.parse(kelasDayKey(kelasNowMY())))/864e5):null;
-  let h='<div class="kl-pt-next">'+(nx?'<small>Next session</small><b>'+hesc(kelasPtWhen(nx.at).replace(/^./,c=>c.toUpperCase()))+'</b>'+
-      '<span>'+(nx.coach?'with Coach '+hesc(nx.coach):'with your coach')+'</span>'
-    :'<small>Next session</small><b>Not booked yet</b><span>Your coach books it at HQ</span>')+'</div>';
-  if((p.next||[]).length>1) h+='<div class="kl-pt-up">'+p.next.slice(1,4).map(x=>'<span>'+hesc(kelasPtWhen(x.at))+'</span>').join('')+'</div>';
+  let h='';
   const pct=total?Math.round(used/total*100):0;
   h+='<div class="kl-pt-pk"><div class="kl-pt-ring" style="--p:'+pct+'"><b>'+left+'</b><small>left</small></div>'+
     '<div class="kl-pt-pkt"><b>'+used+' of '+total+' sessions done</b><small>'+hesc(p.type==='Small Group'?'Small Group':'1-on-1')+(p.end?' · ends '+kelasIBDate(p.end,true)+(daysEnd!==null&&daysEnd>=0?' ('+(daysEnd+1)+' day'+(daysEnd===0?'':'s')+' left)':''):'')+'</small>'+
@@ -2603,10 +2642,10 @@ function kelasPtTodayHTML(){
   const N=p.notes||[];
   h+=fsec('From your coach','After every session.');
   if(!N.length) return h+'<div class="kl-none">Your coach’s notes appear here after your first session.</div>';
-  const all=Kelas.ptAll?N:N.slice(0,3);
+  const all=Kelas.ptAll?N:N.slice(0,2);
   h+='<div class="kl-pt-notes">'+all.map((n,i)=>'<div class="kl-pt-note'+(i===0?' first':'')+'"><div class="kl-pt-nh"><b>'+hesc(n.focus||'Session')+'</b><small>'+kelasIBDate(n.d,true)+(n.coach?' · Coach '+hesc(String(n.coach).split(' ')[0]):'')+'</small></div>'+
     (n.note?'<div class="kl-pt-nb">'+hesc(n.note)+'</div>':'')+'</div>').join('')+'</div>';
-  if(N.length>3) h+='<button class="kl-alt2" onclick="Kelas.ptAll=!Kelas.ptAll;renderKelas()">'+(Kelas.ptAll?'Show fewer':'All '+N.length+' notes')+'</button>';
+  if(N.length>2) h+='<button class="kl-alt2" onclick="Kelas.ptAll=!Kelas.ptAll;renderKelas()">'+(Kelas.ptAll?'Show fewer':'All '+N.length+' notes')+'</button>';
   return h;
 }
 
@@ -2659,7 +2698,9 @@ function kelasPtCiHTML(){
   if(!p.active && !C.length) return '';
   const coach=kelasPtCoach(p);
   let h=fsec('Weekly check-in','For '+coach+' · once a week · +50 points');
-  if(p.active && (!cur || Kelas.ciEdit)){
+  /* not sent yet: one line until tapped (25 Dec 2026), the form is long */
+  if(p.active && !cur && !Kelas.ciOpen) h='<div class="kl-folds kx-ci"><div class="kl-fold">'+kelasFold('ci',glyph('scale'),'Weekly check-in','For '+hesc(coach)+' · 1 min · +50 points')+'</div></div>';
+  else if(p.active && (!cur || Kelas.ciEdit)){
     const f=Kelas.ci||(Kelas.ci=cur?{kg:cur.kg||'',energy:cur.energy,sleep:cur.sleep,food:cur.food,note:cur.note||''}:{kg:'',note:''});
     h+='<div class="kl-ci-f"><label class="kl-ci-kg"><span>Weight this morning</span><input id="kl-ci-kg" class="kl-in" inputmode="decimal" maxlength="5" placeholder="e.g. 72.4" value="'+hesc(String(f.kg||''))+'"><em>kg</em></label>'+
       KL_CI.map(q=>'<div class="kl-ci-q"><div><b>'+q[1]+'</b><small>'+(f[q[0]]?q[2][f[q[0]]-1]:'Tap one')+'</small></div>'+
