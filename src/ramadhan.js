@@ -146,7 +146,7 @@ var RF_WEEK={beg:[1,0,1,0,1,0,0], reg:[1,1,0,1,1,0,0], fit:[1,1,0,1,1,0,0]};
 var RAM_WATER=[['When you wake','imsak',1],['After sahur','imsak',1],['At iftar','maghrib',1],['With dinner','maghrib',1],['Bottle to terawih','isyak',1],['Before bed','tidur',1]];
 
 /* ── who sees it ── */
-function ramLive(){ return RAM_LIVE || ramTester(); }
+function ramLive(){ return RAM_LIVE || rfOwned(); }   /* whoever paid is let in, on sale or not */
 function ramTester(){ return RAM_TESTERS.indexOf(String(HF.email||'').toLowerCase())>=0; }
 /* sold on its own: only the purchase opens it, never HITFAT+; a tester has it as if bought */
 function rfOwned(){ return ramTester() || (typeof owns==='function' && owns('prog_'+RF_ID)); }

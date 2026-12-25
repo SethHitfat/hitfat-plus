@@ -659,6 +659,8 @@ const BUY_GO={lad4:function(){ openProgram(LB30_ID); if(typeof lbBuy==='function
               tebus_mula:function(){ if(typeof mfTebus==='function') mfTebus(0); },
               /* HITFAT SYNC 30 (24 Nov 2026): app.hitfat.io/sync, paid there (?tebus=sync30, sync30.js syTebus) */
               tebus_sync30:function(){ if(typeof syTebus==='function') syTebus(0); },
+              /* RAMADHAN FIT 30 (25 Dec 2026): app.hitfat.io/ramadhan, paid there (?tebus=ramfit, ramshop.js rfTebus) */
+              tebus_ramfit:function(){ rfTebus(0); },
               /* RAMADHAN FIT 30 (24 Dec 2026): ?beli=ramfit opens its page, or the program if she has it */
               ramfit:function(){ openRam(); },
               /* the QR on a TV (24 Dec 2026): ?tv=ABC234, ramtv.js */
@@ -677,7 +679,7 @@ function captureBuyParam(){
       /* (11 Nov 2026) THE START sells from /start too: landing-pay says which program the order was for */
       const go=p=>location.replace(p+location.search), hl=/^HL[A-Z0-9]+/.exec(lo)[0];
       fetch(SUPA_URL+'/functions/v1/landing-pay?action=status&order='+encodeURIComponent(hl)).then(r=>r.json())
-        .then(d=>go(d && d.sku==='prog_mula' ? '/start/berjaya/' : d && d.sku==='prog_sync30' ? '/sync/berjaya/' : '/ladies/berjaya/'), ()=>go('/ladies/berjaya/'));
+        .then(d=>go(d && d.sku==='prog_mula' ? '/start/berjaya/' : d && d.sku==='prog_sync30' ? '/sync/berjaya/' : d && d.sku==='prog_ramfit' ? '/ramadhan/berjaya/' : '/ladies/berjaya/'), ()=>go('/ladies/berjaya/'));
       return;
     }
     const q=new URLSearchParams(location.search), b=q.get('beli'), t=q.get('tebus');
