@@ -32,7 +32,7 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button{fon
 :focus-visible{outline:3px solid var(--lx);outline-offset:3px}.lt :focus-visible{outline-color:#0E0E0E}
 .w{max-width:1080px;margin:0 auto;padding:0 20px}
 .x{font-family:Archivo,Inter,sans-serif;font-stretch:125%;font-weight:900;text-transform:uppercase;letter-spacing:0;line-height:1.08}
-section{padding:84px 0;background:var(--bg)}
+section{padding:68px 0;background:var(--bg)}
 .lt{background:var(--lt);color:var(--ink)}
 /* one message a screen: a small line, then the big one */
 h2{font-weight:800;text-transform:uppercase;letter-spacing:.02em;line-height:1.06;font-size:clamp(37px,11.4vw,68px);text-wrap:balance}
@@ -48,24 +48,31 @@ section .btn{margin-top:34px}
 .nav .lg{display:flex;align-items:center;gap:10px;font-size:15px}.nav img{width:31px;height:auto}
 .nav button{border:0;border-radius:999px;background:#fff;color:#0E0E0E;font-weight:800;font-size:14px;min-height:44px;padding:0 20px;text-transform:uppercase}
 .hero{position:relative;overflow:hidden}
-.hero picture img{width:100%;height:clamp(540px,72vh,700px);object-fit:cover;object-position:50% 0}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,14,14,.35),transparent 16%,transparent 34%,rgba(14,14,14,.88) 60%,var(--bg) 78%)}
-.hero .in{position:relative;z-index:2;margin-top:-262px;padding:0 20px 20px}
+.hero picture img{width:100%;height:clamp(430px,72vh,700px);object-fit:cover;object-position:50% 0}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,14,14,.35),transparent 16%,transparent 26%,rgba(14,14,14,.88) 52%,var(--bg) 72%)}
+.hero .in{position:relative;z-index:2;margin-top:-300px;padding:0 20px 20px}
 .hero h1{font-weight:800;text-transform:uppercase;letter-spacing:.01em;font-size:clamp(30px,9.4vw,60px);line-height:1.04;text-wrap:balance}
 .hero p{margin:14px auto 20px;max-width:25em;font-size:16px;line-height:1.5}
 .hero .btn{width:100%;max-width:340px}
-.pl{display:flex;justify-content:center;align-items:baseline;gap:9px;margin-top:16px;font-weight:600;font-size:15px}
-.pl b{font-size:19px;font-weight:800;color:var(--lx)}.pl s{color:var(--mut)}
+.hero .pl{margin:12px auto 0;font-size:14.5px;color:#D6D6D6}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:14px;list-style:none}.chips li{padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.13);font-size:14px;font-weight:600}
+.btn span{margin-left:.3em}
 /* what a fasting month is like */
-.pain{display:grid;gap:12px;margin-top:40px;text-align:left}
-.pain div{background:#ECECEC;border-radius:16px;padding:22px 20px}
-.pain h3{font-size:20px;font-weight:800;line-height:1.3;text-wrap:balance}.pain p{margin-top:8px;color:#3F3F3F}
+.pain{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:36px}
+.pain figure{position:relative;aspect-ratio:4/5.7;border-radius:18px;overflow:hidden;background:#1B1B1B}
+.pain img{width:100%;height:82%;object-fit:cover;object-position:50% 20%}
+.pain figure:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 44%,#121212 78%)}
+.pain figcaption{position:absolute;z-index:2;left:12px;right:12px;bottom:14px;font-size:14.5px;line-height:1.35;color:#E2E2E2}
+.pain b{display:block;margin-bottom:4px;font-size:18px;line-height:1.15;font-weight:800;text-transform:uppercase;color:#fff}
+.turn{max-width:17em;margin:34px auto 0;font-size:23px;line-height:1.35;font-weight:700;text-wrap:balance}.turn em{font-style:normal;color:var(--lx)}
 /* who made it, and people from the classes */
-.seth{width:168px;height:168px;border-radius:50%;margin:0 auto 26px}
-.since{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:420px;margin:30px auto 0}
+.who{display:flex;align-items:center;gap:16px;max-width:420px;margin:32px auto 0;padding:14px;border-radius:18px;background:#ECECEC;text-align:left}
+.who img{flex:none;width:84px;height:84px;border-radius:50%}.who b{display:block;font-size:20px;font-weight:800}.who span{font-size:15px;line-height:1.4;color:#3F3F3F}
+.since{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:420px;margin:10px auto 0}
 .since div{background:#ECECEC;border-radius:16px;padding:16px 10px;font-size:14.5px;line-height:1.35;color:#3F3F3F}.since b{display:block;font-size:28px;line-height:1.2;color:var(--ink)}
-blockquote{max-width:17em;margin:44px auto 0;font-size:22px;line-height:1.35;font-weight:700;text-wrap:balance}
-cite{display:block;margin-top:10px;font-style:normal;font-weight:400;font-size:14.5px;color:var(--imut)}
+.kt figure{display:flex;flex-direction:column;justify-content:space-between;gap:20px;flex-basis:min(78vw,310px);padding:22px 20px;border-radius:18px;background:var(--card)}
+.kt blockquote{font-size:18.5px;line-height:1.4;font-weight:600;color:#fff}
+.kt figcaption{display:flex;align-items:center;gap:12px;color:var(--mut)}.kt figcaption img{width:46px;height:46px;border-radius:50%;object-fit:cover}.kt figcaption b{margin:0;font-size:16px;color:#fff}
 .ba{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:36px;padding:0 max(20px,calc(50vw - 540px));scroll-padding:0 20px;scrollbar-width:none}.ba::-webkit-scrollbar{display:none}
 .ba figure{flex:0 0 min(74vw,300px);scroll-snap-align:start;text-align:left;font-size:14.5px;color:var(--imut)}
 .ba img{width:100%;height:auto;border-radius:14px}.ba b{display:block;margin-top:10px;font-size:19px;color:var(--ink)}
@@ -75,7 +82,8 @@ cite{display:block;margin-top:10px;font-style:normal;font-weight:400;font-size:1
 .clips figure{position:relative;aspect-ratio:9/15;border-radius:18px;overflow:hidden;background:#1B1B1B}
 .clips img{width:100%;height:100%;object-fit:cover;object-position:50% 70%}
 .clips iframe{position:absolute;left:0;bottom:0;width:100%;aspect-ratio:9/16;border:0;opacity:0;transition:opacity .4s;pointer-events:none}.clips iframe.on{opacity:1}
-.clips figcaption{position:absolute;z-index:2;left:10px;bottom:10px;padding:7px 12px;border-radius:999px;background:rgba(0,0,0,.72);font-size:13.5px;font-weight:600}
+.clips figure:after{content:"";position:absolute;inset:auto 0 0;height:42%;z-index:1;background:linear-gradient(transparent,rgba(0,0,0,.85));pointer-events:none}
+.clips figcaption{position:absolute;z-index:2;left:12px;right:12px;bottom:13px;text-align:left;font-size:13.5px;line-height:1.35;color:#E2E2E2}.clips b{display:block;font-size:17px;font-weight:800;color:#fff}
 /* the phone in its ring */
 .ring{position:relative;width:min(88vw,360px);margin:54px auto 0;padding-top:0}
 .ring:before{content:"";position:absolute;left:50%;top:18%;width:100%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:#191919;border:11px solid #262626}
@@ -86,8 +94,7 @@ cite{display:block;margin-top:10px;font-style:normal;font-weight:400;font-size:1
 .tm{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:34px 0 36px}
 .tm button{border:1.5px solid transparent;background:#262626;border-radius:999px;min-height:44px;padding:0 15px;font-size:14.5px;font-weight:600}
 .tm button[aria-pressed=true]{border-color:var(--lx);color:var(--lx)}
-/* pictures */
-.pic{width:100%;height:auto;border-radius:22px;aspect-ratio:4/4.7;object-fit:cover;max-width:540px;margin:0 auto 46px}
+/* the three levels */
 .lv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:560px;margin:34px auto 0}
 .lv div{background:#ECECEC;border-radius:16px;padding:18px 6px}
 .lv b{display:block;font-size:16px;font-weight:800}.lv i{display:block;margin-top:4px;font-style:normal;font-size:14.5px;color:var(--imut)}
@@ -105,6 +112,13 @@ cite{display:block;margin-top:10px;font-style:normal;font-weight:400;font-size:1
 .dots{display:flex;gap:9px;justify-content:center;width:max-content;margin:18px auto 0;padding:12px 18px;border-radius:999px;background:#262626}
 .dots i{width:8px;height:8px;border-radius:50%;background:#6A6A6A}.dots i.on{background:#fff}
 /* food */
+.menu{display:grid;gap:10px;max-width:460px;margin:36px auto 0;text-align:left}
+.menu div{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;padding:10px;border-radius:18px;background:#ECECEC}
+.menu img{width:96px;height:96px;border-radius:12px;object-fit:cover}.menu p{font-size:14.5px;line-height:1.4;color:#3F3F3F}
+.menu i{display:block;font-style:normal;font-size:13.5px;font-weight:700}.menu b{display:block;font-size:18px;line-height:1.25;color:var(--ink)}
+/* who it is for */
+.fit{display:grid;gap:12px;margin-top:32px;text-align:left}.fit div{padding:20px 20px 10px;border-radius:18px;background:#ECECEC}
+.fit h3{font-size:18px;font-weight:800}.fit ul{list-style:none}.fit li{display:grid;grid-template-columns:20px 1fr;gap:12px;padding:9px 0;font-size:16px;line-height:1.4}.fit svg{width:20px;height:20px;margin-top:2px}.fit .nt{background:none;border:1.5px solid #D2D2D2;color:#3F3F3F}
 .one{display:flex;justify-content:center;gap:10px;margin-top:30px}
 .one div{flex:1;max-width:124px;background:#ECECEC;border-radius:16px;padding:16px 6px;font-weight:600;font-size:15px}.one b{display:block;font-size:30px;line-height:1.1;font-weight:800}
 /* the list */
@@ -114,7 +128,12 @@ cite{display:block;margin-top:10px;font-style:normal;font-weight:400;font-size:1
 .gt h3{font-size:17px;font-weight:800;margin:10px 0 2px;padding-top:18px;border-top:1px solid var(--line);color:var(--lx)}
 .gt ul{list-style:none}.gt li{display:grid;grid-template-columns:22px 1fr;gap:12px;padding:10px 0;font-size:16.5px;line-height:1.4;font-weight:600}
 .gt li svg{width:21px;height:21px;margin-top:1px;color:var(--lx)}
+/* on the light sections */
+.lt .num div,.lt .gt{background:#ECECEC;color:#3F3F3F}.lt .num b,.lt .gt li svg{color:var(--ink)}.lt .gt li{color:var(--ink)}.lt .gt h3{color:var(--ink);border-color:#CFCFCF}
 /* price */
+.tk{max-width:460px;margin:34px auto 0;padding:18px 18px 24px;border-radius:24px;background:var(--card)}
+.tk .num{grid-template-columns:repeat(3,1fr);gap:8px;margin:0}.tk .num div{padding:14px 4px;background:#2B2B2B;font-size:14px}.tk .num b{font-size:32px}
+.tb{margin:16px 6px 0;font-size:15px;line-height:1.45;color:#D6D6D6}.tk .sub{margin-top:14px}.tk .btn{width:100%;margin-top:22px}.safe{margin-top:12px;font-size:14px;color:var(--mut)}#walk{display:block}
 .big{display:flex;justify-content:center;align-items:baseline;gap:14px;margin-top:26px}
 .big b{font-size:88px;line-height:1;letter-spacing:-.04em;font-weight:800}.big s{font-size:26px;font-weight:700;color:var(--mut)}
 .s3{display:grid;gap:10px;max-width:440px;margin:38px auto 0;text-align:left}
@@ -124,9 +143,9 @@ cite{display:block;margin-top:10px;font-style:normal;font-weight:400;font-size:1
 #till{display:block;color:var(--lx)}
 /* questions */
 .qh{text-align:left}
-.qa{display:grid;gap:14px;margin-top:34px;text-align:left}
+.qa{display:grid;gap:10px;margin-top:34px;text-align:left}
 .qa details{background:#E9E9E9;border-radius:10px;padding:0 18px}
-.qa summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:78px;padding:16px 0;font-weight:700;font-size:16px;line-height:1.4;text-transform:uppercase;cursor:pointer}
+.qa summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:62px;padding:12px 0;font-weight:700;font-size:16px;line-height:1.4;text-transform:uppercase;cursor:pointer}
 .qa summary::-webkit-details-marker{display:none}
 .qa summary svg{flex:none;width:20px;height:20px;transition:transform .2s}.qa details[open] summary svg{transform:rotate(180deg)}
 .qa p{padding:0 0 20px;color:#3F3F3F}
@@ -163,9 +182,8 @@ cite{display:block;margin-top:10px;font-style:normal;font-weight:400;font-size:1
   .hero picture img{height:min(82vh,760px);object-position:100% 40%}
   .hero:after{background:linear-gradient(90deg,rgba(14,14,14,.8) 18%,transparent 58%),linear-gradient(180deg,transparent 70%,var(--bg))}
   .hero .in{position:absolute;left:max(40px,calc(50vw - 520px));top:50%;transform:translateY(-50%);margin:0;padding:0;text-align:left;width:460px}
-  .hero .pl{justify-content:flex-start}.hero h1{font-size:54px}.hero p{font-size:18px;margin-left:0}
-  .pain{grid-template-columns:repeat(3,1fr)}.num{grid-template-columns:repeat(4,1fr)}.gt ul{columns:2;column-gap:40px}.gt li{break-inside:avoid}.ba{justify-content:center;flex-wrap:wrap;padding:0 20px}.ba figure{flex-basis:250px}
-  .two{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}.two .pic{margin:0}
+  .chips{justify-content:flex-start}.hero .pl{margin-left:0}.hero h1{font-size:54px}.hero p{font-size:18px;margin-left:0}
+  .pain{grid-template-columns:repeat(4,1fr)}.fit{grid-template-columns:1fr 1fr}.menu{grid-template-columns:repeat(3,1fr);max-width:none}.kt figure{flex-basis:250px}.kt figure:nth-child(5){display:none}.num{grid-template-columns:repeat(4,1fr)}.gt ul{columns:2;column-gap:40px}.gt li{break-inside:avoid}.ba{justify-content:center;flex-wrap:wrap;padding:0 20px}.ba figure{flex-basis:250px}
   .car{justify-content:center;padding:0 20px}.cd{flex-basis:256px}.cd h3{font-size:29px}.dots{display:none}
   .qa{max-width:760px}
   .end img{max-width:1080px;margin:60px auto 0;border-radius:22px 22px 0 0}
@@ -185,34 +203,14 @@ cite{display:block;margin-top:10px;font-style:normal;font-weight:400;font-size:1
   <div class="in">
     <h1>Nak kekal fit, tapi puasa penat?</h1>
     <p>Program 30 hari dalam telefon: workout 10 hingga 26 minit di rumah, menu sahur sampai berbuka, dan coach yang jaga awak.</p>
-    <button class="btn buy" id="b1" type="button">Join now</button>
-    <div class="pl"><b data-price>RM79</b><s data-was aria-label="Harga biasa RM99">RM99</s><span>Bayar sekali</span></div>
+    <button class="btn buy" id="b1" type="button">Join now · <span data-price>RM79</span></button>
+    <p class="pl">Bayar sekali. FPX atau DuitNow.</p>
+    <ul class="chips"><li>Di rumah</li><li>Tanpa gym</li><li>Termasuk nasi</li></ul>
   </div>
 </header>
 
-<section class="lt"><div class="w">
-  <h2><small>Bulan puasa selalu</small>Macam ni</h2>
-  <div class="pain">
-    <div><h3>“Penat. Balik kerja, tenaga dah habis.”</h3><p>Sesi pendek sahaja. Yang berat hanya selepas berbuka.</p></div>
-    <div><h3>“Tak tahu bila nak bersenam.”</h3><p>App tunjuk sesi hari ini dan waktunya. Awak tekan Start.</p></div>
-    <div><h3>“Berbuka, terus terlebih makan.”</h3><p>Menu dah ada, nasi masih ada. Di bazar, app tolong pilih.</p></div>
-  </div>
-</div></section>
-
-<section id="dapat"><div class="w">
-  <h2>Apa awak dapat</h2>
-  <div class="num"><div><b>38</b>workout di rumah</div><div><b>34</b>hidangan makanan kita</div><div><b>30</b>pelajaran dan misi coach</div><div><b>22</b>makanan bazar</div></div>
-  <div class="gt"><ul><li><svg aria-hidden="true"><use href="#ok"/></svg><span>3 tahap: Beginner, Regular dan Fit</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Video dan suara coach untuk setiap gerakan</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>3 peringkat workout berkunci ke Raya</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Menu 30 hari: sahur, berbuka dan malam</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Sahur Kilat, siap dalam 10 minit</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Senarai barang dapur, siap dikira</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Team Chat, dan tanya coach secara peribadi</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Reset 8: regangan 8 minit untuk hari penat</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Waktu imsak dan berbuka ikut negeri (anggaran)</span></li></ul>
-    <h3>Bonus</h3><ul><li id="bprep"><svg aria-hidden="true"><use href="#ok"/></svg><span>2 minggu Prep sebelum puasa bermula</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Raya Mode untuk musim rumah terbuka</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Kalendar cetak, tampal di peti ais</span></li></ul></div>
-  <button class="btn buy" type="button">Join now</button>
-</div></section>
-
-<section class="lt"><div class="w">
-  <img class="seth" src="img/seth.webp" alt="Coach Seth" width="360" height="360" loading="lazy">
-  <h2><small>Dibina oleh</small>Coach Seth</h2>
-  <p class="sub">Pengasas HITFAT. BSc Sport Science, UiTM.</p>
-  <div class="since"><div><b>2015</b>Mula program berat badan</div><div><b>2020</b>Buka gym HITFAT</div></div>
-  <blockquote>“Akhirnya raya haji ni saya dapat pakai baju raya lama. Alhamdulillah.”<cite>Izzati, peserta HITFAT Kota Bharu</cite></blockquote>
+<section class="lt" id="bukti"><div class="w">
+  <h2><small>Dibangunkan oleh HITFAT</small>Dari gym sebenar</h2>
 </div>
   <div class="ba" tabindex="0" aria-label="Sebelum dan selepas peserta HITFAT">
     <figure><img src="img/t1.webp" alt="Sebelum dan selepas, Hafifah" loading="lazy" width="640" height="542"><figcaption><b>116 → 95 kg</b>Hafifah, peserta HITFAT</figcaption></figure>
@@ -221,53 +219,74 @@ cite{display:block;margin-top:10px;font-style:normal;font-weight:400;font-size:1
     <figure><img src="img/t4.webp" alt="Sebelum dan selepas, peserta HITFAT" loading="lazy" width="640" height="542"><figcaption><b>120 → 103 kg</b>Peserta HITFAT</figcaption></figure>
   </div>
   <p class="w note">Mereka peserta kelas HITFAT, bukan pengguna program ini. Keputusan setiap orang berbeza.</p>
+  <div class="w"><div class="who"><img src="img/seth.webp" alt="Coach Seth" width="360" height="360" loading="lazy"><div><b>Coach Seth</b><span>Pengasas HITFAT. BSc Sport Science, UiTM.</span></div></div>
+  <div class="since"><div><b>2015</b>Mula program berat badan</div><div><b>2020</b>Buka gym HITFAT</div></div></div>
 </section>
 
-<section><div class="w">
+<section id="masalah"><div class="w">
+  <h2><small>Bulan puasa selalu</small>Macam ni</h2>
+  <div class="pain"><figure><img src="img/p1.webp" alt="Lelaki keletihan di sofa selepas balik kerja" loading="lazy" width="720" height="900"><figcaption><b>Penat</b>Balik kerja, tenaga dah habis.</figcaption></figure><figure><img src="img/p2.webp" alt="Wanita bertudung melihat jam, kasut sukan di sebelah" loading="lazy" width="720" height="900"><figcaption><b>Tak tahu bila</b>Sebelum berbuka? Lepas terawih?</figcaption></figure><figure><img src="img/p3.webp" alt="Lelaki kekenyangan di depan meja penuh juadah" loading="lazy" width="720" height="900"><figcaption><b>Terlebih makan</b>Semua nampak sedap masa berbuka.</figcaption></figure><figure><img src="img/p4.webp" alt="Lelaki muda memandang dumbbell yang tak disentuh" loading="lazy" width="720" height="900"><figcaption><b>Takut hilang otot</b>Dah penat bina, sayang kalau berhenti.</figcaption></figure></div>
+  <p class="turn">Awak tak malas. Awak cuma perlukan <em>pelan yang ikut waktu puasa.</em></p>
+</div></section>
+
+<section class="lt" id="dapat"><div class="w">
+  <h2>Apa awak dapat</h2>
+  <div class="num"><div><b>38</b>workout di rumah</div><div><b>34</b>hidangan makanan kita</div><div><b>30</b>pelajaran dan misi coach</div><div><b>22</b>makanan bazar</div></div>
+  <div class="gt"><ul><li><svg aria-hidden="true"><use href="#ok"/></svg><span>3 tahap: Beginner, Regular dan Fit</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Video dan suara coach untuk setiap gerakan</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>3 peringkat workout berkunci ke Raya</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Menu 30 hari: sahur, berbuka dan malam</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Sahur Kilat, siap dalam 10 minit</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Senarai barang dapur, siap dikira</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Team Chat, dan tanya coach secara peribadi</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Reset 8: regangan 8 minit untuk hari penat</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Waktu imsak dan berbuka ikut negeri (anggaran)</span></li></ul>
+    <h3>Bonus</h3><ul><li id="bprep"><svg aria-hidden="true"><use href="#ok"/></svg><span>2 minggu Prep sebelum puasa bermula</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Raya Mode untuk musim rumah terbuka</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Kalendar cetak, tampal di peti ais</span></li></ul></div>
+  <button class="btn buy" type="button">Join now · <span data-price>RM79</span></button>
+</div></section>
+
+<section id="sehari"><div class="w">
   <h2 class="m">Tahu apa nak buat, setiap hari</h2>
   <div class="ring"><div class="ph"><div class="st" id="day">
     <img class="on" src="img/a-sahur.webp" alt="Skrin app: menu sahur Sup Daging dan Sayur" loading="lazy"><img src="img/a-bazar.webp" alt="Skrin app: Bazar Mode dengan lauk, kuih dan air" loading="lazy"><img src="img/a-iftar.webp" alt="Skrin app: menu berbuka Mi Sup Ayam" loading="lazy"><img src="img/a-malam.webp" alt="Skrin app: workout Build 20 dengan senarai gerakan" loading="lazy">
   </div></div></div>
   <div class="tm" id="tm" role="group" aria-label="Pilih waktu"><button type="button" aria-pressed="true">Sahur</button><button type="button" aria-pressed="false">Petang</button><button type="button" aria-pressed="false">Berbuka</button><button type="button" aria-pressed="false">Malam</button></div>
   <p class="sub" id="dayt" style="margin-top:0;min-height:3.1em">Menu sahur dah ada. Bangun, tengok, masak.</p>
-  <button class="btn buy" type="button">Join now</button>
+  <button class="btn buy" type="button">Join now · <span data-price>RM79</span></button>
 </div></section>
 
-<section style="padding-top:0"><div class="w">
+<section class="lt" id="coach"><div class="w">
   <h2><small>Coach sebenar tunjuk</small>Setiap gerakan</h2>
-  <div class="clips"><figure data-v="1239746360"><img src="img/c-w.webp" alt="Coach wanita HITFAT membuat knee push-up" loading="lazy" width="540" height="960"><figcaption>Untuk wanita</figcaption></figure><figure data-v="1183237125"><img src="img/c-m.webp" alt="Coach lelaki HITFAT membuat squat" loading="lazy" width="540" height="960"><figcaption>Untuk lelaki</figcaption></figure></div>
-  <p class="sub">Rakaman di gym HITFAT, sama macam dalam app. Awak ikut sahaja.</p>
+  <div class="clips"><figure data-v="1239746360"><img src="img/c-w.webp" alt="Coach wanita HITFAT membuat knee push-up" loading="lazy" width="540" height="960"><figcaption><b>Knee Push Ups</b>Coach untuk wanita</figcaption></figure><figure data-v="1183237125"><img src="img/c-m.webp" alt="Coach lelaki HITFAT membuat squat" loading="lazy" width="540" height="960"><figcaption><b>Squat Pause</b>Coach untuk lelaki</figcaption></figure></div>
+  <p class="sub">Tekan Start, ikut coach, siap. Pilih tahap yang sesuai dengan awak:</p>
+  <div class="lv"><div><b>Beginner</b><i>10–12 min</i></div><div><b>Regular</b><i>20 min</i></div><div><b>Fit</b><i>26 min</i></div></div>
+  <button class="btn buy" type="button">Join now · <span data-price>RM79</span></button>
 </div></section>
 
-<section class="lt"><div class="w two">
-  <img class="pic" src="img/home.webp" alt="Wanita bertudung buat squat di ruang tamu pada waktu malam" loading="lazy" width="1100" height="1375">
-  <div>
-    <h2><small>Bersenam ikut</small>Waktu awak</h2>
-    <p class="sub">Sebelum sahur, sebelum berbuka, atau selepas terawih. Awak pilih.</p>
-    <div class="lv"><div><b>Beginner</b><i>10–12 min</i></div><div><b>Regular</b><i>20 min</i></div><div><b>Fit</b><i>26 min</i></div></div>
-  </div>
-</div></section>
-
-<section class="glow">
+<section class="glow" id="kunci">
   <div class="w"><h2><small>Workout yang kami</small>Kunci</h2><p class="sub">Dibuka ikut kiraan hari ke Raya. Tak boleh main sebelum tarikhnya.</p></div>
   <div class="car" id="car" tabindex="0" aria-label="Empat peringkat"><article class="cd"><img src="img/start.webp" alt="" loading="lazy"><span>30 hari ke Raya</span><h3 class="x">Start</h3><p>Cari rentak badan dulu</p></article><article class="cd"><img src="img/build.webp" alt="" loading="lazy"><em><svg aria-hidden="true"><use href="#lock"/></svg>Dibuka 21 hari sebelum Raya</em><span>21 hari ke Raya</span><h3 class="x">Build</h3><p>Kuatkan kaki, punggung dan dada</p></article><article class="cd"><img src="img/shape.webp" alt="" loading="lazy"><em><svg aria-hidden="true"><use href="#lock"/></svg>Dibuka 14 hari sebelum Raya</em><span>14 hari ke Raya</span><h3 class="x">Shape</h3><p>Kemaskan perut dan postur</p></article><article class="cd"><img src="img/shine.webp" alt="" loading="lazy"><em><svg aria-hidden="true"><use href="#lock"/></svg>Dibuka 7 hari sebelum Raya</em><span>7 hari ke Raya</span><h3 class="x">Shine</h3><p>Pendek, penuh tenaga</p></article></div>
   <div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
 </section>
 
-<section class="lt"><div class="w two">
-  <img class="pic" src="img/food.webp" alt="Nasi, ayam percik, ulam, sup, kurma dan air kosong" loading="lazy" width="1100" height="1375">
-  <div>
-    <h2><small>Berbuka macam biasa</small>Nasi masih ada</h2>
-    <p class="sub">Menu 30 hari, ukur guna tapak tangan. Di bazar pula, ingat satu peraturan:</p>
-    <div class="one"><div><b>1</b>lauk</div><div><b>1</b>kuih</div><div><b>1</b>air</div></div>
-  </div>
+<section class="lt" id="menu"><div class="w">
+  <h2><small>Makanan kita</small>Termasuk nasi</h2>
+  <div class="menu"><div><img src="img/m1.webp" alt="" loading="lazy" width="320" height="320"><p><i>Sahur</i><b>Sup Daging &amp; Sayur</b>Nasi 1 genggam, sayur 2 genggam</p></div><div><img src="img/m2.webp" alt="" loading="lazy" width="320" height="320"><p><i>Berbuka</i><b>Mi Sup Ayam</b>Kurma dan air dulu, lepas tu baru makan</p></div><div><img src="img/m3.webp" alt="" loading="lazy" width="320" height="320"><p><i>Malam</i><b>Yogurt &amp; Betik</b>Kalau lapar selepas terawih</p></div></div>
+  <p class="sub">Contoh satu hari daripada menu program. Ukur guna tapak tangan, tak perlu timbang. Di bazar pula:</p>
+  <div class="one"><div><b>1</b>lauk</div><div><b>1</b>kuih</div><div><b>1</b>air</div></div>
+  <button class="btn buy" type="button">Join now · <span data-price>RM79</span></button>
+</div></section>
+
+<section id="kata"><div class="w"><h2><small>Peserta kelas HITFAT</small>Kata mereka</h2></div>
+  <div class="ba kt" tabindex="0" aria-label="Kata peserta kelas HITFAT"><figure><blockquote>“Akhirnya raya haji ni saya dapat pakai baju raya lama. Alhamdulillah.”</blockquote><figcaption><img src="/start/img/testi/q-izzati.jpg" alt="" loading="lazy" width="120" height="120"><span><b>Izzati</b>HITFAT Kota Bharu</span></figcaption></figure><figure><blockquote>“Kesan sampingan join HITFAT 6 dan HITFAT 7: saya mampu lari half marathon 21 km dua kali dalam 2 minggu…”</blockquote><figcaption><img src="/start/img/testi/q-amir.jpg" alt="" loading="lazy" width="120" height="120"><span><b>Amir</b>HITFAT Kuantan</span></figcaption></figure><figure><blockquote>“Saya rasa lain sangat, terutama badan dan pergerakan. Baju kurung saya banyak kena alter.”</blockquote><figcaption><img src="/start/img/testi/q-rara.jpg" alt="" loading="lazy" width="120" height="120"><span><b>Kak Rara</b>HITFAT Kota Bharu</span></figcaption></figure><figure><blockquote>“Saya suka HITFAT sebab coach HITFAT semua ada latar belakang Sains Sukan.”</blockquote><figcaption><img src="/start/img/testi/q-hartini.jpg" alt="" loading="lazy" width="120" height="120"><span><b>Hartini Baharudin</b>HITFAT Kuantan</span></figcaption></figure><figure><blockquote>“Workout dalam team HITFAT Gombak amat menyeronokkan.”</blockquote><figcaption><img src="/start/img/testi/q-shahrul.jpg" alt="" loading="lazy" width="120" height="120"><span><b>Shahrul Nizam</b>HITFAT Gombak</span></figcaption></figure></div>
+</section>
+
+<section class="lt" id="sesuai"><div class="w">
+  <h2 class="m">Sesuai untuk saya?</h2>
+  <div class="fit"><div><h3>Sesuai kalau awak</h3><ul><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Baru nak mula, atau dah lama berhenti</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Dah biasa bersenam dan tak nak hilang rentak</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Lebih selesa bersenam di rumah</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Nak makan makanan biasa, bukan diet pelik</span></li></ul></div>
+  <div class="nt"><h3>Kurang sesuai kalau awak</h3><ul><li><svg aria-hidden="true"><use href="#no"/></svg><span>Cari cara turun berat yang sangat cepat</span></li><li><svg aria-hidden="true"><use href="#no"/></svg><span>Nak coach peribadi pantau setiap hari</span></li><li><svg aria-hidden="true"><use href="#no"/></svg><span>Sedang hamil</span></li></ul></div></div>
 </div></section>
 
 <section id="harga"><div class="w">
   <h2><small>Untuk 30 hari</small><span id="rate">Kurang RM3 sehari</span></h2>
+  <div class="tk"><div class="num"><div><b>38</b>workout</div><div><b>34</b>hidangan</div><div><b>30</b>pelajaran</div></div>
+  <p class="tb">Team Chat, Bazar Mode, senarai barang dapur, Raya Mode dan kalendar cetak</p>
   <div class="big"><b data-price>RM79</b><s data-was aria-label="Harga biasa RM99">RM99</s></div>
-  <p class="sub" style="margin-top:14px"><b id="till"></b>Bayar sekali, tiada bayaran bulanan.</p>
-  <button class="btn buy" id="b2" type="button">Join now</button>
+  <p class="sub"><b id="till"></b>Bayar sekali, tiada bayaran bulanan.<span id="walk"></span></p>
+  <button class="btn buy" id="b2" type="button">Join now · <span data-price>RM79</span></button>
+  <p class="safe">FPX Online Banking atau DuitNow QR</p></div>
   <div class="s3">
     <div><i>1</i><p><b>Bayar</b><span>FPX atau DuitNow QR.</span></p></div>
     <div><i>2</i><p><b>Log masuk app</b><span>Terus dari telefon, tak perlu App Store.</span></p></div>
@@ -277,11 +296,11 @@ cite{display:block;margin-top:10px;font-style:normal;font-weight:400;font-size:1
 
 <section class="lt"><div class="w">
   <h2 class="m qh">Ada soalan?</h2>
-  <div class="qa"><details><summary>Bila mula?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p data-start></p></details><details><summary>Tak pernah bersenam. Boleh?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Boleh. Pilih Beginner: 10 hingga 12 minit, tiada lompat, coach tunjuk satu-satu.</p></details><details><summary>Bila nak bersenam kalau puasa?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Yang ringan boleh sebelum berbuka. Yang berat hanya selepas berbuka, dan app kunci sampai waktunya.</p></details><details><summary>Datang haid atau menyusu?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Ada jawapan khas dalam app untuk haid, menyusu dan selepas bersalin. Kalau hamil, menyusu atau baru bersalin, tanya doktor dulu sebelum mula atau berpuasa.</p></details><details><summary>Boleh guna iPhone dan Android?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Boleh. App dibuka terus di pelayar telefon, dan boleh disimpan di skrin utama.</p></details><details><summary>Dah ada HITFAT+?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Program ini dijual berasingan. Ia tidak termasuk dalam langganan HITFAT+ atau All Access.</p></details><details><summary>Boleh minta bayaran balik?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Semua bayaran muktamad. Baca <a href="/refund" style="text-decoration:underline">polisi bayaran balik</a> dulu, atau tanya kami di WhatsApp sebelum bayar.</p></details></div>
+  <div class="qa"><details><summary>Bila mula?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p data-start></p></details><details><summary>Tak pernah bersenam. Boleh?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Boleh. Pilih Beginner: 10 hingga 12 minit, tiada lompat, coach tunjuk satu-satu.</p></details><details><summary>Bila nak bersenam kalau puasa?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Yang ringan boleh sebelum berbuka. Yang berat hanya selepas berbuka, dan app kunci sampai waktunya.</p></details><details><summary>Otot saya akan hilang?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Latih beberapa kali seminggu, makan protein masa sahur dan berbuka, dan jaga tidur. Itu bantu kekalkan otot. Bulan ini sasaran kita kekalkan, bukan pecah rekod.</p></details><details><summary>Berapa kilo boleh turun?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Kami tak janji nombor. Hasil bergantung pada pemakanan, tidur dan konsistensi awak.</p></details><details><summary>Lutut saya sakit. Boleh?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Beginner tiada lompat langsung. Tapi kalau lutut sakit, tanya doktor atau ahli fisio dulu.</p></details><details><summary>Perlu alat?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Tuala, kerusi, botol air dan beg galas sahaja.</p></details><details><summary>Datang haid atau menyusu?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Ada jawapan khas dalam app untuk haid, menyusu dan selepas bersalin. Kalau hamil, menyusu atau baru bersalin, tanya doktor dulu sebelum mula atau berpuasa.</p></details><details><summary>Macam mana nak masuk selepas bayar?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Buka app dan log masuk guna emel yang sama masa bayar. Program terus dibuka.</p></details><details><summary>Boleh guna iPhone dan Android?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Boleh. App dibuka terus di pelayar telefon, dan boleh disimpan di skrin utama.</p></details><details><summary>Dah ada HITFAT+?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Program ini dijual berasingan. Ia tidak termasuk dalam langganan HITFAT+ atau All Access.</p></details><details><summary>Boleh minta bayaran balik?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Semua bayaran muktamad. Baca <a href="/refund" style="text-decoration:underline">polisi bayaran balik</a> dulu, atau tanya kami di WhatsApp sebelum bayar.</p></details></div>
 </div></section>
 
 <section class="lt end" style="padding-top:0">
-  <div class="w"><h2><small>Ramadhan kali ini</small>Kita buat sama-sama</h2><button class="btn buy" type="button">Join now</button></div>
+  <div class="w"><h2><small>Ramadhan kali ini</small>Kita buat sama-sama</h2><button class="btn buy" type="button">Join now · <span data-price>RM79</span></button></div>
   <img src="img/team.webp" alt="Enam orang dewasa pelbagai umur tersenyum" loading="lazy" width="1500" height="1122">
 </section>
 
@@ -289,11 +308,12 @@ cite{display:block;margin-top:10px;font-style:normal;font-weight:400;font-size:1
   <div class="lg"><img src="/img/brand/hfplus-duo.png" alt="HITFAT+" width="186" height="200"><span class="x">Ramadhan Fit 30</span></div>
   <p><a href="#" data-wa>WhatsApp kami</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refund</a></p>
   <p>Program ini panduan umum, bukan rawatan. Ada sakit jantung, darah tinggi, kencing manis, kecederaan, atau sedang hamil? Tanya doktor dulu. Berhenti kalau pening atau sakit dada.</p>
-  <p>Tarikh Ramadhan dan Raya ialah anggaran, ikut pengumuman rasmi. Model dalam gambar studio, rumah dan kumpulan dijana dengan AI. Coach Seth, klip gerakan dan gambar sebelum selepas ialah orang sebenar.</p>
+  <p>Tarikh Ramadhan dan Raya ialah anggaran, ikut pengumuman rasmi. Model dalam gambar studio, rumah dan kumpulan dijana dengan AI. Coach Seth, klip gerakan, gambar sebelum selepas dan kata peserta ialah orang sebenar.</p>
+  <p>Seth Hitfat Ventures (SSM 201703222681)</p>
   <p>© 2026 HITFAT</p>
 </div></footer>
 
-<div class="bar off" id="bar"><button class="btn buy" type="button">Join now · <span data-price style="margin-left:.3em">RM79</span></button></div>
+<div class="bar off" id="bar"><button class="btn buy" type="button">Join now · <span data-price>RM79</span></button></div>
 </main>
 
 <div class="ck" id="ck" role="dialog" aria-modal="true" aria-labelledby="ck-t">
@@ -312,7 +332,7 @@ cite{display:block;margin-top:10px;font-style:normal;font-weight:400;font-size:1
 </div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="no" viewBox="0 0 24 24"><path d="M6 12h12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
   <symbol id="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
 </svg>
 
@@ -341,7 +361,7 @@ var short=ENDED?'Ramadhan tahun ini dah tamat.':K>=0?'Masuk hari ini, terus Hari
 var full=ENDED?short:K>=0?'Hari ini juga. Awak terus masuk Hari '+(K+1)+' bersama semua orang, dan hari sebelum ini masih boleh dibuka.':K>=-14?'Hari ini juga. Prep 2 minggu dah bermula. '+est:'Prep 2 minggu mula '+nice(d1-14)+'. '+est+' Awak boleh masuk app sekarang dan tengok semuanya dulu.';
 all('[data-start]',function(e){ e.textContent=full; });
 $('ann').textContent=LAUNCH?'RM'+PRICE+' sampai '+nice(up-1)+'. Lepas tu RM'+WAS+'.':short;
-$('rate').textContent=LAUNCH?'Kurang RM3 sehari':'RM3.30 sehari'; $('till').textContent=LAUNCH?'Harga naik RM'+WAS+' pada '+nice(up)+'.':'';
+$('rate').textContent=LAUNCH?'Kurang RM3 sehari':'RM3.30 sehari'; $('walk').textContent=LAUNCH?' Lebih murah daripada dua kelas walk\u2011in HITFAT (RM40 satu kelas).':''; $('till').textContent=LAUNCH?'Harga naik RM'+WAS+' pada '+nice(up)+'.':'';
 if(K>=0) $('bprep').hidden=true;
 if(ENDED) all('.buy',function(b){ b.disabled=true; b.textContent='Closed for this Ramadhan'; b.style.opacity=.55; });
 
@@ -351,6 +371,15 @@ if(LIVE && META_PIXEL_ID){
   fbq('init',META_PIXEL_ID); fbq('track','PageView');
 }
 function track(ev){ try{ if(window.fbq) fbq('track',ev,{value:PRICE,currency:'MYR',content_name:'RAMADHAN FIT 30',content_type:'product',content_ids:[SKU]}); }catch(e){} }
+
+/* as on MAK2FIT's page: ViewContent once somebody really reads (15 seconds, or a quarter of the page), and where readers stop */
+var vc=false; function viewed(){ if(!vc){ vc=true; track('ViewContent'); } }
+if(LIVE) (function(){ function t(ev,d){ try{ fbq('trackCustom',ev,d); }catch(e){} }
+  setTimeout(function(){ if(!document.hidden) viewed(); },15000);
+  var hit={}; addEventListener('scroll',function(){ var h=document.documentElement.scrollHeight-innerHeight, n=h>0?Math.round(scrollY/h*100):0; if(n>=25) viewed();
+    [25,50,75,100].forEach(function(m){ if(n>=m-1 && !hit[m]){ hit[m]=1; t('ScrollDepth',{depth:m}); } }); },{passive:true});
+  if('IntersectionObserver' in window){ var io=new IntersectionObserver(function(es){ es.forEach(function(x){ if(x.isIntersecting){ io.unobserve(x.target); t('SectionView',{section:x.target.id}); } }); },{rootMargin:'-45% 0px -45% 0px'}); all('main>section[id]',function(x){ io.observe(x); }); }
+})();
 
 /* an affiliate's link (?ref=CODE), kept 30 days as on the other pages; no commission is set for this program */
 var REF=(function(){ try{ var m=(Q.get('ref')||'').match(/^[A-Za-z0-9]{3,16}$/), now=Date.now();
@@ -405,7 +434,7 @@ all('[data-wa]',function(a){ a.href='https://wa.me/'+WA+'?text='+encodeURICompon
   $('car').addEventListener('scroll',function(){ var c=$('car'), n=Math.round(c.scrollLeft/(c.children[1].offsetLeft-c.children[0].offsetLeft)); Array.prototype.forEach.call($('dots').children,function(d,k){ d.className=k===n?'on':''; }); },{passive:true});
 })();
 /* the button at the bottom shows only when no other Join now is on the screen */
-if('IntersectionObserver' in window){ var see={}, seen=false, io=new IntersectionObserver(function(es){ es.forEach(function(x){ see[x.target.id]=x.isIntersecting; if(x.target.id==='b2' && x.isIntersecting && !seen){ seen=true; track('ViewContent'); } }); $('bar').classList.toggle('off',!!(see.b1||see.b2)); },{threshold:.3}); io.observe($('b1')); io.observe($('b2')); }
+if('IntersectionObserver' in window){ var see={}, io=new IntersectionObserver(function(es){ es.forEach(function(x){ see[x.target.id]=x.isIntersecting; }); $('bar').classList.toggle('off',!!(see.b1||see.b2)); },{threshold:.3}); io.observe($('b1')); io.observe($('b2')); }
 else $('bar').classList.remove('off');
 </script>
 </body>
