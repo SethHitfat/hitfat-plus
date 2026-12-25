@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>RAMADHAN FIT 30 · HITFAT+</title>
-<meta name="description" content="Raya ni, biar nampak wow. Program 30 hari masa puasa: workout di rumah, menu sahur sampai berbuka. RM79, bayar sekali.">
+<meta name="description" content="Kekal aktif masa puasa, nampak wow masa raya. 30 hari workout di rumah dan menu sahur sampai berbuka. RM79, bayar sekali.">
 <meta name="theme-color" content="#0B0B0C">
 <link rel="icon" href="/img/icon/favicon-64.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <meta property="og:title" content="RAMADHAN FIT 30">
-<meta property="og:description" content="Raya ni, biar nampak wow. 30 hari workout di rumah dan menu sahur sampai berbuka.">
+<meta property="og:description" content="Kekal aktif masa puasa, nampak wow masa raya. 30 hari workout di rumah dan menu sahur sampai berbuka.">
 <meta property="og:image" content="https://app.hitfat.io/ramadhan/img/og.jpg">
 <meta property="og:url" content="https://app.hitfat.io/ramadhan/">
 <!-- RAMADHAN FIT 30's own sales page (25 Dec 2026), for the ads: app.hitfat.io/ramadhan. Laid out as Seth asked, after Ladder's site
@@ -203,21 +203,21 @@ section .btn{margin-top:34px}
 <header class="hero">
   <picture><source media="(min-width:820px)" srcset="img/hero-w.webp"><img src="img/hero.webp" alt="Seorang wanita berbaju kurung dan seorang lelaki berbaju melayu, tersenyum yakin" width="1170" height="1464" fetchpriority="high"></picture>
   <div class="in">
-    <h1>Raya ni, biar nampak wow</h1>
-    <p>30 hari turun berat cara sihat masa puasa. Workout dari 10 minit di rumah, dan masih makan nasi.</p>
+    <h1 id="h1">Mula sebelum puasa, wow masa raya</h1>
+    <p>Turun berat cara sihat. Workout dari 10 minit di rumah, dan masih makan nasi.</p>
     <button class="btn buy" id="b1" type="button">Join now · <span data-price>RM79</span></button>
-    <p class="pl">Bayar sekali. FPX atau DuitNow.</p>
+    <p class="pl" id="when">Bayar sekali. FPX atau DuitNow.</p>
     <ul class="chips"><li>Tanpa gym</li><li>Coach tunjuk</li><li>Lelaki &amp; wanita</li></ul>
   </div>
 </header>
 
 <section id="mahu"><div class="w">
-  <h2><small>Raya kali ni</small>Awak nak</h2>
+  <h2><small id="h2a">Raya kali ni</small>Awak nak</h2>
   <div class="pain"><figure><img src="img/w1.webp" alt="Wanita tersenyum di depan cermin dengan baju kurung" loading="lazy" width="720" height="900"><figcaption><b>Baju raya muat</b>Selesa, kemas, yakin.</figcaption></figure><figure><img src="img/w2.webp" alt="Keluarga bergambar pagi raya" loading="lazy" width="720" height="900"><figcaption><b>Gambar raya cantik</b>Berdiri depan, senyum lebar.</figcaption></figure><figure><img src="img/w3.webp" alt="Ayah mendukung anak di taman" loading="lazy" width="720" height="900"><figcaption><b>Lebih bertenaga</b>Kerja, terawih, main dengan anak.</figcaption></figure><figure><img src="img/w4.webp" alt="Lelaki mengelap peluh selepas push up di rumah" loading="lazy" width="720" height="900"><figcaption><b>Kekal fit</b>Otot dan rentak tak hilang.</figcaption></figure></div>
 </div></section>
 
 <section id="masalah"><div class="w">
-  <h2><small>Tapi tiap kali puasa</small>Macam ni</h2>
+  <h2><small id="h2b">Tapi tiap kali puasa</small>Macam ni</h2>
   <div class="pain"><figure><img src="img/p1.webp" alt="Lelaki keletihan di sofa selepas balik kerja" loading="lazy" width="720" height="900"><figcaption><b>Penat</b>Balik kerja, tenaga dah habis.</figcaption></figure><figure><img src="img/p2.webp" alt="Wanita bertudung melihat jam, kasut sukan di sebelah" loading="lazy" width="720" height="900"><figcaption><b>Tak tahu bila</b>Sebelum berbuka? Lepas terawih?</figcaption></figure><figure><img src="img/p3.webp" alt="Lelaki kekenyangan di depan meja penuh juadah" loading="lazy" width="720" height="900"><figcaption><b>Lapar mata</b>Air manis, kuih, bazar. Semua nak.</figcaption></figure><figure><img src="img/p4.webp" alt="Lelaki berbaju melayu kekenyangan di rumah terbuka" loading="lazy" width="720" height="900"><figcaption><b>Raya, naik balik</b>Rendang, lemang, rumah terbuka.</figcaption></figure></div>
   <p class="turn">Kali ni, <em>dah ada jawapan.</em></p>
   <ul class="ans"><li><svg aria-hidden="true"><use href="#ok"/></svg><span><b>Penat?</b>Mula 10 minit sahaja</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span><b>Tak tahu bila?</b>App tunjuk waktunya setiap hari</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span><b>Lapar mata?</b>Bazar Mode: 1 lauk, 1 kuih, 1 air</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span><b>Naik balik?</b>Raya Mode untuk rumah terbuka</span></li></ul>
@@ -368,6 +368,12 @@ all('[data-start]',function(e){ e.textContent=full; });
 $('ann').textContent=LAUNCH?'RM'+PRICE+' sampai '+nice(up-1)+'. Lepas tu RM'+WAS+'.':short;
 $('rate').textContent=LAUNCH?'Kurang RM3 sehari':'RM3.30 sehari'; $('walk').textContent=LAUNCH?' Lebih murah daripada dua kelas walk\u2011in HITFAT (RM40 satu kelas).':''; $('till').textContent=LAUNCH?'Harga naik RM'+WAS+' pada '+nice(up)+'.':'';
 if(K>=0) $('bprep').hidden=true;
+/* the first line follows the calendar: start early (to 24 Jan), fasting is near (Prep), then Raya.
+   An ad can ask for its own line: ?sudut=puasa (the problems come first) or ?sudut=raya. */
+var SUDUT=Q.get('sudut'), LINE=SUDUT==='puasa'&&K<0?'Puasa tahun ni, jangan macam tahun lepas':SUDUT==='raya'||K>=0?'Raya ni, biar nampak wow':K>=-14?'Puasa dah dekat. Badan dah ready?':'';
+if(LINE) $('h1').textContent=LINE;
+if(K<-14) $('when').textContent='Prep mula '+nice(d1-14)+'. Bayar sekali.';
+if(SUDUT==='puasa'&&K<0){ $('h2a').textContent='Raya nanti'; $('h2b').textContent='Tiap kali puasa'; $('mahu').parentNode.insertBefore($('masalah'),$('mahu')); }
 if(ENDED) all('.buy',function(b){ b.disabled=true; b.textContent='Closed for this Ramadhan'; b.style.opacity=.55; });
 
 /* Meta: only once the page is really on sale, so a test visit is never counted */
