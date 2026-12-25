@@ -211,7 +211,7 @@ function entCacheSet(o){ try{ localStorage.setItem(entCacheKey(), JSON.stringify
 async function loadEntitlement(){
   /* built aside and swapped in whole, so a screen drawn meanwhile never sees an empty pass */
   const ne={skus:{}, credits:0, passUntil:null, plusUntil:null, coachUntil:null, scanDaily:0, scanPlanUntil:null, ladiesFrom:null, welcomeName:null, loaded:true};
-  if(!sb || !HF.userId){ _ent=ne; return _ent; }
+  if(!sb || !HF.userId){ _ent=ne; try{ updateAvatar(); }catch(e){} return _ent; }
   /* once a session: anything bought on a landing page under this email */
   if(_claimedFor!==HF.userId){ _claimedFor=HF.userId; await claimLandingPurchases(); }
   try{
@@ -246,6 +246,7 @@ async function loadEntitlement(){
   }catch(e){ /* offline, or the table is not deployed yet: the last pass this phone saw, else free */
     _ent=entCacheGet()||ne;
   }
+  try{ updateAvatar(); }catch(e){}   /* the member's ring in the top bar */
   return _ent;
 }
 

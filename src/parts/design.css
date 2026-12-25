@@ -9352,10 +9352,18 @@ html body #ramp .rk-post h3{margin:20px 0 13px;font-size:22px;line-height:1.13;l
 :root[data-theme="light"] .tab.active svg{color:#E30613;}
 @media (prefers-reduced-motion:reduce){.tabs::before{transition:none;}}
 /* four tabs; Me is the profile in the top bar, as it already was: twice was once too many */
-.tme{display:grid;place-items:center;width:44px;height:44px;margin:-4px -4px -4px 0;padding:0;border:0;background:none;cursor:pointer;}
-.topbar .tme .av2{width:36px;height:36px;font-size:15px;background:#2A2A2E;color:#FFFFFF;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.20);}
-.tme.active .av2{box-shadow:0 0 0 2px var(--bg,#000),0 0 0 4px #E30613 !important;}
-.tme:active{opacity:.6;}
+.tme{--ring:linear-gradient(rgba(255,255,255,.34),rgba(255,255,255,.16));position:relative;display:grid;place-items:center;width:52px;height:52px;margin:-6px 0;padding:0;border:0;background:none;cursor:pointer;}
+/* the ring round the photo, with the page showing through the gap: grey for a free account, fire for a member, white on Home's red */
+.tme::before{content:'';position:absolute;inset:0;border-radius:50%;background:var(--ring);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));mask:radial-gradient(closest-side,transparent calc(100% - 3px),#000 calc(100% - 2.5px));}
+.tme.plus{--ring:conic-gradient(from 210deg,#E30613,#FF5A1F,#FFC24A,#FF5A1F,#E30613);}
+.tme-tag{position:absolute;left:0;right:0;bottom:-5px;width:max-content;margin:0 auto;padding:2.5px 6px;border-radius:99px;font:800 9px/1.1 Inter,system-ui,sans-serif;letter-spacing:.5px;color:#FFFFFF;background:#E30613;box-shadow:0 2px 6px rgba(0,0,0,.28);}
+.tme-tag:empty{display:none;}
+:root[data-theme="light"] .tme{--ring:linear-gradient(rgba(0,0,0,.20),rgba(0,0,0,.12));}
+:root[data-theme="light"] .tme.plus{--ring:conic-gradient(from 210deg,#E30613,#FF5A1F,#FFB020,#FF5A1F,#E30613);}
+:root[data-theme="light"] .screen:has(> #home:not([style*="none"])) > .topbar .tme{--ring:linear-gradient(#FFFFFF,rgba(255,255,255,.72));}
+:root[data-theme="light"] .screen:has(> #home:not([style*="none"])) > .topbar .tme-tag{background:#FFFFFF;color:#D00511;}
+.topbar .tme .av2{width:42px;height:42px;font-size:18px;background:#2A2A2E;color:#FFFFFF;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.20);}
+.tme{transition:transform .18s cubic-bezier(.3,1.4,.5,1);}.tme:active{transform:scale(.92);}
 .av-none{width:54%;height:54%;fill:currentColor;stroke:none;}
 :root[data-theme="light"] .topbar .tme .av2{background:#FFFFFF;color:#1C1C1E;}
 /* Home turns every span in the light top bar white, for the red behind it: not this one, on its white disc */
