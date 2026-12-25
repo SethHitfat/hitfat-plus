@@ -22,6 +22,8 @@ function twFrom(){
 }
 function twAt(){ return -twFrom(); }
 function twPic(kind){ return '/img/p/tw-'+((typeof meWoman==='function'&&meWoman())?'w':'m')+'-'+kind+'.jpg'; }
+/* a plan's day in the gym, by its kind of training; days that only have a number take turns */
+function trDayPic(name,i){ const n=String(name||''); return twPic(!n||/^Day \d+$/.test(n)?['full','upper','lower','cardio','core'][i%5]:twKind(n)); }
 function twKind(name,goal){
   const n=String(name||'');
   if(/strength base|full|power|total|foundation|express|hero|circuit/i.test(n)) return 'full';
@@ -145,7 +147,7 @@ function twGrid(p){
 }
 function twPlanCard(p,many,today){
   const gi=nextSession(p), at=gi>=0?sessionAt(p,gi):null, done=progDone(p.id), tot=progDays(p);
-  return '<div class="twp">'+hpoCard(p,{wide:true,len:'',cls:'gym',kick:at?(many?'Up Next · ':today?'Trained today ✓ · Next: ':'Today · ')+(at.day.name||'Day '+(gi+1)):'Every day done',go:at?"openDay('"+p.id+"',"+gi+")":''})+
+  return '<div class="twp">'+hpoCard(p,{wide:true,len:'',kick:at?(many?'Up Next · ':today?'Trained today ✓ · Next: ':'Today · ')+(at.day.name||'Day '+(gi+1)):'Every day done',go:at?"openDay('"+p.id+"',"+gi+")":''})+
     '<div class="twp-c">'+
     '<p>'+(at?(tot-done)+(tot-done===1?' day':' days')+' to the finish.':'Every day done. What a run.')+'</p></div>'+
     (p.hub?'':twGrid(p))+'<button class="twp-b" onclick="openProgram(\''+p.id+'\')">View Plan</button></div>';
@@ -194,7 +196,7 @@ function twResultsHTML(){
   const r=twFind(_twQ);
   if(!r.list.length) return '<p class="twq-n">Nothing for that yet. Try minutes, a body part or your equipment.</p>';
   return '<p class="twq-n">'+(r.exact?r.n+(r.n===1?' match':' matches')+(r.n>r.list.length?', the closest '+r.list.length:''):'No exact match. These come closest.')+'</p>'+
-    '<div class="pl-list twq-l">'+r.list.map(p=>fyQuickRow(p,true)).join('')+'</div>';
+    '<div class="pl-list twq-l">'+r.list.map(fyQuickRow).join('')+'</div>';
 }
 function twType(v){ _twQ=v; const el=$('twq-r'); if(el) el.innerHTML=twResultsHTML(); const x=$('twq-x'); if(x) x.style.display=v?'':'none'; }
 function twAsk(t){ const i=$('twq-i'); if(i) i.value=t; twType(t); }
@@ -214,5 +216,5 @@ function twRank(title,k){
   const top=all.map((p,i)=>[p,i]).sort((a,b)=>Math.abs((R[a[0].level]??1)-me)-Math.abs((R[b[0].level]??1)-me)||a[1]-b[1]).slice(0,5).map(x=>x[0]);
   return '<div class="twn-h"><b>'+title+'</b><button onclick="twAll(\''+k+'\')">View All ('+all.length+')</button></div>'+
     '<div class="hscroll twn">'+top.map((p,i)=>'<div class="twn-c" onclick="openProgram(\''+p.id+'\')"><span class="twn-k" aria-hidden="true">'+(i+1)+'</span>'+
-      '<div class="twn-i">'+hpoArt(p,{ar:FA.card,cls:'gym'})+lockTag(p)+'</div><b>'+hesc(p.name)+'</b><small>'+p.dur+' min · '+p.level+'</small><small>'+fweekKit(p)+'</small></div>').join('')+'</div>';
+      '<div class="twn-i">'+hpoArt(p,{ar:FA.card})+lockTag(p)+'</div><b>'+hesc(p.name)+'</b><small>'+p.dur+' min · '+p.level+'</small><small>'+fweekKit(p)+'</small></div>').join('')+'</div>';
 }

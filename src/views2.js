@@ -650,7 +650,7 @@ function renderProgram(){
       /* a numbered tile on a picture of that kind of training (24 Dec 2026), as on
          Home. Not the plan's own photo: that one repeated down the list read as unfinished */
       return '<div class="fwr pdx-ep'+(isDone?' done':'')+'" onclick="openDay(\''+p.id+'\','+gi+')">'+
-        '<div class="th pdx-dt" style="background-image:url(\''+wkPic(d,gi)+'\')">'+
+        '<div class="th pdx-dt" style="background:url(\''+trDayPic(d.name,gi)+'\') 50% 24%/cover">'+
           '<span class="k">DAY</span><b>'+(gi+1)+'</b>'+(isDone?'<span class="ok">'+glyph('check')+'</span>':'')+'</div>'+
         '<div class="tx"><div class="t">'+(d.name||'Workout')+'</div>'+
         '<div class="m">'+(/^Day \d+$/.test(d.name||'')?'':'Day '+(gi+1)+' · ')+(d.ex?d.ex.length:0)+' exercises · '+p.dur+' min</div></div>'+

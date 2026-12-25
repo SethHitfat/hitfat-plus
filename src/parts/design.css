@@ -9488,3 +9488,15 @@ html body :is(.twb>b,.twq-t small,.twq-t b,.twn-k){font-family:'Archivo','Inter'
 .hpo.gym .hpo-fig{-webkit-filter:drop-shadow(0 6px 10px rgba(0,0,0,.6));filter:drop-shadow(0 6px 10px rgba(0,0,0,.6));}
 .hpo.gym .hpo-ph{-webkit-filter:contrast(1.08) brightness(.92);filter:contrast(1.08) brightness(.92);}
 .hpo.gym .hpo-ph{-webkit-mask-size:cover;mask-size:cover;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;}
+.hpo.gym.gr1{background:linear-gradient(rgba(8,8,10,.14),rgba(8,8,10,.14)),#101012 url('/img/p/tw-room-b.jpg') 50% 45%/cover no-repeat;}
+.hpo.gym.gr2{background:linear-gradient(rgba(8,8,10,.14),rgba(8,8,10,.14)),#101012 url('/img/p/tw-room-c.jpg') 50% 62%/cover no-repeat;}
+.hpo.hpo-br.gym .hpo-ph{-webkit-mask-size:138% auto;mask-size:138% auto;}
+.hrow .hpo.hpo-br.gym .hpo-ph{-webkit-mask-size:cover;mask-size:cover;}
+.pdx-hero .hpo-hero.gym .hpo-fig{-webkit-filter:drop-shadow(0 10px 18px rgba(0,0,0,.6));filter:drop-shadow(0 10px 18px rgba(0,0,0,.6));}
+.lib-p.gym{isolation:isolate;background:#101012 url('/img/p/tw-room.jpg') 50% 45%/cover no-repeat;}
+.lib-p.gym.gr1{background-image:url('/img/p/tw-room-b.jpg');}
+.lib-p.gym.gr2{background-image:url('/img/p/tw-room-c.jpg');background-position:50% 62%;}
+.lib-p>.lib-f{position:absolute;inset:0;z-index:-1;background:88% 20%/cover no-repeat;-webkit-mask:88% 20%/cover no-repeat;mask:88% 20%/cover no-repeat;filter:brightness(.94);}
+/* lying down: the floor comes up to meet them */
+.pdx-hero .hpo-hero.land.gym{background-size:cover,auto 175%;background-position:0 0,50% 100%;}
+.wkc,.wkc.today{background-position:50% 22%;}

@@ -176,8 +176,9 @@ function fplanCard(p){
    its own colour wherever it shows.
    (24 Dec 2026, Seth: "buat lagi lawa, lagi nampak canggih", after Ladder) the
    photo is shown as it was shot now, toned down a little, and the words sit
-   bottom left, off the face; no cut-out and no neon edge. The palette stays
-   for the posters that have no photo. See "Studio posters" in design.css. */
+   bottom left, off the face, and no neon edge. The palette stays for the
+   posters that have no photo. (25 Dec 2026) the cut-out is back, to stand the
+   athlete in the dark gym: see hpoRoom. See "Studio posters" in design.css. */
 const HPO_PAL={red:['#FF4A3D','#B3121B','#5E070C','#FFC21A'], orange:['#FF8A2A','#D9480F','#6A2604','#FFE14D'],
   magenta:['#F0509E','#9C1A72','#4A0A36','#3EE6CF'], charcoal:['#4A4A50','#151517','#000000','#E30613'],
   blue:['#4D78FF','#1B2FA8','#0E1A60','#3EE6CF'], purple:['#8A5CFF','#3A1C9C','#1E0F55','#FF4D8D'],
@@ -194,18 +195,18 @@ function hpoPal(p){
 /* the pictures that have a mask (img/p/mask/<picture>.png), by file name */
 const HPO_MASK=new Set(('wl30 sig1 sig2 sig3 sig4 fl30 lad4 men6 f40 core14 bws8 hiit4 min3 am21 reset12 mkb mdb mch m1 m2 m3 m4 '+
   'kb1 kb2 kb3 db1 db2 db3 bt1 bt2 ch1 ch2 tw1 tw2 p1 p2 p4 p5 p6 p7 p9 p10 p11 p12 p13 p14 p15 p16 p17 p18 p19 p20 '+
-  'p21 p22 p23 p24 p25 p26 p27 p28 p29 p30 p31 p32 p33 p34 c1 c2 c3 hx12 hx8 hxft mula').split(' '));
+  'p21 p22 p23 p24 p25 p26 p27 p28 p29 p30 p31 p32 p33 p34 c1 c2 c3 hx12 hx8 hxft mula br-beginner br-core br-equipment br-fatloss br-quick br-recovery br-strength').split(' '));
 function hpoPic(p){ return String(progImg(p)).split('/').pop().replace(/\.\w+(\?.*)?$/,''); }
 function hpoLen(p){ return p.len ? String(p.len).replace(/ sesi$/,' sessions') : typeof p.days==='number' ? p.days+' days' : p.oneTime ? progDays(p)+' days' : p.weeks ? (p.weeks.length===1?'1 week':p.weeks.length+' weeks') : p.dur+' min'; }
 /* the day a plan is on: the next one to train, as Home says it. Counting the days ticked off said Day 11 here and Day 12 there, around a rest day (24 Dec 2026) */
 function hpoDay(p,done){ const gi=p.weeks?nextSession(p):-1; return gi>=0?gi+1:done+1; }
 function hpoCard(p,o){
   o=o||{};
-  const c=hpoPal(p), pic=hpoPic(p), cut=hasPhoto(p) && HPO_MASK.has(pic);
+  const c=hpoPal(p), pic=hpoPic(p), cut=hasPhoto(p) && HPO_MASK.has(pic), gym=cut;
   const pos=hasPhoto(p)?(imgPos(p,o.wide?1.78:/hpo-sq/.test(o.cls||'')?.8:1.6,true)||'').replace(/;$/,''):'';
   const tot=typeof p.days==='number'?p.days:(p.weeks||p.oneTime)?progDays(p):0, done=tot?progDone(p.id):0, going=done>0&&done<tot, fin=tot>0&&done>=tot;
-  return '<div class="hpo'+(o.wide?' hpo-w':'')+(o.cls?' '+o.cls:'')+(cut?'':' hpo-flat')+'" onclick="openProgram(\''+p.id+'\')" style="--a:'+c[0]+';--b:'+c[1]+';--rim:'+c[3]+'">'+
-    (hasPhoto(p)?'<div class="hpo-fig"><div class="hpo-ph" style="background-image:url(\''+progImg(p)+'\')'+(pos?';'+pos:'')+(cut&&/\bgym\b/.test(o.cls||'')?hpoMask(pic,pos):'')+'"></div></div>':'')+
+  return '<div class="hpo'+(o.wide?' hpo-w':'')+(o.cls?' '+o.cls:'')+(gym?hpoRoom(p.id):'')+(cut?'':' hpo-flat')+'" onclick="openProgram(\''+p.id+'\')" style="--a:'+c[0]+';--b:'+c[1]+';--rim:'+c[3]+'">'+
+    (hasPhoto(p)?'<div class="hpo-fig"><div class="hpo-ph" style="background-image:url(\''+progImg(p)+'\')'+(pos?';'+pos:'')+(gym?hpoMask(pic,pos):'')+'"></div></div>':'')+
     (function(){ const L=o.len!==undefined?o.len:hpoLen(p), k=[o.kick,L].filter(Boolean).join(' · '); return k?'<span class="hpo-len">'+hesc(k)+'</span>':''; })()+lockTag(p)+(o.badge?'<span class="hpo-new">'+o.badge+'</span>':'')+
     '<div class="hpo-t'+(p.name.length>14?' sm':'')+'">'+hesc(p.name)+'</div>'+
     (going?'<div class="hpo-go"><span>'+(o.ms?(o.ms===true?'Hari':o.ms)+' '+(done+1)+' / '+tot:'Day '+hpoDay(p,done)+' of '+tot)+'</span><i><b style="width:'+Math.round(done/tot*100)+'%"></b></i></div>'
@@ -218,18 +219,21 @@ function hpoCard(p,o){
    big picture inside a program all match the cover that was tapped. A
    program with no studio photo gets its palette and a big faint glyph. */
 const HPO_GLY={'Fat Loss':'flame','Strength':'workout','Core':'target','Recovery':'leaf','Mobility':'leaf'};
-/* the same cut-out standing in the dark gym (25 Dec): the athlete's mask, laid exactly where the photo is */
+/* the athlete cut out by the photo's mask and stood in the dark gym (25 Dec 2026):
+   the mask is laid exactly where the photo is. Three corners of the one gym take
+   turns by program, so a page of posters is one place but not one picture. */
+function hpoRoom(id){ return ' gym gr'+String(id||'').split('').reduce((a,c)=>(a*31+c.charCodeAt(0))%99991,7)%3; }
 function hpoMask(pic,pos){
   const m='mask-image:url(/img/p/mask/'+pic+'.png);'+String(pos||'').replace(/background-/g,'mask-');
   return ';'+m+';'+m.replace(/mask-/g,'-webkit-mask-');
 }
 function hpoArt(p,o){
   o=o||{};
-  const c=hpoPal(p), pic=hpoPic(p), cut=hasPhoto(p) && HPO_MASK.has(pic);
+  const c=hpoPal(p), pic=hpoPic(p), cut=hasPhoto(p) && HPO_MASK.has(pic), gym=cut;
   const pos=hasPhoto(p)?(imgPos(p,o.ar||FA.row)||'').replace(/;$/,''):'';
-  const fig=cut?'<div class="hpo-fig"><div class="hpo-ph" style="background-image:url(\''+progImg(p)+'\')'+(pos?';'+pos:'')+(cut&&/\bgym\b/.test(o.cls||'')?hpoMask(pic,pos):'')+'"></div></div>'
+  const fig=cut?'<div class="hpo-fig"><div class="hpo-ph" style="background-image:url(\''+progImg(p)+'\')'+(pos?';'+pos:'')+(gym?hpoMask(pic,pos):'')+'"></div></div>'
            :'<span class="hpo-gly">'+glyph(HPO_GLY[p.goal]||'bolt')+'</span>';
-  return '<div class="hpo hpo-art'+(o.cls?' '+o.cls:'')+(cut?'':' hpo-flat')+'" style="--a:'+c[0]+';--b:'+c[1]+';--rim:'+c[3]+'">'+fig+'</div>';
+  return '<div class="hpo hpo-art'+(o.cls?' '+o.cls:'')+(gym?hpoRoom(p.id):'')+(cut?'':' hpo-flat')+'" style="--a:'+c[0]+';--b:'+c[1]+';--rim:'+c[3]+'">'+fig+'</div>';
 }
 /* any poster that is not a program (16 Oct): a title, a kicker, a foot line,
    a palette, and either a photo cut out by its mask or a big faint glyph */
@@ -249,8 +253,8 @@ const HPO_BR={'Fat Loss':'red','Strength':'charcoal','Core':'teal','Beginner':'b
 function hpoBrowse(a){
   const n=PROGRAMS.filter(p=>activityMatch(a.k,p)).length, c=HPO_PAL[HPO_BR[a.k]||'blue'];
   const pic=String(a.br||'').split('/').pop().replace(/\.\w+$/,''), cut=a.br && HPO_MASK.has(pic);
-  return '<div class="hpo hpo-sq hpo-br'+(cut?'':' hpo-flat')+'" onclick="openActivity(\''+a.k+'\')" style="--a:'+c[0]+';--b:'+c[1]+';--rim:'+c[3]+'">'+
-    (a.br?'<div class="hpo-fig"><div class="hpo-ph" style="background-image:url(\''+a.br+'\');background-position:92% 14%"></div></div>':'')+
+  return '<div class="hpo hpo-sq hpo-br'+(cut?hpoRoom(a.k):'')+(cut?'':' hpo-flat')+'" onclick="openActivity(\''+a.k+'\')" style="--a:'+c[0]+';--b:'+c[1]+';--rim:'+c[3]+'">'+
+    (a.br?'<div class="hpo-fig"><div class="hpo-ph" style="background-image:url(\''+a.br+'\');background-position:92% 14%'+(cut?hpoMask(pic,'background-position:92% 14%'):'')+'"></div></div>':'')+
     '<span class="hpo-len">'+n+' programs</span><div class="hpo-t">'+hesc(a.n)+'</div><span class="hpo-lv">'+hesc(a.s||'')+'</span></div>';
 }
 function madeForYou(){
@@ -337,8 +341,8 @@ function fqCard(){
   /* (16 Oct) a poster like the rest of Train: an athlete cut out on HITFAT red,
      the words big, the button that starts the four questions */
   const c=HPO_PAL.red, n=PROGRAMS.filter(p=>p.weeks).length;
-  return '<div class="hpo hpo-w hpo-fq fqcta" onclick="openFinder()" style="--a:'+c[0]+';--b:'+c[1]+';--rim:'+c[3]+'">'+
-    '<div class="hpo-fig"><div class="hpo-ph" style="background-image:url(\'/img/p/br-beginner.jpg\');background-position:80% 30%"></div></div>'+
+  return '<div class="hpo hpo-w hpo-fq fqcta gym" onclick="openFinder()" style="--a:'+c[0]+';--b:'+c[1]+';--rim:'+c[3]+'">'+
+    '<div class="hpo-fig"><div class="hpo-ph" style="background-image:url(\'/img/p/br-beginner.jpg\');background-position:80% 30%'+hpoMask('br-beginner','background-position:80% 30%')+'"></div></div>'+
     '<span class="hpo-len">4 questions · '+n+' programs</span>'+
     '<div class="hpo-t">Find my program</div>'+
     '<span class="hpo-lv">One match for your goal</span>'+
@@ -416,8 +420,8 @@ function fyMoreCard(p,goalKey,lvl){
     '<button class="go" aria-label="Start '+p.name+'" onclick="event.stopPropagation();playSingle(\''+p.id+'\')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button></div>';
 }
 /* a quick workout as one tidy row, like All Plans */
-function fyQuickRow(p,gym){
-  return '<div class="plr" onclick="openProgram(\''+p.id+'\')"><div class="th"'+(gym?' style="position:relative;overflow:hidden">'+hpoArt(p,{ar:1,cls:'gym'})+'</div>':' style="'+plThumb(p)+'"></div>')+
+function fyQuickRow(p){
+  return '<div class="plr" onclick="openProgram(\''+p.id+'\')"><div class="th"'+plTh(p)+'</div>'+
     '<div class="tx"><div class="eb">'+(p.goal||'Workout')+'</div><div class="t">'+p.name+'</div><div class="m">'+plMeta(p,fweekKit(p))+'</div></div>'+
     lockTag(p)+'<span class="ch">›</span></div>';
 }
@@ -489,7 +493,7 @@ function trForYou(){
     h+='<div class="hpo-stack">'+going.map(p=>twPlanCard(p,going.length>1,today)).join('')+'</div>';
   } else {
     h+=fsec('Find Your Plan','Four questions, one match.');
-    h+=fqCard().replace('hpo-fq','hpo-fq gym').replace('background-position:80% 30%','background-position:80% 30%'+hpoMask('br-beginner','background-position:80% 30%'));
+    h+=fqCard();
   }
   h+=twQuickHTML();
   h+=twRank('Strength','Strength')+twRank('Cardio & Fat Burn','Fat Loss')+twRank('Core & Abs','Core');
@@ -584,6 +588,8 @@ function plThumb(p){
   return 'background-image:url(\''+img+'\');background-size:'+(ar>=1?'auto '+Math.round(z*100)+'%':Math.round(z*100)+'% auto')+
     ';background-position:'+f[0]+'% '+Math.max(0,f[1]-6)+'%';
 }
+/* a row's thumbnail: the athlete in the gym, or the picture itself when it has no cut-out */
+function plTh(p){ return hasPhoto(p)&&HPO_MASK.has(hpoPic(p))&&!FBIG_IMG[p.id] ? ' style="position:relative;overflow:hidden">'+hpoArt(p,{ar:1}) : ' style="'+plThumb(p)+'">'; }
 const LV_DOT={Beginner:'#2E9E5B',Intermediate:'#E0A100',Advanced:'#E30613'};
 function plMeta(p,len){
   const lv=String(p.level||'');
@@ -594,7 +600,7 @@ function plRow(p){
   const wk=(p.weeks||[]).length, len=p.oneTime?(tot+' days'):wk+(wk===1?' week':' weeks');
   const eb=/^sig\d/.test(p.id)?'<b>HITFAT ORIGINAL</b> · '+(p.goal||''):(p.goal||'Program');
   return '<div class="plr" onclick="openProgram(\''+p.id+'\')">'+
-    '<div class="th" style="'+plThumb(p)+'"></div>'+
+    '<div class="th"'+plTh(p)+'</div>'+
     '<div class="tx"><div class="eb">'+eb+'</div><div class="t">'+p.name+'</div>'+
     '<div class="m">'+plMeta(p,len)+'</div>'+
     (on?'<div class="pb"><i style="width:'+Math.round(done/tot*100)+'%"></i></div>':'')+'</div>'+
@@ -641,8 +647,8 @@ function trPlans(){
   /* Build Your Own: the custom plan, a poster like the plans above it (24 Dec 2026) */
   const own=hasCustom(), cc=HPO_PAL.charcoal;
   h+=fsec('Build Your Own',own?'Change it any time. Your progress carries over.':'Your activities, your days, your equipment.');
-  h+='<div class="hpo hpo-w bldy" onclick="openCustom()" style="--a:'+cc[0]+';--b:'+cc[1]+';--rim:'+cc[3]+'">'+
-     '<div class="hpo-fig"><div class="hpo-ph" style="background-image:url(\'/img/p/br-'+(meWoman()?'equipment':'strength')+'.jpg\');background-position:80% 22%"></div></div>'+
+  h+='<div class="hpo hpo-w bldy gym" onclick="openCustom()" style="--a:'+cc[0]+';--b:'+cc[1]+';--rim:'+cc[3]+'">'+
+     '<div class="hpo-fig"><div class="hpo-ph" style="background-image:url(\'/img/p/br-'+(meWoman()?'equipment':'strength')+'.jpg\');background-position:80% 22%'+hpoMask('br-'+(meWoman()?'equipment':'strength'),'background-position:80% 22%')+'"></div></div>'+
      '<div class="hpo-t">'+(own?'Your Custom Plan':'Custom Plan')+'</div><span class="hpo-lv">'+(own?'Edit My Plan':'Pick what you like, we build the weeks')+'</span>'+
      '<button class="hpo-play hpo-btn" aria-label="'+(own?'Edit my plan':'Build your own plan')+'" onclick="event.stopPropagation();openCustom()">'+glyph('sliders')+'</button></div>'+
      (own?'<button class="bldy-x" onclick="cpDelete()">Delete this plan</button>':'');
@@ -667,10 +673,10 @@ function trLibrary(){
   const cat=[
     ['Workouts',singles.length+' sessions','One at a time',"openLibList('workouts')",w?'p30':'p27'],
     ['Programs',plans.length+' plans','Week by week',"openLibList('programs')",w?'p14':'p32'],
-    ['Exercises',libDB().filter(hasClip).length+' moves','Each with a video',"openLibrary()",w?'rh3':'p28'],
-    ['Collections',CHALLENGES.length+' challenges','With a finish line',"openLibList('collections')",w?'rh4':'p33']];
+    ['Exercises',libDB().filter(hasClip).length+' moves','Each with a video',"openLibrary()",w?'p23':'p28'],
+    ['Collections',CHALLENGES.length+' challenges','With a finish line',"openLibList('collections')",w?'p19':'p33']];
   let h='<div class="lib-cat">'+cat.map(c=>
-    '<div class="lib-p" onclick="'+c[3]+'" style="background-image:url(\'/img/p/'+c[4]+'.jpg\')"><small>'+c[1]+'</small><b>'+c[0]+'</b><span>'+c[2]+'</span></div>').join('')+'</div>';
+    '<div class="lib-p'+hpoRoom(c[0])+'" onclick="'+c[3]+'"><i class="lib-f" style="background-image:url(\'/img/p/'+c[4]+'.jpg\')'+hpoMask(c[4])+'"></i><small>'+c[1]+'</small><b>'+c[0]+'</b><span>'+c[2]+'</span></div>').join('')+'</div>';
   /* plans on the go, ready to pick up */
   if(going.length) h+=fsec('Continue','Pick up where you left off.')+'<div class="pl-list">'+going.map(plRow).join('')+'</div>';
   /* the member's own things */
@@ -696,7 +702,7 @@ function trLibrary(){
       const when=new Date(x.date); const d=isNaN(when)?'':when.toLocaleDateString('en-GB',{day:'numeric',month:'short'});
       return '<div class="fwr"'+(p?' onclick="openProgram(\''+p.id+'\')"':'')+'>'+
         /* a plan's days by the kind of training: its cover five times over said nothing (24 Dec 2026) */
-        '<div class="th" style="'+(p&&!p.weeks?'background-image:url(\''+progImg(p)+'\');'+thumbCrop(x.name||'',p):'background-image:url(\''+wkPic({name:x.name||''},0)+'\')')+'"></div>'+
+        (p&&!p.weeks?'<div class="th"'+plTh(p)+'</div>':'<div class="th" style="background:url(\''+trDayPic(x.name,0)+'\') 50% 24%/cover"></div>')+
         '<div class="tx"><div class="t">'+(x.name||'Workout')+'</div>'+
         '<div class="m">'+[d, x.mins?x.mins+' min':''].filter(Boolean).join(' · ')+(p&&p.name!==x.name?'<br>'+p.name:'')+'</div></div></div>';
     }).join('')+'</div>';
