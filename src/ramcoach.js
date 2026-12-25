@@ -139,8 +139,9 @@ var RC_WEEK=[
   {n:'Short but steady', e:'clean reps, not more reps', f:'Kemas, bukan banyak', d:'Malam makin panjang dengan ibadah. Pilih versi pendek bila perlu. Yang penting rentak tak putus.'},
   {n:'Carry it into Syawal', e:'clean reps, not more reps', f:'Kemas, bukan banyak', d:'Hari-hari terakhir. Kita kunci tabiat yang awak nak bawa ke Syawal.'}];
 var RC_WEEK_PREP={n:'Ready before Ramadhan', e:'learn the moves', f:'Kenal gerakan', d:'Lima minit sehari. Bila Ramadhan sampai, awak dah tahu semua gerakan.'};
+var RC_WEEK_EARLY={n:'Early Start', e:'start small', f:'Mula kecil', d:'Awak mula lebih awal daripada kebanyakan orang. Buat sedikit setiap hari, itu dah cukup.'};
 /* by stage of the road to Raya (ramroad.js): Start, Build, Shape, Shine, then the last two days */
-function rcWeek(k){ return k<0?RC_WEEK_PREP:RC_WEEK[k>=28?4:rrAt(k)]; }
+function rcWeek(k){ return k<-RAM_PREP?RC_WEEK_EARLY:k<0?RC_WEEK_PREP:RC_WEEK[k>=28?4:rrAt(k)]; }
 
 /* ── the fast is on right now ── */
 function rcFasting(){ if(ramPhase()!=='ram') return false; var T=ramTimes(), h=ramNowH(); return h>=T.imsak && h<T.maghrib; }
@@ -221,7 +222,23 @@ var RC_LEARN_PREP=[
   ['Masa sahur kita mengantuk dan tergesa-gesa. Kerja yang dah siap malam tadi memudahkan pilihan yang baik.','Sahur paling cepat siap?','Telur yang dah direbus semalam','Mula masak dari kosong',0,'Lima minit pun sempat.'],
   ['Tidur awal menjadikan bangun sahur lebih mudah.','Nak bangun sahur dengan segar?','Tidur lebih awal','Jaga sampai sahur',0,'Mula 30 minit lebih awal.'],
   ['Mencuba sekarang lebih selamat, sebab awak masih boleh berhenti, minum dan makan bila-bila masa.','Rasa pening masa mencuba?','Habiskan juga','Berhenti, minum dan makan',1,'Berhenti itu keputusan yang betul.']];
-function rcLearnOf(k){ return k<0?RC_LEARN_PREP[((k%7)+7)%7]:RC_LEARN[Math.min(k,RAM_DAYS-1)]; }
+/* one for each of RF_EARLY (ramadhan.js), in the same order */
+var RC_LEARN_EARLY=[
+  ['Tabiat yang kecil lebih mudah diulang, dan yang diulang itulah yang mengubah badan.','Mana lebih baik untuk mula?','Lima minit setiap hari','Dua jam sekali sebulan',0,'Yang kerap menang.'],
+  ['Air tiada kalori dan bantu isi perut sebelum makan.','Air mana dulu?','Air kosong','Teh ais',0,'Air manis boleh tunggu.'],
+  ['Genggam awak ikut saiz badan awak, jadi tak perlu penimbang dapur.','Satu genggam nasi itu ukuran apa?','Saiz penumbuk sendiri','Satu mangkuk besar',0,'Penumbuk sentiasa ada dengan awak.'],
+  ['Otot yang bergerak guna gula daripada makanan tadi sebagai tenaga.','Lepas makan malam, apa yang membantu?','Terus baring','Jalan perlahan 10 minit',1,'Perlahan pun dikira.'],
+  ['Protein lambat dihadam, dan otot perlukannya untuk pulih.','Mana ada lebih protein?','Dua biji telur','Dua keping biskut',0,'Telur antara yang paling mudah.'],
+  ['Cahaya skrin dan video yang tak habis-habis buat otak terus berjaga.','Nak tidur lebih awal?','Bawa telefon ke katil','Letak telefon jauh sikit',1,'Bila jauh, tangan pun lupa.'],
+  ['Sayur ada serat dan air, jadi kita kenyang dengan tenaga yang lebih sedikit.','Apa yang masuk pinggan dulu?','Sayur','Gorengan',0,'Yang dulu masuk, itulah yang paling banyak.'],
+  ['Janji dengan orang lain lebih susah nak dibatalkan daripada janji dengan diri sendiri.','Hari yang malas, apa membantu?','Tunggu semangat datang','Ada kawan yang menunggu',1,'Semangat datang lepas mula.'],
+  ['Duduk lama buat badan kaku. Bangun sekejap pun dah membantu.','Berapa kerap bangun masa kerja?','Setiap jam','Masa balik sahaja',0,'Satu minit pun jadi.'],
+  ['Minyak ada paling banyak tenaga untuk setiap sudu.','Mana lebih ringan?','Ikan goreng tepung','Ikan bakar',1,'Rasa masih sedap, minyak kurang.'],
+  ['Perut ambil lebih kurang 20 minit untuk beritahu otak yang ia dah penuh.','Nak tambah nasi?','Terus ambil','Tunggu sekejap dulu',1,'Selalunya rasa nak tambah itu hilang.'],
+  ['Berat boleh berubah sehari dua sebab air dan garam, bukan sebab lemak.','Mana lebih jelas tunjuk perubahan?','Baju yang sama','Penimbang setiap pagi',0,'Baju tak berubah, badan yang berubah.'],
+  ['Masa puasa ganti pun badan kurang air, sama macam Ramadhan.','Hari puasa ganti, pilih sesi apa?','Yang ringan','Yang paling berat',0,'Simpan yang kuat untuk hari lain.'],
+  ['Yang rosakkan kemajuan bukan satu hari yang tertinggal, tapi berhenti terus.','Semalam terlepas. Hari ini?','Buat dua kali ganda','Sambung macam biasa',1,'Tak perlu ganti, cuma sambung.']];
+function rcLearnOf(k){ return k<-RAM_PREP?RC_LEARN_EARLY[((k%14)+14)%14]:k<0?RC_LEARN_PREP[((k%7)+7)%7]:RC_LEARN[Math.min(k,RAM_DAYS-1)]; }
 function rcAnswers(){ var r=ramData(); return r.q||(r.q={}); }
 function rcAnswer(k,i){ rcAnswers()[k]=i; HF.save(); renderRam(); }
 /* ── which one are you: four people of HITFAT's own, and what the coach tells each.

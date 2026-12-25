@@ -34,7 +34,7 @@
 
 var RAM_LIVE=false, RAM_TESTERS=['sethnasser1991@gmail.com','hitfat91@gmail.com'];
 var RAM_DAY1=(typeof SC_RAMADAN!=='undefined' && SC_RAMADAN[0][0]) || '2027-02-08';
-var RAM_PREP=14, RAM_DAYS=30, RAM_SYAWAL=30, RAM_STEPS=6000;
+var RAM_PREP=14, RAM_EARLY=49, RAM_DAYS=30, RAM_SYAWAL=30, RAM_STEPS=6000;
 /* the program. RM79 now, RM99 after the launch (Seth, 24 Dec); 0 = not on sale. ramshop.js sells it */
 var RF_ID='ramfit', RF_NAME='RAMADHAN FIT 30', RF_SUB='30 hari kekal aktif dan sihat masa puasa', RF_SKU='prog_'+RF_ID, RF_PRICE=79, RF_WAS=99;
 /* the launch price ends when Prep starts (Seth, 25 Dec): RM99 from RF_RISE, Malaysia time. The page, landing-pay and pay-create hold the same date */
@@ -82,6 +82,24 @@ var RF_PREP=[
   ['Masak sekali, makan dua kali','Rebus beberapa biji telur sekali gus dan simpan dalam peti ais. Lauk malam ini, asingkan sebekas untuk esok. Sahur nanti tinggal panaskan.','Rebus telur untuk dua hari.'],
   ['Cuba sahur awal','Cuba bangun awal sekali dua sebelum Ramadhan supaya badan biasa dengan jadual sahur.','Tidur 30 minit lebih awal malam ini.'],
   ['Cuba sebelum sarapan','Minum segelas air, buat Prep 5 perlahan-lahan sebelum sarapan, kemudian makan macam biasa. Awak akan kenal rasa bergerak dengan perut kosong. Pening? Berhenti dan makan. Ada kencing manis atau makan ubat? Tanya doktor dulu.','Satu Prep 5 sebelum sarapan.']];
+
+/* Early Start (25 Dec 2026): whoever buys in January has something to do the same day, not from 25 January.
+   Fourteen small habits, before the fast: [title, why, the one thing to do today] */
+var RF_EARLY=[
+  ['Mula kecil','Tak perlu tunggu Isnin, tak perlu tunggu puasa. Lima minit hari ini lebih baik daripada sejam yang tak jadi.','Siapkan sesi hari ini.'],
+  ['Air dulu','Kadang-kadang rasa lapar itu sebenarnya dahaga. Biasakan minum sebelum makan.','Minum segelas air sebelum makan tengah hari dan makan malam.'],
+  ['Nasi ikut genggam','Awak tak perlu buang nasi. Cuma tahu berapa banyak: satu genggam penumbuk awak.','Ukur nasi malam ini guna genggam.'],
+  ['Jalan lepas makan','Sepuluh minit berjalan selepas makan buat badan rasa lebih ringan, dan langkah pun bertambah.','Jalan 10 minit selepas makan malam.'],
+  ['Lauk yang mengenyangkan','Telur, ikan, ayam, tauhu dan tempe bantu awak kenyang lebih lama.','Pastikan ada satu lauk protein setiap kali makan.'],
+  ['Tutup skrin awal','Bila kurang tidur, esoknya mudah rasa lapar dan malas bergerak.','Letak telefon 30 minit sebelum tidur.'],
+  ['Separuh pinggan sayur','Letak sayur dulu, baru nasi dan lauk. Pinggan nampak penuh, perut pun kenyang.','Satu waktu makan dengan separuh pinggan sayur.'],
+  ['Ajak seorang','Lebih mudah kekal bila ada kawan. Pasangan, anak atau kawan pejabat pun boleh.','Ajak seorang buat sesi hari ini dengan awak.'],
+  ['Curi langkah','Naik tangga satu tingkat, parkir jauh sikit, bangun setiap jam. Semuanya dikira.','Pilih tangga sekali hari ini.'],
+  ['Goreng ke bakar','Lauk yang sama, cara masak lain. Bakar, kukus atau sup guna kurang minyak.','Tukar satu lauk goreng hari ini.'],
+  ['Makan perlahan','Rasa kenyang datang lewat sedikit. Kalau laju, kita dah terlebih sebelum sempat rasa.','Letak sudu setiap beberapa suap.'],
+  ['Cuba baju raya','Penimbang naik turun setiap hari. Baju lebih jujur. Cuba satu yang sama, sekarang dan nanti.','Cuba sepasang baju raya dan tanda rasanya dalam Calendar.'],
+  ['Masih ada puasa ganti?','Lebih tenang masuk Ramadhan bila hutang puasa dah habis. Hari ganti nanti, buat sesi yang ringan sahaja.','Kira baki puasa ganti dan pilih harinya.'],
+  ['Terlepas sehari? Tak apa','Satu hari yang tertinggal tak rosakkan apa-apa. Sambung sahaja, tak perlu ganti dua kali.','Buat sesi hari ini, walaupun yang pendek.']];
 
 /* the state capitals, for the prayer times: [key, name, lat, lng] */
 var RAM_NEGERI=[
@@ -207,6 +225,8 @@ function ramSessKey(k){
   if(k==null) k=ramK();
   var ph=ramPhase(k);
   if(ph==='prep') return ramTier()==='fit'?'prepX':'prep';
+  /* Early Start: Prep 5 most days, and on three days the longer one of the level */
+  if(ph==='before') return !RF_WEEK.beg[((k%7)+7)%7] || !ramTier() || ramTier()==='walk' ? 'prep' : ramTier()==='fit' ? 'prepX' : 'first';
   if(ph!=='ram') return '';
   var t=ramTier(); if(!RF_WEEK[t]) return '';
   return rrSess(k,t,ramSlot().k==='pre');
@@ -260,7 +280,7 @@ function ramImg(p){ return '/img/mascot/anim/'+p+'.png'; }
 /* ── Home: the card ── */
 function ramBandData(){
   var ph=ramPhase(), k=ramK(), T=ramTimes(), h=ramNowH(), kick='', big='', sub='', at='';
-  if(ph==='before'){ kick='Ramadhan HITFAT 2027'; big='Ramadhan in '+rrN(-k,'day'); sub='Prep 5 starts '+ramNice(ramAdd(ramBase(),-RAM_PREP))+' · estimated'; at='Prep starts '+ramNice(ramAdd(ramBase(),-RAM_PREP)); }
+  if(ph==='before'){ kick='Early Start'; big='Ramadhan in '+rrN(-k,'day'); sub='Start small today · Prep from '+ramNice(ramAdd(ramBase(),-RAM_PREP)); at='Early Start is open'; }
   else if(ph==='prep'){ kick='Prep · Day '+(RAM_PREP+k+1)+' / '+RAM_PREP; big='Ramadhan in '+rrN(-k,'day'); sub=RAM_SESS[ramSessKey()].min+'-minute session today · '+ramNice(ramBase())+' (estimated)'; at='About '+ramNice(ramBase()); }
   else if(ph==='ram'){
     kick='Ramadhan · Day '+(k+1)+' / '+RAM_DAYS;
@@ -279,7 +299,7 @@ function ramBandData(){
 function ramBand(){
   var x=ramBandData(); if(!x) return '';
   var ph=ramPhase(), k=ramK(), T=ramTimes(), w=ruOfDay(k), lock=ruLock(w), ill=rcFeel()==='ill', p=ph==='ram'?(k+1)/RAM_DAYS*100:0, t='', m='', go='openRam()', b='Open';
-  if(ph==='before'){ t='Get ready early'; m='See how the 30 days work'; go="openRam('mula')"; }
+  if(ph==='before' && !ramTier()){ t='Start today'; m='Pick your level first'; go="openRam('mula')"; b='Start'; }
   else if(ph==='syawal'){ t='Puasa enam '+ramData().six.length+' / 6'; m='Raya Mode is open'; go="openRam('kal')"; }
   else if(ramTrained()){ t='Today’s workout'; m='Completed'; b=''; }
   else if(ill){ t='Rest today'; m='The plan waits for you'; }
@@ -383,7 +403,6 @@ function ramTrainHTML(){
   }
   h+='<div class="ram-warn">☀️ Cuaca Malaysia panas. Masa berpuasa, jangan latihan berat dan jangan latih di luar. Kalau tak boleh sebut satu ayat penuh, perlahankan. Rasa pening, loya atau berdebar: berhenti, duduk, dan berbuka jika perlu. Ada sakit atau ubat? Tanya doktor dulu.</div>';
   if(key) h+='<button class="ram-go" onclick="ramPlay()">'+glyph('play')+'Start '+RAM_SESS[key].n+' · '+ramMinutes(key,k)+' min</button>';
-  else if(ramPhase()==='before') h+='<div class="ram-note">Sesi bermula dengan Prep 5 minit pada '+ramNice(ramAdd(ramBase(),-RAM_PREP))+'.</div>';
   h+=ramBaraHTML('walk', t==='walk'?'Tak sempat latih pun takpe. Jalan ke surau pun dah kira langkah awak!':'Pilih waktu yang awak boleh kekal 30 hari. Konsisten lebih penting dari berat.');
   return h;
 }
@@ -440,7 +459,7 @@ function ramSettingsHTML(){
 
 
 /* ── RAMADHAN FIT 30: the day ── */
-function rfLessonOf(k){ return k<0 ? RF_PREP[((k%RF_PREP.length)+RF_PREP.length)%RF_PREP.length] : RF_LESSON[Math.min(k,RAM_DAYS-1)]; }
+function rfLessonOf(k){ return k<-RAM_PREP ? RF_EARLY[((k%14)+14)%14] : k<0 ? RF_PREP[((k%RF_PREP.length)+RF_PREP.length)%RF_PREP.length] : RF_LESSON[Math.min(k,RAM_DAYS-1)]; }
 function rfOpenDay(k){ ramPick=k; ramSeg='hari'; renderRam(); try{ $('screen').scrollTop=0; }catch(e){} }
 /* ══ The program laid out like a streaming program page (Seth, 27 Nov 2026:
    "konsep penyusunan semua kita tiru macam Beachbody on demand"): Start Here,

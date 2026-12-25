@@ -304,7 +304,7 @@ function rkPriv(){ ruSheet('k:priv'); }
 /* today, as it is written down: nothing to share until something is done */
 function rkWins(){
   if(rkHf()) return hcWins();
-  var k=ramK(), d=ramPhase()==='ram'?' · Day '+(k+1)+' / '+RAM_DAYS:ramPhase()==='prep'?' · Prep':'', w=ruOfDay(k), L=[];
+  var k=ramK(), d=ramPhase()==='ram'?' · Day '+(k+1)+' / '+RAM_DAYS:ramPhase()==='prep'?' · Prep':ramPhase()==='before'?' · Early Start':'', w=ruOfDay(k), L=[];
   if(ramTrained()) L.push((w?RAM_SESS[w.key].n:'Workout')+' done'+d+' 💪');
   if(rkCan() && +RK.hub.cheer.got) L.push('Got '+(+RK.hub.cheer.got)+(+RK.hub.cheer.got===1?' cheer':' cheers')+' today. Thank you, team 🔥');
   if(ramPhase()==='ram' && ramWaterN()>=6) L.push('6 / 6 glasses of water'+d+' 💧');
@@ -345,20 +345,22 @@ function rkSheetHTML(){
 }
 
 /* ── Coach Updates: each day's lesson as a post, the newest at the bottom ── */
-function rkToday(){ var p=ramPhase(); return p==='before'?-RAM_PREP:Math.min(ramK(),RAM_DAYS-1); }
-function rkKataNew(){ var p=ramPhase(); return (p==='ram'||p==='prep') && ramData().ku!==ramK(); }
+function rkToday(){ return Math.min(ramK(),RAM_DAYS-1); }
+/* the first post there is: this week's Early Start, or the first day of Prep */
+function rkFirst(){ var k=ramK(); return k<-RAM_PREP ? Math.min(k,-RAM_EARLY) : -RAM_PREP; }
+function rkKataNew(){ var p=ramPhase(); return (p==='ram'||p==='prep'||p==='before') && ramData().ku!==ramK(); }
 function rkPostHTML(k){
   var L=rfLessonOf(k), Q=rcLearnOf(k), w=rkFace()==='w', P=w?['w-hero','w-squat','w-stand','w-lunge','w-arm','w-side','w-butter']:['m-hero','m-ready-a','m-stand','m-legs','m-upper','m-full','m-reset-a'];
-  return '<div class="rk-pd"><b>'+ramDate(ramAdd(ramBase(),k)).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+'</b>'+(k<0?'Prep (bonus) · Day '+(RAM_PREP+k+1)+' / '+RAM_PREP:'Day '+(k+1)+' / '+RAM_DAYS)+'</div><article class="rk-post"><div class="ph" style="background-image:url(\'/img/p/ram/'+P[((k%7)+7)%7]+'.jpg\')"><span>'+(k<0?'Prep '+(RAM_PREP+k+1):'Day '+(k+1))+'</span></div>'+
+  return '<div class="rk-pd"><b>'+ramDate(ramAdd(ramBase(),k)).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+'</b>'+(k<-RAM_PREP?'Early Start · '+rrN(-k,'day')+' to Ramadhan':k<0?'Prep (bonus) · Day '+(RAM_PREP+k+1)+' / '+RAM_PREP:'Day '+(k+1)+' / '+RAM_DAYS)+'</div><article class="rk-post"><div class="ph" style="background-image:url(\'/img/p/ram/'+P[((k%7)+7)%7]+'.jpg\')"><span>'+(k<-RAM_PREP?'Early Start':k<0?'Prep '+(RAM_PREP+k+1):'Day '+(k+1))+'</span></div>'+
     '<h3 class="lx-w">'+hesc(L[0])+'</h3><p>'+hesc(L[1])+'</p><h4 class="lx-w">🌙 Why?</h4><p>'+hesc(Q[0])+'</p><h4 class="lx-w">🎯 Today’s mission</h4><ul><li>'+hesc(L[2])+'</li></ul></article>';
 }
 var _rkFrom=3;
 function rkKataHTML(){
   var to=rkToday(), h='', k, from;
-  if(ramPick!==null && ramPick!==ramK()) return '<div class="rk-kata">'+rkPostHTML(Math.max(-RAM_PREP,Math.min(ramPick,RAM_DAYS-1)))+'<button class="rk-old" onclick="ramPick=null;ramSet(\'kata\')">Back to today</button></div>';
+  if(ramPick!==null && ramPick!==ramK()) return '<div class="rk-kata">'+rkPostHTML(Math.max(rkFirst(),Math.min(ramPick,RAM_DAYS-1)))+'<button class="rk-old" onclick="ramPick=null;ramSet(\'kata\')">Back to today</button></div>';
   if(rkKataNew()){ ramData().ku=ramK(); HF.save(); }
-  from=Math.max(-RAM_PREP,to-_rkFrom+1);
-  if(from>-RAM_PREP) h+='<button class="rk-old" onclick="rkEarlier()">Earlier updates</button>';
+  from=Math.max(rkFirst(),to-_rkFrom+1);
+  if(from>rkFirst()) h+='<button class="rk-old" onclick="rkEarlier()">Earlier updates</button>';
   for(k=from;k<=to;k++) h+=rkPostHTML(k);
   return '<div class="rk-kata">'+h+'<button class="rk-ask" onclick="ramSet(\'dm\')">'+rkI('talk')+'A word with your coach'+ruI('go')+'</button></div>';
 }
@@ -369,14 +371,13 @@ function rkSay(t,k){ return '<div class="rk-m">'+rcFace()+'<div class="b"><div c
 function rkMe(t,undo){ return '<div class="rk-m me"><span class="rk-av">'+hesc(rkMyName().slice(0,2).toUpperCase())+(typeof hfPhoto==='function'&&hfPhoto()?'<img src="'+hesc(hfPhoto())+'" alt="" referrerpolicy="no-referrer" onerror="this.remove()">':'')+'</span><div class="b"><div class="n"><b>You</b>'+(undo?'<button onclick="'+undo+'">Change</button>':'')+'</div><div class="tx k-me"><span>'+hesc(t)+'</span></div></div></div>'; }
 /* which question is open: 'feel', then the quick check, then none */
 function rkStep(){
-  var p=ramPhase(), k=ramK(), a=rcAnswers()[k]; if(p!=='ram' && p!=='prep') return '';
+  var p=ramPhase(), k=ramK(), a=rcAnswers()[k]; if(p!=='ram' && p!=='prep' && p!=='before') return '';
   if(ruOfDay(k) && !ramTrained() && !rcFeel()) return 'feel';
   return a===0||a===1?'':'q';
 }
 function rkDmHTML(){
   var p=ramPhase(), k=ramK(), st=rkStep(), f=rcFeel(), a, Q, h='<div class="rk-list rk-dm"><div class="rk-d"><span>Today</span></div><div class="rk-auto">Pesanan harian yang coach tulis untuk awak. Nak jawapan terus? Tanya di Team Chat, atau secara peribadi.</div>', dy;
   if(p==='syawal'||p==='after') return h+rkSay('Tahniah, awak dah sampai ke Syawal. Makan perlahan, bergerak sikit setiap hari, dan sambung puasa enam bila bersedia. Penimbang naik minggu Raya? Sebahagian besarnya air, jadi jangan risau.')+'</div>';
-  if(p==='before') return h+rkSay(rcNote(-RAM_PREP))+rkSay('Kita mula pada '+ramNice(ramAdd(ramBase(),-RAM_PREP))+'. Saya tunggu di sini.')+'</div>';
   h+=rkSay(rcNote(k),rcWeek(k).n); if(p==='ram' && rcWho()) h+=rkSay(rcWhoTip(k),'For you');
   if(st==='feel') return h+rkSay(rcFeelLine())+'</div>';
   if(f){ RC_FEEL.forEach(function(x){ if(x[0]===f) h+=rkMe(x[1],ramTrained()?'':'rcSetFeel(null)'); }); h+=rkSay(rcFeelLine()); }
