@@ -9,6 +9,8 @@
    sees; a tester opens it from Edit Plan → Demo → Sales page. ES5. */
 var rfPeek=false;
 function rfShopOn(){ return !rfOwned() || rfPeek; }
+/* sold until the last day of Ramadhan: a 30-day fasting program is not sold in Syawal */
+function rfSelling(){ return ramK()<RAM_DAYS; }
 function rfPeekGo(){ rfPeek=true; renderRam(); try{ $('screen').scrollTop=0; }catch(e){} }
 function rfShopX(){ if(rfPeek){ rfPeek=false; ramSet('latih'); } else ramBack(); }
 function rfPriceHTML(){ return RF_PRICE ? '<b>RM'+RF_PRICE+'</b>'+(RF_WAS>RF_PRICE?'<s aria-label="Harga biasa RM'+RF_WAS+'">RM'+RF_WAS+'</s>':'') : ''; }
@@ -20,8 +22,16 @@ function rfShopHas(){ return [
   ['/img/p/bazar/percik.jpg','Bazar Mode','Pergi bazar macam biasa. Pilih 1 lauk, 1 kuih, 1 air, dan coach tunjuk cara makannya.'],
   ['/img/p/ram/w-stand.jpg','A coach every day','Satu pelajaran pendek dan satu misi sehari. Ada soalan? Tanya dalam Team Chat.'],
   ['/img/p/ram/m-raya.jpg','Ready for Raya','Kiraan 30 · 21 · 14 · 7. Workout baru dibuka ikut tarikh.']]; }
+/* the answer goes by the day it is read */
+function rfWhen(){
+  var k=ramK(), d='Ramadhan dijangka '+ramNice(ramBase())+', ikut pengumuman rasmi.';
+  if(k>=RAM_DAYS) return 'Ramadhan tahun ini dah tamat.';
+  if(k>=0) return 'Hari ini juga. Awak terus masuk Hari '+(k+1)+' bersama semua orang, dan hari sebelum ini masih boleh dibuka.';
+  if(k>=-RAM_PREP) return 'Hari ini juga. Prep 2 minggu dah bermula. '+d;
+  return 'Prep 2 minggu mula '+ramNice(ramAdd(ramBase(),-RAM_PREP))+'. '+d;
+}
 function rfShopQA(){ return [
-  ['Bila mula?','Prep 2 minggu mula '+ramNice(ramAdd(RAM_DAY1,-RAM_PREP))+'. Ramadhan dijangka '+ramNice(RAM_DAY1)+', ikut pengumuman rasmi.'],
+  ['Bila mula?',rfWhen()],
   ['Tak pernah bersenam. Boleh?','Boleh. Pilih Beginner: 10–12 minit, tiada lompat, coach tunjuk satu-satu.'],
   ['Perlu gym atau alat?','Tak perlu gym. Sesetengah sesi guna barang rumah: kerusi, beg galas atau botol air.'],
   ['Dah ada HITFAT+?','Program ini dijual berasingan. Tidak termasuk dalam langganan HITFAT+ atau All Access.'],
@@ -36,17 +46,18 @@ function rfSalesHTML(){
     '<div class="rs-facts"><div><b>30</b><span>days</span></div><div><b>'+RF_WK.length+'</b><span>workouts</span></div><div><b>3</b><span>levels</span></div></div>'+
     rfShopHas().map(function(x){ return '<div class="rs-has"><i style="background-image:url(\''+x[0]+'\')'+(x[3]?';background-position:'+x[3]:'')+'"></i><div><b>'+x[1]+'</b><span>'+x[2]+'</span></div></div>'; }).join('')+
     '<h2 class="rs-h">Pick your level</h2><div class="rs-lv">'+lv+'</div>'+
-    '<div class="rs-bonus"><b>Bonus: 2-week Prep</b><span>Sesi 5 minit sebelum puasa bermula, supaya badan dah sedia pada hari pertama.</span></div>'+
+    (ramK()<0?'<div class="rs-bonus"><b>Bonus: 2-week Prep</b><span>Sesi 5 minit sebelum puasa bermula, supaya badan dah sedia pada hari pertama.</span></div>':'')+
     '<h2 class="rs-h">Questions</h2><div class="rs-qa">'+rfShopQA().map(function(q){ return '<details><summary>'+q[0]+ruI('down')+'</summary><p>'+q[1]+'</p></details>'; }).join('')+'</div>'+
     '<p class="rs-fine">Bayaran selamat melalui Bayarcash: FPX atau DuitNow QR. Semua bayaran muktamad.</p>';
 }
 /* the button that stays at the bottom */
 function rfShopNav(){
   var el=$('ramnav'); if(!el) return;
+  if(!rfSelling() && !rfPeek){ el.innerHTML='<button class="lx-start off" disabled>Closed for this Ramadhan</button>'; return; }
   el.innerHTML='<button class="lx-start rs-buy" onclick="rfBuy()">'+(RF_PRICE?'Join now · RM'+RF_PRICE:rfPriceLabel())+'</button>';
 }
 function rfBuy(){
-  if(!ramLive()) return;
+  if(!ramLive() || (!rfSelling() && !rfPeek)) return;
   if(!RF_PRICE){ toast(RF_NAME+': harga akan diumumkan tidak lama lagi 🌙'); return; }
   startCheckout(RF_SKU);
 }
