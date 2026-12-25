@@ -499,7 +499,7 @@ function checkoutItem(sku){
   const sc=SCAN_PRODUCTS.filter(x=>x.sku===sku)[0];
   if(sc) return {name:'Meal '+sc.name, line:sc.note+' · no auto-renew', price:sc.price};
   if(sku===BUNDLE_SKU) return {name:'All Access', line:'Every program, yours for good', price:BUNDLE_PRICE};
-  if(sku===RF_SKU) return RF_PRICE ? {name:RF_NAME, line:'30 days · one payment', price:RF_PRICE} : null;
+  if(sku===RF_SKU) return RF_PRICE ? {name:RF_NAME, line:'30 days · one payment', price:rfPrice()} : null;
   const p=PROGRAMS.filter(x=>'prog_'+x.id===sku)[0];
   if(p && p.oneTime) return {name:p.name, line:p.sub+' · yours for good', price:programPrice(p)};
   return p ? {name:p.name, line:wks(p.weeks.length)+' program', price:programPrice(p)} : null;

@@ -196,6 +196,8 @@ Deno.serve(async (req: Request) => {
     const item = slug ? null : CATALOGUE[sku];
     if (!slug && !item) return json({ error: 'Unknown item.' }, 400);
     let price = item ? item.price : 0;
+    /* RAMADHAN FIT 30's launch price ends when its Prep starts, as in landing-pay's LAUNCH (build.py checks) */
+    if (sku === 'prog_ramfit' && Date.now() >= Date.parse('2027-01-25T00:00:00+08:00')) price = 99;
 
     const channel = CHANNELS.indexOf(Number(body?.channel)) > -1 ? Number(body.channel) : 1;
 

@@ -146,6 +146,13 @@ _pg = re.search(r"var DAY1='([\d-]+)', PRICE=(\d+), WAS=(\d+);", _rp).groups()
 _ap = (re.search(r"RAM_DAY1=.*?\|\| '([\d-]+)'", _ra).group(1),) + re.search(r'RF_PRICE=(\d+), RF_WAS=(\d+)', _ra).groups()
 if 'var PRICE=%s;' % _ap[1] not in open('../ramadhan/berjaya/index.html').read(): sys.exit('ramadhan/berjaya has another price')
 if _pg != _ap: sys.exit('ramadhan/index.html says %s, the app says %s' % (_pg, _ap))
+# ── and the day its launch price ends, in five places ──
+_rise = re.search(r"RF_RISE='([\d-]+)'", _ra).group(1)
+for _f, _w in (('../ramadhan/index.html', "RISE='%s'" % _rise),
+               ('../ramadhan/berjaya/index.html', "'%sT00:00:00+08:00')) PRICE=%s;" % (_rise, _ap[2])),
+               ('deploy/landing-pay/index.ts', "prog_ramfit: { until: '%sT00:00:00+08:00', after: %s }" % (_rise, _ap[2])),
+               ('deploy/pay-create/index.ts', "'%sT00:00:00+08:00')) price = %s;" % (_rise, _ap[2]))):
+    if _w not in open(_f).read(): sys.exit('%s: the Ramadhan price must rise to RM%s on %s' % (_f, _ap[2], _rise))
 # ── the dashboard copies must match their sources ──
 # deploy/dashboard/*.ts is what gets pasted into Supabase. A change to
 # pay-create or _shared that is not regenerated there ships the old code.

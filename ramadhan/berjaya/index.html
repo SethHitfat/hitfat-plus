@@ -50,6 +50,7 @@ h1{margin-top:20px;font:900 31px/1.05 Archivo,Inter,sans-serif;font-stretch:125%
 </main>
 <script>
 var PRICE=79;   /* checked against the app by src/build.py */
+if(Date.now()>=Date.parse('2027-01-25T00:00:00+08:00')) PRICE=99;
 var PIXEL_ID='1860516742038949', PAY_FN='https://ercvaagznsndvrewlvgt.supabase.co/functions/v1/landing-pay';
 var $=function(i){ return document.getElementById(i); };
 /* Bayarcash adds its own "?payment_intent_id=…" after ours, so every "?" is read as "&" */

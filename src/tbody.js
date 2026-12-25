@@ -5921,6 +5921,8 @@ print("\n── RAMADHAN HITFAT 2027 ──");
   HF.email='SethNasser1991@gmail.com';
   ok("30 lessons, each with a lesson and a mission; 7 Prep lessons", RF_LESSON.length===30 && RF_LESSON.every(function(l){ return l[0] && l[1].length>40 && l[2]; }) && RF_PREP.length===7);
   ok("RM79 now, RM99 after the launch, the same item at checkout", RF_PRICE===79 && RF_WAS===99 && checkoutItem('prog_ramfit').price===79 && checkoutItem('prog_ramfit').name===RF_NAME);
+  { const dn=Date.now, at=t=>{ Date.now=()=>Date.parse(t); }; at('2027-01-24T23:59:59+08:00'); const a=checkoutItem('prog_ramfit').price; at('2027-01-25T00:00:01+08:00'); const b=checkoutItem('prog_ramfit').price, h=rfPriceHTML(); Date.now=dn;
+    ok("RM79 until the last second of 24 January, RM99 after it and nothing struck through", a===79 && b===99 && h==='<b>RM99</b>'); }
   openRam('latih'); rfPeekGo(); ok("a tester can look at the sales page and come back", (document.getElementById('ramp-body').innerHTML||'').indexOf('rs-hero')>0 && (rfShopX(), (document.getElementById('ramp-body').innerHTML||'').indexOf('rs-hero')<0));
   /* Play on TV (24 Dec 2026, ramtv.js): testers only, and the TV is told what the phone shows */
   { const rt=ramTester, tl=tvLink, sent=[]; let L=null; tvLink=function(u,k,t,m,up){ L={up:true,topic:t,m:m,send:(e,p)=>{ sent.push([L.topic,e,p]); return true; },close(){},fresh(){}}; return L; };
