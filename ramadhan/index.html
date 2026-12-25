@@ -32,7 +32,7 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button{fon
 :focus-visible{outline:3px solid var(--lx);outline-offset:3px}.lt :focus-visible{outline-color:#0E0E0E}
 .w{max-width:1080px;margin:0 auto;padding:0 20px}
 .x{font-family:Archivo,Inter,sans-serif;font-stretch:125%;font-weight:900;text-transform:uppercase;letter-spacing:0;line-height:1.08}
-section{padding:58px 0;background:var(--bg)}
+section{padding:54px 0;background:var(--bg)}
 .lt{background:var(--lt);color:var(--ink)}
 /* one message a screen: a small line, then the big one */
 h2{font-weight:800;text-transform:uppercase;letter-spacing:.02em;line-height:1.06;font-size:clamp(37px,11.4vw,68px);text-wrap:balance}
@@ -64,8 +64,10 @@ section .btn{margin-top:34px}
 .pain figure:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 44%,#121212 78%)}
 .pain figcaption{position:absolute;z-index:2;left:12px;right:12px;bottom:14px;font-size:14.5px;line-height:1.35;color:#E2E2E2}
 .pain b{display:block;margin-bottom:4px;font-size:18px;line-height:1.15;font-weight:800;text-transform:uppercase;color:#fff}
-.turn{max-width:17em;margin:34px auto 0;font-size:23px;line-height:1.35;font-weight:700;text-wrap:balance}.turn em{font-style:normal;color:var(--lx)}
+.turn{max-width:17em;margin:34px auto 0;font-size:23px;line-height:1.35;font-weight:700;text-wrap:balance}.ans{max-width:420px;margin:24px auto 0;text-align:left;list-style:none;padding:0}.ans li{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:16px;background:var(--card);margin-top:8px;font-size:15.5px;line-height:1.4;color:#D6D6D6}.ans svg{flex:none;width:22px;height:22px;color:var(--lx)}.ans b{display:block;color:#fff;font-size:16.5px}
+.turn em{font-style:normal;color:var(--lx)}
 /* who made it, and people from the classes */
+.q1{max-width:420px;margin:32px auto 0}.q1 blockquote{font-size:23px;line-height:1.35;font-weight:700;color:var(--ink);text-wrap:balance}.q1 figcaption{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:16px;text-align:left;font-size:14.5px;color:#3F3F3F}.q1 img{width:44px;height:44px;border-radius:50%;object-fit:cover}.q1 b{display:block;color:var(--ink);font-size:16px}
 .who{display:flex;align-items:center;gap:16px;max-width:420px;margin:32px auto 0;padding:14px;border-radius:18px;background:#ECECEC;text-align:left}
 .who img{flex:none;width:84px;height:84px;border-radius:50%}.who b{display:block;font-size:20px;font-weight:800}.who span{font-size:15px;line-height:1.4;color:#3F3F3F}
 .since{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:420px;margin:10px auto 0}
@@ -126,7 +128,7 @@ section .btn{margin-top:34px}
 .num div{background:var(--card);border-radius:16px;padding:18px 12px;font-size:15px;line-height:1.35;color:#D6D6D6}.num b{display:block;font-size:46px;line-height:1.1;font-weight:800;color:var(--lx)}
 .gt{background:var(--card);border-radius:16px;padding:12px 20px;margin-top:10px;text-align:left}
 .gt h3{font-size:17px;font-weight:800;margin:10px 0 2px;padding-top:18px;border-top:1px solid var(--line);color:var(--lx)}
-.gt ul{list-style:none}.gt li{display:grid;grid-template-columns:22px 1fr;gap:12px;padding:10px 0;font-size:16.5px;line-height:1.4;font-weight:600}
+.gt h3:first-child{border:0;padding-top:4px}.gt ul{list-style:none}.gt li{display:grid;grid-template-columns:22px 1fr;gap:12px;padding:10px 0;font-size:16.5px;line-height:1.4;font-weight:600}
 .gt li svg{width:21px;height:21px;margin-top:1px;color:var(--lx)}
 /* on the light sections */
 .lt .num div,.lt .gt{background:#ECECEC;color:#3F3F3F}.lt .num b,.lt .gt li svg{color:var(--ink)}.lt .gt li{color:var(--ink)}.lt .gt h3{color:var(--ink);border-color:#CFCFCF}
@@ -202,10 +204,10 @@ section .btn{margin-top:34px}
   <picture><source media="(min-width:820px)" srcset="img/hero-w.webp"><img src="img/hero.webp" alt="Seorang wanita berbaju kurung dan seorang lelaki berbaju melayu, tersenyum yakin" width="1170" height="1464" fetchpriority="high"></picture>
   <div class="in">
     <h1>Raya ni, biar nampak wow</h1>
-    <p>Program 30 hari untuk turun berat cara sihat dan kekal fit sepanjang puasa. Workout 10 hingga 26 minit di rumah, menu sahur sampai berbuka, dan coach yang jaga awak.</p>
+    <p>30 hari turun berat cara sihat masa puasa. Workout dari 10 minit di rumah, dan masih makan nasi.</p>
     <button class="btn buy" id="b1" type="button">Join now · <span data-price>RM79</span></button>
     <p class="pl">Bayar sekali. FPX atau DuitNow.</p>
-    <ul class="chips"><li>Di rumah</li><li>Tanpa gym</li><li>Termasuk nasi</li></ul>
+    <ul class="chips"><li>Tanpa gym</li><li>Coach tunjuk</li><li>Lelaki &amp; wanita</li></ul>
   </div>
 </header>
 
@@ -214,8 +216,15 @@ section .btn{margin-top:34px}
   <div class="pain"><figure><img src="img/w1.webp" alt="Wanita tersenyum di depan cermin dengan baju kurung" loading="lazy" width="720" height="900"><figcaption><b>Baju raya muat</b>Selesa, kemas, yakin.</figcaption></figure><figure><img src="img/w2.webp" alt="Keluarga bergambar pagi raya" loading="lazy" width="720" height="900"><figcaption><b>Gambar raya cantik</b>Berdiri depan, senyum lebar.</figcaption></figure><figure><img src="img/w3.webp" alt="Ayah mendukung anak di taman" loading="lazy" width="720" height="900"><figcaption><b>Lebih bertenaga</b>Kerja, terawih, main dengan anak.</figcaption></figure><figure><img src="img/w4.webp" alt="Lelaki mengelap peluh selepas push up di rumah" loading="lazy" width="720" height="900"><figcaption><b>Kekal fit</b>Otot dan rentak tak hilang.</figcaption></figure></div>
 </div></section>
 
+<section id="masalah"><div class="w">
+  <h2><small>Tapi tiap kali puasa</small>Macam ni</h2>
+  <div class="pain"><figure><img src="img/p1.webp" alt="Lelaki keletihan di sofa selepas balik kerja" loading="lazy" width="720" height="900"><figcaption><b>Penat</b>Balik kerja, tenaga dah habis.</figcaption></figure><figure><img src="img/p2.webp" alt="Wanita bertudung melihat jam, kasut sukan di sebelah" loading="lazy" width="720" height="900"><figcaption><b>Tak tahu bila</b>Sebelum berbuka? Lepas terawih?</figcaption></figure><figure><img src="img/p3.webp" alt="Lelaki kekenyangan di depan meja penuh juadah" loading="lazy" width="720" height="900"><figcaption><b>Lapar mata</b>Air manis, kuih, bazar. Semua nak.</figcaption></figure><figure><img src="img/p4.webp" alt="Lelaki berbaju melayu kekenyangan di rumah terbuka" loading="lazy" width="720" height="900"><figcaption><b>Raya, naik balik</b>Rendang, lemang, rumah terbuka.</figcaption></figure></div>
+  <p class="turn">Kali ni, <em>dah ada jawapan.</em></p>
+  <ul class="ans"><li><svg aria-hidden="true"><use href="#ok"/></svg><span><b>Penat?</b>Mula 10 minit sahaja</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span><b>Tak tahu bila?</b>App tunjuk waktunya setiap hari</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span><b>Lapar mata?</b>Bazar Mode: 1 lauk, 1 kuih, 1 air</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span><b>Naik balik?</b>Raya Mode untuk rumah terbuka</span></li></ul>
+</div></section>
+
 <section class="lt" id="bukti"><div class="w">
-  <h2><small>Dibangunkan oleh HITFAT</small>Dari gym sebenar</h2>
+  <h2><small>Peserta kelas HITFAT</small>Dah buktikan</h2>
 </div>
   <div class="ba" tabindex="0" aria-label="Sebelum dan selepas peserta HITFAT">
     <figure><img src="img/t1.webp" alt="Sebelum dan selepas, Hafifah" loading="lazy" width="640" height="542"><figcaption><b>116 → 95 kg</b>Hafifah, peserta HITFAT</figcaption></figure>
@@ -224,23 +233,10 @@ section .btn{margin-top:34px}
     <figure><img src="img/t4.webp" alt="Sebelum dan selepas, peserta HITFAT" loading="lazy" width="640" height="542"><figcaption><b>120 → 103 kg</b>Peserta HITFAT</figcaption></figure>
   </div>
   <p class="w note">Mereka peserta kelas HITFAT, bukan pengguna program ini. Keputusan setiap orang berbeza.</p>
-  <div class="w"><div class="who"><img src="img/seth.webp" alt="Coach Seth" width="360" height="360" loading="lazy"><div><b>Coach Seth</b><span>Pengasas HITFAT. BSc Sport Science, UiTM.</span></div></div>
-  <div class="since"><div><b>2015</b>Mula program berat badan</div><div><b>2020</b>Buka gym HITFAT</div></div></div>
+  <div class="w"><figure class="q1"><blockquote>“Akhirnya raya haji ni saya dapat pakai baju raya lama. Alhamdulillah.”</blockquote><figcaption><img src="/start/img/testi/q-izzati.jpg" alt="" loading="lazy" width="120" height="120"><span><b>Izzati</b>HITFAT Kota Bharu</span></figcaption></figure>
+  <div class="who"><img src="img/seth.webp" alt="Coach Seth" width="360" height="360" loading="lazy"><div><b>Coach Seth</b><span>Pengasas HITFAT. BSc Sport Science, UiTM. Bantu orang turun berat sejak 2015.</span></div></div>
+</div>
 </section>
-
-<section id="masalah"><div class="w">
-  <h2><small>Tapi tiap kali puasa</small>Macam ni</h2>
-  <div class="pain"><figure><img src="img/p1.webp" alt="Lelaki keletihan di sofa selepas balik kerja" loading="lazy" width="720" height="900"><figcaption><b>Penat</b>Balik kerja, tenaga dah habis.</figcaption></figure><figure><img src="img/p2.webp" alt="Wanita bertudung melihat jam, kasut sukan di sebelah" loading="lazy" width="720" height="900"><figcaption><b>Tak tahu bila</b>Sebelum berbuka? Lepas terawih?</figcaption></figure><figure><img src="img/p3.webp" alt="Lelaki kekenyangan di depan meja penuh juadah" loading="lazy" width="720" height="900"><figcaption><b>Lapar mata</b>Air manis, kuih, bazar. Semua nak.</figcaption></figure><figure><img src="img/p4.webp" alt="Lelaki berbaju melayu kekenyangan di rumah terbuka" loading="lazy" width="720" height="900"><figcaption><b>Raya, naik balik</b>Rendang, lemang, rumah terbuka.</figcaption></figure></div>
-  <p class="turn">Puasa sahaja tak cukup. Awak perlukan <em>pelan makan dan gerak yang ikut waktu puasa.</em></p>
-</div></section>
-
-<section class="lt" id="dapat"><div class="w">
-  <h2>Apa awak dapat</h2>
-  <div class="num"><div><b>38</b>workout di rumah</div><div><b>34</b>hidangan makanan kita</div><div><b>30</b>pelajaran dan misi coach</div><div><b>22</b>makanan bazar</div></div>
-  <div class="gt"><ul><li><svg aria-hidden="true"><use href="#ok"/></svg><span>3 tahap: Beginner, Regular dan Fit</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Video dan suara coach untuk setiap gerakan</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>3 peringkat workout berkunci ke Raya</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Menu 30 hari: sahur, berbuka dan malam</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Sahur Kilat, siap dalam 10 minit</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Senarai barang dapur, siap dikira</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Team Chat, dan tanya coach secara peribadi</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Reset 8: regangan 8 minit untuk hari penat</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Waktu imsak dan berbuka ikut negeri (anggaran)</span></li></ul>
-    <h3>Bonus</h3><ul><li id="bprep"><svg aria-hidden="true"><use href="#ok"/></svg><span>2 minggu Prep sebelum puasa bermula</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Raya Mode untuk musim rumah terbuka</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Kalendar cetak, tampal di peti ais</span></li></ul></div>
-  <button class="btn buy" type="button">Join now · <span data-price>RM79</span></button>
-</div></section>
 
 <section id="sehari"><div class="w">
   <h2 class="m">Tahu apa nak buat, setiap hari</h2>
@@ -261,7 +257,7 @@ section .btn{margin-top:34px}
 </div></section>
 
 <section class="glow" id="kunci">
-  <div class="w"><h2><small>Workout yang kami</small>Kunci</h2><p class="sub">Dibuka ikut kiraan hari ke Raya. Tak boleh main sebelum tarikhnya.</p></div>
+  <div class="w"><h2><small>Makin dekat raya</small>Makin jadi</h2><p class="sub">Empat peringkat. Setiap satu terbuka bila raya makin dekat.</p></div>
   <div class="car" id="car" tabindex="0" aria-label="Empat peringkat"><article class="cd"><img src="img/start.webp" alt="" loading="lazy"><span>30 hari ke Raya</span><h3 class="x">Start</h3><p>Cari rentak badan dulu</p></article><article class="cd"><img src="img/build.webp" alt="" loading="lazy"><em><svg aria-hidden="true"><use href="#lock"/></svg>Dibuka 21 hari sebelum Raya</em><span>21 hari ke Raya</span><h3 class="x">Build</h3><p>Kuatkan kaki, punggung dan dada</p></article><article class="cd"><img src="img/shape.webp" alt="" loading="lazy"><em><svg aria-hidden="true"><use href="#lock"/></svg>Dibuka 14 hari sebelum Raya</em><span>14 hari ke Raya</span><h3 class="x">Shape</h3><p>Kemaskan perut dan postur</p></article><article class="cd"><img src="img/shine.webp" alt="" loading="lazy"><em><svg aria-hidden="true"><use href="#lock"/></svg>Dibuka 7 hari sebelum Raya</em><span>7 hari ke Raya</span><h3 class="x">Shine</h3><p>Pendek, penuh tenaga</p></article></div>
   <div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
 </section>
@@ -269,25 +265,23 @@ section .btn{margin-top:34px}
 <section class="lt" id="menu"><div class="w">
   <h2><small>Makanan kita</small>Termasuk nasi</h2>
   <div class="menu"><div><img src="img/m1.webp" alt="" loading="lazy" width="320" height="320"><p><i>Sahur</i><b>Sup Daging &amp; Sayur</b>Nasi 1 genggam, sayur 2 genggam</p></div><div><img src="img/m2.webp" alt="" loading="lazy" width="320" height="320"><p><i>Berbuka</i><b>Mi Sup Ayam</b>Kurma dan air dulu, lepas tu baru makan</p></div><div><img src="img/m3.webp" alt="" loading="lazy" width="320" height="320"><p><i>Malam</i><b>Yogurt &amp; Betik</b>Kalau lapar selepas terawih</p></div></div>
-  <p class="sub">Contoh satu hari daripada menu program. Ukur guna tapak tangan, tak perlu timbang. Di bazar pula:</p>
-  <div class="one"><div><b>1</b>lauk</div><div><b>1</b>kuih</div><div><b>1</b>air</div></div>
+  <p class="sub">Contoh satu hari daripada menu program. Ukur guna tapak tangan, tak perlu timbang.</p>
   <button class="btn buy" type="button">Join now · <span data-price>RM79</span></button>
 </div></section>
 
 <section id="kata"><div class="w"><h2><small>Peserta kelas HITFAT</small>Kata mereka</h2></div>
-  <div class="ba kt" tabindex="0" aria-label="Kata peserta kelas HITFAT"><figure><blockquote>“Akhirnya raya haji ni saya dapat pakai baju raya lama. Alhamdulillah.”</blockquote><figcaption><img src="/start/img/testi/q-izzati.jpg" alt="" loading="lazy" width="120" height="120"><span><b>Izzati</b>HITFAT Kota Bharu</span></figcaption></figure><figure><blockquote>“Kesan sampingan join HITFAT 6 dan HITFAT 7: saya mampu lari half marathon 21 km dua kali dalam 2 minggu…”</blockquote><figcaption><img src="/start/img/testi/q-amir.jpg" alt="" loading="lazy" width="120" height="120"><span><b>Amir</b>HITFAT Kuantan</span></figcaption></figure><figure><blockquote>“Saya rasa lain sangat, terutama badan dan pergerakan. Baju kurung saya banyak kena alter.”</blockquote><figcaption><img src="/start/img/testi/q-rara.jpg" alt="" loading="lazy" width="120" height="120"><span><b>Kak Rara</b>HITFAT Kota Bharu</span></figcaption></figure><figure><blockquote>“Saya suka HITFAT sebab coach HITFAT semua ada latar belakang Sains Sukan.”</blockquote><figcaption><img src="/start/img/testi/q-hartini.jpg" alt="" loading="lazy" width="120" height="120"><span><b>Hartini Baharudin</b>HITFAT Kuantan</span></figcaption></figure><figure><blockquote>“Workout dalam team HITFAT Gombak amat menyeronokkan.”</blockquote><figcaption><img src="/start/img/testi/q-shahrul.jpg" alt="" loading="lazy" width="120" height="120"><span><b>Shahrul Nizam</b>HITFAT Gombak</span></figcaption></figure></div>
+  <div class="ba kt" tabindex="0" aria-label="Kata peserta kelas HITFAT"><figure><blockquote>“Saya rasa lain sangat, terutama badan dan pergerakan. Baju kurung saya banyak kena alter.”</blockquote><figcaption><img src="/start/img/testi/q-rara.jpg" alt="" loading="lazy" width="120" height="120"><span><b>Kak Rara</b>HITFAT Kota Bharu</span></figcaption></figure><figure><blockquote>“Kesan sampingan join HITFAT 6 dan HITFAT 7: saya mampu lari half marathon 21 km dua kali dalam 2 minggu…”</blockquote><figcaption><img src="/start/img/testi/q-amir.jpg" alt="" loading="lazy" width="120" height="120"><span><b>Amir</b>HITFAT Kuantan</span></figcaption></figure><figure><blockquote>“Saya suka HITFAT sebab coach HITFAT semua ada latar belakang Sains Sukan.”</blockquote><figcaption><img src="/start/img/testi/q-hartini.jpg" alt="" loading="lazy" width="120" height="120"><span><b>Hartini Baharudin</b>HITFAT Kuantan</span></figcaption></figure><figure><blockquote>“Workout dalam team HITFAT Gombak amat menyeronokkan.”</blockquote><figcaption><img src="/start/img/testi/q-shahrul.jpg" alt="" loading="lazy" width="120" height="120"><span><b>Shahrul Nizam</b>HITFAT Gombak</span></figcaption></figure></div>
 </section>
 
-<section class="lt" id="sesuai"><div class="w">
-  <h2 class="m">Sesuai untuk saya?</h2>
-  <div class="fit"><div><h3>Sesuai kalau awak</h3><ul><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Nak turun berat sebelum raya, cara sihat</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Baru nak mula, atau dah lama berhenti</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Dah biasa bersenam dan tak nak hilang rentak</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Lebih selesa bersenam di rumah</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Nak makan makanan biasa, bukan diet pelik</span></li></ul></div>
-  <div class="nt"><h3>Kurang sesuai kalau awak</h3><ul><li><svg aria-hidden="true"><use href="#no"/></svg><span>Cari cara turun berat yang sangat cepat</span></li><li><svg aria-hidden="true"><use href="#no"/></svg><span>Nak coach peribadi pantau setiap hari</span></li><li><svg aria-hidden="true"><use href="#no"/></svg><span>Sedang hamil</span></li></ul></div></div>
+<section class="lt" id="dapat"><div class="w">
+  <h2><small>Sekali bayar</small>Semua ni awak dapat</h2>
+  <div class="num"><div><b>38</b>workout di rumah</div><div><b>34</b>hidangan makanan kita</div><div><b>30</b>pelajaran dan misi coach</div><div><b>22</b>makanan bazar</div></div>
+  <div class="gt"><h3>Untuk nampak wow raya</h3><ul><li><svg aria-hidden="true"><use href="#ok"/></svg><span>4 peringkat workout ke raya</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>3 tahap: Beginner, Regular dan Fit</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Video dan suara coach setiap gerakan</span></li></ul><h3>Untuk sihat sepanjang puasa</h3><ul><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Menu 30 hari: sahur, berbuka dan malam</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Sahur Kilat, siap dalam 10 minit</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Bazar Mode dan senarai barang dapur</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Waktu imsak dan berbuka ikut negeri (anggaran)</span></li></ul><h3>Supaya tak berhenti</h3><ul><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Team Chat, dan tanya coach secara peribadi</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Pelajaran dan misi coach setiap hari</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Reset 8: regangan 8 minit untuk hari penat</span></li></ul><h3>Bonus</h3><ul><li id="bprep"><svg aria-hidden="true"><use href="#ok"/></svg><span>2 minggu Prep sebelum puasa bermula</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Raya Mode untuk musim rumah terbuka</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Kalendar cetak, tampal di peti ais</span></li></ul></div>
 </div></section>
 
 <section id="harga"><div class="w">
-  <h2><small>Untuk 30 hari</small><span id="rate">Kurang RM3 sehari</span></h2>
-  <div class="tk"><div class="num"><div><b>38</b>workout</div><div><b>34</b>hidangan</div><div><b>30</b>pelajaran</div></div>
-  <p class="tb">Team Chat, Bazar Mode, senarai barang dapur, Raya Mode dan kalendar cetak</p>
+  <h2><small>Macam harga segelas air bazar</small><span id="rate">Kurang RM3 sehari</span></h2>
+  <div class="tk">
   <div class="big"><b data-price>RM79</b><s data-was aria-label="Harga biasa RM99">RM99</s></div>
   <p class="sub"><b id="till"></b>Bayar sekali, tiada bayaran bulanan.<span id="walk"></span></p>
   <button class="btn buy" id="b2" type="button">Join now · <span data-price>RM79</span></button>
@@ -299,13 +293,19 @@ section .btn{margin-top:34px}
   </div>
 </div></section>
 
+<section class="lt" id="sesuai"><div class="w">
+  <h2 class="m">Sesuai untuk saya?</h2>
+  <div class="fit"><div><h3>Sesuai kalau awak</h3><ul><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Nak turun berat sebelum raya, cara sihat</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Baru nak mula, atau dah lama berhenti</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Dah biasa bersenam dan tak nak hilang rentak</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Lebih selesa bersenam di rumah</span></li><li><svg aria-hidden="true"><use href="#ok"/></svg><span>Nak makan makanan biasa, bukan diet pelik</span></li></ul></div>
+  <div class="nt"><h3>Kurang sesuai kalau awak</h3><ul><li><svg aria-hidden="true"><use href="#no"/></svg><span>Cari cara turun berat yang sangat cepat</span></li><li><svg aria-hidden="true"><use href="#no"/></svg><span>Nak coach peribadi pantau setiap hari</span></li><li><svg aria-hidden="true"><use href="#no"/></svg><span>Sedang hamil</span></li></ul></div></div>
+</div></section>
+
 <section class="lt"><div class="w">
   <h2 class="m qh">Ada soalan?</h2>
   <div class="qa"><details><summary>Bila mula?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p data-start></p></details><details><summary>Tak pernah bersenam. Boleh?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Boleh. Pilih Beginner: 10 hingga 12 minit, tiada lompat, coach tunjuk satu-satu.</p></details><details><summary>Bila nak bersenam kalau puasa?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Yang ringan boleh sebelum berbuka. Yang berat hanya selepas berbuka, dan app kunci sampai waktunya.</p></details><details><summary>Otot saya akan hilang?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Latih beberapa kali seminggu, makan protein masa sahur dan berbuka, dan jaga tidur. Itu bantu kekalkan otot. Bulan ini sasaran kita kekalkan, bukan pecah rekod.</p></details><details><summary>Berapa kilo boleh turun?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Kami tak janji nombor. Kajian tunjuk puasa sahaja biasanya turun lebih kurang 1 kg, dan selalunya naik semula selepas raya. Sebab itu kita jaga makan, gerakan dan musim raya sekali.</p></details><details><summary>Lutut saya sakit. Boleh?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Beginner tiada lompat langsung. Tapi kalau lutut sakit, tanya doktor atau ahli fisio dulu.</p></details><details><summary>Perlu alat?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Tuala, kerusi, botol air dan beg galas sahaja.</p></details><details><summary>Datang haid atau menyusu?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Ada jawapan khas dalam app untuk haid, menyusu dan selepas bersalin. Kalau hamil, menyusu atau baru bersalin, tanya doktor dulu sebelum mula atau berpuasa.</p></details><details><summary>Macam mana nak masuk selepas bayar?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Buka app dan log masuk guna emel yang sama masa bayar. Program terus dibuka.</p></details><details><summary>Boleh guna iPhone dan Android?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Boleh. App dibuka terus di pelayar telefon, dan boleh disimpan di skrin utama.</p></details><details><summary>Dah ada HITFAT+?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Program ini dijual berasingan. Ia tidak termasuk dalam langganan HITFAT+ atau All Access.</p></details><details><summary>Boleh minta bayaran balik?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Semua bayaran muktamad. Baca <a href="/refund" style="text-decoration:underline">polisi bayaran balik</a> dulu, atau tanya kami di WhatsApp sebelum bayar.</p></details></div>
 </div></section>
 
 <section class="lt end" style="padding-top:0">
-  <div class="w"><h2><small>Ramadhan kali ini</small>Kita buat sama-sama</h2><button class="btn buy" type="button">Join now · <span data-price>RM79</span></button></div>
+  <div class="w"><h2><small>Raya tetap datang</small>Kali ni awak sedia</h2><button class="btn buy" type="button">Join now · <span data-price>RM79</span></button></div>
   <img src="img/team.webp" alt="Enam orang dewasa pelbagai umur tersenyum" loading="lazy" width="1500" height="1122">
 </section>
 
