@@ -208,6 +208,8 @@ function scBurnIsPlan(){ return !scPlanNext() && typeof wlOwned==='function' && 
 function scPlanHTML(){
   /* (26 Nov 2026) Ramadhan HITFAT's red band sits right above the plan */
   var ramTop=(typeof ramHomeCard==='function')?ramHomeCard():'';
+  /* (25 Dec 2026) the HYROX Race Team preview, for the testers only */
+  if(typeof hxtHomeCard==='function') ramTop+=hxtHomeCard();
   var rows=[], mt=null, dy=scDaily(), pn=scPlanNext(), p=pn&&pn.p, gi=pn&&pn.gi, at=pn&&pn.at;
   if(scBurnIsPlan())
     return '<div class="scx-plan">'+ramTop+fsec("Today's Plan",'')+wlHomeCard()+
