@@ -73,19 +73,36 @@ section .btn{margin-top:34px}
 .since{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:420px;margin:10px auto 0}
 .since div{background:#ECECEC;border-radius:16px;padding:16px 10px;font-size:14.5px;line-height:1.35;color:#3F3F3F}.since b{display:block;font-size:28px;line-height:1.2;color:var(--ink)}
 .kt figure{display:flex;flex-direction:column;justify-content:space-between;gap:20px;flex-basis:min(78vw,310px);padding:22px 20px;border-radius:18px;background:var(--card)}
+.lt .kt figure{background:#ECECEC}.lt .kt blockquote,.lt .kt figcaption b{color:var(--ink)}.lt .kt figcaption{color:var(--imut)}
 .kt blockquote{font-size:18.5px;line-height:1.4;font-weight:600;color:#fff}
 .kt figcaption{display:flex;align-items:center;gap:12px;color:var(--mut)}.kt figcaption img{width:46px;height:46px;border-radius:50%;object-fit:cover}.kt figcaption b{margin:0;font-size:16px;color:#fff}
 .ba{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:36px;padding:0 max(20px,calc(50vw - 540px));scroll-padding:0 20px;scrollbar-width:none}.ba::-webkit-scrollbar{display:none}
 .ba figure{flex:0 0 min(74vw,300px);scroll-snap-align:start;text-align:left;font-size:14.5px;color:var(--imut)}
 .ba img{width:100%;height:auto;border-radius:14px}.ba b{display:block;margin-top:10px;font-size:19px;color:var(--ink)}
 .note{margin-top:22px;font-size:14.5px;color:var(--imut)}
-/* the coaches' own clips, playing */
-.clips{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:540px;margin:40px auto 0}
-.clips figure{position:relative;aspect-ratio:9/15;border-radius:18px;overflow:hidden;background:#1B1B1B}
-.clips img{width:100%;height:100%;object-fit:cover;object-position:50% 70%}
-.clips iframe{position:absolute;left:0;bottom:0;width:100%;aspect-ratio:9/16;border:0;opacity:0;transition:opacity .4s;pointer-events:none}.clips iframe.on{opacity:1}
-.clips figure:after{content:"";position:absolute;inset:auto 0 0;height:42%;z-index:1;background:linear-gradient(transparent,rgba(0,0,0,.85));pointer-events:none}
-.clips figcaption{position:absolute;z-index:2;left:12px;right:12px;bottom:13px;text-align:left;font-size:13.5px;line-height:1.35;color:#E2E2E2}.clips b{display:block;font-size:17px;font-weight:800;color:#fff}
+.wow{background:radial-gradient(80% 520px at 50% 560px,#33391a,transparent),var(--bg)}
+.co2{display:inline-flex;gap:4px;margin:30px auto 0;padding:4px;border-radius:999px;background:#232323}
+.co2 button{border:0;background:none;min-height:44px;padding:0 18px;border-radius:999px;font-size:15px;font-weight:700;color:var(--mut)}.co2 button[aria-pressed=true]{background:var(--lx);color:#0E0E0E}
+.ph.wop{--w:min(76vw,310px);--u:calc((var(--w) - 16px)/393);width:var(--w);margin:28px auto 0;padding:8px;border-radius:46px}
+.ph.wop .st{border-radius:39px;isolation:isolate}
+.pg{position:absolute;inset:0;opacity:0;visibility:hidden;transform:scale(1.04);transition:opacity .4s,transform .5s,visibility 0s .4s}.pg.on{opacity:1;visibility:visible;transform:none;transition:opacity .4s,transform .5s}
+.ph.wop .pg>img{position:absolute;inset:0;width:100%;height:100%;opacity:1;border-radius:0;transition:none}
+.ph.wop .pg>img.cv,.pv iframe{height:auto;aspect-ratio:9/16;inset:0 0 auto;object-fit:cover}
+.pv iframe{position:absolute;left:0;top:0;width:100%;border:0;opacity:0;transition:opacity .4s;pointer-events:none}.pv iframe.on{opacity:1}
+.pv:before{content:"";position:absolute;inset:0 0 auto;height:30%;z-index:1;background:linear-gradient(rgba(0,0,0,.82),rgba(0,0,0,.5) 55%,transparent)}.ph.wop .pv>img:not(.cv),.pv>.say,.pv>svg,.pv>time{z-index:2}
+.say{position:absolute;left:calc(var(--u)*20);right:calc(var(--u)*20);top:calc(var(--u)*111);display:flex;gap:calc(var(--u)*11);align-items:center;padding:calc(var(--u)*11);border-radius:calc(var(--u)*20);background:rgba(12,12,14,.74);text-align:left;color:#fff;line-height:1.3}
+.ph.wop .say img{position:static;opacity:1;width:calc(var(--u)*36);height:calc(var(--u)*36);border-radius:50%;flex:none;object-fit:cover}
+.say b{display:block;font-size:calc(var(--u)*13);font-weight:500;color:#B9B9BE}.say em{display:block;font-style:normal;font-weight:600;font-size:calc(var(--u)*16);min-height:2.6em}
+.pv svg{position:absolute;left:calc(var(--u)*20);top:calc(var(--u)*738);width:calc(var(--u)*100);height:calc(var(--u)*100);transform:rotate(-90deg)}
+.pv circle{fill:none;stroke:var(--lx);stroke-width:10;stroke-linecap:round;stroke-dasharray:100}
+.pv time{position:absolute;left:calc(var(--u)*20);width:calc(var(--u)*100);top:calc(var(--u)*768);text-align:center;font-size:calc(var(--u)*32);line-height:calc(var(--u)*40);font-weight:800;letter-spacing:-.02em;color:#fff;font-variant-numeric:tabular-nums}
+.tp{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;border:3px solid #fff;background:rgba(255,255,255,.28);animation:tp 1.5s ease-out infinite}
+@keyframes tp{0%{transform:scale(.5);opacity:0}35%{opacity:1}100%{transform:scale(1.25);opacity:0}}
+.nx{border:0;padding:0;position:absolute;inset:0;z-index:3;width:100%;height:100%;background:none;border-radius:inherit;-webkit-tap-highlight-color:transparent}
+.bars{display:flex;gap:6px;width:min(76vw,310px);margin:20px auto 0}.bars button{flex:1;border:0;padding:0;min-height:44px;background:none}.bars i{display:block;height:5px;border-radius:9px;background:#3A3A3A;transition:background .3s}.bars button.on i{background:var(--lx)}
+.cap{margin:2px auto 0;min-height:4.6em}.cap b{display:block;font-size:22px;font-weight:800;line-height:1.25}.cap span{display:block;margin-top:6px;color:var(--mut)}
+.tru{margin-top:8px;font-size:14px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){.tp{animation:none;opacity:.8}.pg,.pg.on{transition:none}}
 /* the phone in its ring */
 .ring{position:relative;width:min(88vw,360px);margin:54px auto 0;padding-top:0}
 .ring:before{content:"";position:absolute;left:50%;top:18%;width:100%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:#191919;border:11px solid #262626}
@@ -97,6 +114,7 @@ section .btn{margin-top:34px}
 .tm button{border:1.5px solid transparent;background:#262626;border-radius:999px;min-height:44px;padding:0 15px;font-size:14.5px;font-weight:600}
 .tm button[aria-pressed=true]{border-color:var(--lx);color:var(--lx)}
 /* the three levels */
+.wow .lv div{background:#232323}.wow .lv i{color:var(--mut)}
 .lv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:560px;margin:34px auto 0}
 .lv div{background:#ECECEC;border-radius:16px;padding:18px 6px}
 .lv b{display:block;font-size:16px;font-weight:800}.lv i{display:block;margin-top:4px;font-style:normal;font-size:14.5px;color:var(--imut)}
@@ -237,24 +255,25 @@ section .btn{margin-top:34px}
 </div>
 </section>
 
-<section id="sehari"><div class="w">
-  <h2 class="m">Tahu apa nak buat, setiap hari</h2>
-  <div class="ring"><div class="ph"><div class="st" id="day">
-    <img class="on" src="img/a-sahur.webp" alt="Skrin app: menu sahur Sup Daging dan Sayur" loading="lazy"><img src="img/a-bazar.webp" alt="Skrin app: Bazar Mode dengan lauk, kuih dan air" loading="lazy"><img src="img/a-iftar.webp" alt="Skrin app: menu berbuka Mi Sup Ayam" loading="lazy"><img src="img/a-malam.webp" alt="Skrin app: workout Build 20 dengan senarai gerakan" loading="lazy">
-  </div></div></div>
-  <div class="tm" id="tm" role="group" aria-label="Pilih waktu"><button type="button" aria-pressed="true">Sahur</button><button type="button" aria-pressed="false">Petang</button><button type="button" aria-pressed="false">Berbuka</button><button type="button" aria-pressed="false">Malam</button></div>
-  <p class="sub" id="dayt" style="margin-top:0;min-height:3.1em">Menu sahur dah ada. Bangun, tengok, masak.</p>
-  <button class="btn buy" type="button">Join now · <span data-price>RM79</span></button>
-</div></section>
 
-<section class="lt" id="coach"><div class="w">
-  <h2><small>Coach sebenar tunjuk</small>Setiap gerakan</h2>
-  <div class="clips"><figure data-v="1239746360"><img src="img/c-w.webp" alt="Coach wanita HITFAT membuat knee push-up" loading="lazy" width="540" height="960"><figcaption><b>Knee Push Ups</b>Coach untuk wanita</figcaption></figure><figure data-v="1183237125"><img src="img/c-m.webp" alt="Coach lelaki HITFAT membuat squat" loading="lazy" width="540" height="960"><figcaption><b>Squat Pause</b>Coach untuk lelaki</figcaption></figure></div>
-  <p class="sub">Tekan Start, ikut coach, siap. Pilih tahap yang sesuai dengan awak:</p>
+
+<section class="wow" id="coach"><div class="w">
+  <h2><small>Buka app, tekan Start</small>Coach ajar awak</h2>
+  <div class="co2" role="group" aria-label="Pilih coach"><button type="button" aria-pressed="true" data-c="w">Coach wanita</button><button type="button" aria-pressed="false" data-c="m">Coach lelaki</button></div>
+  <div class="ph wop" id="wo"><div class="st">
+    <div class="pg on"><img src="img/kw1.webp" alt="Skrin app: workout hari ini, Build" loading="lazy" width="600" height="1298"><i class="tp" style="left:81.5%;top:85.2%"></i></div>
+    <div class="pg"><img src="img/kw2.webp" alt="Skrin app: halaman workout dengan butang Start workout" loading="lazy" width="600" height="1298"><i class="tp" style="left:50%;top:89.6%"></i></div>
+    <div class="pg pv"><img class="cv" src="img/c-w.webp" alt="Coach HITFAT menunjukkan gerakan di gym" loading="lazy" width="540" height="960"><img src="img/kw3.webp" alt="" loading="lazy" width="600" height="1298"><p class="say"><img src="/img/p/ram/coach-w.jpg" alt="" loading="lazy" width="72" height="72"><span><b></b><em></em></span></p><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" pathLength="100"/></svg><time aria-hidden="true">0:29</time></div>
+    <div class="pg"><img src="img/kw4.webp" alt="Skrin app: Session done, Bara meraikan" loading="lazy" width="600" height="1298"></div>
+    <div class="pg"><img src="img/kw5.webp" alt="Skrin app: 21 hari ke raya, tahap Build dibuka" loading="lazy" width="600" height="1298"><i class="tp" style="left:50%;top:93.7%"></i></div>
+    <button type="button" class="nx" id="wonx" aria-label="Skrin seterusnya"></button>
+  </div></div>
+  <div class="bars" id="wob" role="group" aria-label="Langkah workout"><button type="button" aria-label="Hari ini"><i></i></button><button type="button" aria-label="Workout"><i></i></button><button type="button" aria-label="Coach"><i></i></button><button type="button" aria-label="Siap"><i></i></button><button type="button" aria-label="Tahap baru"><i></i></button></div>
+  <p class="cap"><b id="wot">Workout hari ini dah tunggu</b><span id="wos">Tak perlu fikir nak buat apa.</span></p>
+  <p class="tru">Skrin app sebenar. Coach sebenar, dirakam di gym HITFAT.</p>
   <div class="lv"><div><b>Beginner</b><i>10–12 min</i></div><div><b>Regular</b><i>20 min</i></div><div><b>Fit</b><i>26 min</i></div></div>
   <button class="btn buy" type="button">Join now · <span data-price>RM79</span></button>
 </div></section>
-
 <section class="glow" id="kunci">
   <div class="w"><h2><small>Makin dekat raya</small>Makin jadi</h2><p class="sub">Empat peringkat. Setiap satu terbuka bila raya makin dekat.</p></div>
   <div class="car" id="car" tabindex="0" aria-label="Empat peringkat"><article class="cd"><img src="img/start.webp" alt="" loading="lazy"><span>30 hari ke Raya</span><h3 class="x">Start</h3><p>Cari rentak badan dulu</p></article><article class="cd"><img src="img/build.webp" alt="" loading="lazy"><em><svg aria-hidden="true"><use href="#lock"/></svg>Dibuka 21 hari sebelum Raya</em><span>21 hari ke Raya</span><h3 class="x">Build</h3><p>Kuatkan kaki, punggung dan dada</p></article><article class="cd"><img src="img/shape.webp" alt="" loading="lazy"><em><svg aria-hidden="true"><use href="#lock"/></svg>Dibuka 14 hari sebelum Raya</em><span>14 hari ke Raya</span><h3 class="x">Shape</h3><p>Kemaskan perut dan postur</p></article><article class="cd"><img src="img/shine.webp" alt="" loading="lazy"><em><svg aria-hidden="true"><use href="#lock"/></svg>Dibuka 7 hari sebelum Raya</em><span>7 hari ke Raya</span><h3 class="x">Shine</h3><p>Pendek, penuh tenaga</p></article></div>
@@ -268,7 +287,16 @@ section .btn{margin-top:34px}
   <button class="btn buy" type="button">Join now · <span data-price>RM79</span></button>
 </div></section>
 
-<section id="kata"><div class="w"><h2><small>Peserta kelas HITFAT</small>Kata mereka</h2></div>
+<section id="sehari"><div class="w">
+  <h2 class="m">Tahu apa nak buat, setiap hari</h2>
+  <div class="ring"><div class="ph"><div class="st" id="day">
+    <img class="on" src="img/a-sahur.webp" alt="Skrin app: menu sahur Sup Daging dan Sayur" loading="lazy"><img src="img/a-bazar.webp" alt="Skrin app: Bazar Mode dengan lauk, kuih dan air" loading="lazy"><img src="img/a-iftar.webp" alt="Skrin app: menu berbuka Mi Sup Ayam" loading="lazy"><img src="img/a-malam.webp" alt="Skrin app: workout Build 20 dengan senarai gerakan" loading="lazy">
+  </div></div></div>
+  <div class="tm" id="tm" role="group" aria-label="Pilih waktu"><button type="button" aria-pressed="true">Sahur</button><button type="button" aria-pressed="false">Petang</button><button type="button" aria-pressed="false">Berbuka</button><button type="button" aria-pressed="false">Malam</button></div>
+  <p class="sub" id="dayt" style="margin-top:0;min-height:3.1em">Menu sahur dah ada. Bangun, tengok, masak.</p>
+  <button class="btn buy" type="button">Join now · <span data-price>RM79</span></button>
+</div></section>
+<section class="lt" id="kata"><div class="w"><h2><small>Peserta kelas HITFAT</small>Kata mereka</h2></div>
   <div class="ba kt" tabindex="0" aria-label="Kata peserta kelas HITFAT"><figure><blockquote>“Saya rasa lain sangat, terutama badan dan pergerakan. Baju kurung saya banyak kena alter.”</blockquote><figcaption><img src="/start/img/testi/q-rara.jpg" alt="" loading="lazy" width="120" height="120"><span><b>Kak Rara</b>HITFAT Kota Bharu</span></figcaption></figure><figure><blockquote>“Kesan sampingan join HITFAT 6 dan HITFAT 7: saya mampu lari half marathon 21 km dua kali dalam 2 minggu…”</blockquote><figcaption><img src="/start/img/testi/q-amir.jpg" alt="" loading="lazy" width="120" height="120"><span><b>Amir</b>HITFAT Kuantan</span></figcaption></figure><figure><blockquote>“Saya suka HITFAT sebab coach HITFAT semua ada latar belakang Sains Sukan.”</blockquote><figcaption><img src="/start/img/testi/q-hartini.jpg" alt="" loading="lazy" width="120" height="120"><span><b>Hartini Baharudin</b>HITFAT Kuantan</span></figcaption></figure><figure><blockquote>“Workout dalam team HITFAT Gombak amat menyeronokkan.”</blockquote><figcaption><img src="/start/img/testi/q-shahrul.jpg" alt="" loading="lazy" width="120" height="120"><span><b>Shahrul Nizam</b>HITFAT Gombak</span></figcaption></figure></div>
 </section>
 
@@ -317,7 +345,7 @@ section .btn{margin-top:34px}
   <div class="lg"><img src="/img/brand/hfplus-duo.png" alt="HITFAT+" width="186" height="200"><span class="x">Ramadhan Fit 30</span></div>
   <p><a href="#" data-wa>WhatsApp kami</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refund">Refund</a></p>
   <p>Program ini panduan umum, bukan rawatan. Ada sakit jantung, darah tinggi, kencing manis, kecederaan, atau sedang hamil? Tanya doktor dulu. Berhenti kalau pening atau sakit dada.</p>
-  <p>Tarikh Ramadhan dan Raya ialah anggaran, ikut pengumuman rasmi. Model dalam gambar studio, rumah dan kumpulan dijana dengan AI. Coach Seth, klip gerakan, gambar sebelum selepas dan kata peserta ialah orang sebenar.</p>
+  <p>Tarikh Ramadhan dan Raya ialah anggaran, ikut pengumuman rasmi. Model dalam gambar studio, rumah, kumpulan dan kad workout dijana dengan AI. Coach Seth, klip gerakan, gambar sebelum selepas dan kata peserta ialah orang sebenar.</p>
   <p>Seth Hitfat Ventures (SSM 201703222681)</p>
   <p>© 2026 HITFAT</p>
 </div></footer>
@@ -429,18 +457,32 @@ $('ck-f').addEventListener('submit',function(e){
     ['catch'](function(){ back('Sambungan terputus. Cuba lagi.'); });
 });
 all('[data-wa]',function(a){ a.href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hai HITFAT, saya nak tanya tentang RAMADHAN FIT 30.'); a.target='_blank'; a.rel='noopener'; });
-/* the coaches' clips (Vimeo, as in the app) play only when they are on the screen; until one really plays its picture stays */
-(function(){ var f=document.querySelectorAll('.clips figure'); if(!('IntersectionObserver' in window) || (window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches)) return;
-  function tell(w,o){ w.postMessage(JSON.stringify(o),'*'); }
-  var io=new IntersectionObserver(function(es){ es.forEach(function(x){ var b=x.target, v=b.querySelector('iframe');
-    if(x.isIntersecting && !v){ v=document.createElement('iframe'); v.setAttribute('allow','autoplay'); v.setAttribute('tabindex','-1'); v.setAttribute('aria-hidden','true');
-      v.src='https://player.vimeo.com/video/'+b.getAttribute('data-v')+'?background=1&autoplay=1&loop=1&muted=1&controls=0&dnt=1&playsinline=1&autopause=0'; b.appendChild(v); }
-    else if(v && v.contentWindow) tell(v.contentWindow,{method:x.isIntersecting?'play':'pause'}); }); },{threshold:.2});
-  Array.prototype.forEach.call(f,function(b){ io.observe(b); });
-  addEventListener('message',function(e){ if(!/^https:\/\/player\.vimeo\.com$/.test(e.origin)) return; var d; try{ d=typeof e.data==='string'?JSON.parse(e.data):e.data; }catch(x){ return; }
-    Array.prototype.forEach.call(document.querySelectorAll('.clips iframe'),function(v){ if(v.contentWindow!==e.source || !d) return;
-      if(d.event==='ready') ['play','playProgress'].forEach(function(n){ tell(v.contentWindow,{method:'addEventListener',value:n}); });
-      if(d.event==='play' || d.event==='playProgress') v.className='on'; }); });
+/* the workout, screen by screen as in the app. It walks by itself until somebody taps. On the third screen the
+   coach's own clip (Vimeo, as in the app) plays under the app's own controls; until it really plays its picture stays */
+(function(){
+  var C={w:{n:'Coach',v:'1239746360',t:['Lutut di lantai, tangan lebar sedikit dari bahu.','Turunkan dada perlahan, kemudian tolak lantai.','Pinggang jangan jatuh.']},
+         m:{n:'Coach Seth',v:'1183237125',t:['Kaki selebar bahu, dada tegak.','Turun, berhenti sekejap di bawah, kemudian bangun.','Tumit jangan terangkat.']}};
+  var T=[['Workout hari ini dah tunggu','Tak perlu fikir nak buat apa.'],['Tekan Start','Masa, set dan alat semua dah siap.'],['Coach tunjuk, coach cakap','Masa jalan sendiri. Awak ikut sahaja.'],['Siap!','Bara raikan, markah awak pun naik.'],['Dekat raya, tahap baru buka','Ada benda baru untuk dikejar.']], STAY=[2800,2800,9500,3200,3600];
+  var wo=$('wo'), pg=wo.querySelectorAll('.pg'), pv=wo.querySelector('.pv'), ring=pv.querySelector('circle'), clock=pv.querySelector('time'), say=pv.querySelector('em'), bt=$('wob').children, cb=document.querySelectorAll('.co2 button');
+  var c='w', i=0, auto=!(window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches), still=!auto, vis=false, sec=0, at=0, fr=null;
+  function tell(o){ if(fr && fr.contentWindow) fr.contentWindow.postMessage(JSON.stringify(o),'*'); }
+  function film(){ if(still || fr) return; fr=document.createElement('iframe'); fr.setAttribute('allow','autoplay'); fr.setAttribute('tabindex','-1'); fr.setAttribute('aria-hidden','true');
+    fr.src='https://player.vimeo.com/video/'+C[c].v+'?background=1&autoplay=1&loop=1&muted=1&controls=0&dnt=1&playsinline=1&autopause=0'; pv.insertBefore(fr,pv.children[1]); }
+  function tick(){ var left=29-sec%29; clock.textContent='0:'+('0'+left).slice(-2); ring.style.strokeDashoffset=(100-left/40*100).toFixed(1); say.textContent=C[c].t[Math.floor(sec/3)%3]; }
+  function go(n){ i=(n+5)%5; at=0; sec=0; for(var k=0;k<5;k++){ pg[k].classList.toggle('on',k===i); bt[k].classList.toggle('on',k<=i); bt[k].setAttribute('aria-pressed',k===i); } $('wot').textContent=T[i][0]; $('wos').textContent=T[i][1]; tick(); }
+  function coach(x){ c=x; Array.prototype.forEach.call(cb,function(b){ b.setAttribute('aria-pressed',b.getAttribute('data-c')===x); });
+    for(var k=0;k<5;k++) pg[k].querySelector('img:not(.cv)').src='img/k'+x+(k+1)+'.webp';
+    pv.querySelector('.cv').src='img/c-'+x+'.webp'; pv.querySelector('.say img').src='/img/p/ram/coach-'+x+'.jpg'; pv.querySelector('.say b').textContent=C[x].n;
+    if(fr){ fr.parentNode.removeChild(fr); fr=null; if(vis) film(); } tick(); }
+  Array.prototype.forEach.call(bt,function(b,n){ b.addEventListener('click',function(){ auto=false; go(n); }); });
+  Array.prototype.forEach.call(cb,function(b){ b.addEventListener('click',function(){ coach(b.getAttribute('data-c')); }); });
+  $('wonx').addEventListener('click',function(){ auto=false; go(i+1); });
+  coach('w'); go(0);
+  setInterval(function(){ if(!vis || document.hidden) return; at+=250; if(!still && i===2 && at%1000===0){ sec++; tick(); } if(auto && at>=STAY[i]) go(i+1); },250);
+  if('IntersectionObserver' in window) new IntersectionObserver(function(e){ vis=e[e.length-1].isIntersecting; if(vis) film(); tell({method:vis?'play':'pause'}); },{threshold:.25}).observe(wo); else vis=true;
+  addEventListener('message',function(e){ if(!/^https:\/\/player\.vimeo\.com$/.test(e.origin) || !fr || e.source!==fr.contentWindow) return; var d; try{ d=typeof e.data==='string'?JSON.parse(e.data):e.data; }catch(x){ return; } if(!d) return;
+    if(d.event==='ready') ['play','playProgress'].forEach(function(n){ tell({method:'addEventListener',value:n}); });
+    if(d.event==='play' || d.event==='playProgress') fr.className='on'; });
 })();
 /* one day in the phone: it moves on by itself until somebody taps */
 (function(){ var im=$('day').children, bt=$('tm').children, tx=['Menu sahur dah ada. Bangun, tengok, masak.','Nak ke bazar? Pilih dulu lauk, kuih dan air.','Buka kecil, Maghrib, baru makan utama.','Workout dah tunggu. Tekan Start sahaja.'], i=0, t=null, vis=false;
