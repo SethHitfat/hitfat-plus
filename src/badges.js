@@ -245,6 +245,18 @@ function kbShare(id){
 }
 
 /* ── the wall, on the class Progress tab: NTC's "Train and collect" ── */
+/* the wall, shut: the latest earned, how many, and the next ones to get */
+function kbFoldHTML(){
+  if(typeof Kelas==='undefined' || !Kelas.data) return '';
+  var S=kbStats(), E=kbEarned(), hxOn=typeof kelasSpace==='function' && kelasSpace()==='hyrox';
+  var has=function(b){ return !!(E[b.id] || kbHave(b,S)); };
+  var L=KB_LIST.filter(function(b){ return !(b.hide && !has(b)) && (b.id==='og' || (hxOn ? /^hx/.test(b.cat) : !/^hx/.test(b.cat))); });
+  var have=L.filter(has).sort(function(a,c){ return String(E[c.id]||'').localeCompare(String(E[a.id]||'')) || (c.v||0)-(a.v||0); });
+  return '<button class="kx-kb" onclick="Kelas.kbAll=true;renderKelas()"><span class="kx-k">Badges · Season 1</span>'+
+    '<b class="kx-t">'+(kbLive()?have.length+' of '+L.length:'Starts 1 November')+'</b>'+
+    (have.length?'<span class="kb-fan">'+have.slice(0,5).map(function(b){ return kbPic(b,true,62,false); }).join('')+'</span>':'')+
+    '<em>See all badges<i>›</i></em></button>';
+}
 function kbHTML(){
   if(typeof Kelas==='undefined' || !Kelas.data) return '';
   var S=kbStats(), E=kbEarned();

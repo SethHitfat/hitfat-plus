@@ -9677,3 +9677,150 @@ html.hxt-on,html.hxt-on body{overflow:hidden;}
 @media (min-width:700px){.hxt-hero{background-position:center 30%;}}
 @media (max-height:700px){.hxt-rc b{font-size:54px;}.hxt-rb h1{font-size:32px;}.hxt-cue{margin-bottom:12px;}.hxt-ti{margin:11px 0;}#hxt .hxt-al button{min-height:46px;}}
 @media (prefers-reduced-motion:reduce){.hxt-run.pz .hxt-rc b{animation:none;}.hxt-rp,.hxt-rv{transition:none;}}
+
+/* ═══ HITFAT CLASS (25 Dec 2026, Seth: "kemaskan mengikut style kita bincang
+   tu") ═══ one big picture card says what is next, wide capitals for the few
+   things that matter, each class in its own colour, the long lists shut */
+.kx-t{display:block;font-family:Archivo,Inter,sans-serif;font-stretch:125%;font-variation-settings:'wdth' 125;font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1.02;}
+.kx-k{display:block;font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;}
+.kl-sp{--klp:#FF6B6B;}                    /* the accent on a dark picture */
+.kl-sp-ladies{--klp:#F9A8D4;} .kl-sp-mens{--klp:#93C5FD;} .kl-sp-pt{--klp:#C4B5FD;} .kl-sp-hyrox{--klp:#FFD400;}
+
+.kx-h{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;min-height:330px;margin-top:14px;border-radius:24px;background:#0B0B0D;color:#FFFFFF;box-shadow:0 14px 32px rgba(0,0,0,.18);}
+.kx-hp{position:absolute;inset:0 0 auto;height:330px;z-index:-1;background:var(--kxp) center 22%/cover no-repeat;}
+.kx-hp:after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(11,11,13,0) 30%,rgba(11,11,13,.82) 78%,#0B0B0D);}
+.kx-hb{padding:150px 18px 18px;}
+.kx-h .kx-k{color:var(--klp);}
+.kx-h .kx-t{margin-top:7px;font-size:32px;}
+.kx-s{display:block;margin-top:9px;font-size:15px;font-weight:600;color:rgba(255,255,255,.8);}
+.kx-h .kl-wod,:root[data-theme="light"] .kx-h .kl-wod{margin:0;padding:14px 18px 16px;border:0;border-top:1px solid rgba(255,255,255,.14);border-radius:0;background:rgba(255,255,255,.07);
+  --txt:#FFFFFF;--dim:rgba(255,255,255,.68);--surface:#1B1B1F;color:#FFFFFF;}
+.kx-h .kl-wod-h,.kx-h .kl-wod .kl-in{color:#FFFFFF;}
+.kx-h .kl-wod-k{color:var(--klp);} .kx-h .kl-wod-k .gly{stroke:var(--klp);}
+.kx-h .kl-wod-me{background:rgba(255,255,255,.1);} .kx-h .kl-wod-me button{color:var(--klp);}
+.kx-h .kl-pt-up{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0;padding:13px 18px;border-top:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);}
+.kx-h .kl-pt-up small{font-size:13px;font-weight:700;color:rgba(255,255,255,.68);}
+.kx-h .kl-pt-up span{background:rgba(255,255,255,.14);color:#FFFFFF;font-size:13px;}
+/* a class workout with no card above it, in the class's colour */
+.kl-sp .kl-wod{border-left-color:var(--kla);} .kl-sp>.kl-wod .kl-wod-k{color:var(--kla);} .kl-sp>.kl-wod .kl-wod-k .gly{stroke:var(--kla);}
+
+/* My plan: today's class or home session on the picture too */
+.kl-sp .kp-h{font-size:21px;font-weight:900;}
+.kl-sp .kp-day.class,.kl-sp .kp-day.home{isolation:isolate;padding:92px 16px 16px;background:#0B0B0D;color:#FFFFFF;--surface:rgba(255,255,255,.16);--dim:rgba(255,255,255,.72);--hairline:rgba(255,255,255,.16);}
+.kl-sp .kp-day.class:before,.kl-sp .kp-day.home:before{inset:0 0 auto;width:auto;height:210px;z-index:-1;background:linear-gradient(rgba(11,11,13,0) 20%,rgba(11,11,13,.8) 72%,#0B0B0D),var(--kxp) center 30%/cover no-repeat;}
+.kl-sp .kp-day.home:before{background:linear-gradient(rgba(11,11,13,0) 20%,rgba(11,11,13,.8) 72%,#0B0B0D),var(--kxq) center/cover no-repeat;}
+.kl-sp .kp-day.class .kp-dk,.kl-sp .kp-day.home .kp-dk{color:var(--klp);}
+.kl-sp .kp-day.class>b,.kl-sp .kp-day.home>b{font-family:Archivo,Inter,sans-serif;font-stretch:125%;font-variation-settings:'wdth' 125;font-weight:900;font-size:24px;line-height:1.05;text-transform:uppercase;letter-spacing:-.02em;}
+.kl-sp .kp-day.home .kp-ol li:before{background:rgba(255,255,255,.16);color:#FFFFFF;}
+.kl-sp .kp-day.home .kp-go{background:#FFFFFF;color:#0B0B0D;} .kl-sp .kp-day.home .kp-go .gly{stroke:#0B0B0D;}
+
+/* between classes: the programs that come with it, as pictures */
+.kx-bt{margin:28px 2px 0;font-size:21px;font-weight:900;letter-spacing:-.3px;color:var(--txt);}
+.kl-sp .kl-lb,:root[data-theme="light"] .kl-sp .kl-lb{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;gap:12px;min-height:190px;margin:12px 0 0;padding:16px;border-radius:20px;color:#FFFFFF;
+  background:linear-gradient(rgba(11,11,13,0) 38%,rgba(11,11,13,.92) 82%),#0B0B0D var(--kxq) center 100%/cover no-repeat;}
+.kl-sp .kl-lb-ic{display:none;}
+.kl-sp .kl-lb-t{flex:1;min-width:0;}
+.kl-sp .kl-lb-t b{font-family:Archivo,Inter,sans-serif;font-stretch:125%;font-variation-settings:'wdth' 125;font-size:22px;line-height:1.04;text-transform:uppercase;letter-spacing:-.02em;}
+.kl-sp .kl-lb-t small{margin-top:6px;font-size:13.5px;font-weight:600;color:rgba(255,255,255,.8);}
+.kl-sp .kl-lb em{flex:none;padding:9px 17px;border-radius:99px;background:#FFFFFF;color:#0B0B0D;font-size:14px;}
+.kl-sp-active .kp-invite,:root[data-theme="light"] .kl-sp-active .kp-invite{min-height:190px;align-items:flex-end;padding:16px;border-radius:20px;color:#FFFFFF;box-shadow:none;
+  background:linear-gradient(rgba(11,11,13,0) 38%,rgba(11,11,13,.92) 82%),#0B0B0D var(--kxq) center 100%/cover no-repeat;}
+.kl-sp-active .kp-invite .kp-ii{display:none;}
+.kl-sp-active .kp-it b{font-family:Archivo,Inter,sans-serif;font-stretch:125%;font-variation-settings:'wdth' 125;font-size:22px;font-weight:900;line-height:1.04;text-transform:uppercase;letter-spacing:-.02em;}
+.kl-sp-active .kp-it small{margin-top:6px;font-size:13.5px;font-weight:600;color:rgba(255,255,255,.8);}
+.kl-sp-active .kp-invite .kl-fold-c{color:#FFFFFF;}
+
+/* HYROX: the race and its three programs */
+.kl-sp .kl-hxt{min-height:212px;align-content:end;padding:16px;border-radius:24px;background:linear-gradient(rgba(11,11,13,0) 45%,rgba(11,11,13,.9) 78%),#0B0B0D url(/img/p/hxt/race.jpg) center 58%/cover no-repeat;}
+.kl-sp .kl-hx{border-radius:24px;background:linear-gradient(rgba(11,11,13,.45),rgba(11,11,13,.92) 48%),#0B0B0D url(/img/p/hxt/race.jpg) center 46%/cover no-repeat;}
+.kl-sp .kl-hx-cd b{font-family:Archivo,Inter,sans-serif;font-stretch:125%;font-variation-settings:'wdth' 125;font-size:64px;line-height:.9;letter-spacing:-.04em;}
+.kl-sp .kl-hx-cd{margin-top:16px;} .kl-sp .kl-hx-ph span{background:#FFD400;color:#16161A;}
+.kx-hxf{margin-top:12px;} .kx-hx{padding:0 16px 14px;} .kx-hx .kl-hxp,.kx-hx .kl-hxpm,:root[data-theme="light"] .kx-hx .kl-hxp,:root[data-theme="light"] .kx-hx .kl-hxpm{padding:0;border-radius:0;background:none;}
+.kx-hx .fsec{display:none;}
+.kl-sp .bigbtn.bigbtn.kl-go{background:var(--kla);color:var(--klon);} .kl-sp .bigbtn.kl-go .gly{stroke:var(--klon);}
+.kl-sp .kl-wod-in .bigbtn.kl-go,.kl-sp .kl-hx-in .bigbtn.kl-go,.kl-sp .kl-hxpm-in .bigbtn.kl-go,.kl-sp .kl-mx-in .bigbtn.kl-go{margin-top:0;}
+.kl-sp-hyrox .kx-h .bigbtn.bigbtn.kl-go{background:#FFD400;color:#16161A;}
+.kl-sp .kl-hx-st{font-style:normal;} .kl-sp .kl-pr0 .gly{stroke:var(--kla);}
+.kl-sp .ib-hch b{color:var(--kla);} .kl-sp .ib-hc circle.last{fill:var(--kla);stroke:var(--kla);} .kl-sp .ib-hc text.last{fill:var(--kla);}
+.kl-sp .kl-lxc-h small,.kl-sp .kl-lxc-badge,.kl-sp .kl-lxc-m span.won{color:var(--kla)!important;} .kl-sp .kl-lxc-badge .gly{stroke:var(--kla)!important;}
+.kl-sp .kl-hxt b{margin-top:5px;font-family:Archivo,Inter,sans-serif;font-stretch:125%;font-variation-settings:'wdth' 125;font-size:23px;line-height:1.04;text-transform:uppercase;letter-spacing:-.02em;}
+.kl-sp .kl-hxt small{margin-top:6px;font-size:13.5px;font-weight:600;color:rgba(255,255,255,.8);}
+.kl-sp .kl-hxt i{align-self:end;}
+.kl-sp .hx-kl{padding:0;background:none;color:var(--txt);border-radius:0;}
+.kl-sp .hx-kl-h b{display:none;} .kl-sp .hx-kl-h span{margin:4px 2px 0;font-size:14px;color:var(--dim);}
+.hx-kl-g{display:grid;}
+.kl-sp .hx-kl-g{grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;}
+.kl-sp .hx-kl-r{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;min-height:186px;margin:0;padding:12px 11px;border:0;border-radius:18px;background:#0B0B0D;}
+.kl-sp .hx-kl-ph{position:absolute;inset:0;z-index:-1;width:auto;height:auto;border-radius:0;}
+.kl-sp .hx-kl-ph:after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(11,11,13,0) 35%,rgba(11,11,13,.92));}
+.kl-sp .hx-kl-t b{font-size:15px;font-weight:900;line-height:1.15;} .kl-sp .hx-kl-t small{font-size:12px;line-height:1.3;}
+.kl-sp .hx-kl-r i{display:none;}
+
+/* the month, on the kit of the class */
+.kl-sp .kl-mon,:root[data-theme="light"] .kl-sp .kl-mon{position:relative;isolation:isolate;overflow:hidden;margin-top:12px;padding:18px 16px 16px;border-radius:24px;color:#FFFFFF;--txt:#FFFFFF;--dim:rgba(255,255,255,.72);
+  background:linear-gradient(rgba(11,11,13,.35),rgba(11,11,13,.9) 62%),#0B0B0D var(--kxq) center 40%/cover no-repeat;}
+.kl-sp-pt .kl-mon,:root[data-theme="light"] .kl-sp-pt .kl-mon{background-position:center 18%;}
+.kl-sp .kl-mon-h small{color:var(--klp);font-size:12px;letter-spacing:.09em;}
+.kl-sp .kl-mon-sh{background:rgba(255,255,255,.18);color:#FFFFFF;} .kl-sp .kl-mon-sh .gly{stroke:#FFFFFF;}
+.kl-sp .kl-mon-big{margin:34px 0 16px;align-items:flex-end;}
+.kl-sp .kl-mon-big b{font-family:Archivo,Inter,sans-serif;font-stretch:125%;font-variation-settings:'wdth' 125;font-size:84px;line-height:.82;letter-spacing:-.04em;color:#FFFFFF;}
+.kl-sp .kl-mon-big span{font-size:17px;font-weight:800;} .kl-sp .kl-mon-big em{font-size:13px;} .kl-sp .kl-mon-big em.up{color:#4ADE80;} .kl-sp .kl-mon-big em.down{color:#FBBF24;}
+.kl-sp .kl-mon-g div{background:rgba(255,255,255,.12);} .kl-sp .kl-mon-g small{font-size:12px;}
+.kl-sp .kl-stk-row .gly{stroke:var(--kla);}
+
+/* the badges, shut */
+.kx-kb{display:block;width:100%;margin:0 0 10px;padding:20px 16px 16px;border:0;border-radius:24px;text-align:center;font:inherit;color:#FFFFFF;cursor:pointer;background:radial-gradient(120% 90% at 50% 0,#2A2A30,#0B0B0D 70%);}
+.kx-kb .kx-k{color:rgba(255,255,255,.72);} .kx-kb .kx-t{margin-top:6px;font-size:30px;}
+.kx-kb .kb-fan{margin:16px 0 14px;}
+.kx-kb em{display:block;padding-top:14px;border-top:1px solid rgba(255,255,255,.14);font-style:normal;font-size:15px;font-weight:800;} .kx-kb em i{margin-left:8px;font-style:normal;}
+.kx-less{display:flex;margin:12px auto;}
+
+/* the body: the score in the class's colour, the rest a tap away */
+.kl-sp-ladies .ib-hero{background:linear-gradient(155deg,#F472B6,#DB2777 48%,#831843);box-shadow:0 12px 30px rgba(219,39,119,.26);}
+.kl-sp-mens .ib-hero{background:linear-gradient(155deg,#3B82F6,#1D4ED8 48%,#172554);box-shadow:0 12px 30px rgba(29,78,216,.26);}
+.kl-sp-pt .ib-hero{background:linear-gradient(155deg,#8B5CF6,#6D28D9 48%,#2E1065);box-shadow:0 12px 30px rgba(109,40,217,.26);}
+.kl-sp-hyrox .ib-hero{background:linear-gradient(155deg,#33333A,#16161A 52%,#000000);box-shadow:0 12px 30px rgba(0,0,0,.24);}
+.kl-sp-hyrox .ib-hero .ib-rfg{stroke:#FFD400;}
+.kl-sp .ib-sharebtn{margin:16px 4px 0;padding:12px 20px;color:#16161A;} .kl-sp .ib-sharebtn .gly{stroke:#16161A;}
+.kl-sp .ib-new{background:rgba(255,255,255,.2);color:#FFFFFF;} .kl-sp .ib-new .gly{stroke:#FFFFFF;}
+.kx-ibf{margin-top:12px;} .kx-ib{padding:0 16px 12px;} .kx-ib .ib-sec,:root[data-theme="light"] .kx-ib .ib-sec{margin:0;padding:14px 0;border-radius:0;background:none;}
+.kx-ib .ib-sec+.ib-sec{border-top:1px solid var(--hairline);}
+.kx-ib .ib-sec:only-child .ib-sech{display:none;}
+.kl-sp .kl-lxm-go,.kl-sp .kl-lxp-sh{background:var(--kla)!important;color:var(--klon);}
+.kl-sp .kl-lxm-in{grid-template-columns:repeat(4,minmax(0,1fr));} .kl-sp .kl-lxm-in input{width:100%;box-sizing:border-box;}
+.kl-sp .kl-lxp-add{border-color:var(--kla2);color:var(--kla);} .kl-sp .kl-lxp-add .gly{stroke:var(--kla);}
+.kl-sp .kl-lxm-g em.down{color:var(--kla);}
+.kx-ci{margin-top:14px;}
+
+/* the group and the points in the class's colour */
+.kl-sp .kl-ghead .kl-kick{color:var(--kla);}
+.kl-sp .kl-ghead b{font-family:Archivo,Inter,sans-serif;font-stretch:125%;font-variation-settings:'wdth' 125;font-size:25px;line-height:1.05;text-transform:uppercase;letter-spacing:-.02em;}
+.kl-sp .kl-bkinds button.on{background:var(--kla);border-color:var(--kla);color:var(--klon);}
+.kl-sp .kl-br.me{background:var(--kla2);} .kl-sp .kl-br.me i{color:var(--kla);}
+.kl-sp .kl-av{background:var(--kla2);color:var(--kla);}
+.kl-sp .kl-gchips button.on{background:var(--kla);border-color:var(--kla);color:var(--klon);}
+.kl-sp .kl-share-win .gly{stroke:var(--kla);}
+.kl-sp-mens .kl-lxg,.kl-sp-ladies .kl-lxg{background:var(--kla2);} .kl-sp .kl-lxg b{color:var(--kla);}
+.kl-sp .kl-lxg{margin:12px 0;border-radius:18px;background:color-mix(in srgb,var(--kla) 9%,var(--surface));}
+.kl-sp .kl-lxc{margin-bottom:12px;} .kl-sp .kl-mx-grid{margin-bottom:12px;}
+.kl-sp .kl-rws .kl-tb i{background:#E30613;}
+.kl-sp .kl-post.pin{background:color-mix(in srgb,var(--kla) 7%,transparent);} .kl-sp .kl-pin{background:var(--kla2);color:var(--kla);}
+.kl-sp .kl-pts-top b{font-family:Archivo,Inter,sans-serif;font-stretch:125%;font-variation-settings:'wdth' 125;font-size:44px;letter-spacing:-.03em;}
+/* a long package name stays on one line beside the logo */
+.kl-card.sp-pt:not(.big) .kl-card-chip{font-size:9px;letter-spacing:.7px;white-space:nowrap;}
+/* in the dark the pale accents read better than the deep ones */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .kl-sp-mens{--kla:#3B82F6;}:root:not([data-theme="light"]) .kl-sp-pt{--kla:#8B5CF6;}:root:not([data-theme="light"]) .kl-sp-ladies{--kla:#EC4899;}}
+:root[data-theme="dark"] .kl-sp-mens{--kla:#3B82F6;} :root[data-theme="dark"] .kl-sp-pt{--kla:#8B5CF6;} :root[data-theme="dark"] .kl-sp-ladies{--kla:#EC4899;}
+@media (max-width:350px){.kx-h .kx-t{font-size:28px;}.kl-sp .hx-kl-t b{font-size:13.5px;}.kl-card.sp-pt:not(.big) .kl-card-chip{font-size:8px;padding:4px 7px;letter-spacing:.3px;}}
+@media (min-width:700px){.kx-h{min-height:400px;}.kx-hp{height:400px;}}
+/* a member with a plan sees the class picture too: the goal sits on it */
+.kl-sp .kp-card.kp-card{--kp:var(--kla);}
+.kl-sp .kl-ref-b .bigbtn.kl-go .gly{stroke:#FFFFFF;}
+.kl-sp .kp-card{overflow:hidden;border-radius:24px;border-width:1px;}
+.kl-sp .kp-top{align-items:flex-end;margin:-16px -16px 14px;padding:16px;min-height:200px;background:linear-gradient(rgba(11,11,13,0) 40%,rgba(11,11,13,.9)),#0B0B0D var(--kxp) center 22%/cover no-repeat;}
+.kl-sp-ladies .kp-top{background-position:center,center 2%;}
+.kl-sp .kp-card .kp-top .kl-kick{color:var(--klp);}
+.kl-sp .kp-card .kp-h{color:#FFFFFF;font-family:Archivo,Inter,sans-serif;font-stretch:125%;font-variation-settings:'wdth' 125;font-weight:850;font-size:26px;line-height:1.05;letter-spacing:-.03em;text-transform:uppercase;}
+.kl-sp .kp-top .kp-edit{background:rgba(255,255,255,.16);color:#FFFFFF;} .kl-sp .kp-top .kp-edit .gly{stroke:#FFFFFF;}
+@media (max-width:350px){.kl-sp .kl-lvl-n b{white-space:normal;font-size:18px;}.kl-sp .kl-wd span{width:30px;height:30px;}.kl-sp .kl-stk b{font-size:17px;}
+.kl-sp .kl-latest{flex-wrap:wrap;}.kl-sp .kl-latest .kl-ln{flex:1 1 120px;}.kl-sp .kl-card:not(.big) .kl-card-chip{white-space:nowrap;font-size:8.5px;padding:4px 7px;letter-spacing:.4px;}}

@@ -219,10 +219,10 @@ function hxTrainRow(){
 }
 /* the HYROX class space: the programs, as part of what the class gives */
 function hxKelasCard(){
-  return '<div class="hx-kl"><div class="hx-kl-h"><b>HYROX programs</b><span>Included with your class. Train the days between classes.</span></div>'+
+  return '<div class="hx-kl"><div class="hx-kl-h"><b>HYROX programs</b><span>Included with your class</span></div><div class="hx-kl-g">'+
     HX_DEFS.map(function(def){
       var n=hxDoneN(def), tot=hxFlat(def).length;
       return '<button class="hx-kl-r" onclick="openProgram(\''+def.id+'\')"><span class="hx-kl-ph" style="background-image:url(\'/img/p/'+def.id+'.jpg\')"></span>'+
         '<span class="hx-kl-t"><b>'+hesc(def.short)+'</b><small>'+hesc(def.kick)+(n?' · '+n+'/'+tot+' done':'')+'</small></span><i>›</i></button>';
-    }).join('')+'</div>';
+    }).join('')+'</div></div>';
 }
