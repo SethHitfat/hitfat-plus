@@ -218,8 +218,9 @@ function coPanel(){
   if(!el){
     el=document.createElement('div'); el.id='pl-snd'; el.className='pl-snd';
     el.onclick=e=>{ if(e.target===el) coPanelClose(); };
-    ($('play')||document.body).appendChild(el);
   }
+  /* over the player, or over the workout's page before it starts */
+  const on=$('play')&&$('play').classList.contains('on'); (on?$('play'):document.body).appendChild(el); el.classList.toggle('pg',!on);
   coPanelPaint(); el.classList.add('on');
 }
 function coPanelClose(){ const el=$('pl-snd'); if(el) el.classList.remove('on'); }

@@ -489,15 +489,31 @@ function pdxArt(p){
   const land=hasPhoto(p) && FOCAL[p.id] && FOCAL[p.id][2]>1.1;
   return hpoArt(p,{ar:land?FA.poster:FA.hero, cls:'hpo-hero'+(land?' land':'')});
 }
-function pdxHero(p,kicker,title,sub,meta,pill){
+/* a movement's picture: a frame of its own clip (img/mv/<clip id>.jpg, 25 Dec 2026) */
+function mvPic(e){ return e&&e.v&&DB.some(x=>x.v===e.v) ? '/img/mv/'+String(e.v).replace(/\D.*$/,'')+'.jpg' : ''; }
+function mvThumb(e){ const u=mvPic(e); return '<span class="mvt">'+(u?'<img src="'+u+'" alt="" loading="lazy" onerror="this.remove()">':'')+'<i>'+glyph('play')+'</i></span>'; }
+/* a workout's round buttons, over its picture, after Ladder: sound, share, and done for a plan's day */
+function pdxActs(name,done){
+  const b=(ic,l,go)=>'<button onclick="'+go+'"><i>'+ic+'</i><span>'+l+'</span></button>';
+  return '<div class="pdx-acts">'+
+    b('<svg class="gly" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>','Sound','coPanel()')+
+    b('<svg class="gly" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.5L12 3.5l4 4M6 11.500H5v9h14v-9h-1"/></svg>','Share','pdxShare(\''+String(name).replace(/['"\\<>&]/g,'')+'\')')+
+    (done?b(glyph('check'),'Mark done','completeDay()'):'')+'</div>';
+}
+function pdxShare(name){
+  const t='Jom train sekali: '+name+' di HITFAT+', u='https://app.hitfat.io';
+  try{ if(navigator.share){ navigator.share({title:'HITFAT+',text:t,url:u}).then(null,()=>{}); return; } }catch(e){}
+  try{ navigator.clipboard.writeText(t+' '+u).then(()=>toast('Copied'),()=>toast(u)); }catch(e){ toast(u); }
+}
+function pdxHero(p,kicker,title,sub,meta,pill,foot,pic){
   return pdxBar(kicker,pill)+
     /* tall pictures keep the head in frame: crop from near the top */
     /* the cover, big (18 Oct): its palette, the athlete cut out with the edge */
-    '<div class="pdx-hero pdx-hpo">'+pdxArt(p)+
+    '<div class="pdx-hero pdx-hpo">'+(pic?'<div class="hpo hpo-art hpo-hero pdx-pic" style="background-image:url(\''+pic+'\')"></div>':pdxArt(p))+
     '<div class="pdx-ov"></div>'+
-    '<div class="pdx-in"><div class="pdx-t">'+title+'</div>'+
+    '<div class="pdx-in"><div class="pdx-t" style="--l:'+Math.max.apply(null,String(title).split(/\s+/).map(x=>x.length))+'">'+title+'</div>'+
     (sub?'<div class="pdx-s">'+sub+'</div>':'')+
-    (meta?'<div class="pdx-m">'+meta+'</div>':'')+'</div></div>';
+    (meta?'<div class="pdx-m">'+meta+'</div>':'')+(foot||'')+'</div></div>';
 }
 let _pdxWatch=false;
 function pdxBarWatch(){
@@ -614,12 +630,12 @@ function renderProgram(){
   const pill=!owned ? {icon:'lock',label:'Unlock',go:'openPaywall(\''+p.name.replace(/'/g,"\\'")+' is part of HITFAT+.\')'}
            : !multi ? {icon:'play',label:'Start',go:'playSingle(\''+p.id+'\')'}
            : nextGi>=0 ? {icon:'play',label:'Day '+(nextGi+1),go:'openDay(\''+p.id+'\','+nextGi+')'} : null;
-  let h=pdxHero(p,'program',p.name,pdxSub(p),meta,pill);
-  h+='<div class="pdx-btns">';
+  const solo=owned&&!multi;
+  let h=pdxHero(p,'program',p.name,pdxSub(p),meta,pill,solo?pdxActs(p.name)+'<button class="bigbtn" onclick="playSingle(\''+p.id+'\')">'+glyph('play')+'Start Workout</button>':'');
+  if(!solo) h+='<div class="pdx-btns">';
   if(!owned){
     h+='<button class="bigbtn" onclick="openPaywall(\''+p.name.replace(/'/g,"\\'")+' is part of HITFAT+.\')">Unlock with HITFAT+</button>';
-  } else if(!multi){
-    h+='<button class="bigbtn" onclick="playSingle(\''+p.id+'\')">'+glyph('play')+'Start Workout</button>';
+  } else if(!multi){ /* its button is on the picture */
   } else if(nextGi>=0){
     h+='<button class="bigbtn" onclick="openDay(\''+p.id+'\','+nextGi+')">'+glyph('play')+
        (done>0?'Continue · Day '+(nextGi+1):'Start Plan')+'</button>';
@@ -628,7 +644,7 @@ function renderProgram(){
   }
   if(owned && multi && nextGi>=0)
     h+='<button class="pdx-prev" onclick="openDay(\''+p.id+'\','+nextGi+')">'+glyph('play')+'Preview Day '+(nextGi+1)+'</button>';
-  h+='</div>';
+  if(!solo) h+='</div>';
 
   /* the description, two lines until MORE */
   if(p.desc)
@@ -696,9 +712,9 @@ function pdxPlanHTML(exs, rounds){
   return '<div class="fsec"><div class="ft">Class plan</div><div class="fs">'+exs.length+' moves × '+rounds+' round'+(rounds===1?'':'s')+' · about '+tot+' min</div></div>'+
     '<div class="pdx-plan"><div class="pdx-plh"><span class="w">'+(same?(exs[0].dur||45)+'s':'')+' work</span><span class="r">'+rest+'s rest</span><span class="x">× '+rounds+'</span></div>'+
     exs.map((e,i)=>'<div class="pdx-ex pdx-pl" onclick="playExercise(\''+e.n.replace(/'/g,"\\'")+'\')">'+
-      '<span class="n">'+(i+1)+'</span>'+
+      mvThumb(e)+
       '<div class="tx"><div class="t">'+e.n+'</div><div class="m">'+e.m+' · '+e.eq+'</div></div>'+
-      '<span class="pdx-dur">'+(e.dur||45)+'s</span><span class="pdx-play">'+glyph('play')+'</span></div>').join('')+'</div>';
+      '<span class="pdx-dur">'+(e.dur||45)+'s</span></div>').join('')+'</div>';
 }
 
 /* ── DAY DETAIL ── */
@@ -717,9 +733,9 @@ function openDay(pid,gi){
   curDay={p,day,gi};
   const exs=pickEx(day.ex, progEq(p));
   let h=pdxHero(p,'day',(day.name||'Workout'),p.name+' · Week '+wk+', Day '+dn,
-                exs.length+' exercises · '+(p.rounds||3)+' rounds · '+p.dur+' min',{icon:'play',label:'Start',go:'playDay()'});
-  h+='<div class="pdx-btns"><button class="bigbtn" onclick="playDay()">'+glyph('play')+'Start Workout</button>'+
-     '<button class="pdx-prev" onclick="completeDay()">'+glyph('check')+'Mark done without playing</button></div>';
+                exs.length+' exercises · '+(p.rounds||3)+' rounds · '+p.dur+' min',{icon:'play',label:'Start',go:'playDay()'},
+                pdxActs(day.name||'Workout',true)+'<button class="bigbtn" onclick="playDay()">'+glyph('play')+'Start Workout</button>',
+                trDayPic(day.name,gi));   /* the picture its card has in For You */
   /* the class plan first, then the details (18 Oct, FIIT style) */
   h+=pdxPlanHTML(exs, p.rounds||3)+trainingDetails(p,exs);
   $('dd-body').innerHTML=h;
@@ -749,10 +765,9 @@ function renderLibrary(){
      it played: it sits in Coming Soon at the end, with no play button. */
   const ready=list.filter(hasClip), soon=list.filter(e=>!hasClip(e));
   const nReady=lib.filter(hasClip).length, nSoon=lib.length-nReady;
-  const row=e=>'<div class="librow" onclick="playExercise(\''+e.n.replace(/'/g,"\\'")+'\')">'+
+  const row=e=>'<div class="librow" onclick="playExercise(\''+e.n.replace(/'/g,"\\'")+'\')">'+mvThumb(e)+
       '<div class="tx"><div class="t">'+e.n+'</div>'+
-      '<div class="m">'+e.m+' · '+e.eq+' · '+(e.dur||45)+'s</div></div>'+
-      '<span class="libplay" aria-label="Play">'+glyph('play')+'</span></div>';
+      '<div class="m">'+e.m+' · '+e.eq+' · '+(e.dur||45)+'s</div></div></div>';
   const soonRow=e=>'<div class="librow soon"><div class="tx"><div class="t">'+e.n+'</div>'+
       '<div class="m">'+e.m+' · '+e.eq+'</div></div><span class="soon-tag">Soon</span></div>';
   $('lib-body').innerHTML='<div class="hgroup"><div class="k">Library</div><h2>Exercises</h2>'+
