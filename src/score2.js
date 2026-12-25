@@ -246,13 +246,10 @@ function scPlanHTML(){
    today were grey boxes, and so was today once it was done, so the one who
    trains most had the plainest Home. For a man today's photo is still the plan's own; a woman gets a woman. */
 var WK_KIND={leaf:'mob',target:'core',flame:'cardio',steps:'lower',bolt:'full',workout:'upper'};
-function wkPic(day,i){
-  var w=(typeof meWoman==='function'&&meWoman())?'w':'m', k=day.rest?'rest':(WK_KIND[pdxDayGlyph(day.name||'')]||'full');
-  return '/img/p/wk-'+w+'-'+k+(k==='rest'||k==='mob'?'':(Math.floor(i/7)%2?2:1))+'.jpg';
-}
+function wkPic(day,i){ return day.rest?twPic('rest'):trDayPic(day.name,i); }   /* the dark gym, as in Train (25 Dec 2026) */
 function wkCard(p,i,o){
   var at=o.at, rest=at.day.rest;
-  return '<div class="wkc '+o.cls+'" onclick="openDay(\''+p.id+'\','+i+')" style="background-image:url(\''+(o.cls==='today'&&wkPic(at.day,i).indexOf('wk-w')<0?progImg(p):wkPic(at.day,i))+'\')">'+
+  return '<div class="wkc '+o.cls+'" onclick="openDay(\''+p.id+'\','+i+')" style="background-image:url(\''+wkPic(at.day,i)+'\')">'+
     '<span class="wkt">'+o.tag+'</span>'+(o.cls==='done'?'<span class="wkok" aria-hidden="true">'+glyph('check')+'</span>':'')+
     '<div class="wkb"><small>Day '+(i+1)+(rest||o.cls==='done'?'':' · '+p.dur+' min')+'</small><b>'+hesc(rest?'Rest day':(at.day.name||'Workout'))+'</b>'+
     (o.cls==='done'?'<em>Done. Well done 💪</em>':'')+

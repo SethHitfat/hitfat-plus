@@ -555,7 +555,8 @@ ok("Build Your Own on its own card", _ph.indexOf('bldy')>0 && _ph.indexOf('openC
    for the top match, then each plan exactly once in its goal's row */
 ok("every plan once, in its goal's row of posters", ['Lose fat','Build strength','Core'].every(function(k){ return _ph.indexOf('>'+k+'<')>0; }) &&
    (_ph.match(/class="hpo[ "]/g)||[]).length===trainingPlans().filter(function(p){return p.id!=='custom';}).length+2 && _ph.indexOf('class="nrow"')<0);   /* + Made For You + Build Your Own */
-ok("the posters' words are live text over the photo as it was shot (24 Dec 2026)", _ph.indexOf('class="hpo-t')>0 && /hpo-ph" style="background-image:url\('\/img\/p\/[\w-]+\.jpg/.test(_ph) && _ph.indexOf('/img/p/mask/')<0);
+ok("the posters' words are live text over the athlete in the gym (25 Dec 2026)", _ph.indexOf('class="hpo-t')>0 && /hpo-ph" style="background-image:url\('\/img\/p\/[\w-]+\.jpg/.test(_ph) && _ph.indexOf('/img/p/mask/')>0 && /class="hpo[^"]* gym gr[012]"/.test(_ph));
+ok("every picture said to have a cut-out is a poster picture, and the three corners of the gym all get used", (function(){ var n={}; PROGRAMS.forEach(function(p){ n[hpoRoom(p.id)]=1; }); return Object.keys(n).length===3; })());
 ok("no unverifiable 'Top 10 in Malaysia' claim", _ph.indexOf('Top 10 in Malaysia')<0);
 ok("Recovery stays in its own tab, not in Plans", _ph.indexOf('Knee Prehab')<0 && _ph.indexOf('Desk Reset')<0);
 ok("...and the billboard is a training plan", trainingPlans().every(function(p){ return !p.rehab; }));
@@ -596,7 +597,7 @@ ok("plans lead with Made For You", _plansHtml.indexOf('Made For You')>0 && _plan
 ok("build your own still offered", _plansHtml.toLowerCase().indexOf('build your own')>0);
 setTrSeg('library');
 var lb=document.getElementById('tr-body').innerHTML;
-ok("library: four catalogue tiles and your own things", (lb.match(/class="lib-p"/g)||[]).length===4 && lb.indexOf('lib-mine')>0);
+ok("library: four catalogue tiles and your own things", (lb.match(/class="lib-p gym gr[012]"/g)||[]).length===4 && lb.indexOf('lib-mine')>0);
 ok("the Fitness+ list: what HITFAT+ holds, with counts",
    ['Workouts','Programs','Exercises','Collections','In Progress','Saved Meals'].every(function(k){ return lb.indexOf('>'+k+'<')>0; }));
 ok("nothing trained yet: the empty state", HF.count()>0 || lb.indexOf('Your Recently Trained')>0);
@@ -5020,7 +5021,7 @@ print("\n── HOME · BUDDY'S BUBBLE ──");
   _scBubI=1; ok("...a new one each time", scBubText()===SC_BUB.zero[1]);
   ok("one line says what to do now, with one button; the words open Score insights", h.indexOf('Wake Bara up')>0 && h.indexOf('HITFAT SCORE')<0 && /id="sc-say" onclick="scInsights\(\)"/.test(h) && scBellCard(scState()).split('<button').length===3);
   (function(){ var k=HF.data.nutrition, g=k&&k.gender, P=PROGRAMS.filter(function(p){return p.weeks && !isPaidProgram(p);})[0], w0=scWorkouts; HF.data.nutrition=Object.assign({},k,{gender:'female'});
-    scWorkouts=function(){return 0;}; var a=scWeekStrip(P,2); ok("the week ahead: every day has a picture, a woman gets a woman", a.split('class="wkc').length===a.split('/img/p/wk-w-').length && a.indexOf('Start</button>')>0);
+    scWorkouts=function(){return 0;}; var a=scWeekStrip(P,2); ok("the week ahead: every day has a picture, a woman gets a woman", a.split('class="wkc').length===a.split('/img/p/tw-w-').length && a.indexOf('Start</button>')>0);
     HF.data.nutrition.gender='male'; scWorkouts=function(){return 1;}; var b=scWeekStrip(P,2); ok("...done today: a big card with a tick, then Tomorrow, no Start", b.indexOf('wkc done')>0 && b.indexOf('wkok')>0 && b.indexOf('Tomorrow')>b.indexOf('Well done') && b.indexOf('Start</button>')<0 && b.indexOf('wk-w-')<0);
     scWorkouts=w0; HF.data.nutrition=k; })();
   ok("the month is a poster with a ring", monthlyCard().indexOf('/img/p/br-')>0 && monthlyCard().indexOf('class="mcr"')>0 && monthRing(100,'').indexOf('NaN')<0 && monthRing(0,'').indexOf('<path')<0);
@@ -5045,12 +5046,12 @@ print("\n── BURN30: PICTURES AND FOOD IN MALAY ──");
 print("\n── PICTURES INSIDE MATCH THE COVERS ──");
 (function(){
   var sig=PROGRAMS.filter(function(p){ return p.id==='sig1'; })[0];
-  ok("a program row shows the cover's look", frow(sig).indexOf('hpo hpo-art')>0 && frow(sig).indexOf('/img/p/sig1.jpg')>0 && frow(sig).indexOf('mask/')<0);
+  ok("a program row shows the cover's look", frow(sig).indexOf('hpo hpo-art')>0 && frow(sig).indexOf('/img/p/sig1.jpg')>0 && frow(sig).indexOf('mask/sig1.png')>0);
   ok("...and so does a Related card", flandCard(sig).indexOf('hpo hpo-art')>0);
   ok("the big picture inside is the cover, big", pdxHero(sig,'program','x','','',null).indexOf('pdx-hpo')>0 && pdxHero(sig,'program','x','','',null).indexOf('hpo-hero')>0);
   ok("a picture shot lying sits in a band", pdxArt({id:'p17',goal:'Strength',name:'Glute Focus'}).indexOf('land')>0);
   openProgram('sig1'); var h=document.getElementById('pgd-body').innerHTML;
-  ok("the days are numbered tiles on a picture of their kind of training, not the plan's own photo", h.indexOf('pdx-dt')>0 && h.indexOf('/img/p/wk-')>0 && h.indexOf('<span class="k">DAY</span><b>1</b>')>0 && h.indexOf("background-image:url('/img/p/sig1.jpg');background-size")<0);
+  ok("the days are numbered tiles on a picture of their kind of training, not the plan's own photo", h.indexOf('pdx-dt')>0 && h.indexOf('/img/p/tw-')>0 && h.indexOf('<span class="k">DAY</span><b>1</b>')>0 && h.indexOf("background-image:url('/img/p/sig1.jpg');background-size")<0);
   ok("each day's focus as a glyph", pdxDayGlyph('Upper Strength')==='workout' && pdxDayGlyph('Conditioning')==='flame' && pdxDayGlyph('Core & Finisher')==='target' && pdxDayGlyph('Lower Strength')==='steps');
   ok("a program with no studio photo still gets the palette", hpoArt({id:'zz',goal:'Core',name:'x'}).indexOf('hpo-flat')>0 && hpoArt({id:'zz',goal:'Core',name:'x'}).indexOf('hpo-gly')>0);
   ok("MAK2FIT 30's cover: her photograph in its own colours, the name in live type", lbPoster('x').indexOf('lb-cover.jpg')>0 && lbPoster('x').indexOf('lb-photo')>0 && lbPoster('x').indexOf('mak2fit-logo-ww.png')>0 && lbPoster('x').indexOf('alt="MAK2FIT 30"')>0);
