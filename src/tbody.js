@@ -5954,6 +5954,15 @@ print("\n── RAMADHAN HITFAT 2027 ──");
   var keepPs=_paySku; _paySku='prog_ramfit'; coConfirm('ok'); ok("paid: its own confirmation opens the program", (document.getElementById('pw-body').innerHTML||'').indexOf('openRam()')>0); _paySku=keepPs; closeProduct();
   ok("?beli=ramfit opens its page", String(BUY_GO.ramfit).indexOf('openRam()')>0);
   _ent.skus={prog_ramfit:true}; ok("the purchase opens it", rfOwned() && !rfShopOn());
+  /* (25 Dec 2026) read as a buyer, on every kind of day */
+  var keepK=ramK, kk=0; ramK=function(d){ return kk+(d?ramDiff(ramToday(),d):0); };
+  kk=-40; ok("bought early: its card is on Home from that day", ramHomeCard().indexOf('Ramadhan in 40 days')>0 && rfHomeTile()==='');
+  kk=-1; ok("the day before says 1 day, not 1 days", ramBandData().big==='Ramadhan in 1 day');
+  kk=61; ramSet('hari'); ok("after Syawal the program still opens, from the Program row", (document.getElementById('ramp-body').innerHTML||'').indexOf('See you next Ramadhan')>0 && ramHomeCard()==='' && rfHomeTile().indexOf('Yours')>0);
+  _ent.skus={}; ok("...and is not sold any more", rfHomeTile()==='' && !rfSelling());
+  kk=-30; ok("the sales page says when it starts: Prep's date before Prep", rfWhen().indexOf('Prep 2 minggu mula')===0 && rfSalesHTML().indexOf('rs-bonus')>0);
+  kk=11; ok("...and in Ramadhan, today, with no Prep to promise", rfWhen().indexOf('Hari 12')>0 && rfSalesHTML().indexOf('rs-bonus')<0 && rfHomeTile().indexOf('RM79')>0);
+  ramK=keepK;
   contentOpen=keepCO; _ent.skus=keepSk; RAM_LIVE=false;
   HF.email='member@example.com'; document.getElementById('ramp').style.display='none'; openRam();
   ok("hidden (RAM_LIVE=false): a member who is not a tester sees no tile, band, rows or page", !ramLive() && rfHomeTile()==='' && ramHomeCard()==='' && ramPlanRows().length===0 && homeRow().indexOf('RAMADHAN')<0 && document.getElementById('ramp').style.display==='none');

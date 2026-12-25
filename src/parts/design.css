@@ -1924,7 +1924,7 @@ html body .t42-logo, html body .t42-banner-logo, html body #splash .tg{
 #scan .sc-hint{position:absolute;left:16px;right:16px;top:calc(44% + 39vw);z-index:4;text-align:center;color:#fff;font-size:14px;font-weight:600;
   text-shadow:0 1px 10px rgba(0,0,0,.6);}
 @media (min-width:450px){ #scan .sc-hint{top:calc(44% + 180px);} }
-#scan #scan-pct{z-index:6;}
+#scan #scan-pct{z-index:6;color:#fff;}
 #scan .sc-bottom{position:absolute;left:0;right:0;bottom:0;z-index:5;padding:0 16px calc(18px + env(safe-area-inset-bottom,0px));
   display:flex;flex-direction:column;align-items:center;gap:12px;}
 #scan .sc-modes{display:flex;gap:6px;background:rgba(255,255,255,.14);padding:4px;border-radius:16px;
