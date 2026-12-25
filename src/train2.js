@@ -4,11 +4,10 @@
    and a workout list. Content is HITFAT+'s own.                               */
 
 let trSeg='explore', _trPick=false, _trAuto=false;
-/* (24 Dec 2026) with a plan under way the first look at Train is For You, where that plan is; without one, Explore.
-   Once a pill is tapped the choice is theirs. */
+/* (25 Dec 2026) the first look at Train is For You, on the member's own week. Once a pill is tapped the choice is theirs. */
 function trOpen(){
   if(_trPick || trSeg!=='explore') return;
-  if(contentOpen() && trainingPlans().some(p=>progDone(p.id)>0&&progDone(p.id)<progDays(p))){ trSeg='foryou'; _trPick=_trAuto=true; }
+  trSeg='foryou'; _trPick=_trAuto=true;
 }
 const TR_SEGS=[['foryou','For You'],['explore','Explore'],['plans','Plans'],['recovery','Recovery'],['bar','HITFAT BAR'],['library','Library']]
   .filter(s=>BAR_ENABLED || s[0]!=='bar');
@@ -465,37 +464,8 @@ function chRecJoin(id){
   const gi=typeof nextSession==='function'?nextSession(c):0;
   if(gi>=0) openDay(id,gi); else openProgram(id);
 }
-/* the days after the next one, small, under the plan's poster: the line above promises the rest of the week */
-function trNextDays(p,today){
-  const gi=nextSession(p), tot=progDays(p); let out='', i, at;
-  if(gi<0) return '';
-  for(i=gi+1;i<tot&&i<gi+5;i++){ at=sessionAt(p,i); if(!at) break; out+=wkCard(p,i,{at:at,cls:'soon',tag:i===gi+1&&!today?'Tomorrow':'Upcoming'}); }
-  return out?'<div class="wkrow wkrow-s">'+out+'</div>':'';
-}
 function trForYou(){
-  const goal=(HF.data.prefs&&HF.data.prefs.goal)||'';
-  const lvl=(HF.data.prefs&&HF.data.prefs.level)||'Beginner';
   const going=trainingPlans().filter(p=>progDone(p.id)>0&&progDone(p.id)<progDays(p));
-  const goalKey=/fat|lose/i.test(goal)?'Fat Loss':/strong|strength/i.test(goal)?'Strength':/core|abs/i.test(goal)?'Core':'';
-  const singles=PROGRAMS.filter(p=>!p.weeks&&!p.rehab);
-  /* What the line under the title promises is what the row holds: goal and
-     level when there are enough of those, then level alone, then a mix —
-     never "matched to your level" over sessions at another level. */
-  /* leave out what Explore's This Week already shows, while three or more remain */
-  const wkIds=trWeekIds(), fresh=a=>{ const b=a.filter(p=>!wkIds.has(p.id)); return b.length>=3?b:a; };
-  const byGoal=goalKey?fresh(singles.filter(p=>activityMatch(goalKey,p)&&p.level===lvl)):[];
-  const byLvl=fresh(singles.filter(p=>p.level===lvl));
-  let pick, pickSub;
-  if(byGoal.length>=3){ pick=byGoal.slice(0,8); pickSub='For your goal: '+goal.toLowerCase()+' · '+lvl; }
-  else if(byLvl.length>=3){ pick=byLvl.slice(0,8); pickSub='Matched to your level · '+lvl; }
-  else { pick=singles.slice(0,8); pickSub='A mix to start with'; }
-  const lvR={Beginner:0,Intermediate:1,Advanced:2};
-  /* the member's own level first, then the nearest */
-  /* not the sessions Explore's This Week already shows this week (16 Oct): the
-     two rows were five of the same posters */
-  const quick=singles.filter(p=>p.dur<=20&&pick.indexOf(p)<0&&!wkIds.has(p.id))
-    .map((p,i)=>[p,i]).sort((a,b)=>(Math.abs((lvR[a[0].level]??1)-(lvR[lvl]??0))-Math.abs((lvR[b[0].level]??1)-(lvR[lvl]??0)))||(a[1]-b[1])).map(x=>x[0]).slice(0,9);
-
   let h='';
   /* (4 Nov 2026, Seth) a MAK2FIT buyer came to Train first and found only
      locked programs: hers goes above the HITFAT+ offer */
@@ -507,30 +477,20 @@ function trForYou(){
   if(pk) h+=packStrip('train');
   if(!contentOpen()) h+=fyJoinCard();
   if(t42InTrain()) h+=t42HomeCard();
-
+  h+=twWeekHTML();
   if(going.length){
     const today=scWorkouts(iso(0))>0;
-    h+=fsec('Your Plan',going.length>1?'You have '+going.length+' plans going.':'Today, and the rest of the week.');
-    /* (16 Oct, after FIIT) the plan under way is its poster: where it is, and the next day starts from the button */
-    h+='<div class="hpo-stack">'+going.map(p=>{ const gi=nextSession(p), at=gi>=0?sessionAt(p,gi):null;
-      return hpoCard(p,{wide:true,len:'',kick:at?(going.length>1?'Up Next · ':today?'Trained today ✓ · Next: ':'Today · ')+(at.day.name||'Day '+(gi+1)):'Every day done',go:at?"openDay('"+p.id+"',"+gi+")":''}); }).join('')+'</div>';
-    if(going.length===1) h+=trNextDays(going[0],today);
+    h+=fsec('Your Plan',going.length>1?'You have '+going.length+' plans going.':'Every square is a day.');
+    h+='<div class="hpo-stack">'+going.map(p=>twPlanCard(p,going.length>1,today)).join('')+'</div>';
   } else {
     h+=fsec('Find Your Plan','Four questions, one match.');
     h+=fqCard();
   }
-  /* Today's pick (16 Oct): one session, big, with Start right there; a new one each day */
-  const day=Math.floor(Date.now()/864e5), hero=pick.length?pick[day%pick.length]:null;
-  /* (16 Oct, after FIIT) Today's Pick and More for You are posters, with Start on them */
-  if(hero){ h+=fsec("Today's Pick",pickSub); h+=hpoCard(hero,{wide:true,kick:"Today's pick",start:true,cls:'fyh'}); }
-  const rest=pick.filter(p=>p!==hero);
-  if(rest.length){ h+=fsec('More for You','Picked for your goal and level.'); h+='<div class="hscroll hpo-row fmore">'+rest.map(p=>hpoCard(p,{kick:fyWhy(p,goalKey,lvl)[1],start:true})).join('')+'</div>'; }
+  h+=twQuickHTML();
+  h+=twRank('Strength','Strength')+twRank('Cardio & Fat Burn','Fat Loss')+twRank('Core & Abs','Core');
   if(typeof hxTrainRow==='function') h+=hxTrainRow();   // HYROX, from HITFAT Hybrid (19 Oct 2026)
-  if(quick.length){
-    h+=fsec('Quick Workouts','Twenty minutes or less.');
-    h+='<div class="hscroll hpo-row">'+quick.slice(0,6).map(p=>hpoCard(p,{start:true})).join('')+'</div>';
-  }
   $('tr-body').innerHTML=h;
+  twWire();
   setTimeout(chRecMaybe,700);
 }
 
