@@ -508,13 +508,14 @@ ok("numbered rows of short sessions, each with View All and its true count", ['S
 ok("...and View All opens the same number of them", (function(){ twAll('Core'); var h=document.getElementById('lib-body').innerHTML, n=PROGRAMS.filter(function(p){ return !p.weeks&&!p.rehab&&p.goal==='Core'; });
   var r=n.every(function(p){ return h.indexOf("'"+p.id+"'")>0; }); _lf={}; return r; })());
 /* the week: seven days, the same ones Home counts */
-(function(){ var t=twToday(), keep=HF.data.sessions, w;
-  HF.data.sessions={}; w=twWeek();
+(function(){ var keep=HF.data.sessions, w, old={date:new Date(Date.now()-30*864e5).toISOString(),name:'Old',mins:20};
+  HF.data.sessions={x:old}; var t=twAt(); w=twWeek();
+  ok("...Monday first for a member who has been here a while", w[0].nm==='Monday' && w[6].nm==='Sunday' && t===twToday());
   ok("the week holds seven days, one of them today", w.length===7 && w.filter(function(d){ return d.today; }).length===1 && w[t].today);
   ok("...no day before today is called done without a session", w.slice(0,t).every(function(d){ return d.k==='past'||d.k==='rest'; }));
   var gi=nextSession(_pp);
   ok("...the days ahead follow the plan, one after another", w.slice(t).every(function(d,i){ var a=sessionAt(_pp,scPlanNext().gi+i); return !a||a.day.rest?d.k==='rest':(d.gi===scPlanNext().gi+i&&d.name===a.day.name); }));
-  HF.data.sessions={}; HF.data.sessions[_pp.id+'-d1']={date:new Date().toISOString(),name:'Upper Body',mins:21}; w=twWeek();
+  HF.data.sessions={x:old}; HF.data.sessions[_pp.id+'-d1']={date:new Date().toISOString(),name:'Upper Body',mins:21}; w=twWeek();
   ok("...trained today: today is done, and says what was done", w[t].k==='done' && w[t].name==='Upper Body' && w[t].mins===21 && twCard(w[t]).indexOf('>Start<')<0);
   ok("...and tomorrow takes the plan's next day", t===6 || (function(){ var a=sessionAt(_pp,scPlanNext().gi); return !a||a.day.rest?w[t+1].k==='rest':w[t+1].gi===scPlanNext().gi; })());
   HF.data.sessions=keep; })();
@@ -529,6 +530,14 @@ ok("...each suggestion finds something", TW_TRY.every(function(q){ return twFind
 ok("...nonsense finds nothing, and says so", (function(){ twType('zzzz qqqq'); var n=twFind('zzzz qqqq').list.length, h=twResultsHTML(); twType(''); return n===0 && h.indexOf('Nothing for that yet')>0; })());
 ok("...typed text is never put on the page as code", (function(){ twType('<img src=x onerror=1>'); var h=twQuickHTML(); twType(''); return h.indexOf('<img src=x')<0; })());
 HF.data.progress={}; setTrSeg('foryou'); _fy=document.getElementById('tr-body').innerHTML;
+/* a new member: the week starts the day they do, and nothing before it is shown as missed */
+(function(){ var keep=HF.data.sessions, pr=HF.data.prefs, w, t=twToday(), miss=function(w){ return w.filter(function(d){ return d.gone||d.k==='past'; }).length; };
+  HF.data.sessions={}; HF.data.prefs=Object.assign({},pr,{dayList:[(t+1)%7,(t+3)%7]}); w=twWeek();
+  ok("a first week starts today, with a workout, and no missed day", w[0].today && w[0].k==='today' && w.length===7 && miss(w)===0 && twWeekHTML().indexOf('Your First Week')>0);
+  ok("...its days carry their own names, in order", w.every(function(d,i){ return d.nm===TW_DAY[(t+i)%7] && d.iso===iso(i); }));
+  if(t>0){ HF.data.sessions={a:{date:new Date(Date.now()-864e5).toISOString(),name:'Core Crusher',mins:15}}; w=twWeek();
+    ok("...first trained yesterday: the week starts yesterday, done", w[0].k==='done' && w[1].today && miss(w)===0); }
+  HF.data.sessions=keep; HF.data.prefs=pr; })();
 ok("no plan yet: the finder instead", _fy.indexOf('Find Your Plan')>0 && _fy.indexOf('openFinder()')>0);
 HF.apply(null);
 
@@ -572,7 +581,9 @@ var ex=document.getElementById('tr-body').innerHTML;
 ok("sampler strip",        ex.indexOf('This Week')>0 && ex.indexOf('Free This Week')<0);
 ok("one Browse grid of category posters, no white cards", ex.indexOf('>Browse<')>0 && ex.indexOf('hpo hpo-sq hpo-br')>0 && ex.indexOf('/img/p/br-fatloss.jpg')>0 && / programs<\/span>/.test(ex) && ex.indexOf('class="fact"')<0 && ex.indexOf('Activity Types')<0);
 ok("top programs",         ex.indexOf('Top Programs')>0 && ex.indexOf('class="hpo')>0);
-ok("no second category row, no third strip of workouts", ex.indexOf('ftile')<0 && ex.indexOf('fwcol')<0 && ex.split('class="fsec"').length-1===4);
+ok("no second category row, no third strip of workouts", ex.indexOf('ftile')<0 && ex.indexOf('fwcol')<0 && ex.split('class="fsec"').length-1===5 && ex.indexOf('HYROX')>ex.indexOf('Collections'));
+ok("HYROX has moved from For You to Explore", _fy.indexOf('HYROX')<0);
+ok("For You's athletes stand in the gym, each cut out by a mask that exists", (function(){ var m=twRank('Core','Core').match(/mask-image:url\(\/img\/p\/mask\/\w+\.png\)/g)||[]; return m.length===10; })());
 ok("browse is by category",  ex.indexOf("openActivity('Fat Loss')")>0);
 ok("challenges as collections", ex.indexOf('Collections')>0 && ex.indexOf('fcoll')>0);
 noThrow("a category opens", function(){ openPlanGroup('Strength'); });

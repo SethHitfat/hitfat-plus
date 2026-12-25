@@ -205,7 +205,7 @@ function hpoCard(p,o){
   const pos=hasPhoto(p)?(imgPos(p,o.wide?1.78:/hpo-sq/.test(o.cls||'')?.8:1.6,true)||'').replace(/;$/,''):'';
   const tot=typeof p.days==='number'?p.days:(p.weeks||p.oneTime)?progDays(p):0, done=tot?progDone(p.id):0, going=done>0&&done<tot, fin=tot>0&&done>=tot;
   return '<div class="hpo'+(o.wide?' hpo-w':'')+(o.cls?' '+o.cls:'')+(cut?'':' hpo-flat')+'" onclick="openProgram(\''+p.id+'\')" style="--a:'+c[0]+';--b:'+c[1]+';--rim:'+c[3]+'">'+
-    (hasPhoto(p)?'<div class="hpo-fig"><div class="hpo-ph" style="background-image:url(\''+progImg(p)+'\')'+(pos?';'+pos:'')+'"></div></div>':'')+
+    (hasPhoto(p)?'<div class="hpo-fig"><div class="hpo-ph" style="background-image:url(\''+progImg(p)+'\')'+(pos?';'+pos:'')+(cut&&/\bgym\b/.test(o.cls||'')?hpoMask(pic,pos):'')+'"></div></div>':'')+
     (function(){ const L=o.len!==undefined?o.len:hpoLen(p), k=[o.kick,L].filter(Boolean).join(' · '); return k?'<span class="hpo-len">'+hesc(k)+'</span>':''; })()+lockTag(p)+(o.badge?'<span class="hpo-new">'+o.badge+'</span>':'')+
     '<div class="hpo-t'+(p.name.length>14?' sm':'')+'">'+hesc(p.name)+'</div>'+
     (going?'<div class="hpo-go"><span>'+(o.ms?(o.ms===true?'Hari':o.ms)+' '+(done+1)+' / '+tot:'Day '+hpoDay(p,done)+' of '+tot)+'</span><i><b style="width:'+Math.round(done/tot*100)+'%"></b></i></div>'
@@ -218,11 +218,16 @@ function hpoCard(p,o){
    big picture inside a program all match the cover that was tapped. A
    program with no studio photo gets its palette and a big faint glyph. */
 const HPO_GLY={'Fat Loss':'flame','Strength':'workout','Core':'target','Recovery':'leaf','Mobility':'leaf'};
+/* the same cut-out standing in the dark gym (25 Dec): the athlete's mask, laid exactly where the photo is */
+function hpoMask(pic,pos){
+  const m='mask-image:url(/img/p/mask/'+pic+'.png);'+String(pos||'').replace(/background-/g,'mask-');
+  return ';'+m+';'+m.replace(/mask-/g,'-webkit-mask-');
+}
 function hpoArt(p,o){
   o=o||{};
   const c=hpoPal(p), pic=hpoPic(p), cut=hasPhoto(p) && HPO_MASK.has(pic);
   const pos=hasPhoto(p)?(imgPos(p,o.ar||FA.row)||'').replace(/;$/,''):'';
-  const fig=cut?'<div class="hpo-fig"><div class="hpo-ph" style="background-image:url(\''+progImg(p)+'\')'+(pos?';'+pos:'')+'"></div></div>'
+  const fig=cut?'<div class="hpo-fig"><div class="hpo-ph" style="background-image:url(\''+progImg(p)+'\')'+(pos?';'+pos:'')+(cut&&/\bgym\b/.test(o.cls||'')?hpoMask(pic,pos):'')+'"></div></div>'
            :'<span class="hpo-gly">'+glyph(HPO_GLY[p.goal]||'bolt')+'</span>';
   return '<div class="hpo hpo-art'+(o.cls?' '+o.cls:'')+(cut?'':' hpo-flat')+'" style="--a:'+c[0]+';--b:'+c[1]+';--rim:'+c[3]+'">'+fig+'</div>';
 }
@@ -411,8 +416,8 @@ function fyMoreCard(p,goalKey,lvl){
     '<button class="go" aria-label="Start '+p.name+'" onclick="event.stopPropagation();playSingle(\''+p.id+'\')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button></div>';
 }
 /* a quick workout as one tidy row, like All Plans */
-function fyQuickRow(p){
-  return '<div class="plr" onclick="openProgram(\''+p.id+'\')"><div class="th" style="'+plThumb(p)+'"></div>'+
+function fyQuickRow(p,gym){
+  return '<div class="plr" onclick="openProgram(\''+p.id+'\')"><div class="th"'+(gym?' style="position:relative;overflow:hidden">'+hpoArt(p,{ar:1,cls:'gym'})+'</div>':' style="'+plThumb(p)+'"></div>')+
     '<div class="tx"><div class="eb">'+(p.goal||'Workout')+'</div><div class="t">'+p.name+'</div><div class="m">'+plMeta(p,fweekKit(p))+'</div></div>'+
     lockTag(p)+'<span class="ch">›</span></div>';
 }
@@ -484,11 +489,10 @@ function trForYou(){
     h+='<div class="hpo-stack">'+going.map(p=>twPlanCard(p,going.length>1,today)).join('')+'</div>';
   } else {
     h+=fsec('Find Your Plan','Four questions, one match.');
-    h+=fqCard();
+    h+=fqCard().replace('hpo-fq','hpo-fq gym').replace('background-position:80% 30%','background-position:80% 30%'+hpoMask('br-beginner','background-position:80% 30%'));
   }
   h+=twQuickHTML();
   h+=twRank('Strength','Strength')+twRank('Cardio & Fat Burn','Fat Loss')+twRank('Core & Abs','Core');
-  if(typeof hxTrainRow==='function') h+=hxTrainRow();   // HYROX, from HITFAT Hybrid (19 Oct 2026)
   $('tr-body').innerHTML=h;
   twWire();
   setTimeout(chRecMaybe,700);
@@ -525,6 +529,7 @@ function trExplore(){
 
   h+=fsec('Collections','Challenges with a finish line',true);
   h+='<div class="hscroll hpo-row">'+CHALLENGES.map(c=>hpoCard(c,{kick:'Challenge',cls:'fcoll'})).join('')+'</div>';
+  if(typeof hxTrainRow==='function') h+=hxTrainRow();   // HYROX, from HITFAT Hybrid (19 Oct 2026); on Explore since 25 Dec
   $('tr-body').innerHTML=h;
 }
 

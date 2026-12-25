@@ -9481,3 +9481,10 @@ html body :is(.twb>b,.twq-t small,.twq-t b,.twn-k){font-family:'Archivo','Inter'
 :root[data-theme="light"] :is(.twp,.twq-f){background:#FFFFFF;}
 :root[data-theme="light"] .twsel::before{background:rgba(0,0,0,.08);}
 @media (hover:none){.twd:active .twb>b{opacity:.86;}}
+/* the athletes in the numbered rows, the plan and the search stand in the same dark gym as the day cards */
+.hpo.gym{background:linear-gradient(rgba(8,8,10,.14),rgba(8,8,10,.14)),#101012 url('/img/p/tw-room.jpg') 50% 45%/cover no-repeat;}
+.hpo.gym.hpo-w{background:linear-gradient(90deg,rgba(8,8,10,.56),rgba(8,8,10,.08)),#101012 url('/img/p/tw-room-w.jpg') 50% 50%/cover no-repeat;}
+.hpo.gym::before{background:none;}
+.hpo.gym .hpo-fig{-webkit-filter:drop-shadow(0 6px 10px rgba(0,0,0,.6));filter:drop-shadow(0 6px 10px rgba(0,0,0,.6));}
+.hpo.gym .hpo-ph{-webkit-filter:contrast(1.08) brightness(.92);filter:contrast(1.08) brightness(.92);}
+.hpo.gym .hpo-ph{-webkit-mask-size:cover;mask-size:cover;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;}
