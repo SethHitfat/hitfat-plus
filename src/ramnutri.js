@@ -191,7 +191,7 @@ var RN_CARE='Porsi ini panduan umum. Kencing manis, sakit buah pinggang, hamil a
 function rnRow(ic,t,s,go){ return '<button class="rn-row" onclick="'+go+'"><span>'+rnI(ic)+'</span><div><b>'+t+'</b><i>'+s+'</i></div>'+ruI('go')+'</button>'; }
 
 /* her scans left, when they are the program's 30 (scanAccess) */
-function rnScanSub(){ var a=typeof scanAccess==='function'?scanAccess():null; return a&&a.ladies&&a.left>0&&_ent.welcomeName==='RAMADHAN FIT 30' ? a.left+' of '+a.of+' scans left' : 'Check your plate with the camera'; }
+function rnScanSub(){ var a=typeof scanAccess==='function'?scanAccess():null; return a&&a.ladies&&a.left>0&&(_ent.welcomeName==='RAMADHAN FIT 30'||_ent.welcomeCarry>0) ? a.left+' of '+a.of+' scans left' : 'Check your plate with the camera'; }
 function rnTodayHTML(){
   rnFrom='makan';
   var live=ramPhase()==='ram', k=rnDayOf(), at=rnNow(), tm=at==='t', s=tm?'s':at, bk=tm?rnDayOf(k+1):k, tip=rnTip(), buy=rnBuyList(rnWeek(k)), left=buy.filter(function(x){ return !rnBought(rnWeek(k),x.n); }).length, h;

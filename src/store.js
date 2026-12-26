@@ -94,6 +94,23 @@ const WELCOME_SCAN_SKUS={prog_lad4:'MAK2FIT 30', prog_wl30:'BURN30', prog_ay30:'
    RAMADHAN FIT 30 (26 Dec 2026, Seth) gives 30, one for each day of the fast */
 const WELCOME_SCAN_N={prog_mula:20, prog_ramfit:30};
 function welcomeScanN(sku){ return WELCOME_SCAN_N[sku]||LADIES_FREE_SCANS; }
+/* more than one program (26 Dec 2026, Seth): what was left of the earlier ones
+   when the newest opened stays hers, on top of the newest one's. ws is oldest
+   first, spent[i] the scans made between program i and the next. scan-food
+   does the same sum. */
+function welcomeCarry(ws,spent){ return ws.slice(0,-1).reduce((left,w,i)=>Math.max(0, left+welcomeScanN(w.sku)-(spent[i]||0)),0); }
+async function welcomeAdd(ne,ws,was){
+  if(ws.length<2) return;
+  let carry=0;
+  try{
+    const rs=await Promise.all(ws.slice(0,-1).map((w,i)=>sb.from('plus_scans').select('id',{count:'exact',head:true})
+      .eq('user_id',HF.userId).gte('created_at',w.at).lt('created_at',ws[i+1].at)));
+    if(rs.some(r=>!r||r.error)) throw new Error('scans');
+    carry=welcomeCarry(ws, rs.map(r=>r.count||0));
+  }catch(e){ if(was && was.ladiesFrom===ne.ladiesFrom) carry=was.welcomeCarry||0; }   /* no signal: what this phone last knew */
+  ne.welcomeCarry=carry;
+  if(carry>0){ ne.welcomeN+=carry; ne.welcomeName='program'; }
+}
 /* how many scans a day a live pass gives */
 function scanDailyFor(sku){
   if(String(sku).indexOf('sub_')===0) return MEMBER_SCANS_DAY;
@@ -220,6 +237,7 @@ async function loadEntitlement(){
                     .select('sku, kind, credits_left, expires_at, created_at')
                     .eq('user_id',HF.userId);
     if(!r || r.error) throw new Error((r&&r.error&&r.error.message)||'entitlements');
+    const ws=[];                   // the programs that came with scans
     (r&&r.data||[]).forEach(e=>{
       const live = !e.expires_at || new Date(e.expires_at)>new Date();
       if(e.kind==='credits'){ ne.credits += (e.credits_left||0); return; }
@@ -240,9 +258,13 @@ async function loadEntitlement(){
         return;
       }
       ne.skus[e.sku]=true;         // programs, the bundle, the bar
-      if(WELCOME_SCAN_SKUS[e.sku] && e.created_at &&
-         (!ne.ladiesFrom || e.created_at>ne.ladiesFrom)){ ne.ladiesFrom=e.created_at; ne.welcomeName=WELCOME_SCAN_SKUS[e.sku]; ne.welcomeN=welcomeScanN(e.sku); }
+      if(WELCOME_SCAN_SKUS[e.sku] && e.created_at) ws.push({sku:e.sku, at:e.created_at});
     });
+    if(ws.length){
+      ws.sort((a,b)=>a.at<b.at?-1:a.at>b.at?1:0);
+      const w=ws[ws.length-1]; ne.ladiesFrom=w.at; ne.welcomeName=WELCOME_SCAN_SKUS[w.sku]; ne.welcomeN=welcomeScanN(w.sku);
+      await welcomeAdd(ne, ws, entCacheGet());
+    }
     _ent=ne; entCacheSet(ne);
   }catch(e){ /* offline, or the table is not deployed yet: the last pass this phone saw, else free */
     _ent=entCacheGet()||ne;

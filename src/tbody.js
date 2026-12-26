@@ -4112,6 +4112,16 @@ print("\n── MEAL SCAN PLANS ──");
   ok("RAMADHAN FIT 30 gives 30 scans, past the monthly 3, under its own name", welcomeScanN('prog_ramfit')===30 && scanAccess().left===30 && scanAccess().label.indexOf('30 of 30 RAMADHAN FIT 30')===0);
   scanBump(); ok("...counted down, and her Nutrition says how many are left", scanAccess().left===29 && rnScanSub()==='29 of 30 scans left');
   _ent.welcomeName='MAK2FIT 30'; ok("...another program's scans are not called hers there", rnScanSub()==='Check your plate with the camera');
+  /* a second program adds to what the first left, never replaces it (26 Dec 2026) */
+  (function(){ const A={sku:'prog_ramfit',at:'1'}, B={sku:'prog_lad4',at:'2'}, C={sku:'prog_mula',at:'3'};
+    ok("RAMADHAN FIT 30 with 5 used, then MAK2FIT 30: 25 stay on top of the 10", welcomeCarry([A,B],[5])===25);
+    ok("...all used before the second: nothing carried, never below zero", welcomeCarry([A,B],[41])===0 && welcomeCarry([B,A],[13])===0);
+    ok("...three programs add up in order; one program carries nothing", welcomeCarry([A,B,C],[5,4])===31 && welcomeCarry([A,B,C],[35,4])===6 && welcomeCarry([A],[])===0);
+    const was=Object.assign({},_ent);
+    _ent.welcomeN=35; _ent.welcomeCarry=25; _ent.welcomeName='program'; HF.data.scanQuota={month:thisMonth(), used:3};
+    ok("...the button and her Nutrition count both", scanAccess().left===35 && scanAccess().label==='35 of 35 program scans left' && rnScanSub()==='35 of 35 scans left' && mfScanCard().indexOf('35 daripada 35')>0);
+    HF.data.scanQuota={month:thisMonth(), used:3, lbFrom:_ent.ladiesFrom, lb:35}; ok("...and say when both are used", scanAccess().left===0 && scanAccess().label.indexOf('Your 35 program scans are used')===0);
+    _ent=was; _ent.welcomeCarry=0; })();
   _ent.ladiesFrom=null; _ent.welcomeName=null; _ent.welcomeN=null;
   /* one program, no HITFAT+ (9 Nov 2026): what is hers, what is extra */
   _guest(); _ent.skus={prog_lad4:true};
