@@ -46,10 +46,11 @@ const FREE_SCANS_PER_MONTH = 3;
    it is the usual 3 a month, then credits. */
 const LADIES_FREE_SCANS = 10;
 /* BURN30 (28 Oct 2026, Seth) gives its buyers the same welcome */
-const WELCOME_SKUS: Record<string, string> = { prog_lad4: 'MAK2FIT 30', prog_wl30: 'BURN30', prog_ay30: 'AYAH2FIT 30', prog_mula: 'THE START' };
+const WELCOME_SKUS: Record<string, string> = { prog_lad4: 'MAK2FIT 30', prog_wl30: 'BURN30', prog_ay30: 'AYAH2FIT 30', prog_mula: 'THE START', prog_ramfit: 'RAMADHAN FIT 30' };
 /* THE START (11 Nov 2026, Seth: "scan 20x untuk 6 minggu tu. mcm style
-   mak2fit") gives 20, kept until used the same way; the rest give 10 */
-const WELCOME_N: Record<string, number> = { prog_mula: 20 };
+   mak2fit") gives 20, kept until used the same way; the rest give 10.
+   RAMADHAN FIT 30 (26 Dec 2026, Seth) gives 30: one for each day of the fast */
+const WELCOME_N: Record<string, number> = { prog_mula: 20, prog_ramfit: 30 };
 const welcomeN = (sku: string) => WELCOME_N[sku] ?? LADIES_FREE_SCANS;
 
 /* Typed meals (20 Oct 2026, after Simple's "type what you ate"): the member

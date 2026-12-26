@@ -88,10 +88,11 @@ const SCAN_FREE_TIER=3, MEMBER_SCANS_DAY=3;
    the real count (LADIES_* there) */
 const LADIES_FREE_SCANS=10;
 /* the programs whose buyers get them (BURN30 since 28 Oct 2026), and what the count is called */
-const WELCOME_SCAN_SKUS={prog_lad4:'MAK2FIT 30', prog_wl30:'BURN30', prog_ay30:'AYAH2FIT 30', prog_mula:'THE START'};
+const WELCOME_SCAN_SKUS={prog_lad4:'MAK2FIT 30', prog_wl30:'BURN30', prog_ay30:'AYAH2FIT 30', prog_mula:'THE START', prog_ramfit:'RAMADHAN FIT 30'};
 /* (11 Nov 2026, Seth: "scan 20x untuk 6 minggu tu. mcm style mak2fit") THE
-   START gives 20, kept until used like MAK2FIT's 10; scan-food holds the same map */
-const WELCOME_SCAN_N={prog_mula:20};
+   START gives 20, kept until used like MAK2FIT's 10; scan-food holds the same map.
+   RAMADHAN FIT 30 (26 Dec 2026, Seth) gives 30, one for each day of the fast */
+const WELCOME_SCAN_N={prog_mula:20, prog_ramfit:30};
 function welcomeScanN(sku){ return WELCOME_SCAN_N[sku]||LADIES_FREE_SCANS; }
 /* how many scans a day a live pass gives */
 function scanDailyFor(sku){

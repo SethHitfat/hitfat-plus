@@ -190,6 +190,8 @@ function rnTip(){
 var RN_CARE='Porsi ini panduan umum. Kencing manis, sakit buah pinggang, hamil atau menyusu? Ikut nasihat doktor atau pakar pemakanan awak.';
 function rnRow(ic,t,s,go){ return '<button class="rn-row" onclick="'+go+'"><span>'+rnI(ic)+'</span><div><b>'+t+'</b><i>'+s+'</i></div>'+ruI('go')+'</button>'; }
 
+/* her scans left, when they are the program's 30 (scanAccess) */
+function rnScanSub(){ var a=typeof scanAccess==='function'?scanAccess():null; return a&&a.ladies&&a.left>0&&_ent.welcomeName==='RAMADHAN FIT 30' ? a.left+' of '+a.of+' scans left' : 'Check your plate with the camera'; }
 function rnTodayHTML(){
   rnFrom='makan';
   var live=ramPhase()==='ram', k=rnDayOf(), at=rnNow(), tm=at==='t', s=tm?'s':at, bk=tm?rnDayOf(k+1):k, tip=rnTip(), buy=rnBuyList(rnWeek(k)), left=buy.filter(function(x){ return !rnBought(rnWeek(k),x.n); }).length, h;
@@ -201,7 +203,7 @@ function rnTodayHTML(){
   h+='<div class="rn-tip" onclick="'+(tip[1]==='bazar'?'bzOpen()':'ramSet(\''+tip[1]+'\')')+'">'+rcSays(tip[0])+'</div>';
   h+='<div class="rn-wg">'+ruWidgets()+'</div>';
   h+='<div class="rn-rows">'+rnRow('cart','Shopping list',left?left+' to buy this week':'All bought for this week','ramSet(\'beli\')')+rnRow('plan','30-day menu','See ahead and swap','rnMenuOpen()')+
-    rnRow('book','Guides','Portions, bazar, salt, sleep','ramSet(\'panduan\')')+rnRow('cam','Scan my meal','Check your plate with the camera','openScan(\'meal\')')+'</div>';
+    rnRow('book','Guides','Portions, bazar, salt, sleep','ramSet(\'panduan\')')+rnRow('cam','Scan my meal',rnScanSub(),'openScan(\'meal\')')+'</div>';
   return h+'<div class="ram-note">'+RN_CARE+'</div>';
 }
 
