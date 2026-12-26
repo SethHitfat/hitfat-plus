@@ -49,6 +49,12 @@ const welcomeN = (sku: string) => WELCOME_N[sku] ?? LADIES_FREE_SCANS;
    5 a day without. Each one is a row in plus_text_logs. Haiku reads text
    well enough; photos keep Sonnet. */
 const TEXT_MODEL = 'claude-haiku-5-5';
+/* Room for the answer (26 Dec 2026). Both models think before they write, and
+   the thinking counts towards max_tokens: at 800 a typed meal was cut off
+   half way through its JSON about one time in four, and the member got an
+   error. The cap costs nothing unless it is used; low effort keeps the
+   thinking on a typed meal short. */
+const PHOTO_MAX_TOKENS = 6000, TEXT_MAX_TOKENS = 4000;
 const TEXT_DAY_MEMBER = 30, TEXT_DAY_FREE = 5, TEXT_MAX = 300;
 const TEXT_SYSTEM = `You estimate the nutrition of a meal from what a person typed.
 The person is Malaysian and may write in Malay, English or a mix, with local
@@ -340,7 +346,7 @@ Deno.serve(async (req: Request) => {
       },
       body: JSON.stringify({
         model: MODEL,
-        max_tokens: 1024,
+        max_tokens: PHOTO_MAX_TOKENS,
         system: body?.mode === 'label' ? LABEL_SYSTEM : SYSTEM,
         messages: [{
           role: 'user',
@@ -379,7 +385,7 @@ Deno.serve(async (req: Request) => {
     catch {
       const m = cleaned.match(/\{[\s\S]*\}/);
       if (!m) {
-        console.error('unparseable model reply', cleaned.slice(0, 400));
+        console.error('unparseable model reply', out?.stop_reason, out?.usage?.output_tokens, cleaned.slice(0, 400));
         return json({ error: 'Could not read the result. Try a clearer photo.' }, 502);
       }
       try { result = JSON.parse(m[0]); }
@@ -456,7 +462,7 @@ async function textMeal(admin: any, uid: string, body: any): Promise<Response> {
   const ai = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
-    body: JSON.stringify({ model: TEXT_MODEL, max_tokens: 800, system: TEXT_SYSTEM,
+    body: JSON.stringify({ model: TEXT_MODEL, max_tokens: TEXT_MAX_TOKENS, output_config: { effort: 'low' }, system: TEXT_SYSTEM,
       messages: [{ role: 'user', content: [{ type: 'text', text: 'What I ate: ' + what }] }] }),
   });
   if (!ai.ok) {
@@ -466,7 +472,7 @@ async function textMeal(admin: any, uid: string, body: any): Promise<Response> {
   const out = await ai.json();
   const reply: string = (out?.content || []).filter((c: any) => c.type === 'text').map((c: any) => c.text).join('').trim();
   const result = parseModelJSON(reply);
-  if (!result) { console.error('unparseable text reply', reply.slice(0, 300)); return json({ error: 'Could not work it out. Try again, or log it by hand.' }, 502); }
+  if (!result) { console.error('unparseable text reply', out?.stop_reason, out?.usage?.output_tokens, reply.slice(0, 300)); return json({ error: 'Could not work it out. Try again, or log it by hand.' }, 502); }
   const kcal = Math.round(Number(result?.estimated_calories ?? 0)) || 0;
 
   const { error: insErr } = await admin.from('plus_text_logs').insert({ user_id: uid, text: what, kcal });
