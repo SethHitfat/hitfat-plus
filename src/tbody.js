@@ -5868,6 +5868,43 @@ print("\n── MY PLAN (class members) ──");
 })();
 
 
+print("\n── HITFAT 28 (preview) ──");
+(function(){
+  var keepEmail=HF.email, kp=HF.data.prefs.h28, kt=ramToday, kw=HF.data.weight, km=HF.data.meals, kk=Kelas.data, ks=HF.save; HF.save=function(){};
+  var page=function(){ return (document.getElementById('h28')||{}).innerHTML||''; };
+  HF.email='someone@example.com'; delete HF.data.prefs.h28;
+  ok("hidden: another account has no card anywhere and the page does not open", !H28_LIVE && !h28On() && h28Card()==='' && (openH28(), !page()));
+  HF.email='SethNasser1991@gmail.com';
+  ok("a listed tester gets the card", h28On() && h28Card().indexOf('openH28()')>0);
+  ok("28 days, Mon 11 Jan to Sun 7 Feb", ramDate(H28_DAY1).getDay()===1 && ramAdd(H28_DAY1,27)==='2027-02-07' && ramDate(ramAdd(H28_DAY1,27)).getDay()===0);
+  var W=h28Weeks({c:[0,1,2],w:{3:70},f:[0,1,2,3]},27);
+  ok("3 classes, a weigh-in and 4 food days make a stamp, 60 points", W[0].ok && W[0].p===60 && !W[1].ok, JSON.stringify(W[0]));
+  ok("extra classes and food add no points", h28Weeks({c:[0,1,2,3,4,5],w:{0:1,1:1},f:[0,1,2,3,4,5,6]},27)[0].p===60);
+  ok("two classes are not a stamp", !h28Weeks({c:[0,1],w:{3:70},f:[0,1,2,3]},27)[0].ok);
+  var L={c:[7,8,9],w:{7:70},f:[7,8,9,10]}; ok("a missed week stays missed with 3 classes the next", !h28Weeks(L,27)[0].back);
+  L.c.push(10); ok("and comes back with a fourth", h28Weeks(L,27)[0].back===1 && h28Sum(L,27).st===2);
+  ok("days to come are not counted", h28Sum(H28_S,10).c===4 && h28Sum(H28_S,10).st===1, JSON.stringify(h28Sum(H28_S,10)));
+  ok("four stamps: 1,050 bonus points", h28Sum(H28_S,27).st===4 && h28Sum(H28_S,27).bonus===1050 && h28Sum(H28_S,27).c===13);
+  /* the tester's play stays out of their own log */
+  HF.data.weight=[{iso:'2026-12-20',kg:70}]; HF.data.meals={};
+  h28Jump(10); var n0=HF.data.weight.length; document.getElementById('h28'); h28Do('c');
+  ok("a test check-in counts once a day", h28Sum(h28My(),10).W[1].c===2 && (h28Do('c'), h28Sum(h28My(),10).W[1].c===2));
+  ok("the test never writes a real weight or meal", HF.data.weight.length===n0 && !Object.keys(HF.data.meals).length);
+  ok("the squads carry their own points, best first", h28Teams(10).every(function(t,i,a){ return !i || a[i-1].p>=t.p; }) && h28Teams(10).filter(function(t){ return t.me; }).length===1);
+  var m0=h28Weeks(h28Mates()[2].me,12)[1].c; HF.data.prefs.h28.nud=10; ok("a nudge brings the fourth one the next day", m0===0 && h28Weeks(h28Mates()[2].me,12)[1].c===1);
+  /* the real days */
+  delete HF.data.prefs.h28.k; ramToday=function(){ return '2027-01-13'; };
+  HF.data.weight=[{iso:'2027-01-12',kg:70},{iso:'2026-12-20',kg:72}]; HF.data.meals={'2027-01-11':[{n:'a'}],'2027-01-12':[],'2027-01-13':[{n:'b'}]};
+  Kelas.data={checkins:['2027-01-11T12:15:00Z','2027-01-12T23:30:00Z','2027-01-08T12:00:00Z']};
+  var R=h28My(); ok("live: check-ins, weights and meals of the 28 days, in Malaysian days", h28K()===2 && JSON.stringify(R)==='{"c":[0,2],"w":{"1":70},"f":[0,2]}', JSON.stringify(R));
+  ramToday=function(){ return '2026-12-26'; }; ok("16 days before it starts", h28K()===-16 && h28WkHTML().indexOf('16 days')>0);
+  ['join','how','wk','sq','bd'].forEach(function(p){ [null,0,6,10,13,27].forEach(function(k){ if(k===null) delete HF.data.prefs.h28.k; else h28Jump(k); if(p==='join') h28Tmp={tr:'fat',nm:false};
+    var h=p==='join'?h28JoinHTML():p==='how'?h28HowHTML():p==='wk'?h28WkHTML():p==='sq'?h28SqHTML():h28BdHTML(); if(!h || /undefined|NaN|\[object/.test(h)) ok('page '+p+' day '+k,false,h); }); });
+  ok("every page draws on every kind of day", true);
+  HF.email=keepEmail; ramToday=kt; HF.data.weight=kw; HF.data.meals=km; Kelas.data=kk; HF.save=ks; if(kp) HF.data.prefs.h28=kp; else delete HF.data.prefs.h28; h28Close();
+})();
+
+
 print("\n── HYROX RACE TEAM (preview) ──");
 (function(){
   var keepEmail=HF.email, kp=HF.data.prefs.hxt, kl=HF.data.prefs.hxLevel, kt=ramToday, ks=HF.data.sessions, bad=[], n=0, lv;

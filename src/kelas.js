@@ -368,6 +368,7 @@ function kelasTodayTab(){
      workout at its foot; then Bara, the reward, the month, and what to do on
      the days without class */
   let wod=kelasWodHTML();
+  if(!hxs && !pts && typeof h28Card==='function') h+=h28Card();   // the class challenge, testers only for now
   if(plan) h+=kpCard();
   else if(pts) h+=kelasPtNextHTML();
   else if(n){ h+=kelasHero('Next class',kelasWhen(n)+' · '+kelasClock(n.c.start),hesc(n.c.name)+' · '+(n.c.min||60)+' min'+(n.c.coach?' · '+hesc(n.c.coach):''),wod); wod=''; }
@@ -927,6 +928,7 @@ function kelasDraw(){
   if(S.kind==='lx') return kelasDrawLx(x,W,H,cx,F,S);
   if(S.kind==='badge' && typeof kbDrawShare==='function') return kbDrawShare(x,W,H,cx,F,S);
   if(S.kind==='card') return kelasDrawCard(x,W,H,cx,F);
+  if(S.kind==='h28' && typeof h28Draw==='function') return h28Draw(x,W,H,cx,F,S);
   // big faint mark behind
   x.fillStyle='rgba(255,255,255,.10)'; x.font=F(900,S.kind==='pr'?560:420);
   x.fillText(S.kind==='pr'?'PR':'#'+(S.n||0),cx,H-260);
