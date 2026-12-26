@@ -6425,5 +6425,35 @@ print("\n── HITFAT TRANSFORMATION, THE NEW PLAN ──");
   ownsProgram=ko; curDay=kd; HF.data.tf=kr; HF.data.sessions=ks; HF.data.progress=kp;
 })();
 
+/* ── the new player (plx.js): testers only; dumbbells set by set ── */
+(function(){
+  var ko=ownsProgram, T=ramTester, ks=HF.data.sessions, kl=HF.data.lift, kp=curProg, P=PROGRAMS.filter(function(p){ return p.id==='db1'; })[0], G=function(id){ return document.getElementById(id); };
+  ownsProgram=function(){ return true; }; HF.data.sessions={}; HF.data.lift={};
+  ramTester=function(){ return false; };
+  playSingle('db1'); ok("the new player is hidden: a member gets the player and the dumbbell circuit as before", PLX_LIVE===false && !pl.px && pl.exs.length===6 && pl.rounds===3 && plRestOf(pl.exs[0])===REST_SECS); exitPlayer();
+  curProg=P; renderProgram(); ok("...and the program's page as before", G('pgd-body').innerHTML.indexOf('3 × 10')<0 && G('pgd-body').innerHTML.indexOf(P.dur+' min')>0);
+  ramTester=function(){ return true; };
+  ok("the programs with a player of their own keep it", !plxCan({ram:1}) && !plxCan({mf:1}) && !plxCan({lb:1}) && !plxCan({ay:1}) && plxCan({}) && plxCan({tf:{}}));
+  renderProgram(); ok("a tester's page says what will be played: sets, reps and the real minutes", G('pgd-body').innerHTML.indexOf('3 × 10')>0 && G('pgd-body').innerHTML.indexOf(plxMins(P)+' min')>0);
+  playSingle('db1'); var E=pl.exs, m=E.filter(function(e){ return e.pxs; });
+  ok("a dumbbell session: a warm-up, then each move three sets in a row, a minute's rest", !!pl.px && pl.rounds===1 && E[0].pxg==='warm' && E.length===3+18 && m[0].n===m[2].n && m[3].n!==m[2].n && m.map(function(e){ return e.pxs; }).slice(0,4).join()==='1,2,3,1' && m.every(function(e){ return plRestOf(e)===60 && !!e.v; }));
+  ok("the library's own moves are not touched", DB.every(function(e){ return !e.pxs && !e.pxg; }));
+  pl.started=true; var n=E[3].n;
+  plGo({i:3,round:1}); stopTick(); plxDraw(); ok("no weight yet: a plus, and nothing is written down", G('plx').innerHTML.indexOf('class="add"')>0 && G('plx').innerHTML.indexOf('Set 1 of 3')>0);
+  plxSetDone(true); ok("...a set without a weight leaves no record", !plxLast(n) && !plxNow(n));
+  plxAdd('=',10); plxAdd('reps',-2); plNext(true); ok("a set done: the weight and the reps are kept, and the rest begins", JSON.stringify(plxNow(n).s)==='[[10,8]]' && pl.resting && pl.rest.left===60 && G('plx').innerHTML.indexOf('Set 2 of 3')>0); stopTick();
+  plRestAdd(-70); ok("the rest never goes below a second", pl.rest.left===1);
+  plSkipRest(); stopTick(); plNext(false); ok("a set skipped is not a set done", plxNow(n).s.length===1); stopTick();
+  ok("the first weight is the first time: nothing to compare with", plxLast(n)===null);
+  exitPlayer(); ok("closing takes the new look off", !plxUp() && String(exitPlayer).indexOf("'plx'")>0);
+  HF.data.lift[n][0].id=1; playSingle('db1'); ok("next time it starts from last time's weight", plxVal(n).kg===10 && plxVal(n).reps===10 && plxLast(n).s[0][0]===10);
+  pl.i=3; plxAdd('kg',2); plxSetDone(true); ok("...and the finish counts sets and moves", (plFinish(),G('pl-dn-ex').innerHTML==='6') && G('pl-dn-rnd').innerHTML==='3' && plxBest(plxNow(n))[0]===12); exitPlayer();
+  for(var i=0;i<15;i++){ playSingle('db1'); pl.t0=1000+i; pl.i=3; plxVal(n).kg=5; plxSetDone(true); exitPlayer(); }
+  ok("twelve sessions a move, no more", HF.data.lift[n].length===12);
+  var L=JSON.parse(JSON.stringify(HF.data)); HF.apply(L); ok("kept by HF.apply", HF.data.lift[n].length===12); HF.apply({lift:[1]}); ok("...and junk is not", JSON.stringify(HF.data.lift)==='{}'); HF.apply(L);
+  startWorkout([DB[0],DB[1]],{rounds:3,name:'x'}); pl.started=true; plGo({i:1,round:2}); stopTick(); ok("a timed workout keeps its timing and asks for no weight", pl.left===DB[1].dur && G('plx').innerHTML.indexOf('kg')<0 && G('plx').innerHTML.indexOf('Round 2 of 3')>0); exitPlayer();
+  ownsProgram=ko; ramTester=T; HF.data.sessions=ks; HF.data.lift=kl; curProg=kp;
+})();
+
 print("\n"+pass+" passed, "+fail+" failed");
 if(fail) throw new Error(fail+" failed");

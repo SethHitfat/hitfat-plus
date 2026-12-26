@@ -623,7 +623,7 @@ function renderProgram(){
   if(p.hub) return p.hub==='mf' ? renderMF() : p.hub==='ay' ? renderAY30() : p.hub==='lb30' ? renderLB30() : p.hub==='d6' ? renderD6() : p.hub==='hx' ? renderHX() : renderWL30();
   const tot=progDays(p), done=progDone(p.id), pct=tot?Math.round(done/tot*100):0;
   const owned=ownsProgram(p), multi=!!(p.weeks&&p.weeks.length);
-  const meta=[p.level, multi?planPerWeek(p)+' days a week':'', p.dur+' min'+(multi?' a day':'')].filter(Boolean).join(' · ');
+  const meta=[p.level, multi?planPerWeek(p)+' days a week':'', (plxSets(p)?plxMins(p):p.dur)+' min'+(multi?' a day':'')].filter(Boolean).join(' · ');
   /* the one action, then Preview */
   let nextGi=-1;
   if(multi){ let c=0; p.weeks.forEach(w=>w.days.forEach(d=>{ if(nextGi<0 && c>=done && !d.rest) nextGi=c; c++; })); }
@@ -678,7 +678,7 @@ function renderProgram(){
     }).join('')+'</div>';
   } else {
     const exs=pickEx(p.ex||[], progEq(p));
-    h+=pdxPlanHTML(exs, p.rounds||3)+trainingDetails(p,exs);
+    h+=(plxSets(p)?plxPlanHTML(p):pdxPlanHTML(exs, p.rounds||3))+trainingDetails(plxSets(p)?Object.assign({},p,{dur:plxMins(p)}):p,exs);
   }
 
   /* related: same goal, not this one */
