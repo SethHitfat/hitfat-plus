@@ -126,6 +126,7 @@ const HF={
       d.quits=Array.isArray(o.quits)?o.quits.slice(-60):[];
       /* HITFAT Transformation: the Fit Test numbers, by week (tform.js) */
       d.tf=(o.tf&&typeof o.tf==='object')?JSON.parse(JSON.stringify(o.tf)):{};
+      d.lift=(o.lift&&typeof o.lift==='object'&&!Array.isArray(o.lift))?JSON.parse(JSON.stringify(o.lift)):{};   /* the weights, move by move (plx.js) */
       /* HITFAT Class: the personal records a class member logs */
       d.kelas=(o.kelas&&typeof o.kelas==='object')?JSON.parse(JSON.stringify(o.kelas)):{};
       /* Eat: her goal in her own words, the plan meals she ate, and My Week */
