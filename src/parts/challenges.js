@@ -64,7 +64,8 @@ function progMinutes(p){
     if(!names || !names.length) return;
     tot+=rounds*pickEx(names,eq).reduce(function(a,e){ return a+(e.dur||45)+rest; },0)/60; n++;
   };
-  if(p.weeks) p.weeks.forEach(function(w){ (w.days||[]).forEach(function(d){ if(!d.rest) day(d.ex); }); });
+  /* a hand-written day (tform.js) knows its own minutes, warm-up and cool-down included */
+  if(p.weeks) p.weeks.forEach(function(w){ (w.days||[]).forEach(function(d){ if(d.rest) return; if(d.min){ tot+=d.min; n++; } else day(d.ex); }); });
   else day(p.ex);
   return n ? Math.max(1, Math.round(tot/n)) : null;
 }
@@ -123,6 +124,8 @@ const HF={
       d.sc=(o.sc&&typeof o.sc==='object')?JSON.parse(JSON.stringify(o.sc)):{};
       /* why a workout was ended early (the player asks) */
       d.quits=Array.isArray(o.quits)?o.quits.slice(-60):[];
+      /* HITFAT Transformation: the Fit Test numbers, by week (tform.js) */
+      d.tf=(o.tf&&typeof o.tf==='object')?JSON.parse(JSON.stringify(o.tf)):{};
       /* HITFAT Class: the personal records a class member logs */
       d.kelas=(o.kelas&&typeof o.kelas==='object')?JSON.parse(JSON.stringify(o.kelas)):{};
       /* Eat: her goal in her own words, the plan meals she ate, and My Week */

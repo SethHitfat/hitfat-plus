@@ -472,7 +472,8 @@ ok("no empty training days",        _empty===0, _empty);
 ok("plans have real length",        _days>400, _days);
 var _seenIds={},_d=0; PROGRAMS.concat(CHALLENGES).forEach(function(p){ if(_seenIds[p.id])_d++; _seenIds[p.id]=1; });
 ok("no id collisions",             _d===0, _d);
-function _sig(w){ return w.days.map(function(d){return d.rest?"R":(d.ex||[]).join("|");}).join("//"); }
+/* a hand-written plan keeps its main moves for a phase and turns up the sets and the time, so the load counts too */
+function _sig(w){ return w.days.map(function(d){return d.rest?"R":(d.ex||[]).join("|")+(d.tf?[d.tf.s,d.tf.k,d.tf.r].join("x"):"");}).join("//"); }
 var _long=_multi.filter(function(p){return p.weeks.length>=8;})[0];
 var _u={}; _long.weeks.forEach(function(w){_u[_sig(w)]=1;});
 ok("week 8 differs from week 1",   Object.keys(_u).length===_long.weeks.length, Object.keys(_u).length+"/"+_long.weeks.length);
@@ -6384,6 +6385,42 @@ print("\n── RAMADHAN HITFAT 2027 ──");
   HF.data.nutrition=keepN; HF.data.sessions=keepSess; ramData().sex='m';
   HF.apply({ram:{tier:'medium',six:['2027-03-12']}}); ok("kept by HF.apply", HF.data.ram.tier==='medium' && HF.data.ram.six[0]==='2027-03-12');
   HF.email=keepEmail; HF.data.ram=keepRam||{}; HF.data.daily=keepDaily; startWorkout=keepSW; if(neg) HF.data.ram.neg=neg;
+})();
+
+print("\n── HITFAT TRANSFORMATION, THE NEW PLAN ──");
+(function(){
+  var P=findProg('sig1'), W=P.weeks, all=[], G={};
+  W.forEach(function(w,i){ w.days.forEach(function(d,j){ if(!d.rest) all.push({w:i+1,j:j,d:d}); }); });
+  var of=function(n){ return DB.filter(function(e){ return e.n===n && e.v; })[0]; };
+  ok("twelve weeks, five days each, still 84 days", W.length===12 && W.every(function(w){ return w.days.length===7 && w.days.filter(function(d){ return !d.rest; }).length===5; }) && progDays(P)===84);
+  ok("every move, the warm-up and the cool-down too, has its clip", all.every(function(x){ return tfBuild(x.d).every(function(e){ return !!e.v; }); }));
+  ok("no dumbbell, kettlebell or bar anywhere: the kit is the same in week 12", all.every(function(x){ return tfBuild(x.d).every(function(e){ return !/dumbbell|kettlebell|bar/i.test(e.eq); }); }));
+  ok("the clip that needs checking is not used", all.every(function(x){ return tfBuild(x.d).every(function(e){ return e.n!=='Dead Bug'; }); }));
+  ok("six different moves in every session", all.every(function(x){ var u={}; x.d.ex.forEach(function(n){ u[n]=1; }); return x.d.ex.length===6 && Object.keys(u).length===6; }));
+  var by=function(n){ return all.filter(function(x){ return x.d.name===n; }); }, areas=function(d){ var u={}; d.ex.forEach(function(n){ u[of(n).m]=1; }); return u; };
+  ok("Full Body Power is the full body: legs, a push and a pull, every week", by('Full Body Power').length===12 && by('Full Body Power').every(function(x){ var e=x.d.ex.join('|'); return /Squat/.test(e) && /Push Up/.test(e) && /Row/.test(e) && /Deadlift|Good Morning/.test(e) && Object.keys(areas(x.d)).length>=3; }));
+  ok("Conditioning is cardio, not a day of abs", by('Conditioning').every(function(x){ return x.d.ex.filter(function(n){ return of(n).m==='Core'; }).length<=3; }));
+  ok("Upper Strength pulls as well as pushes", by('Upper Strength').every(function(x){ return x.d.ex.filter(function(n){ return /Row|Pull|Curl|Bicep/.test(n); }).length>=2; }));
+  ok("no two days of a week share more than two moves", W.every(function(w){ var D=w.days.filter(function(d){ return !d.rest; }); return D.every(function(a,i){ return D.slice(i+1).every(function(b){ return a.ex.filter(function(n){ return b.ex.indexOf(n)>=0; }).length<=2; }); }); }));
+  ok("weeks 4 and 8 are the light ones", [4,8].every(function(w){ return TF_LOAD[w-1][0]===2; }) && TF_LOAD.filter(function(l){ return l[0]===2; }).length===2);
+  ok("a session runs 17 to 31 minutes, as the page says", Math.min.apply(null,all.map(function(x){ return x.d.min; }))>=16 && Math.max.apply(null,all.map(function(x){ return x.d.min; }))<=31, all.map(function(x){ return x.d.min; }).join(' '));
+  ok("...the minutes are the list's own", all.every(function(x){ return tfBuild(x.d).reduce(function(a,e){ return a+e.dur+plRestOf(e); },0)===tfSecs(x.d.tf); }));
+  ok("the Fit Test closes weeks 1, 4, 8 and 12", all.filter(function(x){ return x.d.tf.test; }).map(function(x){ return x.w+'/'+x.j; }).join()==='1/5,4/5,8/5,12/5');
+  var L=tfBuild(all[0].d);
+  ok("warm-up first, then the block's two moves take turns, cool-down last", L[0].tfg==='warm' && L[4].tfg===1 && L[4].n==='Squat Pause' && L[5].n==='Hip Thrust' && L[6].n==='Squat Pause' && L[6].tfs===2 && L[L.length-1].tfg==='cool');
+  ok("a one-sided move says when to change", tfBuild(all[4].d).filter(function(e){ return e.n==='Side Plank'; })[0].cue.indexOf('Change sides at halfway')>0);
+  var ko=ownsProgram, kd=curDay, kr=HF.data.tf, ks=HF.data.sessions, kp=HF.data.progress; ownsProgram=function(){ return true; }; HF.data.sessions={}; HF.data.progress={}; delete HF.data.tf;
+  openDay('sig1',0); var h=document.getElementById('dd-body').innerHTML;
+  ok("the day's page shows the blocks, the kit and no test", h.indexOf('Block 3')>0 && h.indexOf('Warm-up')>0 && h.indexOf('Cool-down')>0 && h.indexOf(TF_KIT)>0 && h.indexOf('Fit Test')<0 && h.indexOf('undefined')<0);
+  playDay(); ok("it plays as one list, under its own day", pl.exs.length===L.length && pl.rounds===1 && pl.meta.key==='sig1-d0' && document.getElementById('pl-ph').textContent==='Warm-up' || document.getElementById('pl-ph').innerHTML==='Warm-up');
+  pl.i=4; pl.round=1; renderPl(); ok("in a block: which set, which block", document.getElementById('pl-pill').innerHTML==='Set <b>1/3</b>' && document.getElementById('pl-mv').innerHTML==='Block 1 of 3');
+  plFinish(); ok("finished: the day is marked, six exercises and three sets", HF.data.progress.sig1===1 && !!HF.data.sessions['sig1-d0'] && document.getElementById('pl-dn-ex').innerHTML==='6' && document.getElementById('pl-dn-rnd').innerHTML==='3'); exitPlayer();
+  openDay('sig1',5); h=document.getElementById('dd-body').innerHTML; ok("a test day asks for the three numbers", h.indexOf('Fit Test')>0 && h.indexOf('data-k="sq"')>0 && h.indexOf('data-k="pl"')>0);
+  tfRec()[1]={sq:22,pu:9,pl:35,at:'2027-01-02'}; tfRec()[4]={sq:28,pu:9,pl:50,at:'2027-01-23'};
+  ok("week 4 against week 1: the gain, and no minus sign for what stayed", tfCard(4).indexOf('Week 1: 22 <u>+6</u>')>0 && tfCard(4).indexOf('Week 1: 9<')>0 && tfCard(1).indexOf('Week ')<0);
+  HF.apply({tf:{t:{1:{sq:20}}}}); ok("kept by HF.apply", !!(HF.data.tf && HF.data.tf.t && HF.data.tf.t[1].sq===20));
+  startWorkout([L[4]],{rounds:2,name:'x'}); ok("another workout keeps the usual words", document.getElementById('pl-pill').innerHTML==='Round <b>1/2</b>'); exitPlayer();
+  ownsProgram=ko; curDay=kd; HF.data.tf=kr; HF.data.sessions=ks; HF.data.progress=kp;
 })();
 
 print("\n"+pass+" passed, "+fail+" failed");

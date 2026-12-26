@@ -300,10 +300,12 @@ function plCueShow(){
 function plStats(){ const k=$('pl-kcal'); if(k) k.textContent=String(plKcal()); }
 function fmtT(s){ s=Math.max(0,Math.round(s)); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2); }
 
-/* a program with its own words in the player: THE START (mula.js), RAMADHAN FIT 30 (ramcoach.js) */
+/* a program with its own words in the player: THE START (mula.js), RAMADHAN FIT 30 (ramcoach.js),
+   HITFAT Transformation (tform.js) */
 function plSkin(stage,arg){
   if(typeof mfPl==='function') mfPl(stage,arg);
   if(typeof rcPl==='function') rcPl(stage,arg);
+  if(typeof tfPl==='function') tfPl(stage,arg);
 }
 /* start a workout from a list of exercise objects */
 function startWorkout(exs,meta){
@@ -329,6 +331,7 @@ function startWorkout(exs,meta){
   $('play').classList.toggle('tst', tst);
   if(typeof mfPlLabels==='function') mfPlLabels(tst);
   $('play').classList.toggle('rmd', !!(meta && meta.ram));
+  $('play').classList.toggle('tfm', !!(meta && meta.tf));
   /* Play on TV (ramtv.js): the Ramadhan program, testers only while it is tried */
   $('play').classList.toggle('tvc', !!(meta && meta.ram && tvCan()));
   $('play').classList.toggle('rmw', !!(meta && meta.ram && rcC()==='w'));
@@ -667,6 +670,7 @@ function playDay(){
   if(!curDay) return;
   const {p,day,gi}=curDay;
   if(!ownsProgram(p)) return lockedProgram(p);
+  if(day.tf) return tfPlay();
   const exs=pickEx(day.ex, progEq(p));
   /* a day may set its own rounds — the 30-day program grows from 2 to 3 */
   startWorkout(exs,{rounds:day.r||p.rounds||3, pid:p.id, gi, key:p.id+'-d'+gi, name:day.name||'Workout'});

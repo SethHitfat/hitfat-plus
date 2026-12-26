@@ -71,7 +71,7 @@ function twWeek(){
     if(pn){
       const gi=pn.gi+(i-t)-(trained?1:0), at=sessionAt(pn.p,gi);
       if(!at||at.day.rest) return Object.assign(o,{k:'rest',gi,p:at?pn.p:null});
-      return Object.assign(o,{k:i===t?'today':'soon',name:at.day.name||'Workout',mins:pn.p.dur,p:pn.p,gi,week:at.week,pic:twPic(twKind(at.day.name))});
+      return Object.assign(o,{k:i===t?'today':'soon',name:at.day.name||'Workout',mins:at.day.min||pn.p.dur,p:pn.p,gi,week:at.week,pic:twPic(twKind(at.day.name))});
     }
     const r=list.indexOf(day);
     if(r<0||!pool[r]) return Object.assign(o,{k:'rest'});

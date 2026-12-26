@@ -612,7 +612,7 @@ function trainingDetails(p,exs){
     row('Level',p.level||'All levels')+
     row('Intensity',bars+'<em>'+lv+'</em><small>/10</small>')+
     row('Metric','Time')+
-    row('Equipment',tdKit(exs))+
+    row('Equipment',p.kit||tdKit(exs))+
     row('Target area',tdArea(exs))+
     row('Goal',p.goal||'Workout')+
     tdBody(tdWork(exs))+
@@ -673,7 +673,7 @@ function renderProgram(){
         '<div class="th pdx-dt" style="background:url(\''+trDayPic(d.name,gi)+'\') 50% 24%/cover">'+
           '<span class="k">DAY</span><b>'+(gi+1)+'</b>'+(isDone?'<span class="ok">'+glyph('check')+'</span>':'')+'</div>'+
         '<div class="tx"><div class="t">'+(d.name||'Workout')+'</div>'+
-        '<div class="m">'+(/^Day \d+$/.test(d.name||'')?'':'Day '+(gi+1)+' · ')+(d.ex?d.ex.length:0)+' exercises · '+p.dur+' min</div></div>'+
+        '<div class="m">'+(/^Day \d+$/.test(d.name||'')?'':'Day '+(gi+1)+' · ')+(d.ex?d.ex.length:0)+' exercises · '+(d.min||p.dur)+' min</div></div>'+
         '<span class="pdx-chev">›</span></div>';
     }).join('')+'</div>';
   } else {
@@ -733,18 +733,18 @@ function openDay(pid,gi){
   curDay={p,day,gi};
   const exs=pickEx(day.ex, progEq(p));
   let h=pdxHero(p,'day',(day.name||'Workout'),p.name+' · Week '+wk+', Day '+dn,
-                exs.length+' exercises · '+(p.rounds||3)+' rounds · '+p.dur+' min',{icon:'play',label:'Start',go:'playDay()'},
+                day.tf?tfMeta(day):exs.length+' exercises · '+(p.rounds||3)+' rounds · '+p.dur+' min',{icon:'play',label:'Start',go:'playDay()'},
                 pdxActs(day.name||'Workout',true)+'<button class="bigbtn" onclick="playDay()">'+glyph('play')+'Start Workout</button>',
                 trDayPic(day.name,gi));   /* the picture its card has in For You */
   /* the class plan first, then the details (18 Oct, FIIT style) */
-  h+=pdxPlanHTML(exs, p.rounds||3)+trainingDetails(p,exs);
+  h+=day.tf ? tfPlanHTML(day)+trainingDetails(Object.assign({},p,{dur:day.min,kit:TF_KIT}),exs) : pdxPlanHTML(exs, p.rounds||3)+trainingDetails(p,exs);
   $('dd-body').innerHTML=h;
   hidePanels(); $('daydetail').style.display='block'; $('screen').scrollTop=0;
 }
 function completeDay(){
   if(!curDay) return;
   const {p,day,gi}=curDay;
-  HF.markDone(p.id+'-d'+gi,{name:day.name||'Workout',mins:p.dur||20});
+  HF.markDone(p.id+'-d'+gi,{name:day.name||'Workout',mins:day.min||p.dur||20});
   if(progDone(p.id)===gi){ HF.data.progress[p.id]=gi+1; HF.save(); }
   toast('Day complete 🔥');
   backToProgram();

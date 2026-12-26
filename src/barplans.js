@@ -80,6 +80,7 @@ const BAR_PLANS=[
 /* ── SIGNATURE · the flagship paid programs ──
    Longer, harder and coach-led. These are the ones the store leads with. */
 const SIG_PLANS=[
+  /* its weeks are written by hand in tform.js, which replaces the days below */
   PLAN({id:'sig1', name:'HITFAT Transformation', goal:'Fat Loss', level:'Intermediate', dur:35, wk:12,
     c1:'#2a1016', c2:'#0b0b0d', ac:'#EF4444', icon:'✦', special:true,
     desc:'Twelve weeks, five days a week, the full method. Training, structure and progression in one plan — the programme HITFAT is built on.',
