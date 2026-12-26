@@ -4107,6 +4107,11 @@ print("\n── MEAL SCAN PLANS ──");
     scanAccess().left===20 && scanAccess().label.indexOf('20 of 20 THE START')===0);
   scanBump(); ok("...counted down", scanAccess().left===19 && mfScanCard().indexOf('19 daripada 20')>0 && mfScanCard().indexOf('mfScanGo()')>0);
   HF.data.scanQuota.lb=20; ok("...and when the 20 are used, it says when more come", scanAccess().left===0 && scanAccess().label.indexOf('Your 20 THE START scans')===0 && mfScanCard().indexOf('20 scan anda dah digunakan')>0);
+  /* RAMADHAN FIT 30: 30, one for each day of the fast (26 Dec 2026) */
+  _ent.ladiesFrom=new Date(Date.now()-864e5).toISOString(); _ent.welcomeName=WELCOME_SCAN_SKUS.prog_ramfit; _ent.welcomeN=welcomeScanN('prog_ramfit'); HF.data.scanQuota={month:thisMonth(), used:3};
+  ok("RAMADHAN FIT 30 gives 30 scans, past the monthly 3, under its own name", welcomeScanN('prog_ramfit')===30 && scanAccess().left===30 && scanAccess().label.indexOf('30 of 30 RAMADHAN FIT 30')===0);
+  scanBump(); ok("...counted down, and her Nutrition says how many are left", scanAccess().left===29 && rnScanSub()==='29 of 30 scans left');
+  _ent.welcomeName='MAK2FIT 30'; ok("...another program's scans are not called hers there", rnScanSub()==='Check your plate with the camera');
   _ent.ladiesFrom=null; _ent.welcomeName=null; _ent.welcomeN=null;
   /* one program, no HITFAT+ (9 Nov 2026): what is hers, what is extra */
   _guest(); _ent.skus={prog_lad4:true};
