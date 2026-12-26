@@ -847,7 +847,7 @@ function mfLsShow(gi){ mfLsOpen=gi; mfTab='plan'; renderMF(); $('screen').scroll
 function mfScanN(){ return typeof welcomeScanN==='function' ? welcomeScanN('prog_mula') : 20; }
 function mfScanCard(){
   if(typeof scanAccess!=='function') return '';
-  const a=scanAccess(), has=a.left>0, N=mfScanN();
+  const a=scanAccess(), has=a.left>0, N=(a.ladies&&_ent.welcomeN)||mfScanN();   /* with what another program left her (26 Dec 2026) */
   const sub=!has ? mfL(N+' scan anda dah digunakan · 3 lagi bulan depan','Your '+N+' scans are used · 3 more next month')
     : a.mode==='pass' ? mfL(a.left+' daripada '+a.daily+' scan lagi hari ini',a.left+' of '+a.daily+' scans left today')
     : a.ladies ? mfL(a.left+' daripada '+(a.of||N)+' scan lagi',a.left+' of '+(a.of||N)+' scans left')

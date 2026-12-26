@@ -237,11 +237,13 @@ Deno.serve(async (req: Request) => {
 
     /* when their MAK2FIT 30, BURN30 or AYAH2FIT 30 opened (9 Nov 2026: the 10
        are kept until used, as the landing page says; they lapsed after 30 days) */
-    const welcome = (ents || [])
+    const welcomes = (ents || [])
       .filter((e) => WELCOME_SKUS[e.sku] && e.created_at)
-      .sort((a, b) => String(a.created_at).localeCompare(String(b.created_at))).pop();
+      .sort((a, b) => String(a.created_at).localeCompare(String(b.created_at)));
+    const welcome = welcomes[welcomes.length - 1];
     const ladiesFrom = welcome ? String(welcome.created_at) : '';
-    const welcomeMax = welcome ? welcomeN(String(welcome.sku)) : LADIES_FREE_SCANS;
+    let welcomeMax = welcome ? welcomeN(String(welcome.sku)) : LADIES_FREE_SCANS;
+    let welcomeName = welcome ? WELCOME_SKUS[welcome.sku] : '';
 
     let creditRow: any = null;
     let mode: 'free' | 'pass' | 'credits' = 'free';
@@ -277,6 +279,21 @@ Deno.serve(async (req: Request) => {
     /* the program's 10, counted from the day it opened */
     let welcomeLeft = false;
     if (daily <= 0 && ladiesFrom) {
+      /* more than one program (26 Dec 2026, Seth): what was left of the earlier
+         ones when the newest opened is kept on top of it, not replaced by it.
+         store.js (welcomeCarry) does the same sum for the button. */
+      if (welcomes.length > 1) {
+        const spent = await Promise.all(welcomes.slice(0, -1).map((w, i) => admin
+          .from('plus_scans')
+          .select('id', { count: 'exact', head: true })
+          .eq('user_id', user.id)
+          .gte('created_at', String(w.created_at))
+          .lt('created_at', String(welcomes[i + 1].created_at))));
+        if (spent.some((r) => r.error)) return json({ error: 'Could not verify your scan quota. Try again shortly.' }, 503);
+        const carry = welcomes.slice(0, -1).reduce((left, w, i) =>
+          Math.max(0, left + welcomeN(String(w.sku)) - (spent[i].count ?? 0)), 0);
+        if (carry > 0) { welcomeMax += carry; welcomeName = 'program'; }
+      }
       const { count, error: lErr } = await admin
         .from('plus_scans')
         .select('id', { count: 'exact', head: true })
@@ -303,7 +320,7 @@ Deno.serve(async (req: Request) => {
         if (!creditRow) {
           return json({
             error: ladiesFrom
-              ? `You have used your ${welcomeMax} ${WELCOME_SKUS[welcome.sku]} scans. 3 more next month.`
+              ? `You have used your ${welcomeMax} ${welcomeName} scans. 3 more next month.`
               : 'You have used all 3 free scans this month.',
             code: 'quota_exceeded',
             used: count,
