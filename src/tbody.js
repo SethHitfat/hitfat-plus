@@ -4909,6 +4909,7 @@ print("\n── SKOR HITFAT · FREEZE, SCREENS, POSES ──");
      document.getElementById('scc').innerHTML.indexOf('frozen.jpg')>0);
   scCelebrateClose();
   scCelebrate(5,true); var h=document.getElementById('scc').innerHTML;
+  ok("...on the dark stage, no confetti over the words", document.getElementById('scc').className.indexOf('scc-st')>0 && h.indexOf('scc-conf')<0);
   ok("the streak screen: red, the week with ticks, freezes left, share and next", document.getElementById('scc').className.indexOf('scc-red')>0 &&
      (h.match(/class="scc-d/g)||[]).length===7 && h.indexOf('freezes left')>0 && h.indexOf('scShare(5)')>0 && h.indexOf('>Next<')>0);
   scCelebrate(7,false);
@@ -5689,6 +5690,7 @@ print("\n── TODAY'S CHECK-IN + THE DAILY STREAK ──");
   noThrow("the daily streak screen", function(){ scDayStreak(4); });
   var sh=document.getElementById('scc').innerHTML;
   ok("...the count going up, 3 to 4, with the week", sh.indexOf('<span class="o">3</span><span class="n">4</span>')>0 && sh.indexOf('day streak!')>0 && sh.indexOf('scc-week')>0 && /Bara tunggu awak esok/.test(sh));
+  scDayStreak(1); sh=document.getElementById('scc').innerHTML; ok("...the first day never shows a 0", sh.indexOf('class="o"')<0 && sh.indexOf('<span class="n">1</span>')>0);
   scCelebrateClose();
   HF.data.daily=keepD; HF.save=keepSv; HF.data.prefs=keepP; if(typeof closeProduct==='function') closeProduct();
 })();
