@@ -81,7 +81,7 @@ function h28Scans(){
 }
 
 /* ── small parts ── */
-var H28_I={x:'<path d="M6 6l12 12M18 6L6 18"/>',l:'<path d="M15 5l-7 7 7 7"/>',r:'<path d="M9 5l7 7-7 7"/>',kb:'<path d="M9 8.5a3 3 0 1 1 6 0"/><path d="M8.5 9.5h7a6 6 0 1 1-7 0z"/>',sc:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 10a5 5 0 0 1 7 0l-2 2h-3z"/>',fd:'<path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M9 7c0-1.5 1-1.5 1-3M14 7c0-1.5 1-1.5 1-3"/>',ck:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',tr:'<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 5H5a3 3 0 0 0 3 4M16 5h3a3 3 0 0 1-3 4M12 13v4M8.500 20h7"/>',lk:'<rect x="6" y="11" width="12" height="9" rx="2.500"/><path d="M8.500 11V8a3.500 3.500 0 0 1 7 0v3"/>',sh:'<path d="M12 15V4M8 7.500L12 4l4 3.500M6 12v7h12v-7"/>',i:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.800v.2"/>'};
+var H28_I={x:'<path d="M6 6l12 12M18 6L6 18"/>',re:'<path d="M5 12a7 7 0 1 0 2.3-5.2M5 4.5v4h4"/>',l:'<path d="M15 5l-7 7 7 7"/>',r:'<path d="M9 5l7 7-7 7"/>',kb:'<path d="M9 8.5a3 3 0 1 1 6 0"/><path d="M8.5 9.5h7a6 6 0 1 1-7 0z"/>',sc:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 10a5 5 0 0 1 7 0l-2 2h-3z"/>',fd:'<path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M9 7c0-1.5 1-1.5 1-3M14 7c0-1.5 1-1.5 1-3"/>',ck:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',tr:'<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 5H5a3 3 0 0 0 3 4M16 5h3a3 3 0 0 1-3 4M12 13v4M8.500 20h7"/>',lk:'<rect x="6" y="11" width="12" height="9" rx="2.500"/><path d="M8.500 11V8a3.500 3.500 0 0 1 7 0v3"/>',sh:'<path d="M12 15V4M8 7.500L12 4l4 3.500M6 12v7h12v-7"/>',i:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.800v.2"/>'};
 function h28Ic(k){ return '<svg viewBox="0 0 24 24" aria-hidden="true">'+H28_I[k]+'</svg>'; }
 function h28Img(n){ return '/img/p/class/'+n+'.jpg'; }
 function h28Pic(n){ return h28Img((h28Man()?'mens':'ladies')+(n===2?'-2':'')); }
@@ -106,7 +106,7 @@ function h28Go(sc,keep){
   var old=keep&&$('h28')&&$('h28').querySelector('.h28-pg'), y=old?old.scrollTop:0;
   h28Sc=sc; if(sc==='join' && !h28Tmp) h28Tmp={tr:h28D().tr||'fat',nm:!!h28D().nm}; if(sc!=='join' && sc!=='how') h28Tmp=null;
   var tabs=/^(wk|sq|bd)$/.test(sc);
-  h28El().innerHTML='<div class="h28-pg is-'+sc+(H28_LIVE?'':' tst')+'">'+(tabs?h28Top()+h28Tabs(sc):'')+
+  h28El().innerHTML='<div class="h28-pg is-'+sc+(H28_LIVE?'':' tst')+'">'+(tabs?'<div class="h28-hd">'+h28Top()+h28Tabs(sc)+'</div>':'')+
     (sc==='join'?h28JoinHTML():sc==='how'?h28HowHTML():sc==='sq'?h28SqHTML():sc==='bd'?h28BdHTML():h28WkHTML())+'</div>'+(H28_LIVE?'':h28Bar());
   if(y) $('h28').querySelector('.h28-pg').scrollTop=y;
 }
@@ -117,7 +117,7 @@ function h28Tabs(sc){ return '<div class="h28-tb">'+[['wk','My week'],['sq','Squ
 function h28Bar(){
   var t=h28Test(), k=h28K();
   return '<div class="h28-bar"><div><button aria-label="Day before" onclick="h28Step(-1)"'+(t?'':' disabled')+'>'+h28Ic('l')+'</button><b>'+(t?'Day '+(k+1):'Today')+'<small>'+(/^(sq|bd)$/.test(h28Sc)?'Nama contoh':'Ujian')+'</small></b><button aria-label="Next day" onclick="h28Step(1)"'+(t&&k>=H28_N-1?' disabled':'')+'>'+h28Ic('r')+'</button></div>'+
-    '<nav>'+[['Mula',-1],['Day 1',0],['Day 11',10],['Day 28',27]].map(function(x){ return '<button onclick="h28Jump('+x[1]+')">'+x[0]+'</button>'; }).join('')+'</nav></div>';
+    '<nav>'+[10,27].map(function(n){ return '<button aria-label="Day '+(n+1)+'" onclick="h28Jump('+n+')"><span>Day </span>'+(n+1)+'</button>'; }).join('')+'<button aria-label="Start again" onclick="h28Jump(-1)">'+h28Ic('re')+'</button></nav></div>';
 }
 function h28Step(n){
   var d=h28D(); if(H28_LIVE) return; if(!d.j){ d.j=ramToday(); d.tr=d.tr||'fat'; }
@@ -125,13 +125,14 @@ function h28Step(n){
   else if(d.k+n<0) delete d.k; else d.k=Math.min(H28_N-1,d.k+n);
   HF.save(); h28Go(/^(sq|bd)$/.test(h28Sc)?h28Sc:'wk',1);
 }
-/* a jump fills the days before with a sample, and leaves today to do */
+/* a jump fills the days before with a sample and keeps what the tester did
+   (26 Dec 2026: going to day 11 and back had wiped day 1) */
 function h28Jump(k){
   if(H28_LIVE) return; var p=HF.data.prefs, d=h28D(), i;
   if(k<0){ delete p.h28; HF.save(); h28Tmp=null; h28Go('join'); return; }
-  d.j=d.j||ramToday(); d.tr=d.tr||'fat'; d.k=k; delete d.nud; d.w={};
-  function past(n){ return n<k; } d.c=H28_S.c.filter(past); d.f=H28_S.f.filter(past);
-  for(i in H28_S.w) if(past(+i)) d.w[i]=Math.round((h28Kg0()+H28_S.w[i])*10)/10;
+  d.j=d.j||ramToday(); d.tr=d.tr||'fat'; d.k=k; delete d.nud; d.w=d.w||{};
+  function fill(a,b){ a=(a||[]).slice(); b.forEach(function(n){ if(n<k && a.indexOf(n)<0) a.push(n); }); return a; } d.c=fill(d.c,H28_S.c); d.f=fill(d.f,H28_S.f);
+  for(i in H28_S.w) if(+i<k && !d.w[i]) d.w[i]=Math.round((h28Kg0()+H28_S.w[i])*10)/10;
   HF.save(); h28Go('wk');
 }
 
@@ -173,7 +174,7 @@ function h28WkHTML(){
   var today={c:me.c.indexOf(k)>=0,f:me.f.indexOf(k)>=0}, left=7*(s.now+1)-1-k;
   /* one thing to do next, the ring that is furthest behind */
   var act=!w.w?['w','Weigh in']:w.c<3&&!today.c?['c','Check in to class']:w.f<4&&!today.f?['f','Log today\'s food']:null;
-  h+='<div class="h28-dk h28-tall" style="background-image:url(\''+h28Pic(2)+'\')"><i class="h28-k">Week '+(s.now+1)+' of 4</i><b class="h28-w h28-big">Day '+(k+1)+'</b>'+h28Dots(s,k)+'</div>'+
+  h+='<div class="h28-dk h28-tall" style="background-image:url(\''+[h28Pic(2),h28Pic(1),h28Img('active'),h28Img('active-2')][s.now]+'\')"><i class="h28-k">Week '+(s.now+1)+' of 4</i><b class="h28-w h28-big">Day '+(k+1)+'</b>'+h28Dots(s,k)+'</div>'+
     '<div class="h28-cd"><div class="h28-hr"><h2>This week</h2><small>'+(left?left+(left===1?' day':' days')+' left':'Last day')+'</small></div><div class="h28-3">'+
     '<button onclick="h28Do(\'c\')">'+h28Ring(w.c/3,'kb',w.c>=3)+'<b>'+w.c+'/3</b><small>Classes</small></button><button onclick="h28Do(\'w\')">'+h28Ring(w.w,'sc',w.w)+'<b>'+(w.w?'Done':'0/1')+'</b><small>Weigh-in</small></button><button onclick="h28Do(\'f\')">'+h28Ring(w.f/4,'fd',w.f>=4)+'<b>'+w.f+'/4</b><small>Food days</small></button></div>'+
     (act?'<button class="h28-btn" onclick="h28Do(\''+act[0]+'\')">'+act[1]+'</button>':'<p class="h28-ok">'+h28Ic('ck')+(w.ok?'Stamp '+(s.now+1)+' is yours':'Done for today')+'</p>')+'</div>';
@@ -181,6 +182,8 @@ function h28WkHTML(){
   h+=h28Bara(w.ok?(miss&&w.c<4?'Satu kelas lagi minggu ni, stamp minggu lepas kembali!':'Minggu ni siap. Tengok squad, siapa perlukan awak?')
     :miss?'Minggu lepas terlepas, tak apa. 4 kelas minggu ni, stamp tu kembali.'
     :!w.w?'Mula dengan yang senang: timbang seminit je.'
+    :act&&act[0]==='f'&&w.c<3?'Kelas hari ni dah masuk! Log satu makan, siap untuk hari ni.'
+    :!act?'Siap untuk hari ni. Jumpa esok!'
     :w.c<3?(3-w.c===1?'Satu kelas lagi je!':(3-w.c)+' kelas lagi. Squad tunggu awak!')
     :'Kelas dah cukup! Log makan '+(4-w.f)+' hari lagi, stamp jadi milik awak.');
   return h+'</div>';
@@ -190,22 +193,33 @@ function h28Do(a){
   if(a==='w'){ h28WeighOpen(); return; }
   if(!t){ if(a==='c'){ if(typeof kelasQRFull==='function') kelasQRFull(); } else { h28Close(); switchTab('eat'); } return; }
   if((d[a]||[]).indexOf(k)>=0){ toast(a==='c'?'Class done today':'Food logged today'); return; }
-  d[a]=(d[a]||[]).concat([k]); HF.save(); h28After(b);
+  d[a]=(d[a]||[]).concat([k]); HF.save(); h28After(b,a);
 }
-function h28After(b){ var s=h28Sum(h28My(),h28K()); h28Go('wk',1); if(s.st>b) h28Stamp(s); else if(typeof hfSound==='function') try{ hfSound('giggle'); }catch(e){} }
+function h28After(b,a){
+  var s=h28Sum(h28My(),h28K()), w=s.W[s.now], r; h28Go('wk',1); if(s.st>b){ h28Stamp(s); return; }
+  r=$('h28').querySelectorAll('.h28-rg')[{c:0,w:1,f:2}[a]]; if(r) r.className+=' pop';
+  toast(a==='c'?'Class counted · '+Math.min(3,w.c)+' of 3':a==='w'?'Weigh-in saved':'Food logged · '+Math.min(4,w.f)+' of 4');
+  if(typeof hfSound==='function') try{ hfSound('giggle'); }catch(e){}
+}
+/* at the top of the screen: the phone's keypad covers the lower half, and on
+   26 Dec 2026 Seth typed 1000 because the number was under it */
+var h28Sure=0;
 function h28WeighOpen(){
-  var me=h28My(), ks=Object.keys(me.w).map(Number).filter(function(n){ return n<=h28K(); }).sort(function(a,b){ return a-b; }), last=ks.length?me.w[ks[ks.length-1]]:'';
-  h28Sheet('<form onsubmit="h28Weigh();return false"><h2>Weigh in</h2><p>Hanya awak nampak nombor ni.</p><label class="h28-kg"><input id="h28-kg" type="number" inputmode="decimal" step="0.1" min="30" max="250" required value="'+last+'" aria-label="Weight in kg"><span>kg</span></label><button class="h28-btn">Save</button><button type="button" class="h28-lk" onclick="h28Unsheet()">Cancel</button></form>');
-  try{ $('h28-kg').select(); }catch(e){}
+  var me=h28My(), ks=Object.keys(me.w).map(Number).filter(function(n){ return n<=h28K(); }).sort(function(a,b){ return a-b; }), L=(HF.data.weight||[]).slice(-1)[0], last=ks.length?me.w[ks[ks.length-1]]:L?+L.kg:'';
+  h28Sure=0;
+  h28Sheet('<form novalidate onsubmit="h28Weigh();return false"><div class="h28-wt"><h2>Weigh in</h2><button type="button" class="h28-ib" aria-label="Cancel" onclick="h28Unsheet()">'+h28Ic('x')+'</button></div><label class="h28-kg"><input id="h28-kg" type="text" inputmode="decimal" maxlength="5" autocomplete="off" placeholder="0.0" data-last="'+last+'" value="'+last+'" oninput="h28Sure=0;h28Err(\'\')" aria-label="Weight in kg" aria-describedby="h28-er"><span>kg</span></label><p id="h28-er" role="alert"></p><button class="h28-btn" id="h28-sv">Save</button><p class="h28-pr">Hanya awak nampak nombor ni.</p></form>','top');
+  try{ $('h28-kg').focus({preventScroll:true}); $('h28-kg').select(); }catch(e){}
 }
+function h28Err(t,b){ var e=$('h28-er'); if(e) e.textContent=t; e=$('h28-sv'); if(e) e.textContent=b||'Save'; }
 function h28Weigh(){
-  var v=Math.round(parseFloat(($('h28-kg')||{}).value)*10)/10, d=h28D(), k=h28K(), b=h28Sum(h28My(),k).st;
-  if(!(v>=30 && v<=250)){ toast('Enter your weight in kg'); return; }
+  var i=$('h28-kg')||{}, t=String(i.value||'').replace(',','.').trim(), v=/^\d+(\.\d*)?$/.test(t)?Math.round(parseFloat(t)*10)/10:0, d=h28D(), k=h28K(), b=h28Sum(h28My(),k).st, last=+((i.getAttribute&&i.getAttribute('data-last'))||0);
+  if(!(v>=30 && v<=250)){ h28Err(t?'Semak nombor tu. Contoh: 68.4':'Isi berat awak dulu.'); return; }
+  if(last && Math.abs(v-last)>5 && h28Sure!==v){ h28Sure=v; h28Err('Beza '+Math.abs(v-last).toFixed(1)+' kg dari kali lepas. Betul?','Yes, save '+v+' kg'); return; }
   if(h28Test()){ d.w=d.w||{}; d.w[k]=v; HF.save(); } else logWeight(v);
-  h28Unsheet(); h28After(b);
+  h28Unsheet(); h28After(b,'w');
 }
 function h28Sheet(h,c){ h28Unsheet(); var e=document.createElement('div'); e.className='h28-sh '+(c||''); e.id='h28-sh'; e.innerHTML='<div class="h28-sb" role="dialog" aria-modal="true">'+h+'</div>'; e.onclick=function(x){ if(x.target===e) h28Unsheet(); }; h28El().appendChild(e); }
-function h28Unsheet(){ var e=$('h28-sh'); if(e) e.parentNode.removeChild(e); }
+function h28Unsheet(){ var e=$('h28-sh'); if(e && e.parentNode) e.parentNode.removeChild(e); }
 function h28Stamp(s){
   var c='', i; for(i=0;i<22;i++) c+='<i style="left:'+((i*37)%100)+'%;background:'+['#E30613','#FFC20E','#FFFFFF','#22C55E'][i%4]+';animation-delay:'+(i%8)*.16+'s"></i>';
   h28Sheet('<div class="scc-conf">'+c+'</div><div class="h28-sm">'+h28Ic('ck')+'</div><i class="h28-k">'+(s.st===4?'All 4 stamps':'Stamp '+s.st+' of 4')+'</i><b class="h28-w">'+(s.st===4?'Finisher':'Week done')+'</b><p>+'+(s.st===4?750:100)+' HITFAT Points'+(H28_LIVE?'':'<small>Contoh. Points sebenar belum diberi.</small>')+'</p><button class="h28-btn" onclick="h28Unsheet()">Nice</button>','pop');
@@ -249,17 +263,17 @@ function h28SqHTML(){
   if(lag && k%7>=2 && k<27) h+='<div class="h28-nd"><p><b class="h28-w">Bring '+hesc(lag.n)+' back</b><small>Seorang datang, satu squad naik</small></p>'+(nud===k?'<em>'+h28Ic('ck')+'Sent</em>':'<button onclick="h28Nudge()">Nudge</button>')+'</div>';
   return h+h28Bara(lag&&k%7>=2?(nud===k?'Bagus! Esok kita tengok '+hesc(lag.n)+' datang ke tak.':'Satu mesej pun cukup. Ajak '+hesc(lag.n)+'!'):'Semua dah bergerak. Teruskan!')+'</div>';
 }
-function h28Nudge(){ if(!h28Test()) return; h28D().nud=h28K(); HF.save(); toast('Ujian sahaja: tiada mesej dihantar'); h28Go('sq',1); }
+function h28Nudge(){ if(!h28Test()) return; h28D().nud=h28K(); HF.save(); toast('Contoh: tak dihantar'); h28Go('sq',1); }
 
 /* ── 4 · the board ── */
 function h28BdHTML(){
   var k=Math.min(h28K(),27), h='<div class="h28-pd">'; if(k<0) return h+'<p class="h28-pv">Board bermula '+h28Date(0)+'.</p></div>';
   var T=h28Teams(k), max=T[0].p||1, me=h28Sum(h28My(),k), sc=h28Scans().length, end=k>=27;
-  var sq='<div class="h28-cd"><div class="h28-hr"><h2>Squads</h2><small>Week '+(me.now+1)+'</small></div>'+T.map(function(t,i){ return '<div class="h28-sq'+(t.me?' me':'')+'"><i>'+(i+1)+'</i><p><b>'+hesc(t.n)+'</b><u><s style="width:'+Math.max(3,Math.round(t.p/max*100))+'%"></s></u></p><em>'+t.p+'</em></div>'; }).join('')+'</div>';
+  var sq='<div class="h28-cd"><div class="h28-hr"><h2>Squads</h2><small>'+(end?'Final':'Week '+(me.now+1))+'</small></div>'+T.map(function(t,i){ return '<div class="h28-sq'+(t.me?' me':'')+'"><i>'+(i+1)+'</i><p><b>'+hesc(t.n)+'</b><u><s style="width:'+Math.max(3,Math.round(t.p/max*100))+'%"></s></u></p><em>'+t.p+'</em></div>'; }).join('')+'</div>';
   if(end){
     h+='<div class="h28-dk h28-mid" style="background-image:url(\''+h28Img('active')+'\')"><i class="h28-k">'+h28Date(27,{day:'numeric',month:'long'})+'</i><b class="h28-w">The<br>champions</b></div>'+
       h28Win().map(function(g){ return '<h2 class="h28-h">'+g[0]+'</h2><div class="h28-2">'+g[1].map(function(w){ return '<div class="h28-cd h28-wn">'+h28Av(w[0],w[3])+'<small>'+w[1]+'</small><b>'+w[0]+'</b><strong class="h28-w">'+w[2]+'</strong></div>'; }).join('')+'</div>'; }).join('')+
-      '<h2 class="h28-h">Champions get this</h2><div class="h28-au"><div><b>HITFAT<i>+</i></b><span>28 Champion</span></div><strong class="h28-w">'+hesc(h28Nm())+'</strong><small>Gold member · sampai challenge seterusnya</small></div>'+sq;
+      '<h2 class="h28-h">Your card if you win</h2><div class="h28-au"><div><b>HITFAT<i>+</i></b><span>28 Champion</span></div><strong class="h28-w">'+hesc(h28Nm())+'</strong><small>Gold member · sampai challenge seterusnya</small></div>'+sq;
     return h+'</div>';
   }
   var ql=[[me.c,10,'classes'],[me.st,3,'stamps'],[sc,2,'scans']];

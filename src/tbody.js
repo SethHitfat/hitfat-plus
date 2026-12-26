@@ -5892,6 +5892,12 @@ print("\n── HITFAT 28 (preview) ──");
   ok("the test never writes a real weight or meal", HF.data.weight.length===n0 && !Object.keys(HF.data.meals).length);
   ok("the squads carry their own points, best first", h28Teams(10).every(function(t,i,a){ return !i || a[i-1].p>=t.p; }) && h28Teams(10).filter(function(t){ return t.me; }).length===1);
   var m0=h28Weeks(h28Mates()[2].me,12)[1].c; HF.data.prefs.h28.nud=10; ok("a nudge brings the fourth one the next day", m0===0 && h28Weeks(h28Mates()[2].me,12)[1].c===1);
+  /* 26 Dec, from the user's own phone: 1000 kg was refused without a word, and day 1 was wiped by a look at day 11 */
+  delete HF.data.prefs.h28; h28Jump(0); h28Do('c'); h28Jump(10); h28Jump(0); ok("a look at another day keeps day 1", h28Sum(h28My(),0).c===1);
+  var inp={value:'1000',getAttribute:function(){ return '82'; }}, er={textContent:''}, sv={textContent:''}, g=document.getElementById; document.getElementById=function(i){ return i==='h28-kg'?inp:i==='h28-er'?er:i==='h28-sv'?sv:g.call(document,i); };
+  delete HF.data.prefs.h28.w[0]; h28Weigh(); ok("1000 kg: it says so and saves nothing", /Semak/.test(er.textContent) && !HF.data.prefs.h28.w[0], er.textContent);
+  inp.value='100'; h28Weigh(); ok("18 kg away from the last time: it asks first", /18\.0 kg/.test(er.textContent) && /100/.test(sv.textContent) && !HF.data.prefs.h28.w[0], er.textContent);
+  inp.value='81,6'; h28Weigh(); ok("a comma is a point", HF.data.prefs.h28.w[0]===81.6, HF.data.prefs.h28.w[0]); document.getElementById=g;
   /* the real days */
   delete HF.data.prefs.h28.k; ramToday=function(){ return '2027-01-13'; };
   HF.data.weight=[{iso:'2027-01-12',kg:70},{iso:'2026-12-20',kg:72}]; HF.data.meals={'2027-01-11':[{n:'a'}],'2027-01-12':[],'2027-01-13':[{n:'b'}]};
