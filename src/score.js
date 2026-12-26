@@ -471,14 +471,17 @@ function scCheckStreak(){
     setTimeout(function(){ if($('scc').style.display!=='flex') scDayStreak(scStreak().n); },1900);
   }
 }
-/* the daily streak: Bara in front of a fire, the count going up by one */
+/* the daily streak: the count going up by one. (27 Dec 2026, Seth: "bacground
+   sini jadi mcm tak nice") every streak screen is one dark stage now, .scc-st:
+   a red Bara was lost on red and orange. One light behind Bara, in the tier's
+   colour, a line of light on the floor, one button. The first day has no "0". */
 function scDayStreak(n){
   if(!n) return;
   var next=scNextMile(n), pose=scTone('cheer','w_cheer');
-  $('scc').className='scc scc-day';
-  $('scc').innerHTML='<div class="sd-fire"><i></i><i></i><i></i></div><div class="scc-in">'+
+  $('scc').className='scc scc-st scc-day';
+  $('scc').innerHTML='<div class="scc-in">'+
     scMomentBell(pose)+
-    '<div class="sd-num"><span class="o">'+(n-1)+'</span><span class="n">'+n+'</span></div>'+
+    '<div class="sd-num">'+(n>1?'<span class="o">'+(n-1)+'</span>':'')+'<span class="n">'+n+'</span></div>'+
     '<div class="scc-t">day streak!</div>'+
     scWeekPill()+
     '<div class="scc-s scc-bellsays">'+(n===1?'Hari padu pertama! Bara tunggu awak esok, jom jadikan 2 🔥':'Hari padu ke-'+n+'! Bara tunggu awak esok, jom jadikan '+(n+1)+' 🔥')+'</div>'+
@@ -503,21 +506,18 @@ function scWeekPill(){
   }
   return '<div class="scc-week">'+out+'</div>';
 }
-function scCelebrate(n,mine){
-  var black=n>=30, gold=n>=7&&!black, pose=black?'hitam':gold?'gold':scTone('calendar','aktif'), next=scNextMile(n), conf='', i;
-  var cols=['#E30613','#FFC20E','#FFFFFF','#111111'];
-  if(!mine) for(i=0;i<24;i++) conf+='<i style="left:'+((i*37)%100)+'%;background:'+cols[i%cols.length]+';-webkit-animation-delay:'+(i%8)*0.18+'s;animation-delay:'+(i%8)*0.18+'s"></i>';
+function scCelebrate(n){
+  var black=n>=30, gold=n>=7&&!black, pose=black?'hitam':gold?'gold':scTone('calendar','aktif'), next=scNextMile(n);
   var line=SC_MILE_LINES[n]||(next?(next-n)+' hari lagi ke matlamat '+next+' hari. Jangan putus! 🔥':'Teruskan, juara 🔥');
-  $('scc').className='scc '+(black?'scc-black':gold?'scc-gold':'scc-red');
-  $('scc').innerHTML='<div class="scc-conf">'+conf+'</div><div class="scc-in">'+
+  $('scc').className='scc scc-st '+(black?'scc-black':gold?'scc-gold':'scc-red');
+  $('scc').innerHTML='<div class="scc-in">'+
     scMomentBell(pose)+
     '<div class="scc-t">'+(black?'<b>'+n+'-day</b> streak! Beast Mode 🖤':gold?'<b>'+n+'-day</b> streak! 🏆':'You\'re on a <b>'+n+'-day</b> streak')+'</div>'+
     '<div class="scc-s">'+hesc(line)+'</div>'+
     scWeekPill()+
     '<div class="scc-fz">❄️ '+scFreezeLeft()+'/'+SC_FREEZES+' freezes left this month'+(next?' · Next goal: '+next+' days':'')+'</div>'+
     '<button class="bigbtn scc-share" onclick="scShare('+n+')">Share milestone</button>'+
-    '<button class="scc-x" onclick="scCelebrateClose()">Next</button>'+
-    '<div class="scc-fine">A strong day is a HITFAT Score of '+SC_PADU+' or more. A freeze saves your streak when you miss a day.</div></div>';
+    '<button class="scc-x" onclick="scCelebrateClose()">Next</button></div>';
   $('scc').style.display='flex'; scMomentPlay(pose);
 }
 /* a freeze was used: Bara in ice, the run safe */
@@ -620,7 +620,7 @@ function scCheckShine(){
 function scShine(){
   var sp='', i, pose=scTone('halo','w_cheer');
   for(i=0;i<14;i++) sp+='<i style="left:'+((i*29+7)%92)+'%;top:'+(6+(i*41+11)%34)+'%;-webkit-animation-delay:'+(i%7)*0.2+'s;animation-delay:'+(i%7)*0.2+'s">✦</i>';
-  $('scc').className='scc scc-red';
+  $('scc').className='scc scc-st scc-red';
   $('scc').innerHTML='<div class="scc-spark">'+sp+'</div><div class="scc-in">'+
     scMomentBell(pose,'scc-shine')+
     '<div class="scc-t">You saved Bara!</div>'+

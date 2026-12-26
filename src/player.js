@@ -190,6 +190,7 @@ function plTime(){
   const rg=$('pl-ringp'); if(rg && rg.style) rg.style.strokeDashoffset=String(Math.round(PL_RING*(len?el/len:0)*10)/10);
   const tt=$('pl-tot'); if(tt) tt.textContent=fmtT(plTotalLeft())+plLeftWord();
   const nx=$('pl-next'); if(nx && nx.classList) nx.classList.toggle('soon', !!pl.running && pl.left<=5 && pl.left>0);
+  plxTick();
 }
 /* "12:30 left", or THE START's own word for it */
 function plLeftWord(){ return pl && pl.meta && pl.meta.mf && typeof mfL==='function' ? mfL(' lagi',' left') : ' left'; }
@@ -306,6 +307,7 @@ function plSkin(stage,arg){
   if(typeof mfPl==='function') mfPl(stage,arg);
   if(typeof rcPl==='function') rcPl(stage,arg);
   if(typeof tfPl==='function') tfPl(stage,arg);
+  plxPl(stage);
 }
 /* start a workout from a list of exercise objects */
 function startWorkout(exs,meta){
@@ -332,6 +334,8 @@ function startWorkout(exs,meta){
   if(typeof mfPlLabels==='function') mfPlLabels(tst);
   $('play').classList.toggle('rmd', !!(meta && meta.ram));
   $('play').classList.toggle('tfm', !!(meta && meta.tf));
+  /* the new player (plx.js): testers only while it is tried */
+  pl.px=plxCan(meta)?{v:{}}:null; $('play').classList.toggle('plx', !!pl.px);
   /* Play on TV (ramtv.js): the Ramadhan program, testers only while it is tried */
   $('play').classList.toggle('tvc', !!(meta && meta.ram && tvCan()));
   $('play').classList.toggle('rmw', !!(meta && meta.ram && rcC()==='w'));
@@ -372,7 +376,7 @@ function exitPlayer(){
   plUnwait();
   if(pl) pl.clip=null;
   pl=null;
-  $('play').classList.remove('on','idle','rdy','resting','counting','m2f','a2f','tst','rmd','rmw');
+  $('play').classList.remove('on','idle','rdy','resting','counting','m2f','a2f','tst','rmd','rmw','plx'); plxShut();
   if(plIdleT){ clearTimeout(plIdleT); plIdleT=null; }
   $('pl-rest').classList.remove('on');
   $('pl-cd').classList.remove('on');
@@ -429,6 +433,7 @@ function plStallCheck(){
 function plResume(){
   if(!pl || pl.running) return;
   pl.running=true; plSetPlayIcon(true); plWake();
+  if(pl.px) $('play').classList.add('idle');      /* a clean clip from the first second */
   { const f=$('pl-video'); if(f && f._pt) f._pt=Math.max(f._pt, Date.now()); }   /* a fresh start for the stall watch after a pause or rest */
   if(typeof coResume==='function') coResume();
   plTick=setInterval(()=>{
@@ -457,6 +462,7 @@ function plNextIndex(){
 function plNext(auto){
   if(!pl) return;
   stopTick();
+  plxSetDone(auto);
   pl.done++;
   const nxt=plNextIndex();
   if(!nxt){ plFinish(); return; }
@@ -483,6 +489,7 @@ function plGo(n,after){
 function plRestPaint(){
   if(!pl || !pl.rest) return;
   const r=pl.rest;
+  plxTick();
   $('pl-restn').textContent=Math.max(0,r.left);
   if($('pl-resttot')) $('pl-resttot').textContent=fmtT(plTotalLeft())+plLeftWord();
   const a=$('pl-restarc');
@@ -506,12 +513,12 @@ function plRest(n){
   const rs=plRestOf(pl.exs[pl.i]);
   pl.rest={left:rs, total:rs, n};
   if($('pl-resttot')) $('pl-resttot').textContent=fmtT(plTotalLeft())+plLeftWord();
-  plRestPaint();
+  plxDraw(); plRestPaint();
   /* "And rest! Next up: Lunges" — and a new round, or the last move, said so */
   if(typeof coRestStart==='function') coRestStart(n);
   plTick=setInterval(()=>{
     if(!pl || !pl.rest) return;
-    pl.rest.left--; plRestPaint();
+    pl.rest.left--; pl.restS=(pl.restS||0)+1; plRestPaint();
     const v=typeof coPrefs==='function' && coPrefs().voice;
     if(v) coRestTick();
     else { if(pl.rest.left>0 && pl.rest.left<=3) plBeep(false); if(pl.rest.left<=0) plBeep(true); }
@@ -521,7 +528,7 @@ function plRest(n){
 /* Twenty more seconds: the ring grows with it, so it still empties at the end. */
 function plRestAdd(d){
   if(!pl || !pl.rest) return;
-  pl.rest.left+=d; pl.rest.total=Math.max(pl.rest.total, pl.rest.left);
+  pl.rest.left=Math.max(1,pl.rest.left+d); pl.rest.total=Math.max(pl.rest.total, pl.rest.left);
   plRestPaint();
 }
 function plSkipRest(){
@@ -629,7 +636,7 @@ function plWhyKeep(){
   if(!pl) return;
   pl.asked=false; $('pl-why').classList.remove('on');
   if(pl.resting && pl.rest){ const n=pl.rest.n; pl.rest.left=Math.max(3,pl.rest.left);
-    plTick=setInterval(()=>{ if(!pl || !pl.rest) return; pl.rest.left--; plRestPaint();
+    plTick=setInterval(()=>{ if(!pl || !pl.rest) return; pl.rest.left--; pl.restS=(pl.restS||0)+1; plRestPaint();
       if(pl.rest.left<=0){ clearInterval(plTick); plTick=null; pl.resting=false; pl.rest=null; plGo(n); } },1000); }
   else if(pl.wasRunning) plResume();
 }
@@ -678,6 +685,7 @@ function playDay(){
 function playSingle(id){
   const p=findProg(id); if(!p||p.weeks) return;
   if(!ownsProgram(p)) return openPaywall(p.name+' is part of HITFAT+.');
+  if(plxSets(p)) return plxPlay(p);
   const exs=pickEx(p.ex||[], progEq(p));
   startWorkout(exs,{rounds:p.rounds||3, key:p.id+'-'+iso(0), name:p.name});
 }
