@@ -90,7 +90,7 @@ const HF={
     weight:[],meals:{},burn:{},favs:[],custom:null,nutrition:{},scanQuota:{used:0,month:''},owned:{},purchases:[],
     streak:0,lastISO:null,weekGoal:5,note:'',mealPlans:[],wc:0,
     body:[],goalKg:null,
-    challengeJoined:{},badges:{},wl30:{},lb30:{},d6:{},coach:{},academy:{},ifs:{},ram:{},daily:{},sc:{},quits:[],kelas:{},
+    challengeJoined:{},badges:{},wl30:{},lb30:{},d6:{},coach:{},academy:{},ifs:{},ram:{},gym8:{},daily:{},sc:{},quits:[],kelas:{},
     goalText:'',mpAte:{},myWeek:{},rbFavs:[],rbAte:{} }; },
   cacheKey(){ return this.KEY+(this.userId?'_'+this.userId:''); },
   setUser(id,email){ this.userId=id||null; this.email=email||null; },
@@ -120,6 +120,8 @@ const HF={
       d.ifs=(o.ifs&&typeof o.ifs==='object')?JSON.parse(JSON.stringify(o.ifs)):{};
       /* Ramadhan HITFAT (ramadhan.js): level, time, state, the day's ticks, puasa enam */
       d.ram=(o.ram&&typeof o.ram==='object')?JSON.parse(JSON.stringify(o.ram)):{};
+      /* Baru Masuk Gym (gym8.js): week, day, equipment, swaps, weights, days done */
+      d.gym8=(o.gym8&&typeof o.gym8==='object')?JSON.parse(JSON.stringify(o.gym8)):{};
       d.daily=(o.daily&&typeof o.daily==='object')?JSON.parse(JSON.stringify(o.daily)):{};
       d.sc=(o.sc&&typeof o.sc==='object')?JSON.parse(JSON.stringify(o.sc)):{};
       /* why a workout was ended early (the player asks) */

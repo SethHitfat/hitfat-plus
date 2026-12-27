@@ -385,6 +385,7 @@ function homeRow(){
   const t=[], sex=homeSex(), P=o=>typeof hpoTile==='function'?hpoTile(o):'';
   const sq=(p,kick,len,go)=>hpoCard(p,{cls:'hpo-sq hpo-br',kick:kick,len:len,go:go});
   if(typeof syHomeTile==='function') t.push(syHomeTile());   /* HITFAT SYNC 30 first: testers only until it has a price */
+  if(typeof gyHomeTile==='function') t.push(gyHomeTile());   /* Baru Masuk Gym (27 Dec 2026): testers only */
   const rfT=(typeof rfHomeTile==='function')?rfHomeTile():'';   /* RAMADHAN FIT 30 (27 Nov 2026): sold on its own, so the row no longer says all of it is in HITFAT+ */
   if(rfT) t.push(rfT);
   if(typeof mfLive==='function'){ mfEnsure();

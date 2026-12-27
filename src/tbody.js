@@ -6455,5 +6455,28 @@ print("\n── HITFAT TRANSFORMATION, THE NEW PLAN ──");
   ownsProgram=ko; ramTester=T; HF.data.sessions=ks; HF.data.lift=kl; curProg=kp;
 })();
 
+print("\nBARU MASUK GYM (gym8.js)");
+(function(){
+  var keep=HF.email, kd=HF.data.gym8, co=contentOpen;
+  HF.email='member@example.com'; HF.data.gym8={}; contentOpen=function(){ return true; };
+  ok("hidden (GYM_LIVE=false): a HITFAT+ member who is not a tester has no tile and cannot open it", !GYM_LIVE && !gyLive() && gyHomeTile()==='' && homeRow().indexOf(GYM_NAME)<0 && (gyOpen(), _gyU===null));
+  HF.email=null; ok("...nor a guest", !gyLive() && gyHomeTile()==='');
+  HF.email=RAM_TESTERS[0];
+  ok("a tester sees it in the Program row", gyLive() && homeRow().indexOf('gyOpen()')>0);
+  HF.data.gym8={wk:5,day:'B',done:{'1A':'x'}}; ok("...with where they are", gyHomeTile().indexOf('Minggu 5 · Hari B')>0);
+  contentOpen=co;
+  var P=function(w,d,off,swap){ return GYM.planner({wk:w,day:d,off:off||{},swap:swap||{}}); }, main=function(p){ return p.plan().filter(function(x){ return x.k==='main'; }); };
+  var bad=[]; [1,2,3,4,5,6,7,8].forEach(function(w){ ['A','B','C'].forEach(function(d){ var L=P(w,d).plan(), m=L.filter(function(x){ return x.k==='main'; });
+    if(m.length!==(w<5?5:6) || L.length!==m.length+7 || L.some(function(x){ return !GYM.E[x.id]||!GYM.MU[x.id]; })) bad.push(w+d); }); });
+  ok("24 days: 5 moves to week 4, then 6, with warm-up, cardio and stretches", bad.length===0, bad.join(','));
+  ok("sets and reps: week 1 2 x 12, week 5 3 x 10", main(P(1,'A'))[0].sets===2 && main(P(1,'A'))[0].reps===12 && main(P(5,'A'))[0].sets===3 && main(P(5,'A'))[0].reps===10);
+  var ks=Object.keys(GYM.EQ), b2=[]; ks.forEach(function(a){ ks.forEach(function(b){ var off={}; off[a]=1; off[b]=1; [1,5].forEach(function(w){ ['A','B','C'].forEach(function(d){ var p=P(w,d,off), m=p.plan(), id=m.filter(function(x){ return x.k==='main'; }).map(function(x){ return x.id; });
+    if(m.some(function(x){ return !p.ok(x.id); }) || id.some(function(x,i){ return id.indexOf(x)!==i; })) b2.push(a+'+'+b+w+d); }); }); }); });
+  ok("equipment switched off, any two: never used, no move twice in a day", b2.length===0, b2.slice(0,3).join(','));
+  ok("every move: steps, what to avoid, muscles", Object.keys(GYM.E).every(function(i){ var e=GYM.E[i]; return e[0] && e[1].length>=2 && e[2] && GYM.MU[i][0].every(function(m){ return GYM.M[m]; }) && GYM.MU[i][1].every(function(m){ return GYM.M[m]; }); }));
+  var all=HF.data; HF.apply({gym8:{wk:3,log:{'leg-press':{kg:40,reps:12}},done:{'1A':'x'}}}); ok("kept by HF.apply (a reload, another phone)", HF.data.gym8.wk===3 && HF.data.gym8.log['leg-press'].kg===40); HF.data=all;
+  HF.email=keep; HF.data.gym8=kd||{};
+})();
+
 print("\n"+pass+" passed, "+fail+" failed");
 if(fail) throw new Error(fail+" failed");
