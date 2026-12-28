@@ -20,7 +20,7 @@
 var RR=[
   {k:0,  d:30, n:'Start', m:'full',    w:'squat', e:'Find your rhythm',     t:'Hari ini kita mula kemas, bukan laju. Kenal gerakan, jaga sahur dan air.'},
   {k:9,  d:21, n:'Build', m:'upper',   w:'pulse', e:'Get stronger',         t:'Badan dah biasa dengan puasa. Sekarang kita bina kekuatan: kaki, punggung dan dada.'},
-  {k:16, d:14, n:'Shape', m:'after-b', w:'climb', e:'Core and posture',     t:'Dua minggu lagi. Kita kuatkan perut dan postur, supaya awak berdiri lebih tegak.'},
+  {k:16, d:14, n:'Shape', m:'after-b', w:'climb', e:'Core and posture',     t:'Dua minggu lagi. Kita kuatkan perut dan postur, supaya anda berdiri lebih tegak.'},
   {k:23, d:7,  n:'Shine', m:'raya',    w:'hero',  e:'Short and full of energy', t:'Seminggu lagi! Sesi paling pendek dan bertenaga. Malam-malam ini, ibadah dan tidur didahulukan.'}];
 /* the seven days of a stage: 2 = the stage's own session, 1 = the level's, 0 = Terawih Reset 8.
    Still 3 a week for Beginner and 4 for Regular and Fit */
@@ -34,11 +34,11 @@ var RR_WEEK={beg:[2,0,1,0,0,2,0], reg:[2,0,1,1,0,2,0], fit:[2,0,1,1,0,2,0]};
  ['shapeL','Shape 12',2,40,20,[3,2],['Dead Bug','Bird Dog','Side Plank','Bodyweight Squat','Bottle Lateral Raises'],['Plank','Side Plank','Bicycle Crunch','Bodyweight Squat','Curtsy Lunges'],
     ['Core','Stand tall'],['Perut dan pinggang. Perlahan lebih susah dari laju.','Berdiri tegak, bahu ke belakang. Macam nak bergambar Raya.']],
  ['shapeH','Shape 20',3,45,15,[3,3],['Side Lunges','Knee Push Ups','High Knee','Bottle Bent Over Row','Plank','Butt Kick'],['Side Lunges','Knee Push Ups','Mountain Climber','Curtsy Lunges','Bicycle Crunch','Squat Pulse'],
-    ['Move','Hold and go'],['Dua gerakan kuat, satu gerakan laju. Ambil rentak yang awak boleh pegang.','Tahan dulu, lepas itu bergerak. Rehat pendek sahaja, jadi jaga nafas.']],
+    ['Move','Hold and go'],['Dua gerakan kuat, satu gerakan laju. Ambil rentak yang anda boleh pegang.','Tahan dulu, lepas itu bergerak. Rehat pendek sahaja, jadi jaga nafas.']],
  ['shineL','Shine 10',2,40,20,[4],['Bodyweight Squat','Wall Push Up','Hip Thrust','Calf Raises'],['Bodyweight Squat','High Plank','Hip Thrust','Calf Raises'],
-    ['Whole body'],['Empat gerakan yang awak dah pandai. Buat paling kemas.']],
+    ['Whole body'],['Empat gerakan yang anda dah pandai. Buat paling kemas.']],
  ['shineH','Shine 17',3,40,20,[3,2],['Bodyweight Squat','Knee Push Ups','High Knee','Backpack Deadlift','Fast Feet'],['Bodyweight Squat','Knee Push Ups','Mountain Climber','Reverse Lunges','Hip Thrust'],
-    ['Light it up','Finish proud'],['Semua yang awak belajar, dalam satu blok. Kekalkan senyum.','Dua gerakan terakhir. Habis dengan kemas, bukan habis tenaga.']]].forEach(function(x){
+    ['Light it up','Finish proud'],['Semua yang anda belajar, dalam satu blok. Kekalkan senyum.','Dua gerakan terakhir. Habis dengan kemas, bukan habis tenaga.']]].forEach(function(x){
   RAM_SESS[x[0]]={n:x[1], r:x[2], w:x[3], rest:x[4], warm:true, min:+/(\d+)$/.exec(x[1])[1], v:[x[6]]};
   RC_SESS_W[x[0]]=[x[7]]; RC_BLOCK[x[0]]=x[5]; RC_BLOCK_N[x[0]]=x[8]; RC_BLOCK_WHY[x[0]]=x[9];
 });
@@ -97,7 +97,7 @@ function rrSealedHTML(w){
   var n=RR[w.st].k-ramK(), S=RAM_SESS[w.key];
   return '<div class="lx-hero rr-sealed" style="'+ruPic(w)+'"><div><em>'+ruI('lock')+RR[w.st].n+' · '+RR[w.st].d+' days to Raya</em><b class="lx-w">'+hesc(rfWkName(w))+'</b><i>'+ramMinutes(w.key,w.v)+' min · '+ruEquip(w)+'</i></div></div>'+
     '<div class="rr-wait"><b class="lx-w">'+n+'</b><span>'+(n===1?'day':'days')+' until it opens<br><i>'+ramNice(rrDay(w.st))+' · estimated</i></span></div>'+
-    '<button class="lx-start" onclick="ramSet(\'hari\')">Today’s workout first</button>'+rcSays('Sabar ya. Yang ini saya simpan untuk '+ramNice(rrDay(w.st))+'. Setiap sesi sebelum itu sediakan badan awak untuk yang ini.')+
+    '<button class="lx-start" onclick="ramSet(\'hari\')">Today’s workout first</button>'+rcSays('Sabar ya. Yang ini saya simpan untuk '+ramNice(rrDay(w.st))+'. Setiap sesi sebelum itu sediakan badan anda untuk yang ini.')+
     '<div class="ram-sec">Inside</div><div class="rr-in">'+rcMoves(w.key,w.v).map(function(m,i){ return '<span>'+(i<2?hesc(m):ruI('lock'))+'</span>'; }).join('')+'</div>';
 }
 
@@ -106,7 +106,7 @@ var RR_BAJU=[['snug','Snug'],['right','Just right'],['loose','Loose']];
 function rrBaju(){ var r=ramData(); return r.baju||(r.baju={}); }
 function rrSetBaju(i,v){ var b=rrBaju(), s=$('screen'), y=s?s.scrollTop:0; if(b[i]===v) delete b[i]; else b[i]=v; HF.save(); renderRam(); if(s) s.scrollTop=y; }
 function rrBajuHTML(){
-  var i=Math.max(0,rrAt(ramK())), b=rrBaju(), v=b[i], say=v==='snug'?(i===3?'Ketat sikit? Tak apa, tukang jahit boleh tolong. Usaha awak tetap dikira.':'Okey, itu titik mula kita. Sahur tetap penuh, jangan kurangkan makan. Ikut sesi dan jaga air manis.'):
+  var i=Math.max(0,rrAt(ramK())), b=rrBaju(), v=b[i], say=v==='snug'?(i===3?'Ketat sikit? Tak apa, tukang jahit boleh tolong. Usaha anda tetap dikira.':'Okey, itu titik mula kita. Sahur tetap penuh, jangan kurangkan makan. Ikut sesi dan jaga air manis.'):
     v==='right'?'Ngam! Sekarang kita jaga.':v==='loose'?'Selesa. Makan dengan cukup ya, jangan kurangkan lagi.':'';
   return '<div class="rr-baju"><div class="rr-bh"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 6 7 13l3 10 5-2v21h18V21l5 2 3-10-11-7c-1 4-3 5-6 5s-5-1-6-5zM24 11v12M24 15h.01"/></svg><div><b>Baju Raya check</b><span>Same baju, tried on '+RR.length+' times. No scale.</span></div></div>'+
     '<div class="rr-fit">'+RR.map(function(s,j){ var x=RR_BAJU.filter(function(o){ return o[0]===b[j]; })[0]; return '<span class="'+(x?'on ':'')+(j===i?'now':'')+'"><b>'+(x?x[1]:rrShut(j)&&j?ruI('lock'):'–')+'</b>'+s.n+'</span>'; }).join('')+'</div>'+
@@ -187,7 +187,7 @@ function rfStartHTML(){
   if(rrStep===3 && t==='walk') rrStep=2;
   if(rfVidOn) return '<div class="rr-pg"><div class="rf-vid"><iframe title="'+RF_VIDEO.t+'" src="'+(typeof acVimeo==='function'?acVimeo(RF_VIDEO.v):'https://player.vimeo.com/video/'+RF_VIDEO.v)+'&autoplay=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div></div>';
   if(!rrStep) return '<div class="rr-pg rr-p0" style="'+pic('raya','hero')+'"><div><b class="lx-w">Ready<br>for Raya?</b><div class="rr-tags"><span>30 days</span><span>3 levels</span><span>At home</span></div>'+
-    '<div class="rr-say">'+rcFace()+'<span>Saya bimbing awak setiap hari sampai Raya. Beberapa soalan cepat, lepas tu kita mula.</span></div>'+
+    '<div class="rr-say">'+rcFace()+'<span>Saya bimbing anda setiap hari sampai Raya. Beberapa soalan cepat, lepas tu kita mula.</span></div>'+
     '<button class="rr-watch" onclick="rfVid()">'+glyph('play')+'Watch first · 3 min</button></div></div>';
   if(rrStep===1) return rlQuizHTML();
   if(rrStep===2) return rlLevelsHTML();
@@ -198,7 +198,7 @@ function rfStartHTML(){
       var x=RAM_SLOTS.filter(function(s){ return s.k===k; })[0], on=ramSlot().k===k, c=ramClock(ramSlotAt(x)).split(' ');
       return '<button class="'+(on?'on':'')+'" aria-pressed="'+on+'" onclick="ramSetSlot(\''+k+'\')"><b>'+c[0]+'<i>'+c[1]+'</i></b><span>'+x.w+'<em>'+x.y+'</em></span>'+(on?ruI('check'):k===ramSlotBest()?'<u>Best for you</u>':'')+'</button>'; }).join('')+'</div>';
     return h+'<div class="rr-neg"><label>'+(ramPhase()==='ram'?'Today':'Ramadhan Day 1')+'<select aria-label="Your state" onchange="ramSetNeg(this.value)">'+RAM_NEGERI.map(function(n){ return '<option value="'+n[0]+'"'+(n[0]===ramNeg()[0]?' selected':'')+'>'+n[1]+'</option>'; }).join('')+'</select></label></div>'+
-      '<div class="ram-note">'+(t!=='beg'&&ramSlot().k==='pre'?'Sebelum berbuka, sesi awak jadi versi ringan. Yang kuat hanya lepas berbuka.':'Waktu mula latihan (anggaran).')+'</div></div>';
+      '<div class="ram-note">'+(t!=='beg'&&ramSlot().k==='pre'?'Sebelum berbuka, sesi anda jadi versi ringan. Yang kuat hanya lepas berbuka.':'Waktu mula latihan (anggaran).')+'</div></div>';
   }
   return '<div class="rr-pg"><b class="lx-w">Your road<br>to Raya</b><div class="rr-road">'+RR.map(function(s,i){ return '<div class="'+(rrShut(i)?'shut':'')+'" style="'+rrPic(i)+'"><em>'+(rrShut(i)?ruI('lock')+ramNice(rrDay(i)):'Open')+'</em><span><b class="lx-w">'+s.d+'</b>days</span><b class="lx-w">'+s.n+'</b></div>'; }).join('')+'</div>'+
     '<div class="rr-say">'+rcFace()+'<span>Setiap peringkat dibuka ikut tarikh, dengan workout baru. Kita sampai ke '+ramNice(rrRaya())+' sama-sama.</span></div></div>';

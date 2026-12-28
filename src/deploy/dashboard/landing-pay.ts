@@ -307,7 +307,7 @@ async function sendCapi(o: any, testCode = ''): Promise<{ ok: boolean; detail: s
    Bayarcash's receipt reached them). One email from the call that turns the
    order paid. Silent until RESEND_API_KEY is set, and it never holds up a
    purchase. RESEND_FROM names the sender, on a domain verified at Resend. */
-type Welcome = { name: string; tebus: string; color: string; ink: string; from: string; lead: string; steps: string[]; awak?: boolean };
+type Welcome = { name: string; tebus: string; color: string; ink: string; from: string; lead: string; steps: string[]; once?: boolean };
 const WELCOME: Record<string, Welcome> = {
   prog_lad4: { name: 'MAK2FIT 30', tebus: 'lad4', color: '#C02A7C', ink: '#5E1A47', from: 'MAK2FIT 30 <hello@mail.hitfat.io>',
     lead: 'pelan 30 hari anda sedang menunggu.',
@@ -321,9 +321,9 @@ const WELCOME: Record<string, Welcome> = {
   prog_sync30: { name: 'HITFAT SYNC 30', tebus: 'sync30', color: '#E5233A', ink: '#0E0A0B', from: '"HITFAT+ SYNC" <hello@mail.hitfat.io>',
     lead: '30 sesi ikut muzik anda sedang menunggu.',
     steps: ['Pilih tahap anda: <b>Easy</b>, <b>Medium</b> atau <b>Hard</b>. Boleh tukar bila-bila masa.', 'Pakai earphone dan tekan <b>Day 1</b>: 15 minit, di rumah, tanpa alat.'] },
-  /* RAMADHAN FIT 30 (25 Dec 2026): its coach says "awak", and it is one Ramadhan's program, so no "selamanya" */
-  prog_ramfit: { name: 'RAMADHAN FIT 30', tebus: 'ramfit', color: '#0B0B0C', ink: '#0B0B0C', from: '"HITFAT+ RAMADHAN" <hello@mail.hitfat.io>', awak: true,
-    lead: 'Coach dah tunggu awak.',
+  /* RAMADHAN FIT 30 (25 Dec 2026): one Ramadhan's program, so no "selamanya" (once); it says "anda" like the page and the app (29 Dec 2026) */
+  prog_ramfit: { name: 'RAMADHAN FIT 30', tebus: 'ramfit', color: '#0B0B0C', ink: '#0B0B0C', from: '"HITFAT+ RAMADHAN" <hello@mail.hitfat.io>', once: true,
+    lead: 'Coach dah tunggu anda.',
     steps: ['Pilih <b>coach</b> dan <b>tahap</b>: Beginner, Regular atau Fit. Boleh tukar bila-bila.', 'Tekan <b>Start Here</b>. Coach tunjuk apa nak buat dulu.'] },
 };
 function esc(s: unknown): string {
@@ -332,10 +332,9 @@ function esc(s: unknown): string {
 function welcomeHtml(o: any, w: Welcome, go: string): string {
   const first = esc(String(o.name || '').trim().split(/\s+/)[0]), name = w.name;
   const step = (n: number, t: string) => '<tr><td style="padding:7px 12px 7px 0;vertical-align:top;font-weight:800;color:' + w.color + '">' + n + '</td><td style="padding:7px 0;line-height:1.5">' + t + '</td></tr>';
-  const kau = w.awak ? 'awak' : 'anda';
   return '<div style="font-family:Arial,sans-serif;font-size:16px;color:#1C0814;max-width:520px;margin:0 auto;padding:8px">' +
     '<h2 style="margin:0 0 12px;color:' + w.ink + '">Selamat datang' + (first ? ', ' + first : '') + '!</h2>' +
-    '<p style="line-height:1.5;margin:0 0 14px">Bayaran ' + kau + ' berjaya. ' + (w.awak ? name + ' dah dibuka. ' : name + ' milik anda selamanya, dan ') + w.lead + '</p>' +
+    '<p style="line-height:1.5;margin:0 0 14px">Bayaran anda berjaya. ' + (w.once ? name + ' dah dibuka. ' : name + ' milik anda selamanya, dan ') + w.lead + '</p>' +
     '<p style="margin:22px 0"><a href="' + go + '" style="background:' + w.color + ';color:#ffffff;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:999px;display:inline-block">Buka ' + name + '</a></p>' +
     '<table style="border-collapse:collapse;margin:0 0 16px">' +
     step(1, 'Tekan butang di atas, dan log masuk dengan <b>' + esc(o.email) + '</b>.') +
@@ -343,7 +342,7 @@ function welcomeHtml(o: any, w: Welcome, go: string): string {
     step(3, w.steps[1]) +
     '</table>' +
     '<p style="line-height:1.5;margin:0 0 14px">Tak pasti? Tengok <a href="https://app.hitfat.io/panduan/" style="color:' + w.color + ';font-weight:700">video panduan</a>: cara simpan app di telefon, dan cara guna langkah demi langkah.</p>' +
-    '<p style="line-height:1.5;margin:0;color:#6b5a64;font-size:14px">Nombor order ' + kau + ': <b>' + esc(o.order_number) + '</b>. Simpan emel ini.</p></div>';
+    '<p style="line-height:1.5;margin:0;color:#6b5a64;font-size:14px">Nombor order anda: <b>' + esc(o.order_number) + '</b>. Simpan emel ini.</p></div>';
 }
 async function sendWelcome(o: any) {
   const key = Deno.env.get('RESEND_API_KEY'), w = WELCOME[o.sku];

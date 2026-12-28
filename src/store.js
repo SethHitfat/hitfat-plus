@@ -657,7 +657,7 @@ function coConfirm(state){
   /* RAMADHAN FIT 30 (24 Dec 2026): labels English, the words Malay, as in the program */
   if(_paySku===RF_SKU) v={
     wait:['co-wait','Confirming your payment','Sekejap ya, biasanya beberapa saat. Biarkan skrin ini terbuka.','',''],
-    ok:['co-ok','You’re in 🌙',RF_NAME+' dah terbuka. Jom jumpa coach awak.','Start Here','closeProduct();openRam()'],
+    ok:['co-ok','You’re in 🌙',RF_NAME+' dah terbuka. Jom jumpa coach anda.','Start Here','closeProduct();openRam()'],
     late:['co-late','Not confirmed yet','Bank belum sahkan. Program terbuka sendiri sebaik sahaja disahkan, tak perlu bayar lagi.','OK','closeProduct()']}[state];
   if(!v || !$('pw-body')) return;
   $('pw-body').innerHTML='<div class="co co-done">'+

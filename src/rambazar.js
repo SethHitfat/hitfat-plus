@@ -81,9 +81,9 @@ function bzSay(o){
   var m=BZ_D[o.m], q=BZ_D[o.q], d=BZ_D[o.d];
   if(!m) return 'Pilih lauk dulu. Kuih dan air lepas itu.';
   if(q && d && q.sw && d.sw) return 'Kuih dan air dua-dua manis. Simpan satu, yang satu lagi tukar kepada '+(bzOk('kelapa')?'air kelapa':'air kosong')+'.';
-  if(m.g===2 && q && q.g) return 'Lauk awak dah berat. Simpan kuih untuk lepas terawih, atau tukar kepada '+(bzOk('popia')?'popia basah':'buah')+'.';
+  if(m.g===2 && q && q.g) return 'Lauk anda dah berat. Simpan kuih untuk lepas terawih, atau tukar kepada '+(bzOk('popia')?'popia basah':'buah')+'.';
   if(!q && !d) return 'Lauk dah ada. Kuih dan air tak wajib, air kosong pun cukup.';
-  return m.g===2?'Boleh, sebab awak kongsi. Mula dengan kurma dan air, baru makan.':'Cantik. Beli yang ini sahaja, dan balik sebelum lapar mata.';
+  return m.g===2?'Boleh, sebab anda kongsi. Mula dengan kurma dan air, baru makan.':'Cantik. Beli yang ini sahaja, dan balik sebelum lapar mata.';
 }
 
 /* ── picking ── */
@@ -118,7 +118,7 @@ function bzHTML(){
   var k=rnDayOf(), live=ramPhase()==='ram', n=bzNames(bzP).length, h;
   h='<div class="ram-h">Bazar Mode</div><div class="ram-p">Beli macam biasa. Pilih satu dari setiap baris.</div>';
   h+=BZ_T.map(function(t){ var id=bzP[t[0]], L=bzList(t[0]);
-    return '<div class="ram-sec">'+t[1]+'</div>'+(L.length?'<div class="bz-sh">'+L.map(bzCard).join('')+'</div>':'<div class="ram-note">Semua pilihan di sini ada bahan yang awak tak makan.</div>')+
+    return '<div class="ram-sec">'+t[1]+'</div>'+(L.length?'<div class="bz-sh">'+L.map(bzCard).join('')+'</div>':'<div class="ram-note">Semua pilihan di sini ada bahan yang anda tak makan.</div>')+
       (id?'<div class="rn-why bz-say">'+rcFace()+'<span>'+hesc(BZ_D[id].s)+'</span></div>':''); }).join('');
   h+='<div class="ram-sec">Tonight\'s plate <span class="bz-n">'+n+' / 3</span></div><div class="rn-card bz-sum">'+
     (bzP.m?'<b class="bz-m">'+BZ_D[bzP.m].n+'</b>'+bzPartHTML(bzP.m,k):'')+bzSideHTML(bzP)+'<div class="rn-why">'+rcFace()+'<span>'+hesc(bzSay(bzP))+'</span></div>'+

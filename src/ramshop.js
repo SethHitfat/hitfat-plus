@@ -17,7 +17,7 @@ function rfPriceHTML(){ var p=rfPrice(); return p ? '<b>RM'+p+'</b>'+(RF_WAS>p?'
 /* [picture, title, one line]: pictures first, few words ("mcm kene baca je", 24 Dec) */
 function rfShopHas(){ return [
   ['/img/p/ram/m-after-a.jpg','Train around your fast','Ringan sebelum berbuka. Yang berat hanya waktu malam, selepas makan turun.','center 62%'],
-  ['/ladies/img/menu/'+RN_D.suptempe.i+'.jpg','30 days of meals','Sahur, berbuka dan malam. Makanan kita, porsi ikut tahap awak.'],
+  ['/ladies/img/menu/'+RN_D.suptempe.i+'.jpg','30 days of meals','Sahur, berbuka dan malam. Makanan kita, porsi ikut tahap anda.'],
   ['/img/p/bazar/percik.jpg','Bazar Mode','Pergi bazar macam biasa. Pilih 1 lauk, 1 kuih, 1 air, dan coach tunjuk cara makannya.'],
   ['/img/p/ram/w-stand.jpg','A coach every day','Satu pelajaran pendek dan satu misi sehari. Ada soalan? Tanya dalam Team Chat.'],
   ['/img/p/ram/m-raya.jpg','Ready for Raya','Kiraan 30 · 21 · 14 · 7. Workout baru dibuka ikut tarikh.']]; }
@@ -25,7 +25,7 @@ function rfShopHas(){ return [
 function rfWhen(){
   var k=ramK(), d='Ramadhan dijangka '+ramNice(ramBase())+', ikut pengumuman rasmi.';
   if(k>=RAM_DAYS) return 'Ramadhan tahun ini dah tamat.';
-  if(k>=0) return 'Hari ini juga. Awak terus masuk Hari '+(k+1)+' bersama semua orang, dan hari sebelum ini masih boleh dibuka.';
+  if(k>=0) return 'Hari ini juga. Anda terus masuk Hari '+(k+1)+' bersama semua orang, dan hari sebelum ini masih boleh dibuka.';
   if(k>=-RAM_PREP) return 'Hari ini juga. Prep 2 minggu dah bermula. '+d;
   return 'Hari ini juga, dengan Early Start: 5 hingga 10 minit sehari. Prep 2 minggu mula '+ramNice(ramAdd(ramBase(),-RAM_PREP))+'. '+d;
 }

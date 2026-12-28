@@ -51,7 +51,7 @@ var RN_D={
   pisang:{n:'Pisang & Kacang',i:'n15',r:['snek',8],pr:'kacang',am:'1 banana, small handful of nuts',sh:['V:Pisang','D:Kacang tanah']},
   bubkac:{n:'Bubur Kacang Hijau',i:'n31',r:['snek',0],pr:'kacang',am:'1 small bowl',sh:['D:Kacang hijau']},
   susu:{n:'Susu Suam',i:'n27',pr:'susu',am:'1 glass',sh:['P:Susu'],how:'Panaskan segelas susu dengan api kecil. Tak perlu gula.'},
-  kuih:{n:'Moreh: Satu Kuih',i:'n23',pr:'',am:'1 piece',sh:[],how:'Pilih satu yang awak paling suka. Duduk, makan perlahan, dan minum air kosong.'}
+  kuih:{n:'Moreh: Satu Kuih',i:'n23',pr:'',am:'1 piece',sh:[],how:'Pilih satu yang anda paling suka. Duduk, makan perlahan, dan minum air kosong.'}
 };
 var RN_SET={
   s:['dadar','bubur','rebus','bakar','oat','suptempe','roti','tuna','lempeng','supdaging'],
@@ -182,12 +182,12 @@ var RN_TIP={
   d:[['Nak ke bazar? 1 lauk, 1 kuih, 1 air. Pilih dulu di sini.','bazar'],['Potong sayur sekarang. Separuh pinggan malam ini dah siap.','g:porsi'],['Tulis senarai sebelum keluar rumah. Masa lapar, semua nampak sedap.','beli'],['Letih? Lelap 15 minit kalau sempat.','g:tidur'],['Kurma dan air dulu nanti. Solat Maghrib, baru makan utama.','buka']],
   b:[['Kurma dan air dulu. Solat Maghrib, baru makan utama.','buka'],['Habis satu pinggan? Tunggu 20 minit sebelum tambah.','g:kawal'],['Ambil sayur dulu, kemudian lauk, nasi akhir sekali.','g:porsi'],['Air manis segelas cukup. Lepas itu air kosong.','air']],
   n:[['Rebus telur malam ini. Sahur esok lebih cepat siap.','g:sahur'],['Moreh? Pilih satu, makan perlahan.','g:bazar'],['Letak sebotol air di tepi katil untuk sahur.','air'],['Tidur awal sikit malam ini. Bangun sahur lebih mudah.','g:tidur']],
-  p:[['Mula kurangkan manis dari sekarang, sikit-sikit. Ramadhan nanti lebih senang.','g:manis'],['Cuba satu menu sahur ini hujung minggu. Tengok berapa lama awak kenyang.','g:sahur']]};
+  p:[['Mula kurangkan manis dari sekarang, sikit-sikit. Ramadhan nanti lebih senang.','g:manis'],['Cuba satu menu sahur ini hujung minggu. Tengok berapa lama anda kenyang.','g:sahur']]};
 function rnTip(){
   var T=ramTimes(), h=ramNowH(), L=RN_TIP[ramPhase()!=='ram'?'p':h<T.imsak?'s':h<T.maghrib?'d':h<T.maghrib+2.5?'b':'n'], k=ramK();
   return L[((k%L.length)+L.length)%L.length];
 }
-var RN_CARE='Porsi ini panduan umum. Kencing manis, sakit buah pinggang, hamil atau menyusu? Ikut nasihat doktor atau pakar pemakanan awak.';
+var RN_CARE='Porsi ini panduan umum. Kencing manis, sakit buah pinggang, hamil atau menyusu? Ikut nasihat doktor atau pakar pemakanan anda.';
 function rnRow(ic,t,s,go){ return '<button class="rn-row" onclick="'+go+'"><span>'+rnI(ic)+'</span><div><b>'+t+'</b><i>'+s+'</i></div>'+ruI('go')+'</button>'; }
 
 /* her scans left, when they are the program's 30 (scanAccess) */
@@ -242,7 +242,7 @@ function rnDishHTML(id){
   h='<div class="rn-hero" style="'+rnPic(id)+'"></div><div class="rn-dh"><b>'+hesc(d.n)+'</b><span>'+RN_SLOT[rnS]+(r?' · '+r.min+' min · '+rbServes(n):'')+'</span></div>'+
     '<div class="ram-sec">Your portion</div><div class="rn-card">'+rnPartHTML(id,rnK,rnS)+(w?'<div class="rn-why">'+rcFace()+'<span>'+hesc(w)+'</span></div>':'')+'</div>';
   if(!r) return h+'<div class="ram-sec">How to</div><div class="rn-card"><p>'+hesc(d.how||'')+'</p></div>';
-  if(!d.am && d.pu!=='egg' && mine!==base) h+='<div class="ram-note">Resipi ini kira '+rnHalf(base)+' tapak tangan lauk seorang. Bahagian awak '+rnHalf(mine)+', jadi lebihkan lauk, bukan kuah.</div>';
+  if(!d.am && d.pu!=='egg' && mine!==base) h+='<div class="ram-note">Resipi ini kira '+rnHalf(base)+' tapak tangan lauk seorang. Bahagian anda '+rnHalf(mine)+', jadi lebihkan lauk, bukan kuah.</div>';
   if(rnS==='s' && d.eve) h+='<div class="ram-note">Masak malam sebelumnya, simpan dalam peti sejuk, dan panaskan masa sahur.</div>';
   if(rnS==='s' && id==='bakar') h+='<div class="ram-note">Untuk sahur, tinggalkan sos tiram. Kurang masin, kurang haus.</div>';
   h+='<div class="ram-sec">Ingredients</div><div class="rn-card rn-ing">'+r.bahan.map(function(x,i){ var k=d.r[0]+':'+d.r[1]+':'+i, on=!!rbTick[k]; return '<button class="'+(on?'on':'')+'" aria-pressed="'+on+'" onclick="rnIng(\''+k+'\')"><u>'+(on?ruI('check'):'')+'</u>'+hesc(x)+'</button>'; }).join('')+'</div>'+
@@ -293,7 +293,7 @@ function rnBuyHTML(){
   RN_CAT.forEach(function(c){ h+='<div class="ram-sec">'+c[1]+'</div><div class="rn-card rn-ing">'+L.map(function(x,j){ if(x.c!==c[0]) return ''; var on=rnBought(w,x.n);
     return '<button class="'+(on?'on':'')+'" aria-pressed="'+on+'" onclick="rnBuy('+w+','+j+')"><u>'+(on?ruI('check'):'')+'</u>'+hesc(x.n)+'<i>'+rnAmt(x)+'</i></button>'; }).join('')+'</div>'; });
   return h+'<a class="ram-go rn-wa" href="https://wa.me/?text='+encodeURIComponent(rnBuyText(w))+'" target="_blank" rel="noopener">'+ruI('share')+'Send to WhatsApp</a>'+
-    '<div class="ram-note">Anggaran berat isi mentah, ikut menu dan porsi awak. Bawang, minyak dan rempah asas tak disenaraikan.</div>';
+    '<div class="ram-note">Anggaran berat isi mentah, ikut menu dan porsi anda. Bawang, minyak dan rempah asas tak disenaraikan.</div>';
 }
 
 /* ── the guides, all behind one button ── */

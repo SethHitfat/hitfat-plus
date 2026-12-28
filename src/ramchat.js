@@ -126,10 +126,10 @@ function rkTeamHTML(){
 }
 function rkCheerHTML(){
   if(!rkIn()) return rkRoomHTML();
-  RK.drawn=true; if(!rkCan()) return '<div class="rk-mt"><b>Cheers open soon</b>Buat masa ini, kongsi sesi awak di Team Chat.<button onclick="ramSet(\'chat\')">Open Team Chat</button></div>';
+  RK.drawn=true; if(!rkCan()) return '<div class="rk-mt"><b>Cheers open soon</b>Buat masa ini, kongsi sesi anda di Team Chat.<button onclick="ramSet(\'chat\')">Open Team Chat</button></div>';
   return '<div id="rk-team">'+rkTeamHTML()+'</div>';
 }
-function rkThank(n){ RK.draft='Terima kasih untuk '+n+' Cheer 🔥 Jom, awak pula!'; RK.coach=RK.ask=false; rkWrite(); }
+function rkThank(n){ RK.draft='Terima kasih untuk '+n+' Cheer 🔥 Jom, anda pula!'; RK.coach=RK.ask=false; rkWrite(); }
 
 /* ── notifications: the phone's own switch, and the chat's ──
    'on' | 'off' | 'install' | 'denied' | 'none' | '' (the database has none yet) */
@@ -204,7 +204,7 @@ function rkListHTML(){
   var L=RK.list;
   if(RK.top) return rkRun([RK.top],true)+'<div class="rk-re">'+(L.length?L.length+(RK.top.kind==='ask'?(L.length===1?' answer':' answers'):L.length===1?' reply':' replies'):RK.top.kind==='ask'?'Be the first to answer':'No replies yet')+'</div>'+rkRun(L,true);
   if(!L.length) return RK.q?'<div class="rk-mt"><b>Nothing found</b>Try another word.</div>':RK.pins?'<div class="rk-mt"><b>No pinned messages</b>What the coach pins stays here.</div>':
-    '<div class="rk-mt">'+rkSeth('l')+'<b>Be the first to say salam</b>Bilik ini masih kosong. Kenalkan diri: nama, dari mana, dan satu perkara yang awak nak jaga '+(rkHf()?'bulan ini':'Ramadhan ini')+'.</div>';
+    '<div class="rk-mt">'+rkSeth('l')+'<b>Be the first to say salam</b>Bilik ini masih kosong. Kenalkan diri: nama, dari mana, dan satu perkara yang anda nak jaga '+(rkHf()?'bulan ini':'Ramadhan ini')+'.</div>';
   return (RK.more?'<button class="rk-old" onclick="rkLoad('+(+L[0].id)+')">Earlier messages</button>':'')+rkRun(L);
 }
 
@@ -251,12 +251,12 @@ function rkRoomHTML(){
   RK.drawn=rkIn();
   if(rkIn()) return '<div class="rk-list" id="rk-list" aria-live="polite">'+(RK.at===rkKey()?rkListHTML():'<div class="rk-spin"></div>')+'</div>';
   if(RK.st==='load'||RK.st==='idle') return '<div class="rk-spin"></div>';
-  if(RK.st==='ban') return '<div class="rk-mt"><b>You can’t post here</b>Akses awak ke Team Chat telah ditutup oleh coach. Kalau ini silap, hubungi HITFAT.</div>';
+  if(RK.st==='ban') return '<div class="rk-mt"><b>You can’t post here</b>Akses anda ke Team Chat telah ditutup oleh coach. Kalau ini silap, hubungi HITFAT.</div>';
   if(RK.st==='err') return '<div class="rk-mt"><b>The chat did not load</b>Check your connection.<button onclick="RK.st=\'idle\';rkHub();renderRam()">Try again</button></div>';
   if(RK.st==='off' && rkHf()) return '<div class="rk-mt">'+rkSeth('l')+'<b>Team Chat opens soon</b>Bilik sembang HITFAT+ belum dibuka.<button onclick="ramBack()">Back to Home</button></div>';
   if(RK.st==='off') return '<div class="rk-mt">'+rcFace('l')+'<b>Team Chat opens soon</b>Bilik sembang team belum dibuka. Sementara itu, coach ada di Direct Messages setiap hari.<button onclick="ramSet(\'dm\')">Message your coach</button></div>';
   return '<div class="rk-join">'+rkSeth('l')+'<b class="lx-w">Team Chat</b><p>Satu bilik untuk '+(rkHf()?'semua di HITFAT+':'semua peserta')+', <b>lelaki dan wanita</b>. Coach Seth ada di sini.</p><ul>'+RK_RULES.map(function(x){ return '<li>'+x+'</li>'; }).join('')+'</ul>'+
-    '<p>Nama awak di sini: <b>'+hesc(rkMyName())+'</b>. '+(rkHf()?'Semua dalam bilik ini':'Semua peserta')+' nampak nama, gambar profil dan mesej awak, dan bila awak siap satu sesi supaya mereka boleh beri Cheer.</p><button class="go" onclick="rkJoin()">JOIN THE CHAT</button></div>';
+    '<p>Nama anda di sini: <b>'+hesc(rkMyName())+'</b>. '+(rkHf()?'Semua dalam bilik ini':'Semua peserta')+' nampak nama, gambar profil dan mesej anda, dan bila anda siap satu sesi supaya mereka boleh beri Cheer.</p><button class="go" onclick="rkJoin()">JOIN THE CHAT</button></div>';
 }
 /* what stands at the bottom of a room */
 function rkFoot(sg){
@@ -320,8 +320,8 @@ function rkSheetHTML(){
     if(st && ramSeg==='chat'){ L.push([rkI('flag'),RK.coach?'Write as a normal message':'Write an announcement','rkAs(\'coach\')']);
       if(rkCan()) L.push([rkI('ask'),RK.ask?'Write as a normal message':'Write a question','rkAs(\'ask\')'],[rkI('talk'),'Post today’s written question now','rkAskNow()']); }
   } else if(ruSh==='k:bell'){
-    var bl=rkBell(); h='<b class="rk-sh-t">Notifications</b><p>'+({on:'On. Telefon awak berbunyi bila:',denied:'Telefon awak menyekat notifikasi HITFAT+. Benarkan dalam Settings telefon, kemudian buka semula app.',none:'Browser ini tidak menyokong notifikasi. Cuba HITFAT+ di telefon awak.',install:'Di iPhone, notifikasi hanya berfungsi bila HITFAT+ ada di Home Screen.'}[bl]||'Hidupkan supaya awak tahu bila:')+'</p>'+
-      (bl==='denied'||bl==='none'?'':'<ul><li>seseorang membalas mesej awak</li><li>nama awak disebut dalam thread awak</li><li>team memberi awak Cheer</li></ul>')+(bl==='off'?(pushState()==='on'?'':'<p>Ini turut menghidupkan peringatan Bara. Lepas tekan, telefon akan tanya: pilih <b>Allow</b>.</p>')+'<button class="rk-wa" onclick="rkBellSet(true)">'+rkI('bell')+'Turn on</button>':bl==='install'?'<button class="rk-wa" onclick="ruShut();pushInstallHelp()">Show me how</button>':'');
+    var bl=rkBell(); h='<b class="rk-sh-t">Notifications</b><p>'+({on:'On. Telefon anda berbunyi bila:',denied:'Telefon anda menyekat notifikasi HITFAT+. Benarkan dalam Settings telefon, kemudian buka semula app.',none:'Browser ini tidak menyokong notifikasi. Cuba HITFAT+ di telefon anda.',install:'Di iPhone, notifikasi hanya berfungsi bila HITFAT+ ada di Home Screen.'}[bl]||'Hidupkan supaya anda tahu bila:')+'</p>'+
+      (bl==='denied'||bl==='none'?'':'<ul><li>seseorang membalas mesej anda</li><li>nama anda disebut dalam thread anda</li><li>team memberi anda Cheer</li></ul>')+(bl==='off'?(pushState()==='on'?'':'<p>Ini turut menghidupkan peringatan Bara. Lepas tekan, telefon akan tanya: pilih <b>Allow</b>.</p>')+'<button class="rk-wa" onclick="rkBellSet(true)">'+rkI('bell')+'Turn on</button>':bl==='install'?'<button class="rk-wa" onclick="ruShut();pushInstallHelp()">Show me how</button>':'');
     if(bl==='on') L=[[rkI('bell'),'Turn off chat notifications','rkBellSet(false)']];
   } else if(ruSh==='k:priv'){
     h='<b class="rk-sh-t">Ask Privately</b><p>Soalan ini dibuka di WhatsApp HITFAT. '+(rkHf()?'Orang lain':'Peserta lain')+' tak nampak.</p><p>Yang jawab ialah team HITFAT.'+((rkHf()?homeSex()==='female':rcC()==='w')?' Buat masa ini kami belum ada coach wanita untuk menjawab.':'')+'</p><p>Pitam, sakit dada atau berdarah banyak? Terus ke klinik atau telefon 999.</p>'+
@@ -376,8 +376,8 @@ function rkStep(){
   return a===0||a===1?'':'q';
 }
 function rkDmHTML(){
-  var p=ramPhase(), k=ramK(), st=rkStep(), f=rcFeel(), a, Q, h='<div class="rk-list rk-dm"><div class="rk-d"><span>Today</span></div><div class="rk-auto">Pesanan harian yang coach tulis untuk awak. Nak jawapan terus? Tanya di Team Chat, atau secara peribadi.</div>', dy;
-  if(p==='syawal'||p==='after') return h+rkSay('Tahniah, awak dah sampai ke Syawal. Makan perlahan, bergerak sikit setiap hari, dan sambung puasa enam bila bersedia. Penimbang naik minggu Raya? Sebahagian besarnya air, jadi jangan risau.')+'</div>';
+  var p=ramPhase(), k=ramK(), st=rkStep(), f=rcFeel(), a, Q, h='<div class="rk-list rk-dm"><div class="rk-d"><span>Today</span></div><div class="rk-auto">Pesanan harian yang coach tulis untuk anda. Nak jawapan terus? Tanya di Team Chat, atau secara peribadi.</div>', dy;
+  if(p==='syawal'||p==='after') return h+rkSay('Tahniah, anda dah sampai ke Syawal. Makan perlahan, bergerak sikit setiap hari, dan sambung puasa enam bila bersedia. Penimbang naik minggu Raya? Sebahagian besarnya air, jadi jangan risau.')+'</div>';
   h+=rkSay(rcNote(k),rcWeek(k).n); if(p==='ram' && rcWho()) h+=rkSay(rcWhoTip(k),'For you');
   if(st==='feel') return h+rkSay(rcFeelLine())+'</div>';
   if(f){ RC_FEEL.forEach(function(x){ if(x[0]===f) h+=rkMe(x[1],ramTrained()?'':'rcSetFeel(null)'); }); h+=rkSay(rcFeelLine()); }
