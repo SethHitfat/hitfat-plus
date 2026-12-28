@@ -193,8 +193,20 @@ const WELCOME: Record<string, Welcome> = {
 function esc(s: unknown): string {
   return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c] as string));
 }
+/* "Tuan Ali Hassan" is greeted "Tuan Ali", not "Tuan" (29 Dec 2026): a title or a first
+   name that seldom stands alone brings the next word with it. All capitals or all small letters are put right. */
+const NOT_ALONE = /^(tuan|puan|cik|encik|en|pn|dr|haji|hj|hajah|hjh|ustaz|ustazah|nur|nurul|noor|nor|siti|muhammad|muhamad|mohammad|mohamad|mohammed|mohamed|mohd|muhd|md|abdul|abd|abu|wan|nik|syed|sayed|sharifah|syarifah|che|ku|tengku|tunku|raja|megat|puteri|dayang|awang|abang)\.?$/i;
+function greetName(full: unknown): string {
+  const w = String(full || '').trim().split(/\s+/).filter(Boolean), out: string[] = [];
+  for (const x of w) {
+    if (out.length && /^(bin|binti|bt|bte|bnt|b|a\/[pl]|@)\.?$/i.test(x)) break;
+    out.push(x === x.toUpperCase() || x === x.toLowerCase() ? x.charAt(0).toUpperCase() + x.slice(1).toLowerCase() : x);
+    if (!NOT_ALONE.test(x) || out.length === 3) break;
+  }
+  return out.join(' ');
+}
 function welcomeHtml(o: any, w: Welcome, go: string): string {
-  const first = esc(String(o.name || '').trim().split(/\s+/)[0]), name = w.name;
+  const first = esc(greetName(o.name)), name = w.name;
   const step = (n: number, t: string) => '<tr><td style="padding:7px 12px 7px 0;vertical-align:top;font-weight:800;color:' + w.color + '">' + n + '</td><td style="padding:7px 0;line-height:1.5">' + t + '</td></tr>';
   return '<div style="font-family:Arial,sans-serif;font-size:16px;color:#1C0814;max-width:520px;margin:0 auto;padding:8px">' +
     '<h2 style="margin:0 0 12px;color:' + w.ink + '">Selamat datang' + (first ? ', ' + first : '') + '!</h2>' +
