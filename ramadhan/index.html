@@ -284,7 +284,7 @@ section .btn{margin-top:34px}
   <div class="ph wop" id="wo"><div class="st">
     <div class="pg on"><img src="img/km1.webp" alt="Skrin app: workout hari ini, Build" loading="lazy" width="600" height="1298"><i class="tp" style="left:81.5%;top:85.2%"></i></div>
     <div class="pg"><img src="img/km2.webp" alt="Skrin app: halaman workout dengan butang Start workout" loading="lazy" width="600" height="1298"><i class="tp" style="left:50%;top:89.6%"></i></div>
-    <div class="pg pv"><img class="cv" src="img/c-m.webp" alt="Coach HITFAT menunjukkan gerakan di gym" loading="lazy" width="540" height="960"><img src="img/km3.webp" alt="" loading="lazy" width="600" height="1298"><p class="say"><img src="/img/p/ram/coach-m.jpg" alt="" loading="lazy" width="72" height="72"><span><b></b><em></em></span></p><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" pathLength="100"/></svg><time aria-hidden="true">0:29</time></div>
+    <div class="pg pv"><img class="cv" src="img/c-m.webp" alt="Coach Dhil menunjukkan Bottle Shoulder Press di gym HITFAT" loading="lazy" width="540" height="960"><img src="img/km3.webp" alt="" loading="lazy" width="600" height="1298"><p class="say"><img src="/img/p/ram/coach-m.jpg" alt="" loading="lazy" width="72" height="72"><span><b></b><em></em></span></p><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" pathLength="100"/></svg><time aria-hidden="true">0:29</time></div>
     <div class="pg"><img src="img/km4.webp" alt="Skrin app: Session done, Bara meraikan" loading="lazy" width="600" height="1298"></div>
     <div class="pg"><img src="img/km5.webp" alt="Skrin app: 21 hari ke raya, tahap Build dibuka" loading="lazy" width="600" height="1298"><i class="tp" style="left:50%;top:93.7%"></i></div>
     <button type="button" class="nx" id="wonx" aria-label="Skrin seterusnya"></button>
@@ -521,7 +521,7 @@ all('[data-wa]',function(a){ a.href='https://wa.me/'+WA+'?text='+encodeURICompon
 /* the workout, screen by screen as in the app. It walks by itself until somebody taps. On the third screen the
    coach's own clip (Vimeo, as in the app) plays under the app's own controls; until it really plays its picture stays */
 (function(){
-  var C={n:'Coach Seth',v:'1183237125',t:['Kaki selebar bahu, dada tegak.','Turun, berhenti sekejap di bawah, kemudian bangun.','Tumit jangan terangkat.']};
+  var C={n:'Coach Seth',v:'1183253145',t:['Botol di paras bahu, berdiri tegak.','Tolak ke atas kepala, turun perlahan.','Jangan melengkungkan pinggang.']};
   var T=[['Workout hari ini dah tunggu','Tak perlu fikir nak buat apa.'],['Tekan Start','Masa, set dan alat semua dah siap.'],['Coach tunjuk, coach cakap','Masa jalan sendiri. Awak ikut sahaja.'],['Siap!','Bara raikan, markah awak pun naik.'],['Dekat raya, tahap baru buka','Ada benda baru untuk dikejar.']], STAY=[2800,2800,9500,3200,3600];
   var wo=$('wo'), pg=wo.querySelectorAll('.pg'), pv=wo.querySelector('.pv'), ring=pv.querySelector('circle'), clock=pv.querySelector('time'), say=pv.querySelector('em'), bt=$('wob').children;
   var i=0, auto=!(window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches), still=!auto, vis=false, sec=0, at=0, fr=null;
