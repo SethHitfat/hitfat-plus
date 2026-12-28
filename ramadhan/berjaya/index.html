@@ -38,7 +38,7 @@ h1{margin-top:20px;font:900 31px/1.05 Archivo,Inter,sans-serif;font-stretch:125%
   <div aria-live="polite"><h1 id="h">Menyemak bayaran…</h1><p class="lead" id="lead">Sekejap sahaja. Jangan tutup halaman ini.</p></div>
   <div id="ok" hidden>
     <div class="st">
-      <div><i>1</i><p><b>Tekan butang di bawah</b><span>App terbuka di telefon awak.</span></p></div>
+      <div><i>1</i><p><b>Tekan butang di bawah</b><span>App terbuka di telefon anda.</span></p></div>
       <div><i>2</i><p><b>Log masuk</b><span>Guna emel yang sama dengan bayaran tadi.</span></p></div>
       <div><i>3</i><p><b>Pilih coach dan tahap</b><span>Lepas tu tekan Start Here.</span></p></div>
     </div>
@@ -60,16 +60,16 @@ if(order){ $('ord').hidden=false; $('no').textContent=order; $('go').href='/?teb
 function show(c,icon,h,l){ document.body.className=c; $('ic').innerHTML=icon; $('h').textContent=h; $('lead').textContent=l; }
 var P=function(d){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>'; };
 function paid(){
-  show('',P('M5 12.5l4.5 4.5L19 7.5'),'Bayaran berjaya!','Program awak dah sedia. Resit dihantar ke emel awak.'); $('ok').hidden=false;
+  show('',P('M5 12.5l4.5 4.5L19 7.5'),'Bayaran berjaya!','Program anda dah sedia. Resit dihantar ke emel anda.'); $('ok').hidden=false;
   var k='hf_px_ramfit_'+order, seen=false; try{ seen=!!localStorage.getItem(k); localStorage.setItem(k,'1'); }catch(e){}
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
   fbq('init',PIXEL_ID); fbq('track','PageView');
   if(!seen) fbq('track','Purchase',{value:PRICE,currency:'MYR',content_ids:['prog_ramfit'],content_type:'product'},{eventID:'ramfit-'+order});
 }
-function failed(){ show('bad',P('M7 7l10 10M17 7L7 17'),'Bayaran tak berjaya','Awak boleh cuba sekali lagi.'); $('again').hidden=false; }
+function failed(){ show('bad',P('M7 7l10 10M17 7L7 17'),'Bayaran tak berjaya','Anda boleh cuba sekali lagi.'); $('again').hidden=false; }
 /* the bank has not told us yet: nothing is called paid before it is */
-function slow(){ show('wait',P('M12 7v5l3 2'),'Bank sedang semak','Biasanya beberapa minit. Awak boleh buka app dulu. Program terbuka selepas bank sahkan.'); $('ok').hidden=false; }
-if(!order) show('bad',P('M12 6v7M12 17.5v.1'),'Tak jumpa pesanan','Kalau awak dah bayar, WhatsApp kami dengan resit awak. Kami buka untuk awak.');
+function slow(){ show('wait',P('M12 7v5l3 2'),'Bank sedang semak','Biasanya beberapa minit. Anda boleh buka app dulu. Program terbuka selepas bank sahkan.'); $('ok').hidden=false; }
+if(!order) show('bad',P('M12 6v7M12 17.5v.1'),'Tak jumpa pesanan','Kalau anda dah bayar, WhatsApp kami dengan resit anda. Kami buka untuk anda.');
 else{ var n=0; (function ask(){
   function more(){ if(++n<20) setTimeout(ask,3000); else slow(); }
   fetch(PAY_FN+'?action=status&order='+encodeURIComponent(order)).then(function(r){ return r.json(); }).then(function(d){
