@@ -81,22 +81,32 @@ section .btn{margin-top:34px}
 .ba img{width:100%;height:auto;border-radius:14px}.ba b{display:block;margin-top:10px;font-size:19px;color:var(--ink)}
 .note{margin-top:22px;font-size:14.5px;color:var(--imut)}
 .pq{background:#ECECEA;color:#0E0E0E}
-.pq-c{position:relative;display:flex;flex-direction:column;width:100%;max-width:420px;min-height:640px;margin:34px auto 0;padding:18px 16px 22px;border-radius:34px;background:#0E0E0E no-repeat;background-size:cover;color:#FAFAFA;text-align:left;box-shadow:0 26px 60px rgba(0,0,0,.24);overflow:hidden}
-.pq-s{display:flex;gap:6px}.pq-s i{flex:1;height:4px;border-radius:9px;background:#3A3A3A}.pq-s i.on{background:var(--lx)}
-.pq-t{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:14px;font-size:15px;font-weight:700;color:var(--lx)}.pq-k{width:44px;height:44px;border:0;border-radius:50%;background:#232323;color:#FAFAFA;font-size:26px;line-height:1}
-.pq-c h3{font-size:31px;line-height:1.06;text-transform:uppercase;margin:6px 4px 0;outline:0;text-wrap:balance}
-.pq-o{display:grid;gap:9px;margin-top:22px}.pq-o button{display:flex;align-items:center;gap:15px;width:100%;min-height:72px;padding:12px 18px;border:0;border-radius:18px;background:#1F1F1F;color:#FAFAFA;text-align:left;font-size:17px;transition:background .15s,color .15s,transform .15s}
-.pq-o button:active{transform:scale(.98)}.pq-o button.on{background:var(--lx);color:#0E0E0E}.pq-o b small{display:block;font-size:14px;font-weight:500;opacity:.72}
-.pq-o u{display:flex;align-items:flex-end;gap:4px;height:24px;text-decoration:none}.pq-o s{width:7px;height:9px;border-radius:3px;background:#4A4A4A}.pq-o s:nth-child(2){height:16px}.pq-o s:nth-child(3){height:24px}.pq-o s.f{background:var(--lx)}.pq-o .on s.f{background:#0E0E0E}.pq-o .on s{background:rgba(0,0,0,.2)}
-.pq-o time{flex:0 0 104px;font-size:25px;font-weight:800;letter-spacing:-.02em}.pq-o time small{margin-left:4px;font-size:13px;font-weight:600;letter-spacing:0}
-.pq-n{margin:auto 4px 0;padding-top:18px;font-size:14.5px;color:var(--mut)}
-.pq-c.end{justify-content:flex-end;padding:150px 18px 14px}.pq-c mark{align-self:flex-start;padding:6px 13px;border-radius:999px;background:var(--lx);color:#0E0E0E;font-size:14px;font-weight:800}.pq-c.end h3{margin:12px 0 0;font-size:min(10vw,42px);line-height:1}.pq-w{margin-top:10px;font-size:16.5px;line-height:1.45}
-.pq-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}.pq-g div{padding:13px 6px 12px;border-radius:16px;background:rgba(255,255,255,.1);text-align:center;font-size:13.5px;line-height:1.3;color:#D6D6D6}.pq-g b{display:block;font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.02em;color:var(--lx);font-variant-numeric:tabular-nums}
-.pq-d{margin-top:18px}.pq-d p{font-size:14.5px;font-weight:700}.pq-d div{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-top:10px}.pq-d div span{display:flex;flex-direction:column;justify-content:flex-end;height:74px;text-align:center;font-size:13px;color:var(--mut)}.pq-d div i{display:block;height:6px;margin-bottom:5px;border-radius:8px;background:#4A4A4A;transition:height .5s cubic-bezier(.2,.8,.2,1)}.pq-c.go .pq-d .on i{height:50px;background:var(--lx)}.pq-c.go .pq-d span:not(.on) i{height:16px}
-.pq-d .ky{display:flex;gap:18px;margin-top:10px;font-size:13px;font-weight:500;color:var(--mut)}.ky span:before{content:"";display:inline-block;width:10px;height:10px;margin-right:7px;border-radius:3px;background:var(--lx)}.ky span+span:before{background:#4A4A4A}
+.pq-c{position:relative;width:100%;max-width:430px;min-height:690px;margin:34px auto 0;border-radius:34px;background:#0E0E0E;color:#FAFAFA;text-align:left;box-shadow:0 26px 60px rgba(0,0,0,.26);overflow:hidden;display:flex}
+.pq-i{position:absolute;inset:0 0 auto;height:470px;background:#0E0E0E 50% 20%/cover no-repeat}.pq-i:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(14,14,14,.62),rgba(14,14,14,.05) 24%,rgba(14,14,14,.2) 45%,#0E0E0E 97%)}
+.pq-m{position:relative;z-index:1;display:flex;flex-direction:column;flex:1;min-width:0;padding:18px 16px 20px}
+.pq-s{display:flex;gap:5px}.pq-s i{flex:1;height:4px;border-radius:9px;background:rgba(255,255,255,.3)}.pq-s i.on{background:var(--lx)}
+.pq-k{align-self:flex-start;width:44px;height:44px;margin-top:12px;border:0;border-radius:50%;background:rgba(14,14,14,.55);color:#FAFAFA;font-size:26px;line-height:1}
+.pq-y{display:flex;align-items:flex-end;gap:9px;margin-top:auto;padding-top:120px}.pq-y img{flex:none;width:38px;height:38px;border-radius:50%;object-fit:cover}.pq-y p{padding:10px 15px;border-radius:18px 18px 18px 5px;background:rgba(43,43,43,.94);font-size:15.5px;line-height:1.4}.pq-y b{display:block;font-size:13px;color:var(--lx)}
+.pq-c h3{font-size:30px;line-height:1.06;text-transform:uppercase;margin:16px 2px 0;outline:0;text-wrap:balance}
+.pq-o{display:grid;gap:8px;margin-top:16px}.pq-o button{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:9px 16px;border:1px solid rgba(255,255,255,.1);border-radius:17px;background:rgba(38,38,38,.92);color:#FAFAFA;text-align:left;font-size:17px;line-height:1.3;transition:background .15s,color .15s,transform .15s}
+.pq-o button:active{transform:scale(.98)}.pq-o button.on{background:var(--lx);color:#0E0E0E}.pq-o button>b{flex:1}.pq-o b small{display:block;font-size:14px;font-weight:500;opacity:.75}
+.pq-o button:after{content:"";width:9px;height:9px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);opacity:.45}
+.pq-o u{display:flex;align-items:flex-end;gap:4px;height:24px;text-decoration:none}.pq-o s{width:7px;height:9px;border-radius:3px;background:#5A5A5A}.pq-o s:nth-child(2){height:16px}.pq-o s:nth-child(3){height:24px}.pq-o s.f{background:var(--lx)}.pq-o .on s.f{background:#0E0E0E}.pq-o .on s{background:rgba(0,0,0,.2)}
+.pq-o time{flex:0 0 100px;font-size:23px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}.pq-o time small{margin-left:4px;font-size:13px;font-weight:600;letter-spacing:0}
+/* the plan itself */
+.pq-z{align-self:flex-start;padding:7px 14px;border-radius:999px;background:var(--lx);color:#0E0E0E;font-size:14px;font-weight:800}
+.pq-c.fin .pq-m{padding:250px 18px 20px}.pq-c.fin h3{margin:12px 0 0;font-size:min(10vw,42px);line-height:1}.pq-w{margin-top:10px;font-size:16.5px;line-height:1.45}.pq-w b{color:var(--lx)}
+.pq-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}.pq-g div{padding:13px 4px 12px;border-radius:16px;background:rgba(255,255,255,.1);text-align:center;font-size:13.5px;line-height:1.3;color:#D6D6D6}.pq-g b{display:block;font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.02em;color:var(--lx);font-variant-numeric:tabular-nums}
+.pq-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:30px;font-size:19px;font-weight:800}.pq-h span{font-size:14px;font-weight:600;color:var(--lx)}
+.pq-r2{display:grid;gap:9px;margin-top:13px}.pq-r2 div{display:grid;grid-template-columns:58px 1fr;align-items:center;font-size:15px;font-weight:700}.pq-r2 p{display:grid;grid-template-columns:repeat(9,1fr);gap:5px}
+.pq-r2 i{height:24px;border-radius:7px;background:#2E2E2E}.pq-c.go .pq-r2 i.on{animation:pql .3s both;animation-delay:calc(var(--d)*38ms)}@keyframes pql{from{background:#2E2E2E;transform:scale(.6)}to{background:var(--lx);transform:none}}
+.pq-r2 .ry{grid-column:8/10;height:24px;border-radius:7px;background:#FAFAFA;color:#0E0E0E;text-align:center;font-size:13px;line-height:24px;font-weight:800}
+.pq-v{list-style:none;display:grid;gap:8px;margin-top:13px}.pq-v li{display:flex;align-items:center;gap:13px;padding:9px;border-radius:18px;background:#1F1F1F;font-size:14.5px;line-height:1.4;color:var(--mut)}.pq-v img{flex:none;width:70px;height:70px;border-radius:12px;object-fit:cover;object-position:50% 15%}.pq-v b{display:block;font-size:17px;line-height:1.25;color:#FAFAFA}.pq-v em{font-style:normal;font-weight:700;color:var(--lx)}
+.pq-c .btn{width:100%;margin-top:22px;padding:0 14px}.pq-c .btn:disabled{opacity:.55}
 .pq-r{align-self:center;min-height:44px;margin-top:6px;padding:0 14px;border:0;background:none;color:#FAFAFA;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .pq-l{list-style:none;display:grid;gap:14px;max-width:420px;margin:28px auto 0;padding:0;font-size:16px}.pq-l b{display:block;font-size:18px;font-weight:800}
 .pq>.w>.btn{background:#0E0E0E;color:#fff;margin-top:28px}.pq :focus-visible{outline-color:#0E0E0E}.pq-c :focus-visible{outline-color:var(--lx)}
+@media (prefers-reduced-motion:no-preference){.pq-c.in .pq-i{animation:pqi .5s both}.pq-c.in .pq-y,.pq-c.in h3,.pq-c.in .pq-o button{animation:pqu .38s cubic-bezier(.2,.8,.2,1) both}.pq-c.in h3{animation-delay:.07s}.pq-c.in .pq-o button{animation-delay:calc(.12s + var(--k)*.05s)}@keyframes pqi{from{opacity:0;transform:scale(1.05)}}@keyframes pqu{from{opacity:0;transform:translateY(14px)}}}
 #ck-p{margin:2px 0 0;font-size:14.5px;color:var(--lx);text-align:left}
 .wow{background:radial-gradient(80% 520px at 50% 560px,#33391a,transparent),var(--bg)}
 .ph.wop{--w:min(76vw,310px);--u:calc((var(--w) - 16px)/393);width:var(--w);margin:28px auto 0;padding:8px;border-radius:46px}
@@ -213,9 +223,11 @@ section .btn{margin-top:34px}
 .ck-n{margin-top:12px;font-size:13px;color:var(--mut);text-align:center}.ck-n a{text-decoration:underline}
 .soon{min-height:100vh;display:grid;place-items:center;padding:30px}
 .soon img{width:64px;margin:0 auto 22px}.soon p{margin:10px auto 24px;color:var(--mut)}
-@media (max-width:350px){.pq-o button{padding:10px 14px;gap:10px;font-size:16px}.pq-o time{flex-basis:88px;font-size:22px}.pq-o time small{margin-left:3px;font-size:12px}.pq-c h3{font-size:27px}.tm button{padding:0 11px;font-size:13.5px}.tm{gap:5px}.nav .x{font-size:13px}.big b{font-size:76px}}
+@media (max-width:350px){.pq-o button{padding:8px 12px;gap:10px;font-size:16px}.pq-o time{flex-basis:62px;font-size:21px;line-height:1.15}.pq-o time small{display:block;margin:0;font-size:12.5px}.pq-h{font-size:17px}.pq-h span{white-space:nowrap}.pq-c h3{font-size:26px}.pq-r2 div{grid-template-columns:52px 1fr}.pq-r2 p{gap:4px}.tm button{padding:0 11px;font-size:13.5px}.tm{gap:5px}.nav .x{font-size:13px}.big b{font-size:76px}}
 @media (min-width:820px){
-  .pq-c{min-height:600px}.pq-l{grid-template-columns:repeat(3,1fr);max-width:820px}
+  .pq-c{max-width:940px;min-height:600px}.pq-i{inset:0 50% 0 0;height:auto}.pq-i:after{background:linear-gradient(90deg,transparent 55%,#0E0E0E)}
+  .pq-m,.pq-c.fin .pq-m{flex:none;width:50%;margin-left:50%;padding:28px 32px 26px 20px}.pq-y{padding-top:20px}.pq-c h3{font-size:34px}.pq-o{margin-bottom:auto}
+  .pq-c.fin .pq-i{inset:0 58% 0 0}.pq-c.fin .pq-m{width:58%;margin-left:42%}.pq-l{grid-template-columns:repeat(3,1fr);max-width:820px}
   section{padding:120px 0}
   .hero picture img{height:min(82vh,760px);object-position:100% 40%}
   .hero:after{background:linear-gradient(90deg,rgba(14,14,14,.8) 18%,transparent 58%),linear-gradient(180deg,transparent 70%,var(--bg))}
@@ -274,10 +286,10 @@ section .btn{margin-top:34px}
 
 
 <section class="pq" id="pelan"><div class="w">
-  <h2><small>Jawab 4 soalan</small>Pelan ikut badan anda</h2>
+  <h2><small>Siap dalam 30 saat</small>Pelan anda, bukan pelan orang</h2>
   <div class="pq-c" id="pq" aria-live="polite"></div>
   <ul class="pq-l"><li><b>Penat hari ni?</b>Sesi jadi lebih pendek.</li><li><b>Dah rasa senang?</b>Coach cadang naik tahap.</li><li><b>Jadual berubah?</b>Tukar masa bila-bila.</li></ul>
-  <button class="btn buy" type="button"><span id="pq-b">Join now</span>&nbsp;· <span data-price>RM79</span></button>
+  <button class="btn buy" id="pq-b" type="button">Join now&nbsp;· <span data-price>RM79</span></button>
 </div></section>
 <section class="wow" id="coach"><div class="w">
   <h2><small>Buka app, tekan Start</small>Coach ajar anda</h2>
@@ -354,7 +366,7 @@ section .btn{margin-top:34px}
 
 <section class="lt"><div class="w">
   <h2 class="m qh">Ada soalan?</h2>
-  <div class="qa"><details><summary>Bila mula?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p data-start></p></details><details><summary>Tak pernah bersenam. Boleh?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Boleh. Pilih Beginner: 10 hingga 12 minit, tiada lompat, coach tunjuk satu-satu.</p></details><details><summary>Bila nak bersenam kalau puasa?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Yang ringan boleh sebelum berbuka. Yang berat hanya selepas berbuka, dan app kunci sampai waktunya.</p></details><details><summary>Otot saya akan hilang?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Latih beberapa kali seminggu, makan protein masa sahur dan berbuka, dan jaga tidur. Itu bantu kekalkan otot. Bulan ini sasaran kita kekalkan, bukan pecah rekod.</p></details><details><summary>Berapa kilo boleh turun?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Kami tak janji nombor. Kajian tunjuk puasa sahaja biasanya turun lebih kurang 1 kg, dan selalunya naik semula selepas raya. Sebab itu kita jaga makan, gerakan dan musim raya sekali.</p></details><details><summary>Lutut saya sakit. Boleh?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Beginner tiada lompat langsung. Tapi kalau lutut sakit, tanya doktor atau ahli fisio dulu.</p></details><details><summary>Perlu alat?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Tuala, kerusi, botol air dan beg galas sahaja.</p></details><details><summary>Datang haid atau menyusu?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Ada jawapan khas dalam app untuk haid, menyusu dan selepas bersalin. Kalau hamil, menyusu atau baru bersalin, tanya doktor dulu sebelum mula atau berpuasa.</p></details><details><summary>Macam mana nak masuk selepas bayar?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Buka app dan log masuk guna emel yang sama masa bayar. Program terus dibuka.</p></details><details><summary>Boleh guna iPhone dan Android?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Boleh. App dibuka terus di pelayar telefon, dan boleh disimpan di skrin utama.</p></details><details><summary>Dah ada HITFAT+?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Program ini dijual berasingan. Ia tidak termasuk dalam langganan HITFAT+ atau All Access.</p></details><details><summary>Boleh minta bayaran balik?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Semua bayaran muktamad. Baca <a href="/refund" style="text-decoration:underline">polisi bayaran balik</a> dulu, atau tanya kami di WhatsApp sebelum bayar.</p></details></div>
+  <div class="qa"><details><summary>Bila mula?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p data-start></p></details><details><summary>Tak pernah bersenam. Boleh?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Boleh. Pilih Beginner: 10 hingga 12 minit, tiada lompat bersama coach.</p></details><details><summary>Bila nak bersenam kalau puasa?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Yang ringan boleh sebelum berbuka. Yang berat hanya selepas berbuka, dan app kunci sampai waktunya.</p></details><details><summary>Otot saya akan hilang?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Latih beberapa kali seminggu, makan protein masa sahur dan berbuka, dan jaga tidur. Itu bantu kekalkan otot. Bulan ini sasaran kita kekalkan, bukan pecah rekod.</p></details><details><summary>Berapa kilo boleh turun?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Kami tak janji nombor. Kajian tunjuk puasa sahaja biasanya turun lebih kurang 1 kg, dan selalunya naik semula selepas raya. Sebab itu kita jaga makan, gerakan dan musim raya sekali.</p></details><details><summary>Lutut saya sakit. Boleh?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Beginner tiada lompat langsung. Tapi kalau lutut sakit, tanya doktor atau ahli fisio dulu.</p></details><details><summary>Perlu alat?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Tuala, kerusi, botol air dan beg galas sahaja.</p></details><details><summary>Datang haid atau menyusu?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Ada jawapan khas dalam app untuk haid, menyusu dan selepas bersalin. Kalau hamil, menyusu atau baru bersalin, tanya doktor dulu sebelum mula atau berpuasa.</p></details><details><summary>Macam mana nak masuk selepas bayar?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Buka app dan log masuk guna emel yang sama masa bayar. Program terus dibuka.</p></details><details><summary>Boleh guna iPhone dan Android?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Boleh. App dibuka terus di pelayar telefon, dan boleh disimpan di skrin utama.</p></details><details><summary>Dah ada HITFAT+?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Program ini dijual berasingan. Ia tidak termasuk dalam langganan HITFAT+ atau All Access.</p></details><details><summary>Boleh minta bayaran balik?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>Semua bayaran muktamad. Baca <a href="/refund" style="text-decoration:underline">polisi bayaran balik</a> dulu, atau tanya kami di WhatsApp sebelum bayar.</p></details></div>
 </div></section>
 
 <section class="lt end" style="padding-top:0">
@@ -482,40 +494,56 @@ all('[data-wa]',function(a){ a.href='https://wa.me/'+WA+'?text='+encodeURICompon
 /* the plan by their answers (29 Dec 2026, Seth). The app's own three questions and its own rule for the level
    (ramlevel.js RL_Q, rlSuggest), its times to train and its first week (ramroad.js RF_WEEK): change them together */
 (function(){
-  var Q=[['Berapa kerap anda bersenam?',['Jarang sangat','1–2 kali seminggu','3 kali atau lebih']],
-         ['Push up tanpa berhenti?',['Kurang daripada 5','5 hingga 15','Lebih daripada 15']],
-         ['Naik tangga tiga tingkat?',['Kena berhenti rehat','Mengah sikit','Tak ada masalah']],
-         ['Bila anda nak bersenam?',[['4:55','pagi','Sebelum sahur','Lepas tu makan'],['6:45','petang','Sebelum berbuka','Versi ringan'],['9:30','malam','Lepas berbuka','2 jam selepas'],['10:10','malam','Lepas terawih','Lepas tu tidur']]]];
-  var L={beg:{n:'Beginner',p:'w-squat',y:24,m:12,t:'10–12',x:3,w:[1,0,1,0,1,0,0],s:'Kita mula perlahan. Gerakan mudah, rehat panjang.'},
-         reg:{n:'Regular',p:'m-ready-a',y:17,m:20,x:4,w:[1,1,0,1,1,0,0],s:'Anda dah ada asas. Sekarang kita kuatkan.'},
-         fit:{n:'Fit',p:'m-raya',y:17,m:26,x:4,w:[1,1,0,1,1,0,0],s:'Anda memang dah aktif. Kita naikkan cabaran.'}};
+  var Q=[{h:'Raya ni, anda nak apa?',p:'img/q-raya.webp',o:['Baju raya muat','Gambar raya cantik','Lebih bertenaga','Kekal fit']},
+         {h:'Berapa kerap bersenam?',p:'img/start.webp',o:['Jarang sangat','1–2 kali seminggu','3 kali atau lebih']},
+         {h:'Push up tanpa berhenti?',p:'img/build.webp',o:['Kurang daripada 5','5 hingga 15','Lebih daripada 15']},
+         {h:'Naik tangga tiga tingkat?',p:'img/q-tangga.webp',o:['Kena berhenti rehat','Mengah sikit','Tak ada masalah']},
+         {h:'Bila masa anda?',p:'img/q-masa.webp',o:[['4:55','pagi','Sebelum sahur','Lepas tu makan'],['6:45','petang','Sebelum berbuka','Versi ringan'],['9:30','malam','Lepas berbuka','2 jam selepas'],['10:10','malam','Lepas terawih','Lepas tu tidur']]}];
+  /* what the coach says back: [question answered][answer] */
+  var Y=[['Boleh. Kita mula dari awal puasa, bukan seminggu sebelum raya.','Bagus. Kali ni anda berdiri di depan.','Faham. Kita latih ikut tenaga anda, bukan paksa.','Setuju. Rugi kalau rentak hilang sebulan.'],
+         ['Tak apa. Ramai mula dari situ.','Cantik. Asas dah ada.','Mantap. Boleh kita cabar sikit.'],
+         ['Terima kasih sebab jujur. Kita bina perlahan-lahan.','Boleh tahan. Kita tambah sikit-sikit.','Kuat! Okey, saya catat.'],
+         ['Tak apa. Kita jaga rentak anda.','Biasa tu. Kita latih sikit-sikit.','Padu. Satu lagi soalan.']];
+  /* the app's own levels, first day and 30 days (rrSess in src/ramroad.js, RAM_SESS and RF_WK); 1 = workout, 0 = Terawih Reset 8 */
+  var L={beg:{n:'Beginner',p:'img/q-beg.webp',y:24,m:12,t:'10–12',x:3,d:['101010010','1010010','1010010','1010010'],s:'Kita mula perlahan. Gerakan mudah, rehat panjang.',f:['First Steps 10','stand','4 gerakan']},
+         reg:{n:'Regular',p:'img/q-reg.webp',y:17,m:20,x:4,d:['110110010','1011010','1011010','1011010'],s:'Anda dah ada asas. Sekarang kita kuatkan.',f:['After Iftar 20','after-a','6 gerakan']},
+         fit:{n:'Fit',p:'img/q-fit.webp',y:17,m:26,x:4,d:['110110010','1011010','1011010','1011010'],s:'Anda memang dah aktif. Kita naikkan cabaran.',f:['Power 26','after-c','6 gerakan']}};
   var box=$('pq'), a=[], quiet=window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
-  function level(){ var s=a[0]+a[1]+a[2]; return a[0]===2 && a[1]===2 && a[2]>=1 ? 'fit' : s<=2 || (!a[0] && s<=3) ? 'beg' : 'reg'; }
-  function seg(n){ var h=''; for(var k=0;k<4;k++) h+='<i class="'+(k<n?'on':'')+'"></i>'; return '<div class="pq-s" aria-hidden="true">'+h+'</div>'; }
+  function level(){ var s=a[1]+a[2]+a[3]; return a[1]===2 && a[2]===2 && a[3]>=1 ? 'fit' : s<=2 || (!a[1] && s<=3) ? 'beg' : 'reg'; }
+  function seg(n){ var h=''; for(var k=0;k<5;k++) h+='<i class="'+(k<n?'on':'')+'"></i>'; return '<div class="pq-s" role="img" aria-label="Soalan '+n+' daripada 5">'+h+'</div>'; }
   function bars(n){ var h=''; for(var k=0;k<3;k++) h+='<s class="'+(k<=n?'f':'')+'"></s>'; return '<u aria-hidden="true">'+h+'</u>'; }
-  function ask(focus){ var n=a.length, q=Q[n];
-    box.className='pq-c'; box.removeAttribute('style');
-    box.innerHTML=seg(n+1)+'<div class="pq-t">'+(n?'<button type="button" class="pq-k" aria-label="Soalan sebelum">‹</button>':'')+'<span>'+(n+1)+' daripada 4</span></div><h3 class="x" tabindex="-1">'+q[0]+'</h3><div class="pq-o">'+q[1].map(function(o,k){
-      return '<button type="button" data-k="'+k+'">'+(n<3?bars(k)+'<b>'+o+'</b>':'<time>'+o[0]+'<small>'+o[1]+'</small></time><b>'+o[2]+'<small>'+o[3]+'</small></b>')+'</button>'; }).join('')+'</div>'+
-      '<p class="pq-n">'+['Jawab jujur. Tak ada jawapan salah.','Agak-agak pun boleh.','Tiga tingkat, tanpa lif.','Anggaran waktu Kuala Lumpur, hari pertama puasa.'][n]+'</p>';
-    if(focus) box.querySelector('h3').focus({preventScroll:true}); }
-  function done(){ var k=level(), v=L[k], o=Q[3][1][a[3]], soft=a[3]===1 && k!=='beg', m=soft?12:v.m;
-    box.className='pq-c end'; box.style.backgroundImage='linear-gradient(rgba(14,14,14,.1),rgba(14,14,14,.55) 34%,#0E0E0E 62%),url(/img/p/ram/'+v.p+'.jpg)'; box.style.backgroundPosition='center,center '+v.y+'%';
-    box.innerHTML='<mark>Pelan anda dah siap</mark><h3 class="x" tabindex="-1">'+v.n+'</h3><p class="pq-w">'+(soft?'Sebelum berbuka, sesi anda jadi versi ringan.':v.s)+'</p>'+
+  function play(c){ box.className='pq-c '+c; box.offsetWidth; box.classList.add(c==='fin'?'go':'in'); }
+  function ask(move){ var n=a.length, q=Q[n];
+    box.innerHTML='<div class="pq-i" style="background-image:url('+q.p+')"></div><div class="pq-m">'+seg(n+1)+(n?'<button type="button" class="pq-k" aria-label="Soalan sebelum">‹</button>':'')+
+      '<div class="pq-y"><img src="/img/p/ram/coach-m.jpg" alt="" width="38" height="38"><p><b>Coach Seth</b>'+(n?Y[n-1][a[n-1]]:'Cerita sikit pasal anda. Saya susunkan pelan.')+'</p></div>'+
+      '<h3 class="x" tabindex="-1">'+q.h+'</h3><div class="pq-o">'+q.o.map(function(o,k){
+      return '<button type="button" data-k="'+k+'" style="--k:'+k+'">'+(n===4?'<time>'+o[0]+'<small>'+o[1]+'</small></time><b>'+o[2]+'<small>'+o[3]+'</small></b>':(n?bars(k):'')+'<b>'+o+'</b>')+'</button>'; }).join('')+'</div></div>';
+    play(''); if(Q[n+1] && move) new Image().src=Q[n+1].p;
+    if(move) box.querySelector('h3').focus({preventScroll:true}); }
+  function row(pic,when,name,sub){ return '<li><img src="'+pic+'" alt="" width="70" height="70"><span><em>'+when+'</em><b>'+name+'</b>'+sub+'</span></li>'; }
+  function done(){ var k=level(), v=L[k], o=Q[4].o[a[4]], soft=a[4]===1 && k!=='beg', m=soft?12:v.m, f=soft?['Iftar Ready 12','ready-a','5 gerakan']:v.f, n=0, tot=v.d.join('').replace(/0/g,'').length;
+    var day=[row('img/q-sahur.webp','Sahur','Telur Dadar Sayur','Dengan nasi segenggam'),row('img/q-buka.webp','Berbuka','Ayam Panggang &amp; Ulam','Kurma dan air dulu')];
+    day.splice([0,1,2,2][a[4]],0,row('img/q-'+f[1]+'.webp',o[0]+' '+o[1],f[0],f[2]+' bersama coach'));
+    box.innerHTML='<div class="pq-i" style="background-image:url('+(soft&&k==='reg'?'img/q-reg2.webp':v.p)+');background-position:50% '+v.y+'%"></div><div class="pq-m"><span class="pq-z">Pelan anda dah siap</span><h3 class="x" tabindex="-1">'+v.n+'</h3>'+
+      '<p class="pq-w"><b>'+Q[0].o[a[0]]+'.</b> '+(soft?'Sebelum berbuka, sesi anda jadi versi ringan.':v.s)+'</p>'+
       '<div class="pq-g"><div><b>'+(v.t||m)+'</b>minit</div><div><b>'+v.x+'×</b>seminggu</div><div><b>'+o[0]+'</b>'+o[1]+'</div></div>'+
-      '<div class="pq-d"><p>Minggu pertama anda</p><div>'+v.w.map(function(w,d){ return '<span class="'+(w?'on':'')+'"><i style="transition-delay:'+(d*70)+'ms"></i>'+(d+1)+'</span>'; }).join('')+'</div><p class="ky"><span>Workout</span><span>Regangan ringan</span></p></div>'+
-      '<button type="button" class="pq-r">Jawab semula</button>';
-    setTimeout(function(){ box.classList.add('go'); },30);
+      '<p class="pq-h">Jalan anda ke raya<span>'+tot+' workout</span></p><div class="pq-r2" role="img" aria-label="'+tot+' hari workout dalam 30 hari, hari lain regangan ringan">'+['Start','Build','Shape','Shine'].map(function(t,r){
+        return '<div>'+t+'<p>'+v.d[r].split('').map(function(w){ n++; return '<i class="'+(+w?'on':'')+'" style="--d:'+n+'"></i>'; }).join('')+(r===3?'<span class="ry">Raya</span>':'')+'</p></div>'; }).join('')+'</div>'+
+      '<p class="pq-h">Hari pertama anda</p><ul class="pq-v">'+day.join('')+'</ul>'+
+      '<button type="button" class="btn pq-j">Nak pelan ni&nbsp;· '+$('pq-b').querySelector('span').textContent+'</button><button type="button" class="pq-r">Jawab semula</button></div>';
+    if(ENDED) box.querySelector('.pq-j').disabled=true;
+    play('fin');
     var b=box.querySelector('.pq-g b'), z=0; if(!v.t && !quiet) (function up(){ z+=1; b.textContent=z; if(z<m) setTimeout(up,26); })();
-    box.querySelector('h3').focus({preventScroll:true});
-    $('pq-b').textContent='Nak pelan ni'; $('ck-p').hidden=false; $('ck-p').textContent='Pelan anda: '+v.n+' · '+(v.t||m)+' minit · '+v.x+'× seminggu';
-    if(LIVE) try{ fbq('trackCustom','PelanSiap',{tahap:v.n}); }catch(e){} }
+    box.querySelector('h3').focus({preventScroll:true}); var y=box.getBoundingClientRect().top; if(y<0 || y>200) window.scrollBy({top:y-16,behavior:quiet?'auto':'smooth'});
+    $('pq-b').hidden=true; $('ck-p').hidden=false; $('ck-p').textContent='Pelan anda: '+v.n+' · '+(v.t||m)+' minit · '+v.x+'× seminggu';
+    if(LIVE) try{ fbq('trackCustom','PelanSiap',{tahap:v.n,mahu:Q[0].o[a[0]]}); }catch(e){} }
   box.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return;
+    if(b.classList.contains('pq-j')) return ckOpen({currentTarget:b});
     if(b.className==='pq-k'){ a.pop(); return ask(true); }
-    if(b.className==='pq-r'){ a=[]; return ask(true); }
+    if(b.className==='pq-r'){ a=[]; $('pq-b').hidden=false; return ask(true); }
     if(box.classList.contains('hold')) return;
     b.classList.add('on'); box.classList.add('hold');
-    setTimeout(function(){ a.push(+b.getAttribute('data-k')); if(a.length<4) ask(true); else done(); },quiet?0:220); });
+    setTimeout(function(){ a.push(+b.getAttribute('data-k')); if(a.length<5) ask(true); else done(); },quiet?0:240); });
   ask();
 })();
 /* the workout, screen by screen as in the app. It walks by itself until somebody taps. On the third screen the
@@ -548,7 +576,7 @@ all('[data-wa]',function(a){ a.href='https://wa.me/'+WA+'?text='+encodeURICompon
   $('car').addEventListener('scroll',function(){ var c=$('car'), n=Math.round(c.scrollLeft/(c.children[1].offsetLeft-c.children[0].offsetLeft)); Array.prototype.forEach.call($('dots').children,function(d,k){ d.className=k===n?'on':''; }); },{passive:true});
 })();
 /* the button at the bottom shows only when no other Join now is on the screen */
-if('IntersectionObserver' in window){ var see={}, io=new IntersectionObserver(function(es){ es.forEach(function(x){ see[x.target.id]=x.isIntersecting; }); $('bar').classList.toggle('off',!!(see.b1||see.b2)); },{threshold:.3}); io.observe($('b1')); io.observe($('b2')); }
+if('IntersectionObserver' in window){ var see={}, io=new IntersectionObserver(function(es){ es.forEach(function(x){ see[x.target.id]=x.isIntersecting; }); $('bar').classList.toggle('off',!!(see.b1||see.b2||see.pq)); },{threshold:.3}); io.observe($('b1')); io.observe($('b2')); io.observe($('pq')); }
 else $('bar').classList.remove('off');
 </script>
 </body>
