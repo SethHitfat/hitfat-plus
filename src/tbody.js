@@ -5729,7 +5729,9 @@ print("\n── COACH VOICE + MUSIC ──");
 (function(){
   var keepP=HF.data.prefs, keepSv=HF.save, keepPl=pl, said=[], keepSay=coSay;
   HF.save=function(){}; HF.data.prefs=JSON.parse(JSON.stringify(keepP||{})); delete HF.data.prefs.coachVoice; delete HF.data.prefs.music;
-  ok("on by default: the coach speaks and Pulse plays", coPrefs().voice===true && coPrefs().music==='pulse' && coTrackUrl()==='/sfx/music/pulse.m4a');
+  co.tr=0; ok("on by default: the coach speaks and the music plays", coPrefs().voice===true && coPrefs().music==='on' && coTrackUrl()==='/sfx/music/surge.m4a');
+  HF.data.prefs.music='drive'; ok("...a song chosen before 27 Dec is simply music on", coPrefs().music==='on' && coTrackUrl()==='/sfx/music/surge.m4a'); delete HF.data.prefs.music;
+  coPrep([]); ok("...the next workout opens with the other song", coTrackUrl()==='/sfx/music/charge.m4a'); coPrep([]);
   ok("a name finds its clip: numbers and brackets dropped", coSlug('Squat Pulse 2')==='squat-pulse' && coNameUrl('Bar Clean and Press')==='/sfx/coach/v2/n/bar-clean-and-press.m4a');
   ok("...short forms read out in full", coSpoken('ALT Lunges')==='Alternating Lunges' && coSpoken('SLDL')==='Single Leg Deadlift' && coSpoken('Step Up Box or Chair')==='Step Ups');
   var miss=[], seen={};
@@ -5755,6 +5757,15 @@ print("\n── COACH VOICE + MUSIC ──");
   ok("the start: Ready, 3 … Go! and the first move's name", said.join('/')==='ready |cut/c3 |cut/go name:Squat Jump |cut', said.join('/'));
   coSet('coachVoice',false); said=[]; coSay=keepSay; coSay(['go'],true);
   ok("voice off: nothing queued", co.q.length===0 && coPrefs().voice===false);
+  (function(){ var ka=hfAC, kb=co.buf, log=[], now=0, P=function(){ return {value:1,cancelScheduledValues:function(){},setValueAtTime:function(){},linearRampToValueAtTime:function(v){ log.push('g'+v); }}; },
+      A={state:'running',destination:{},createGain:function(){ return {gain:P(),connect:function(){}}; },createBufferSource:function(){ return {connect:function(){},start:function(){ log.push('start'); },stop:function(){ log.push('stop'); }}; }};
+    Object.defineProperty(A,'currentTime',{get:function(){ return now; }}); hfAC=function(){ return A; };
+    var kv=co.vGain, km=co.mGain; co.vGain={}; co.mGain={gain:P()}; co.mSrc=null; co.mSum=0; co.tr=0; co.buf={'/sfx/music/surge.m4a':{duration:83.5}}; pl.started=true; pl.running=true; pl.finished=false;
+    coMusicPlay(); now=100; coRestStart({i:1,round:1}); ok("one song is given its time before a rest changes it", co.tr===0 && log.indexOf('stop')<0);
+    now=160; coRestStart({i:1,round:1}); ok("...the other song not here yet: this one goes on", co.tr===0 && !!co.mSrc);
+    co.buf['/sfx/music/charge.m4a']={duration:83.5}; log=[]; coRestStart({i:1,round:1}); ok("...then it fades out as the next one starts", co.tr===1 && log.join().indexOf('g0,stop')===0 && log.indexOf('start')>0 && coPlayed()===0, log.join());
+    now=200; coMusicStop(); now=900; coMusicPlay(); now=910; ok("a pause does not count as playing", coPlayed()===50); coMusicStop();
+    hfAC=ka; co.buf=kb; co.vGain=kv; co.mGain=km; co.mSrc=null; co.mSum=0; })();
   coSet('music','off'); ok("music off: no track", coTrackUrl()===null);
   noThrow("the sound sheet opens", function(){ coPanel(); coPanelClose(); });
   coSay=keepSay; pl=keepPl; HF.data.prefs=keepP; HF.save=keepSv;

@@ -8,29 +8,32 @@
    /sfx/coach/<voice>/n/<slug>. Each clip is compressed and brought up loud
    (_projek/workout_music/punch.swift) so the coach cuts through the music.
    A name without a clip is read by the phone's own voice instead.
-   Music: two original loops synthesised note by note for HITFAT
-   (_projek/workout_music/wmusic.swift), so nothing is licensed or copied.
+   Music (27 Dec 2026, "aku nak music yang rancak"): two 138 bpm songs made for
+   HITFAT with Suno, cut to 48-bar loops that join on the beat. They take turns:
+   the song changes at a rest, and the next workout opens with the other one.
 
    Both are fetched only when a workout opens, mixed in Web Audio, and the
    music dips under the coach. With our music on, the phone plays it like a
    music app (the silent switch doesn't mute it); with it off, the coach
    mixes over the member's own Spotify. */
 const CO_VOICE='v2';
-const CO_TRACKS={pulse:{n:'Pulse',u:'/sfx/music/pulse.m4a',loop:60.0},
-                 drive:{n:'Drive',u:'/sfx/music/drive.m4a',loop:54.857143}};
+const CO_TRACKS={surge:{n:'Surge',u:'/sfx/music/surge.m4a',loop:83.478261},
+                 charge:{n:'Charge',u:'/sfx/music/charge.m4a',loop:83.478261}};
+const CO_LIST=Object.keys(CO_TRACKS), CO_TURN=150;     /* seconds of one song before the next rest changes it */
 const CO_CUES=['ready','c5','c4','c3','c2','c1','go','rest','rest1','rest2','rest3','next','first',
   'half1','half2','half3','ten1','ten2','last','round','lastround','done'];
 const CO_SAY={'Step Up Box or Chair':'Step Ups','SLDL':'Single Leg Deadlift','RDL':'Romanian Deadlift','IC Warm':'Warm Up',
   '90/90 Hip Switch':'Ninety Ninety Hip Switch','Childs Pose':"Child's Pose",'Kettlebell Bend Over Row':'Kettlebell Bent Over Row',
   'Tricep Dip Chair':'Chair Tricep Dips','Sprint On Spot':'Sprint On The Spot'};
-let co={buf:{}, q:[], src:null, vEnd:0, mSrc:null, mGain:null, vGain:null, mAt:0, mOff:0, mKey:null, n:0};
+let co={buf:{}, q:[], src:null, vEnd:0, mSrc:null, mGain:null, vGain:null, mAt:0, mOff:0, mKey:null, n:0, tr:0, mSg:null, mT:0, mSum:0};
 
 /* a workout under way: moving or resting, not paused, not finished */
 function coLive(){ return !!(pl && pl.started && !pl.finished && (pl.running || pl.resting)); }
-function coPrefs(){ const p=(HF.data&&HF.data.prefs)||{}; return {voice:p.coachVoice!==false, music:p.music===undefined?'pulse':p.music}; }
+function coPrefs(){ const p=(HF.data&&HF.data.prefs)||{}; return {voice:p.coachVoice!==false, music:p.music==='off'?'off':'on'}; }
+function coTrack(){ return coPrefs().music==='off'?null:CO_TRACKS[CO_LIST[co.tr%CO_LIST.length]]; }
 function coSet(k,v){
   HF.data.prefs=HF.data.prefs||{}; HF.data.prefs[k]=v; HF.save();
-  if(k==='music'){ coMusicStop(); co.mOff=0; if(coLive()) coMusicPlay(); else if(CO_TRACKS[v]) coLoad(CO_TRACKS[v].u); }
+  if(k==='music'){ coMusicStop(); co.mOff=0; if(coLive()) coMusicPlay(); else if(coTrackUrl()) coLoad(coTrackUrl()); }
   if(k==='coachVoice' && !v) coHush();
   coSession(); coPanelPaint(); coReadyLine();
 }
@@ -50,10 +53,11 @@ function coLoad(u){
     .then(b=>new Promise((ok,no)=>ac.decodeAudioData(b,ok,no)))
     .then(b=>{ co.buf[u]=b; if(u===coTrackUrl() && coLive() && !co.mSrc) coMusicPlay(); },()=>{ co.buf[u]=false; });
 }
-function coTrackUrl(){ const m=coPrefs().music; return CO_TRACKS[m]?CO_TRACKS[m].u:null; }
+function coTrackUrl(){ const t=coTrack(); return t?t.u:null; }
+function coNextUrl(){ return CO_TRACKS[CO_LIST[(co.tr+1)%CO_LIST.length]].u; }
 /* when a workout opens: every cue, this workout's names, the chosen track */
 function coPrep(exs){
-  const p=coPrefs();
+  const p=coPrefs(); co.tr=(co.tr+1)%CO_LIST.length; co.mSum=0;
   if(p.voice && !(typeof rcHushed==='function' && rcHushed())){ CO_CUES.forEach(k=>coLoad(coCueUrl(k))); (exs||[]).forEach(e=>coLoad(coNameUrl(e.n))); }
   if(coTrackUrl()) coLoad(coTrackUrl());
 }
@@ -130,18 +134,30 @@ function coMusicPlay(){
   if(!b){ coLoad(u); return; }
   if(co.mSrc && co.mKey===u) return;
   coMusicStop();
-  const tr=CO_TRACKS[coPrefs().music], s=ac.createBufferSource();
+  const tr=coTrack(), s=ac.createBufferSource(), sg=ac.createGain(), t=ac.currentTime;
   s.buffer=b; s.loop=true;
-  /* the loop's own length, so the encoder's padding never makes a gap */
-  const L=Math.min(tr.loop,b.duration); s.loopStart=0; s.loopEnd=L;
-  s.connect(co.mGain);
-  co.mGain.gain.cancelScheduledValues(ac.currentTime);
-  co.mGain.gain.setValueAtTime(0,ac.currentTime);
-  co.mGain.gain.linearRampToValueAtTime(coLevel()*(co.src||co.speaking?0.3:1),ac.currentTime+0.6);
+  /* each file carries half a second of the loop on both sides, so wherever a phone's
+     decoder puts its start the join lands on the same music */
+  const L=tr.loop, h=0.25; s.loopStart=h; s.loopEnd=h+L;
+  /* each song fades in on its own gain, so one can leave while the next arrives */
+  s.connect(sg); sg.connect(co.mGain); sg.gain.setValueAtTime(0,t); sg.gain.linearRampToValueAtTime(1,t+0.6);
+  co.mGain.gain.cancelScheduledValues(t);
+  co.mGain.gain.setValueAtTime(coLevel()*(co.src||co.speaking?0.3:1),t);
   const off=co.mKey===u?(co.mOff%L):0;
-  s.start(0,off); co.mSrc=s; co.mKey=u; co.mAt=ac.currentTime-off;
-  coEq(true);
+  s.start(0,h+off); co.mSrc=s; co.mSg=sg; co.mKey=u; co.mAt=ac.currentTime-off; co.mT=ac.currentTime;
+  coEq(true); coLoad(coNextUrl());
 }
+/* how long this song has been on, and the change to the other one */
+function coPlayed(){ const ac=typeof hfAC==='function'?hfAC():null; return co.mSum+(co.mSrc&&ac?ac.currentTime-co.mT:0); }
+function coMusicNext(){
+  const ac=typeof hfAC==='function'?hfAC():null, s=co.mSrc, g=co.mSg;
+  if(s && !co.buf[coNextUrl()]){ coLoad(coNextUrl()); return false; }     /* not here yet: the song goes on */
+  if(s && ac){ const t=ac.currentTime; try{ g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(1,t); g.gain.linearRampToValueAtTime(0,t+0.8); s.stop(t+0.9); }catch(e){} co.mSrc=null; }
+  co.tr=(co.tr+1)%CO_LIST.length; co.mOff=0; co.mSum=0;
+  if(coLive()) coMusicPlay();
+  return true;
+}
+function coSkipSong(){ coMusicNext(); coPanelPaint(); coReadyLine(); }
 /* ── the equalizer on the sound button: four bars that move with the music and the coach ── */
 const CO_EQ_BINS=[1,3,6,11];
 function coEq(on){
@@ -163,7 +179,7 @@ function coMusicStop(){
   const ac=typeof hfAC==='function'?hfAC():null;
   coEq(false);
   if(!co.mSrc) return;
-  if(ac) co.mOff=ac.currentTime-co.mAt;
+  if(ac){ co.mOff=ac.currentTime-co.mAt; co.mSum+=ac.currentTime-co.mT; }
   try{ co.mSrc.stop(); }catch(e){}
   co.mSrc=null;
 }
@@ -179,6 +195,7 @@ function coWorkTick(){
 }
 function coRestStart(n){
   if(!pl) return;
+  if(co.mSrc && coPlayed()>=CO_TURN) coMusicNext();
   coDuck(false);
   const last=!(n.i+1<pl.exs.length || n.round<pl.rounds);
   const k=[(co.n++)%2?'rest1':'rest'];
@@ -208,7 +225,7 @@ function coExit(){ coHush(); coMusicStop(); co.mOff=0; co.mKey=null; coSession(f
 /* ── the controls: a speaker in the player's top bar and a line on the ready screen ── */
 function coSummary(){
   const p=coPrefs();
-  return (p.voice?'Coach voice on':'Coach voice off')+' · '+(CO_TRACKS[p.music]?'Music: '+CO_TRACKS[p.music].n:'No music');
+  return (p.voice?'Coach voice on':'Coach voice off')+' · '+(coTrack()?'Music on':'No music');
 }
 function coReadyLine(){
   const b=$('pl-rdsnd'); if(b) b.innerHTML='<svg class="gly" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>'+coSummary()+'</span>';
@@ -233,8 +250,7 @@ function coPanelPaint(){
     '<div class="r"><span>Coach voice</span><div class="seg">'+chip(p.voice,'On','coSet(\'coachVoice\',true)')+chip(!p.voice,'Off','coSet(\'coachVoice\',false)')+'</div></div>'+
     '<div class="s">Ready, 3-2-1, go · the move\'s name · 5-4-3-2-1, rest · what\'s next</div>'+
     '<div class="r"><span>Music</span><div class="seg">'+
-      Object.keys(CO_TRACKS).map(k=>chip(p.music===k,CO_TRACKS[k].n,'coSet(\'music\',\''+k+'\')')).join('')+
-      chip(!CO_TRACKS[p.music],'Off','coSet(\'music\',\'off\')')+'</div></div>'+
-    '<div class="s">'+(CO_TRACKS[p.music]?'HITFAT\'s own tracks. Plays even with the silent switch on.':'Play your own music; the coach talks over it.')+'</div>'+
+      chip(!!coTrack(),'On','coSet(\'music\',\'on\')')+chip(!coTrack(),'Off','coSet(\'music\',\'off\')')+'</div></div>'+
+    '<div class="s">'+(coTrack()?'Now: <b>'+coTrack().n+'</b><button class="nx" onclick="coSkipSong()">Next song ›</button>':'Play your own music; the coach talks over it.')+'</div>'+
   '</div>';
 }

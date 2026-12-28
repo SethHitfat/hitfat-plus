@@ -4943,6 +4943,7 @@ button.kl-tile.kl-tgo{display:block;width:100%;border:0;font:inherit;text-align:
 .pl-sndc .seg button{border:0;background:none;color:rgba(255,255,255,.7);font:700 13px/1 'Inter',system-ui,sans-serif;padding:8px 13px;border-radius:999px;cursor:pointer;}
 .pl-sndc .seg button.on{background:#DC1A22;color:#FFFFFF;}
 .pl-sndc .s{font-size:12.5px;line-height:1.4;color:rgba(255,255,255,.55);margin-top:6px;}
+.pl-sndc .s b{color:#FFFFFF;} .pl-sndc .s .nx{float:right;min-height:44px;margin:-8px -6px -8px 0;padding:0 6px;border:0;background:none;color:#FF6673;font:700 14.5px/1 Inter,sans-serif;cursor:pointer;}
 
 /* ── The coach uncovered (18 Oct: "video … banyak tertutup") ──
    The name and what's next move down beside the time, so only the thin
