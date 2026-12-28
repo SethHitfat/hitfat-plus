@@ -45,7 +45,7 @@ var RU_MORE_W={
 var RU_WHY={
   legs:'Kaki ialah otot terbesar kita. Turun perlahan, bangun dengan tumit.', glutes:'Punggung yang kuat bantu pinggang. Rasa punggung yang bekerja, bukan belakang.',
   upper:'Dada, bahu dan tangan. Badan lurus, siku terkawal.', core:'Perut dan pinggang. Perlahan lebih susah dari laju, dan lebih selamat.',
-  stand:'Semua gerakan berdiri. Tak perlu tikar, boleh buat di mana-mana.', full:'Satu badan dalam satu sesi. Kekalkan rentak yang awak boleh pegang sampai habis.',
+  stand:'Semua gerakan berdiri. Tak perlu tikar, boleh buat di mana-mana.', full:'Satu badan dalam satu sesi. Kekalkan rentak yang anda boleh pegang sampai habis.',
   wake:'Bangunkan sendi dulu, bukan kejar peluh. Lima minit, lepas tu makan sahur.', desk:'Lama duduk buat badan kaku. Empat minit untuk buka bahu dan pinggang.',
   raya:'Pendek dan bertenaga. Sesuai sebelum keluar beraya.'};
 (function(){ for(var k in RU_MORE){ var s=RU_MORE[k]; s.warm=false; s.min=+/(\d+)$/.exec(s.n)[1];
@@ -225,7 +225,7 @@ function ruCard(i){
 function rfTodayHTML(){
   var now=ramK(), k=(ramPick===null?now:ramPick), ph=ramPhase(k), h='';
   if(ph==='syawal' || ph==='after') return ruNote()+
-    '<div class="rf-day"><div class="rf-day-k">Syawal</div><div class="rf-day-t">Selamat Hari Raya!</div><div class="rf-day-p">Awak dah habis RAMADHAN FIT 30 dengan '+ramFasted()+' hari puasa. Raya Mode dan puasa enam ada dalam Calendar.</div>'+
+    '<div class="rf-day"><div class="rf-day-k">Syawal</div><div class="rf-day-t">Selamat Hari Raya!</div><div class="rf-day-p">Anda dah habis RAMADHAN FIT 30 dengan '+ramFasted()+' hari puasa. Raya Mode dan puasa enam ada dalam Calendar.</div>'+
     '<button class="ram-go" onclick="ramSet(\'kal\')">'+glyph('calendar')+'Open Raya Mode</button></div>'+ruLibrary();
   h+=ruNote()+'<div class="lx-week" id="lx-week">'+ruStrip(k)+'</div>';
   h+='<div class="lx-cards" id="lx-cards" data-k="'+k+'" onscroll="ruSwipe()">'+ruWeekOf(k).map(ruCard).join('')+'</div>'+rlOfferHTML()+rlExtraHTML()+rrStrip()+rlTestStrip()+ruFromCoach();
@@ -373,7 +373,7 @@ function rfWkHTML(id){
   h+='<div class="lx-hero" style="'+ruPic(w)+'"><div><em>'+(today?'★ Today':w.when==='post'?'After iftar':hesc(ruShelfName(w.shelf)))+'</em><span>'+(today?ramDate(ramToday()).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short',year:'numeric'}):hesc(ruShelfName(w.shelf)))+' • '+mn+' min'+(sh?' • short version':'')+'</span><b class="lx-w">'+hesc(rfWkName(w))+'</b><i>'+ruEquip(w)+(w.lv?' • '+RL_NAME[w.lv]+' level':'')+'</i>'+ruActs(w)+'</div></div>';
   if(ill) h+=rcSays(rcFeelLine());
   else if(lock) h+='<button class="lx-start" onclick="ruF={when:\'pre\'};ruQ=\'\';ramSet(\'wk\')">Light workouts for now</button>'+
-    rcSays('Awak masih berpuasa. Sesi ini berat, kita tunggu lepas berbuka supaya awak boleh minum. Kalau nak bergerak sekarang, pilih yang ringan.')+
+    rcSays('Anda masih berpuasa. Sesi ini berat, kita tunggu lepas berbuka supaya anda boleh minum. Kalau nak bergerak sekarang, pilih yang ringan.')+
     '<button class="ram-go2" onclick="'+go+'">I am not fasting today · Start</button>';
   else h+='<button class="lx-start" onclick="'+go+'">Start workout</button>';
   if(!ill && !lock && ruFull() && w.shelf!=='reset') h+=rcSays('Baru lepas makan? Biar perut turun dulu. Lebih kurang '+ramClock(Math.ceil((ramTimes().maghrib+1.5)*12)/12)+' baru sedap nak latih.');

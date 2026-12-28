@@ -30,13 +30,13 @@ var RL_NAME={walk:'Move Daily',beg:'Beginner',reg:'Regular',fit:'Fit'}, RL_ORDER
     [['Push Up','Lunges Pulse','Squat Pulse','Single Leg Glutes Bridge','Mountain Climber','Bicycle Crunch'],
      ['Curtsy Lunges','Push Up','Squat Hold','Hollow Hold','Mountain Climber','Flutter Kick'],
      ['Lunges Pulse','Push Up','Single Leg Glutes Bridge','Side Plank','Mountain Climber','Leg Raises']],
-    ['Strength','Control','Engine'],['Empat set. Kira ulangan set pertama, itu sasaran awak.','Perlahan dan kemas. Di sini orang fit pun rasa.','Blok terakhir. Rehat 15 saat sahaja, jadi jaga nafas.']],
+    ['Strength','Control','Engine'],['Empat set. Kira ulangan set pertama, itu sasaran anda.','Perlahan dan kemas. Di sini orang fit pun rasa.','Blok terakhir. Rehat 15 saat sahaja, jadi jaga nafas.']],
  ['chal','Challenge 14',4,30,15,true,[4],
     [['Burpee','Backpack Squat','Push Up','Mountain Climber']],[['Squat Pulse','Push Up','Mountain Climber','Bicycle Crunch']],
     ['Four rounds'],['Empat gerakan, empat pusingan. Pusingan terakhir cuba samakan yang pertama.']],
  ['prepX','Prep 10',2,45,15,false,[5],
     [['Push Up','Backpack Squat','Mountain Climber','Backpack Deadlift','Plank']],[['Push Up','Lunges Pulse','Mountain Climber','Single Leg Glutes Bridge','Plank']],
-    ['Stay sharp'],['Dua minggu ini kita kekalkan tenaga awak, bukan tambah letih.']],
+    ['Stay sharp'],['Dua minggu ini kita kekalkan tenaga anda, bukan tambah letih.']],
  ['buildX','Build 26',4,45,15,true,[3,3],
     [['Push Up','Backpack Squat','Bottle Bent Over Row','Bulgarian Split Squat','Diamond Push Up','Backpack Deadlift']],
     [['Push Up','Lunges Pulse','Single Leg Glutes Bridge','Squat Pulse','High Plank','Hip Thrust']],
@@ -137,7 +137,7 @@ function rlLine(ex,el){
   if(t==='beg') return ex.rs===1 ? (el<7?T[0]:el<14?T[1]:el<20?'Jaga: '+T[2]:el<28?tip:'') : (el<8?T[1]:el<15?tip:'');
   if(t==='fit' && !rcFasting()){
     if(ex.rs===1) return el<6?T[1]:el<12?'Jaga: '+T[2]:el<20?tip:'';
-    return el>=8 ? '' : RL_HOLD.test(ex.n) ? (last?'Set akhir. Tahan sampai habis.':'Tahan sekemas set tadi.') : last ? 'Set akhir. Lawan set pertama awak.' : 'Kira ulangan. Samakan set tadi.';
+    return el>=8 ? '' : RL_HOLD.test(ex.n) ? (last?'Set akhir. Tahan sampai habis.':'Tahan sekemas set tadi.') : last ? 'Set akhir. Lawan set pertama anda.' : 'Kira ulangan. Samakan set tadi.';
   }
   return null;
 }
@@ -201,9 +201,9 @@ function rlTake(){
 function rlStay(){ rlSetTier(ramTier()); renderRam(); }
 function rlOfferHTML(){
   var o=rlOffer(); if(!o) return '';
-  var nm=o.to?RL_NAME[o.to]:'', say=o.k==='up'?'Dua sesi awak kata senang. Nampaknya awak dah sedia. Nak cuba '+nm+'?':
-    o.k==='time'?'Dua sesi awak kata senang. Sebelum berbuka kita kekal ringan. Nak yang lebih kuat? Tukar ke lepas terawih.':
-    o.to==='walk'?'Dua sesi terasa susah. Tak apa. Kita berjalan dulu, dan First Steps 10 ada bila awak nak cuba semula.':'Dua sesi terasa susah. Turun sekejap bukan kalah. Nak cuba '+nm+' minggu ini?';
+  var nm=o.to?RL_NAME[o.to]:'', say=o.k==='up'?'Dua sesi anda kata senang. Nampaknya anda dah sedia. Nak cuba '+nm+'?':
+    o.k==='time'?'Dua sesi anda kata senang. Sebelum berbuka kita kekal ringan. Nak yang lebih kuat? Tukar ke lepas terawih.':
+    o.to==='walk'?'Dua sesi terasa susah. Tak apa. Kita berjalan dulu, dan First Steps 10 ada bila anda nak cuba semula.':'Dua sesi terasa susah. Turun sekejap bukan kalah. Nak cuba '+nm+' minggu ini?';
   return '<div class="rl-offer">'+rcFace()+'<div><b>'+hesc(rcCoach().n)+'</b><p>'+say+'</p><button class="go" onclick="rlTake()">'+(o.k==='time'?'Train after terawih':o.k==='up'?'Move up to '+nm:'Switch to '+nm)+'</button><button onclick="rlStay()">Stay on '+RL_NAME[ramTier()]+'</button></div></div>';
 }
 
@@ -231,7 +231,7 @@ function rlTestDue(){
 }
 function rlTestStrip(){
   var d=rlTestDue(); if(!d) return '';
-  return '<button class="rl-go" onclick="ramSet(\'uji\')"><span class="rl-1 lx-w">1<i>min</i></span><span><i>'+(d==='a'?'Test 1 of 2':'Test 2 of 2')+'</i><b>1-Minute Test</b>'+(d==='a'?'Berapa squat awak hari ini?':'Kali pertama: '+rlTests().a.n+'. Hari ini?')+'</span>'+ruI('go')+'</button>';
+  return '<button class="rl-go" onclick="ramSet(\'uji\')"><span class="rl-1 lx-w">1<i>min</i></span><span><i>'+(d==='a'?'Test 1 of 2':'Test 2 of 2')+'</i><b>1-Minute Test</b>'+(d==='a'?'Berapa squat anda hari ini?':'Kali pertama: '+rlTests().a.n+'. Hari ini?')+'</span>'+ruI('go')+'</button>';
 }
 function rlScoreHTML(){
   var t=rlTests(), a=t.a, b=t.b, d=a&&b?b.n-a.n:0;
@@ -245,7 +245,7 @@ function rlTestHTML(){
   var t=rlTests(), w=rlTestNow(), has=t[w], a=t.a, b=t.b, d=a&&b?b.n-a.n:0, fast=rcFasting(), go='rlTestPlay()', h;
   if(rlN===null) rlN=has?has.n:15;
   h='<div class="rl-t"><b class="lx-w">1-Minute<br>Test</b>'+rlScoreHTML()+
-    rcSays(b?(d>0?'Naik '+d+'! Badan yang sama, sebulan berpuasa. Itu usaha awak.':'Awak tetap hadir sampai minggu akhir, masa berpuasa. Kekalkan pun satu pencapaian.'):w==='a'?'Satu minit, kira squat awak. Minggu Shine kita buat sekali lagi. Lawan awak cuma diri sendiri.':'Kali pertama awak dapat '+a.n+'. Cara yang sama, satu minit lagi.');
+    rcSays(b?(d>0?'Naik '+d+'! Badan yang sama, sebulan berpuasa. Itu usaha anda.':'Anda tetap hadir sampai minggu akhir, masa berpuasa. Kekalkan pun satu pencapaian.'):w==='a'?'Satu minit, kira squat anda. Minggu Shine kita buat sekali lagi. Lawan anda cuma diri sendiri.':'Kali pertama anda dapat '+a.n+'. Cara yang sama, satu minit lagi.');
   if(fast) h+=rcSays('Tunggu lepas berbuka ya, lebih kurang 1½ jam selepas makan. Masa berpuasa kita tak kejar kiraan.')+'<button class="ram-go2" onclick="'+go+'">I am not fasting today · Start</button>';
   else h+='<button class="lx-start" onclick="'+go+'">'+(has?'Do it again':'Start the test')+'</button>';
   return h+'<div class="ram-sec">How many did you do?</div><div class="rl-num"><button aria-label="One less" onclick="rlStep(-1)">−</button><input id="rl-n" type="number" inputmode="numeric" min="1" max="150" aria-label="Squats in one minute" value="'+rlN+'" oninput="rlN=+this.value"><button aria-label="One more" onclick="rlStep(1)">+</button><button class="sv" onclick="rlTestSave()">Save</button></div>'+
