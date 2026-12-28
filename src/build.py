@@ -153,10 +153,13 @@ for _f, _w in (('../ramadhan/index.html', "RISE='%s'" % _rise),
                ('deploy/landing-pay/index.ts', "prog_ramfit: { until: '%sT00:00:00+08:00', after: %s }" % (_rise, _ap[2])),
                ('deploy/pay-create/index.ts', "'%sT00:00:00+08:00')) price = %s;" % (_rise, _ap[2]))):
     if _w not in open(_f).read(): sys.exit('%s: the Ramadhan price must rise to RM%s on %s' % (_f, _ap[2], _rise))
+# ── the women's sales page is made from the page above ──
+sys.dont_write_bytecode = True
+sys.path.insert(0, '.'); import ramwanita as _rw
+_rw.write()
 # ── the dashboard copies must match their sources ──
 # deploy/dashboard/*.ts is what gets pasted into Supabase. A change to
 # pay-create or _shared that is not regenerated there ships the old code.
-sys.dont_write_bytecode = True
 sys.path.insert(0, 'deploy'); import dashboard as _dash
 _stale = [f for f in _dash.FUNCS
           if open('deploy/dashboard/%s.ts' % f).read() != _dash.build('deploy', f)]

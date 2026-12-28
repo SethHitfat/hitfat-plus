@@ -298,6 +298,8 @@ Deno.serve(async (req: Request) => {
         ua: (req.headers.get('user-agent') || '').slice(0, 400),
         /* (14 Nov 2026) the buyer ticked "Jangan papar nama saya": never in the "baru sertai" card */
         ...(b?.hide ? { hide: 1 } : {}),
+        /* (29 Dec 2026) bought from the women's page, /ramadhan/wanita */
+        ...(b?.v === 'w' ? { v: 'w' } : {}),
       };
       /* an affiliate's code from her link (?ref=), kept by the page; checked when it is paid */
       const ref = String(b?.ref || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 16);

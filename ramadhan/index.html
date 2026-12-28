@@ -19,6 +19,8 @@
      Paying: the sheet (#ck) → landing-pay (Bayarcash, sku prog_ramfit) → /ramadhan/berjaya/ → the app (?tebus=ramfit).
      Everything listed here is in the app; the phone screens are the app itself.
 
+     WOMEN: /ramadhan/wanita is made from this file by src/ramwanita.py at every build. Change this one, never that one.
+
      NOT ON SALE YET. While LIVE is false a visitor sees "Coming soon"; ?uji=<code> shows the page, and
      landing-pay takes the order only if the code is the one in plus_settings.ramfit_sale.
      To open: LIVE=true here, robots noindex out, plus_settings.ramfit_sale='all', RAM_LIVE=true in the app. -->
@@ -426,6 +428,7 @@ var DAY1='2027-02-08', PRICE=79, WAS=99;
 var RISE='2027-01-25';
 var SKU='prog_ramfit', PAY_FN='https://ercvaagznsndvrewlvgt.supabase.co/functions/v1/landing-pay', META_PIXEL_ID='1860516742038949', WA='60178040920';
 var Q=new URLSearchParams(location.search), UJI=(Q.get('uji')||'').slice(0,40), $=function(i){ return document.getElementById(i); };
+var UNTUK='';                         /* which page an order came from: 'w' on the women's page */
 function all(s,f){ Array.prototype.forEach.call(document.querySelectorAll(s),f); }
 if(LIVE || UJI){ $('soon').hidden=true; $('main').hidden=false; }
 
@@ -495,7 +498,7 @@ $('ck-f').addEventListener('submit',function(e){
   er.textContent=''; go.disabled=true; go.textContent='Opening…'; track('AddPaymentInfo');
   function back(m){ bad(m); go.disabled=false; go.innerHTML=was; }
   fetch(PAY_FN+'?action=create',{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({sku:SKU,name:n,email:em,phone:ph,channel:ch,fbp:fbCookie('_fbp'),fbc:fbCookie('_fbc')||fbcUrl(),ref:REF,uji:UJI})})
+    body:JSON.stringify({sku:SKU,name:n,email:em,phone:ph,channel:ch,fbp:fbCookie('_fbp'),fbc:fbCookie('_fbc')||fbcUrl(),ref:REF,uji:UJI,v:UNTUK})})
     .then(function(r){ return r.json().then(function(d){ return {ok:r.ok,d:d}; }); })
     .then(function(x){ if(x.ok && x.d && x.d.url){ location.href=x.d.url; return; } back((x.d&&x.d.error)||'Halaman bayaran tak dapat dibuka. Cuba lagi.'); })
     ['catch'](function(){ back('Sambungan terputus. Cuba lagi.'); });
