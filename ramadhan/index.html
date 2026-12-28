@@ -161,9 +161,7 @@ section .btn{margin-top:34px}
 .s3 div{display:grid;grid-template-columns:38px 1fr;gap:14px;align-items:center;background:var(--card);border-radius:14px;padding:16px}
 .s3 i{width:38px;height:38px;border-radius:50%;background:var(--lx);color:#0E0E0E;display:grid;place-items:center;font-style:normal;font-weight:800}
 .s3 b{display:block;line-height:1.3}.s3 span{font-size:15px;color:var(--mut)}
-.eb{display:inline-block;margin-top:26px;padding:7px 16px;border-radius:999px;background:var(--lx);color:#0E0E0E;font-size:14px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}.eb+.big{margin-top:14px}
-.pl3{list-style:none;padding:0;margin:26px auto 0;max-width:420px;display:grid;gap:8px;text-align:left}.pl3 li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 18px;border-radius:16px;background:var(--card2);color:var(--mut)}.pl3 b{display:block;font-size:16px;line-height:1.3}.pl3 small{font-size:13.5px}.pl3 strong{font-size:21px;font-weight:800;white-space:nowrap}
-.pl3 li.on{color:var(--tx);box-shadow:inset 0 0 0 2px var(--lx)}.pl3 li.on strong{color:var(--lx)}.pl3 li.past{opacity:.5}.pl3 li.past strong{text-decoration:line-through}
+#till{display:block;color:var(--lx)}
 /* questions */
 .qh{text-align:left}
 .qa{display:grid;gap:10px;margin-top:34px;text-align:left}
@@ -314,10 +312,8 @@ section .btn{margin-top:34px}
 <section id="harga"><div class="w">
   <h2><small>Macam harga segelas air bazar</small><span id="rate">Kurang RM3 sehari</span></h2>
   <div class="tk">
-  <p class="eb" id="eb">Early Bird</p>
-  <div class="big"><b data-price>RM79</b></div>
-  <ul class="pl3" id="pl3"><li data-from="0"><span><b>Early Bird</b><small>Sampai 24 Januari</small></span><strong>RM79</strong></li><li data-from="1"><span><b>Harga normal</b><small>Mula 25 Januari</small></span><strong>RM99</strong></li><li data-from="2"><span><b>Harga penuh</b><small>Mula hari pertama puasa</small></span><strong>RM129</strong></li></ul>
-  <p class="sub">Bayar sekali, tiada bayaran bulanan.<span id="walk"></span></p>
+  <div class="big"><b data-price>RM79</b><s data-was aria-label="Harga biasa RM99">RM99</s></div>
+  <p class="sub"><b id="till"></b>Bayar sekali, tiada bayaran bulanan.<span id="walk"></span></p>
   <button class="btn buy" id="b2" type="button">Join now · <span data-price>RM79</span></button>
   <p class="safe">FPX Online Banking atau DuitNow QR</p></div>
   <a class="ask" href="#" data-wa>Ada soalan? WhatsApp kami dulu</a>
@@ -379,7 +375,7 @@ section .btn{margin-top:34px}
 <script>
 var LIVE=false;                       /* see the note at the top */
 /* these three are checked against the app by src/build.py */
-var DAY1='2027-02-08', PRICE=79, WAS=99, FULL=129;
+var DAY1='2027-02-08', PRICE=79, WAS=99;
 /* RM79 is a launch price: from RISE (Malaysia) it is WAS, here, in the app (ramadhan.js) and on the server
    (landing-pay LAUNCH, pay-create). build.py checks the four dates. */
 var RISE='2027-01-25';
@@ -393,15 +389,15 @@ var BULAN=['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','Septem
 function dayNo(s){ return Date.parse(s+'T00:00:00Z')/864e5; }
 function nice(n){ var d=new Date(n*864e5); return d.getUTCDate()+' '+BULAN[d.getUTCMonth()]; }
 var today=Math.floor((Date.now()+8*36e5)/864e5); if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname) && Q.get('now')) today=dayNo(Q.get('now'));
-var up=dayNo(RISE), LAUNCH=today<up, STEP=LAUNCH?0:today<dayNo(DAY1)?1:2; PRICE=[PRICE,WAS,FULL][STEP];
+var up=dayNo(RISE), LAUNCH=today<up; if(!LAUNCH) PRICE=WAS;
 all('[data-price]',function(e){ e.textContent='RM'+PRICE; });
-all('#pl3 li',function(e,k){ e.className=k===STEP?'on':k<STEP?'past':''; }); $('eb').textContent=['Early Bird','Harga normal','Harga penuh'][STEP];
+all('[data-was]',function(e){ if(WAS>PRICE) e.textContent='RM'+WAS; else e.hidden=true; });
 var d1=dayNo(DAY1), K=today-d1, est='Ramadhan dijangka '+nice(d1)+', ikut pengumuman rasmi.', ENDED=K>=30;
 var short=ENDED?'Ramadhan tahun ini dah tamat.':K>=0?'Masuk hari ini, terus Hari '+(K+1)+'.':K>=-14?'Prep dah bermula. Ramadhan dijangka '+nice(d1)+'.':'Prep mula '+nice(d1-14)+'. Ramadhan dijangka '+nice(d1)+'.';
 var full=ENDED?short:K>=0?'Hari ini juga. Awak terus masuk Hari '+(K+1)+' bersama semua orang, dan hari sebelum ini masih boleh dibuka.':K>=-14?'Hari ini juga. Prep 2 minggu dah bermula. '+est:'Hari ini juga, dengan Early Start: 5 hingga 10 minit sehari. Prep 2 minggu mula '+nice(d1-14)+', dan program penuh pada hari pertama puasa. '+est;
 all('[data-start]',function(e){ e.textContent=full; });
-$('ann').textContent=LAUNCH?'Early Bird RM'+PRICE+' sampai '+nice(up-1)+'. Lepas tu RM'+WAS+'.':short;
-$('rate').textContent=['Kurang RM3 sehari','RM3.30 sehari','RM4.30 sehari'][STEP]; $('walk').textContent=LAUNCH?' Lebih murah daripada dua kelas walk\u2011in HITFAT (RM40 satu kelas).':'';
+$('ann').textContent=LAUNCH?'RM'+PRICE+' sampai '+nice(up-1)+'. Lepas tu RM'+WAS+'.':short;
+$('rate').textContent=LAUNCH?'Kurang RM3 sehari':'RM3.30 sehari'; $('walk').textContent=LAUNCH?' Lebih murah daripada dua kelas walk\u2011in HITFAT (RM40 satu kelas).':''; $('till').textContent=LAUNCH?'Harga naik RM'+WAS+' pada '+nice(up)+'.':'';
 if(K>=0) $('bprep').hidden=true; if(K>=-14) $('bearly').hidden=true;
 /* the first lines. Until the fast: why it doesn't work by itself, answered by the section right below.
    From day 1, or with ?sudut=raya: the baju raya, and what they want comes first.
