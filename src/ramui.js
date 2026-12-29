@@ -381,5 +381,5 @@ function rfWkHTML(id){
   if(today && !ramTrained()) h+=rcFeelHTML();
   h+='<div class="lx-facts"><div><b>'+mn+'</b><span>min</span></div><div><b>'+Math.max(1,S.r-(sh?1:0))+'</b><span>'+(S.r-(sh?1:0)>1?'sets':'set')+'</span></div><div><b>'+S.w+'s</b><span>work</span></div><div><b>'+S.rest+'s</b><span>rest</span></div></div>';
   h+='<div id="ru-moves"></div>'+rcBlocksHTML(w.key,w.v,sh);
-  return h+'<div class="ram-note">Tap ▶ to watch a move first.'+(w.when==='post'&&ramPhase()!=='prep'?' Sesi ini untuk lepas berbuka sahaja: boleh minum air sepanjang sesi.':'')+'</div>';
+  return h+'<div class="ram-note">Tap ▶ to watch a move first.'+(w.when==='post'&&ramPhase()==='ram'?' Sesi ini untuk lepas berbuka sahaja: boleh minum air sepanjang sesi.':'')+'</div>';
 }

@@ -72,7 +72,7 @@ ONE = [
   ('<p class="say"><img src="/img/p/ram/coach-m.jpg"', '<p class="say"><img src="/img/p/ram/coach-w.jpg"'),
   ("p:'img/build.webp'", "p:'img/f/build.webp'"), ("p:'img/q-tangga.webp'", "p:'img/f/q-tangga.webp'"),
   ("p:'img/q-reg.webp'", "p:'img/f/q-reg.webp'"), ("p:'img/q-fit.webp'", "p:'img/f/q-fit.webp'"), ("'img/q-reg2.webp'", "'img/f/q-reg2.webp'"),
-  ("row('img/q-'+f[1]", "row('img/f/q-'+f[1]"),
+  ("row('img/q-'+f[1]", "row('img/f/q-'+f[1]"), ("row('img/q-'+v.f[1]", "row('img/f/q-'+v.f[1]"),
   ('saya nak tanya tentang RAMADHAN FIT 30.', 'saya nak tanya tentang RAMADHAN FIT 30 untuk wanita.'),
   # screens of the app as a woman sees it
 ] + [('img/%s.webp' % n, 'img/f/%s.webp' % n) for n in ('a-sahur', 'a-iftar', 'a-malam', 'km1', 'km2', 'km3', 'km4', 'km5')]

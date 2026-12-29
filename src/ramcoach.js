@@ -139,7 +139,7 @@ var RC_WEEK=[
   {n:'Short but steady', e:'clean reps, not more reps', f:'Kemas, bukan banyak', d:'Malam makin panjang dengan ibadah. Pilih versi pendek bila perlu. Yang penting rentak tak putus.'},
   {n:'Carry it into Syawal', e:'clean reps, not more reps', f:'Kemas, bukan banyak', d:'Hari-hari terakhir. Kita kunci tabiat yang anda nak bawa ke Syawal.'}];
 var RC_WEEK_PREP={n:'Ready before Ramadhan', e:'learn the moves', f:'Kenal gerakan', d:'Lima minit sehari. Bila Ramadhan sampai, anda dah tahu semua gerakan.'};
-var RC_WEEK_EARLY={n:'Early Start', e:'start small', f:'Mula kecil', d:'Anda mula lebih awal daripada kebanyakan orang. Buat sedikit setiap hari, itu dah cukup.'};
+var RC_WEEK_EARLY={n:'Early Start', e:'a head start', f:'Mula awal', d:'Anda mula lebih awal daripada kebanyakan orang. Tiga sesi seminggu, hari lain ringan sahaja.'};
 /* by stage of the road to Raya (ramroad.js): Start, Build, Shape, Shine, then the last two days */
 function rcWeek(k){ return k<-RAM_PREP?RC_WEEK_EARLY:k<0?RC_WEEK_PREP:RC_WEEK[k>=28?4:rrAt(k)]; }
 

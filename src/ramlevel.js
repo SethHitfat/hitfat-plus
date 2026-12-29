@@ -184,13 +184,14 @@ function rlRated(){
   }
   return L.sort(function(a,b){ return a.d<b.d?-1:a.d>b.d?1:0; });
 }
-function rlSetTier(t){ var r=ramData(); r.tier=t; r.ln=rlRated().length; HF.save(); }   /* only what is rated from now on counts */
+function rlSetTier(t){ var r=ramData(); r.tier=t; if(!r.es && ramK()<0) r.es=ramToday();   /* the first day: rfEarly */
+  r.ln=rlRated().length; HF.save(); }   /* only what is rated from now on counts */
 /* {k:'up'|'down', to:level} or {k:'time'}: already as strong as a light hour allows */
 function rlOffer(){
   var t=ramTier(), i=RL_ORDER.indexOf(t), L=rlRated().slice(ramData().ln||0), n=L.length, f=n>1&&L[n-1].f===L[n-2].f?L[n-1].f:'';
   if(i<1 || (f!=='easy' && f!=='hard')) return null;
   if(f==='hard') return {k:'down', to:RL_ORDER[i-1]};
-  if(t!=='beg' && ramSlot().k==='pre') return {k:'time'};
+  if(t!=='beg' && ramSlot().k==='pre' && ramPhase()==='ram') return {k:'time'};
   return t==='fit' ? null : {k:'up', to:RL_ORDER[i+1]};
 }
 function rlTake(){
