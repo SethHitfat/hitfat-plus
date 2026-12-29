@@ -28,11 +28,11 @@
    "anggaran". Ramadhan's dates are the estimate in score2.js (SC_RAMADAN).
 
    Not here yet: Bara's push reminders (plus-push), the share
-   card, a 30-day menu, its own videos and photos. Hidden (RAM_LIVE=false):
-   only the listed accounts see it, they get it as if bought, and they can
-   preview any day with the demo buttons. ES5. */
+   card, a 30-day menu, its own videos and photos. On sale since 29 Dec 2026
+   (RAM_LIVE): everyone sees it for sale, whoever paid has it, and the listed
+   accounts have it as if bought, with the demo buttons. ES5. */
 
-var RAM_LIVE=false, RAM_TESTERS=['sethnasser1991@gmail.com','hitfat91@gmail.com'];
+var RAM_LIVE=true, RAM_TESTERS=['sethnasser1991@gmail.com','hitfat91@gmail.com'];
 var RAM_DAY1=(typeof SC_RAMADAN!=='undefined' && SC_RAMADAN[0][0]) || '2027-02-08';
 var RAM_PREP=14, RAM_EARLY=49, RAM_DAYS=30, RAM_SYAWAL=30, RAM_STEPS=6000;
 /* the program. RM79 now, RM99 after the launch (Seth, 24 Dec); 0 = not on sale. ramshop.js sells it */

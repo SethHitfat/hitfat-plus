@@ -5993,7 +5993,7 @@ print("\n── RAMADHAN HITFAT 2027 ──");
   var keepEmail=HF.email, keepRam=HF.data.ram, keepDaily=HF.data.daily, keepSW=startWorkout, played=null;
   startWorkout=function(e,m){ played={exs:e,meta:m}; };
   HF.data.ram={sex:'m'}; HF.email='someone@example.com';
-  ok("hidden: another account sees no band, no rows, no page", !ramLive() && ramHomeCard()==='' && ramPlanRows().length===0);
+  ok("on sale (29 Dec 2026): someone who has not bought it sees it for sale, and none of a buyer's cards", RAM_LIVE===true && ramLive() && !rfOwned() && !ramTester() && ramHomeCard()==='' && ramPlanRows().length===0);
   HF.email='SethNasser1991@gmail.com';
   ok("a listed tester sees it", ramLive() && ramTester());
   ok("Ramadhan 1 = 8 Feb 2027, Prep 14 days before, Raya on day 31", RAM_DAY1==='2027-02-08' && ramPhase(ramDiff(RAM_DAY1,'2027-01-25'))==='prep' && ramPhase(ramDiff(RAM_DAY1,'2027-01-24'))==='before' && ramPhase(ramDiff(RAM_DAY1,'2027-03-09'))==='ram' && ramPhase(ramDiff(RAM_DAY1,'2027-03-10'))==='syawal');
