@@ -6028,6 +6028,7 @@ print("\n── REDLINE PREP (preview) ──");
   HF.data.prefs.rl.sw={ski:'bike',spull:'crow',spp:'plate'}; T=JSON.stringify(rlWeeks()[5].days[4].B); ok("a swapped machine: SkiErg 500 m is BikeErg 1000 m, and no sled is left", T.indexOf('"Bike Erg","amt":"1000 m"')>0 && T.indexOf('Seated Cable Row')>0 && T.indexOf('Plate Push')>0 && T.indexOf('Sled')<0, T); ok("...but The Race stays as the organiser lists it", rlRace()[1][1]==='Ski Erg'); delete HF.data.prefs.rl.sw;
   Object.keys(RL_CAT).forEach(function(c){ HF.data.prefs.rl.lv=c.slice(0,2); HF.data.prefs.rl.g=c.slice(2); rlWeeks().forEach(function(w,i){ w.days.forEach(function(d,j){ var x=hxtDay(i,j), m=rlMin(x); if(!(m>=15&&m<=100) || !d.img || !RL_KN[d.k] || (rlKit(x).length<1)) bad.push(c+' '+x.t+' '+m); hxtSel=x; if(/undefined|NaN/.test(rlWkHTML())) bad.push(c+x.t+' page'); }); }); });
   ok("every session has a picture, a kind, its kit and a sensible length", !bad.length, bad.join(' | '));
+  ok("REDLINE: every station but the run and the seated sled pull has a clip", rlRace().filter(function(r){ return !rlClips(r[0]).length; }).map(function(r){ return r[0]; }).join()==='run,spull', rlRace().map(function(r){ return r[0]+rlClips(r[0]).length; }).join());
   hxtClose(); ok("closing hands the screens back to HYROX", hxtK===HXT_KINDS.hx);
   HF.email=keepEmail; ramToday=kt; HF.data.sessions=ks; if(kp===undefined) delete HF.data.prefs.rl; else HF.data.prefs.rl=kp;
 })();

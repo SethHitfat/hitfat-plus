@@ -51,6 +51,7 @@ Plan and session screens (30 Dec 2026, layout ideas from a plan app the user rec
 `rlIntroHTML` five intro cards, shown once (`prefs.rl.seen`); `rlPlanHTML` status card, phases to open and shut, session cards;
 `rlWkHTML` time, kit, warm up, work, cool down; `rlWall` the whiteboard; `rlDone` done without a time; `RL_ALT` / `rlSwapped`
 stand-ins for a missing machine (`prefs.rl.sw`, station -> stand-in, for every session). Minutes come from `rlSecs`, a rough guess for the card only.
+Clips: `RL_V` (HITFAT's Vimeo) for the stations HYROX does not have, `rlClip` shows one. Run and Seated Sled Pull have none yet.
 
 ## HITFAT Club
 
