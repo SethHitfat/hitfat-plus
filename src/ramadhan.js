@@ -75,7 +75,7 @@ var RF_LESSON=[
   ['Hari terakhir','Tahniah, anda dah sampai! Teruskan Raya dengan Raya Mode dan puasa enam dalam Calendar.','Buka Raya Mode dalam Calendar.']];
 /* Prep (bonus): seven, so each comes once a week for the two weeks. k=-14 is the first */
 var RF_PREP=[
-  ['Sedia badan','Prep 5 minit setiap hari selama 2 minggu supaya badan dah biasa bergerak sebelum puasa.','Siapkan Prep 5 hari ini.'],
+  ['Sedia badan','Bergerak setiap hari selama 2 minggu supaya badan dah biasa sebelum puasa. Hari sibuk, 5 minit pun jadi.','Siapkan sesi hari ini.'],
   ['Pilih waktu','Fikir waktu latihan anda masa Ramadhan nanti, dan pilih tahap dalam Training.','Pilih tahap dan waktu latihan.'],
   ['Kurangkan manis','Mula kurangkan teh tarik atau kopi manis sedikit demi sedikit dari sekarang: kurang manis dulu, kemudian kosong.','Tukar satu minuman ke kurang manis.'],
   ['Botol tepi katil','Letak sebotol air di tepi katil malam ini. Bila Ramadhan nanti, anda minum sebaik sahaja bangun sahur, sebelum ke dapur.','Isi botol dan letak di tepi katil.'],
@@ -159,6 +159,8 @@ var RAM_SESS={
     ['Bottle Shoulder Rotation','Bird Dog','Hip Thrust','Dead Bug','Calf Raises','Squat Hold'],
     ['Bird Dog','Calf Raises','Dead Bug','Bottle Shoulder Rotation','Hip Thrust','Side Plank'],
     ['Dead Bug','Hip Thrust','Bird Dog','Squat Hold','Bottle Shoulder Rotation','Calf Raises']]}};
+/* the same session has no iftar to wait for until the fast is here */
+Object.defineProperty(RAM_SESS.after,'n',{enumerable:true,get:function(){ return ramPhase()==='before'||ramPhase()==='prep'?'Full Body 20':'After Iftar 20'; }});
 /* the week (Beachbody-style calendar): 1 = the level's session, 0 = Terawih Reset 8.
    Beginner 3 sessions a week, Regular and Fit 4, as the levels say */
 var RF_WEEK={beg:[1,0,1,0,1,0,0], reg:[1,1,0,1,1,0,0], fit:[1,1,0,1,1,0,0]};
@@ -220,13 +222,21 @@ function ramSlot(){
   var f=function(k){ return RAM_SLOTS.filter(function(s){ return s.k===k; })[0]; };
   return f(ramData().slot) || f(ramSlotBest());   /* 'maghrib' may still be saved from before */
 }
+/* before the fast (29 Dec 2026): the level's own session on three days a week, counted from the day the
+   member picked a level, so the first day is always a whole one; Prep 5 on the others and on the eve.
+   It was 5 or 10 minutes for everyone, while the sales page had just shown Regular 20 and Fit 26 */
+var RF_OWN={beg:'first',reg:'after',fit:'power'};
+function rfEarly(k){
+  var t=ramTier(), s=ramData().es, d; if(!RF_OWN[t]) return 'prep';
+  d=s?k-ramDiff(ramBase(),s):k;
+  if(s && d===0) return RF_OWN[t];
+  return RF_WEEK.beg[((d%7)+7)%7] && k<-1 ? RF_OWN[t] : 'prep';
+}
 /* nothing strong is done fasting: before berbuka every level gets a light one */
 function ramSessKey(k){
   if(k==null) k=ramK();
   var ph=ramPhase(k);
-  if(ph==='prep') return ramTier()==='fit'?'prepX':'prep';
-  /* Early Start: Prep 5 most days, and on three days the longer one of the level */
-  if(ph==='before') return !RF_WEEK.beg[((k%7)+7)%7] || !ramTier() || ramTier()==='walk' ? 'prep' : ramTier()==='fit' ? 'prepX' : 'first';
+  if(ph==='before' || ph==='prep') return rfEarly(k);
   if(ph!=='ram') return '';
   var t=ramTier(); if(!RF_WEEK[t]) return '';
   return rrSess(k,t,ramSlot().k==='pre');
@@ -280,7 +290,7 @@ function ramImg(p){ return '/img/mascot/anim/'+p+'.png'; }
 /* ── Home: the card ── */
 function ramBandData(){
   var ph=ramPhase(), k=ramK(), T=ramTimes(), h=ramNowH(), kick='', big='', sub='', at='';
-  if(ph==='before'){ kick='Early Start'; big='Ramadhan in '+rrN(-k,'day'); sub='Start small today · Prep from '+ramNice(ramAdd(ramBase(),-RAM_PREP)); at='Early Start is open'; }
+  if(ph==='before'){ kick='Early Start'; big='Ramadhan in '+rrN(-k,'day'); sub='Start today · Prep from '+ramNice(ramAdd(ramBase(),-RAM_PREP)); at='Early Start is open'; }
   else if(ph==='prep'){ kick='Prep · Day '+(RAM_PREP+k+1)+' / '+RAM_PREP; big='Ramadhan in '+rrN(-k,'day'); sub=RAM_SESS[ramSessKey()].min+'-minute session today · '+ramNice(ramBase())+' (estimated)'; at='About '+ramNice(ramBase()); }
   else if(ph==='ram'){
     kick='Ramadhan · Day '+(k+1)+' / '+RAM_DAYS;
@@ -347,6 +357,7 @@ function ramNextWater(){ var w=ramDay().w||0, i; for(i=0;i<RAM_WATER.length;i++)
 var ramSeg='hari', ramPick=null, _ramTick=null;
 function openRam(seg){
   if(!ramLive()) return;
+  if(RF_OWN[ramTier()] && !ramData().es && ramK()<0){ ramData().es=ramToday(); HF.save(); }   /* a level picked before 29 Dec 2026 */
   hidePanels(); hcOn=false; rkUse('a'); rfPeek=false; $('ramp').style.display='block';
   ramSeg=seg||(ramTier()?'hari':'mula'); ramPick=null; rrStep=0; rlQ=0; rfVidOn=false;
   renderRam(); $('screen').scrollTop=0;

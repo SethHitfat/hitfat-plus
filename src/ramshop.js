@@ -27,7 +27,7 @@ function rfWhen(){
   if(k>=RAM_DAYS) return 'Ramadhan tahun ini dah tamat.';
   if(k>=0) return 'Hari ini juga. Anda terus masuk Hari '+(k+1)+' bersama semua orang, dan hari sebelum ini masih boleh dibuka.';
   if(k>=-RAM_PREP) return 'Hari ini juga. Prep 2 minggu dah bermula. '+d;
-  return 'Hari ini juga, dengan Early Start: 5 hingga 10 minit sehari. Prep 2 minggu mula '+ramNice(ramAdd(ramBase(),-RAM_PREP))+'. '+d;
+  return 'Hari ini juga, dengan Early Start: 3 sesi penuh seminggu ikut tahap anda, dan 5 minit pada hari lain. Prep 2 minggu mula '+ramNice(ramAdd(ramBase(),-RAM_PREP))+'. '+d;
 }
 function rfShopQA(){ return [
   ['Bila mula?',rfWhen()],
@@ -45,7 +45,7 @@ function rfSalesHTML(){
     '<div class="rs-facts"><div><b>30</b><span>days</span></div><div><b>'+RF_WK.length+'</b><span>workouts</span></div><div><b>3</b><span>levels</span></div></div>'+
     rfShopHas().map(function(x){ return '<div class="rs-has"><i style="background-image:url(\''+x[0]+'\')'+(x[3]?';background-position:'+x[3]:'')+'"></i><div><b>'+x[1]+'</b><span>'+x[2]+'</span></div></div>'; }).join('')+
     '<h2 class="rs-h">Pick your level</h2><div class="rs-lv">'+lv+'</div>'+
-    (ramK()<0?'<div class="rs-bonus"><b>Bonus: 2-week Prep</b><span>Sesi 5 minit sebelum puasa bermula, supaya badan dah sedia pada hari pertama.</span></div>':'')+
+    (ramK()<0?'<div class="rs-bonus"><b>Bonus: 2-week Prep</b><span>Sesi ikut tahap anda sebelum puasa bermula, supaya badan dah sedia pada hari pertama.</span></div>':'')+
     '<h2 class="rs-h">Questions</h2><div class="rs-qa">'+rfShopQA().map(function(q){ return '<details><summary>'+q[0]+ruI('down')+'</summary><p>'+q[1]+'</p></details>'; }).join('')+'</div>'+
     '<p class="rs-fine">Bayaran selamat melalui Bayarcash: FPX atau DuitNow QR. Semua bayaran muktamad.</p>';
 }

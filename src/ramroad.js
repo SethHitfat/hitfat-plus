@@ -127,9 +127,10 @@ function rrStage(i){
     '<em>'+(shut?ruI('lock')+rrOpens(i):past?ruI('check')+n+' trained':'Now')+'</em></summary><div class="rr-days">'+L.join('')+'</div>'+
     (i?'<div class="rr-wks">'+RF_WK.filter(function(w){ return w.st===i && rlFor(w); }).map(function(w){ return '<button onclick="ramSet(\'w:'+w.id+'\')"><span class="ph" style="'+ruPic(w)+'">'+(shut?ruI('lock'):'')+'</span><b>'+hesc(rfWkName(w))+'</b><i>'+(w.when==='post'?'After iftar':'Any time')+'</i></button>'; }).join('')+'</div>':'')+'</details>';
 }
+function rfEarlyWk(){ var S=RAM_SESS[RF_OWN[ramTier()]]; return S?S.min+' min, 3× a week':'5 min a day'; }
 function rrPrep(){
   var k=ramK(), L=[], n=0, j; for(j=-RAM_PREP;j<0;j++){ L.push(rrCell(j)); if(ruDone(j)) n++; }
-  return '<details class="rr-st rr-prep"'+(k<0?' open':'')+'><summary style="background-image:url(\'/img/p/ram/'+(rcC()==='w'?'w-kpush':'m-prep-a')+'.jpg\')"><span class="rr-d"><b class="lx-w">'+RAM_PREP+'</b>days</span><span class="rr-t"><b class="lx-w">Prep</b>Bonus, 5 min a day<i>'+ramNice(ramAdd(ramBase(),-RAM_PREP))+' – '+ramNice(ramAdd(ramBase(),-1))+'</i></span>'+
+  return '<details class="rr-st rr-prep"'+(k<0?' open':'')+'><summary style="background-image:url(\'/img/p/ram/'+(rcC()==='w'?'w-kpush':'m-prep-a')+'.jpg\')"><span class="rr-d"><b class="lx-w">'+RAM_PREP+'</b>days</span><span class="rr-t"><b class="lx-w">Prep</b>'+rfEarlyWk()+'<i>'+ramNice(ramAdd(ramBase(),-RAM_PREP))+' – '+ramNice(ramAdd(ramBase(),-1))+'</i></span>'+
     '<em>'+(k<-RAM_PREP?ruI('lock')+'Starts '+ramNice(ramAdd(ramBase(),-RAM_PREP)):k<0?'Now':ruI('check')+n+' trained')+'</em></summary><div class="rr-days">'+L.join('')+'</div></details>';
 }
 /* Early Start: from the first week they trained (or this week) to the day before Prep. Gone once Ramadhan is here */
@@ -139,7 +140,7 @@ function rrEarly(){
   a=-RAM_PREP+Math.floor((a+RAM_PREP)/7)*7;
   for(j=a;j<-RAM_PREP;j++){ L.push(rrCell(j)); if(ruDone(j)) n++; }
   if(!on && !n) return '';
-  return '<details class="rr-st rr-prep"'+(on?' open':'')+'><summary style="background-image:url(\'/img/p/ram/'+(rcC()==='w'?'w-stand':'m-stand')+'.jpg\')"><span class="rr-d"><b class="lx-w">'+(on?-RAM_PREP-k:n)+'</b>'+((on?-RAM_PREP-k:n)===1?'day':'days')+'</span><span class="rr-t"><b class="lx-w">Early Start</b>5 to 10 min a day<i>Until '+ramNice(ramAdd(ramBase(),-RAM_PREP-1))+'</i></span>'+
+  return '<details class="rr-st rr-prep"'+(on?' open':'')+'><summary style="background-image:url(\'/img/p/ram/'+(rcC()==='w'?'w-stand':'m-stand')+'.jpg\')"><span class="rr-d"><b class="lx-w">'+(on?-RAM_PREP-k:n)+'</b>'+((on?-RAM_PREP-k:n)===1?'day':'days')+'</span><span class="rr-t"><b class="lx-w">Early Start</b>'+rfEarlyWk()+'<i>Until '+ramNice(ramAdd(ramBase(),-RAM_PREP-1))+'</i></span>'+
     '<em>'+(on?'Now':ruI('check')+n+' trained')+'</em></summary><div class="rr-days">'+L.join('')+'</div></details>';
 }
 function ramCalHTML(){
@@ -178,7 +179,7 @@ function rrNext(){
   if(rrStep===1) return '<button class="lx-start off" onclick="rrGo(1)">I know my level</button>';
   if(rrStep===2 && !ramTier()) return '<button class="lx-start off" onclick="toast(\'Pick one first\')">Pick one to go on</button>';
   if(rrStep<4) return '<button class="lx-start" onclick="rrGo(1)">'+(rrStep?'Next':'Let’s go')+'</button>';
-  return ph==='before' ? (ramTier()==='fit' ? '<button class="lx-start" onclick="rfPlayWk(\'px\')">Try Prep 10 now · 10 min</button>' : '<button class="lx-start" onclick="rfPlayWk(\'p0\')">Try Prep 5 now · 5 min</button>') : '<button class="lx-start" onclick="ramSet(\''+(w?'w:'+w.id:'hari')+'\')">See today’s workout</button>';
+  return ph==='before' ? '<button class="lx-start" onclick="ramPlay()">Start '+RAM_SESS[w.key].n+' now</button>' : '<button class="lx-start" onclick="ramSet(\''+(w?'w:'+w.id:'hari')+'\')">See today’s workout</button>';
 }
 /* [man's picture, woman's picture, line, how far down the face is in each, %] */
 var RR_TIER={beg:['ready-a','squat','10–12 min · 3× a week',24,24],reg:['after-a','side','20 min · 4× a week',54,17],fit:['raya','hero','26 min · 4× a week + challenge',17,20]};
