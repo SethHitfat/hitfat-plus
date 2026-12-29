@@ -5988,6 +5988,46 @@ print("\n── HYROX RACE TEAM (preview) ──");
   hxSync(hxtDef());
 })();
 
+print("\n── REDLINE PREP (preview) ──");
+(function(){
+  var keepEmail=HF.email, kp=HF.data.prefs.rl, kx=(HF.data.prefs.hxt||{}).race, kt=ramToday, ks=HF.data.sessions, bad=[], n=0, T, A;
+  function rl(f){ return hxtAs('rl',f); }
+  HF.email='someone@example.com'; delete HF.data.prefs.rl;
+  ok("hidden: another account has no card and the page does not open", !RL_LIVE && rlHomeCard()==='' && (openRl(), !(document.getElementById('hxt')||{}).innerHTML) && hxtK===HXT_KINDS.hx);
+  HF.email='SethNasser1991@gmail.com';
+  ok("a listed tester gets the card, and the HYROX card is still its own", rlHomeCard().indexOf('openRl()')>0 && rlHomeCard().indexOf('REDLINE')>0 && hxtHomeCard().indexOf('openHxt()')>0 && hxtHomeCard().indexOf('REDLINE')<0);
+  ok("not for sale: no program and no sku carries it", !PROGRAMS.some(function(p){ return p.id===RL_ID; }));
+  Object.keys(RL_CAT).forEach(function(c){ HF.data.prefs.rl={lv:c.slice(0,2),g:c.slice(2)};
+    var R=rlRace(); if(R.length!==10) bad.push(c+' stations');
+    var W=rlWeeks(); if(W.length!==8) bad.push(c+' weeks');
+    W.forEach(function(w,i){ w.days.forEach(function(d,j){ n++; T=c+' w'+(i+1)+' d'+(j+1); var S=hxtSteps(d.B);
+      if(!d.t || !d.notes || !S.length || S[0].k==='rest' || S[S.length-1].k==='rest') bad.push(T);
+      if(/undefined|NaN/.test(JSON.stringify(d)+rlBoard(d.B))) bad.push(T+' undefined');
+      S.forEach(function(s){ if(s.k==='rest'?!(s.sec>0):!(s.m && s.m.name && s.m.amt && HXT_X[s.m.s])) bad.push(T+' '+JSON.stringify(s)); }); }); });
+    var f=W[5].days[4].B[0].mv; R.forEach(function(r,i){ if(f[i].s!==r[0] || f[i].amt!==r[2] || f[i].load!==r[3]) bad.push(c+' full race '+r[1]); });
+    if(W[4].days[0].B[0].mv[0].load!==RL_CAT[c].sled+' kg') bad.push(c+' week 5 sled '+W[4].days[0].B[0].mv[0].load);
+  });
+  ok("six categories, 38 sessions each, every step complete, Full Race is the race", n===228 && !bad.length, n+' '+bad.slice(0,5).join(' | '));
+  HF.data.prefs.rl={lv:'L3',g:'M'}; T=JSON.stringify(rlRace());
+  ok("Advanced Men, as Redline lists it", ['1000 m','18 kg ball','80 kg','130 kg','20 kg','2 × 32 kg','12 kg'].every(function(x){ return T.indexOf(x)>0; }), T);
+  HF.data.prefs.rl={lv:'L1',g:'W'}; T=JSON.stringify(rlRace());
+  ok("Beginner Women: bodyweight step-ups and lunges, 500 m", (T.match(/Bodyweight/g)||[]).length===2 && T.indexOf('500 m')>0 && T.indexOf('70 kg')>0 && T.indexOf('2 × 8 kg')>0);
+  T=hxtSteps(rlWeeks()[4].days[4].B); ok("Split Race rests five minutes between its parts, once", T.filter(function(s){ return s.k==='rest'; }).length===1 && T[5].k==='rest' && T[5].sec===300);
+  ramToday=function(){ return '2026-12-30'; };
+  delete HF.data.prefs.rl; openRl(); ok("joining starts on the level's own race day", hxtTmp.race==='2027-05-29'); rlSet('lv','L2'); ok("...and follows the level", hxtTmp.race==='2027-05-28');
+  hxtRace('2027-06-20'); rlSet('lv','L1'); ok("...but not once they pick a day", hxtTmp.race==='2027-06-20'); hxtTmp.race='2027-05-28'; hxtJoinGo();
+  ok("HYROX's own race is untouched", (HF.data.prefs.hxt||{}).race===kx);
+  A=hxtAt(); ok("race Fri 28 May: week 1 starts Mon 5 April", A.st==='2027-04-05' && A.to===149, JSON.stringify(A));
+  ['2027-04-05','2027-04-10','2027-05-26','2027-05-27','2027-05-28','2027-05-29'].forEach(function(d){ ramToday=function(){ return d; }; ['today','plan','race','team'].forEach(function(p){ hxtGo(p); if(/undefined|NaN/.test($('hxt').innerHTML)) bad.push(d+' '+p); }); });
+  ok("every page draws on every kind of day", !bad.length, bad.join(' | '));
+  ramToday=function(){ return '2027-05-27'; }; ok("the day before the race is a rest day", hxtTodayHTML().indexOf('Rest day')>0);
+  ramToday=function(){ return '2027-05-14'; }; ok("Full Race lands two weeks before", hxtTodayHTML().indexOf('Full<br>Race')>0);
+  HF.data.sessions={}; hxtRes={x:hxtDay(5,4),t:2778,st:[{n:'Row Erg',s:'row',t:200,c:1}],rds:[],laps:1,old:null}; hxtSave(0);
+  ok("saved under its own key", !!HF.data.sessions['rl8-w6-d5'] && HF.data.sessions['rl8-w6-d5'].name==='REDLINE · Full Race' && hxtDoneN()===1);
+  hxtClose(); ok("closing hands the screens back to HYROX", hxtK===HXT_KINDS.hx);
+  HF.email=keepEmail; ramToday=kt; HF.data.sessions=ks; if(kp===undefined) delete HF.data.prefs.rl; else HF.data.prefs.rl=kp;
+})();
+
 print("\n── RAMADHAN HITFAT 2027 ──");
 (function(){
   var keepEmail=HF.email, keepRam=HF.data.ram, keepDaily=HF.data.daily, keepSW=startWorkout, played=null;

@@ -210,6 +210,8 @@ function scPlanHTML(){
   var ramTop=(typeof ramHomeCard==='function')?ramHomeCard():'';
   /* (25 Dec 2026) the HYROX Race Team preview, for the testers only */
   if(typeof hxtHomeCard==='function') ramTop+=hxtHomeCard();
+  /* (30 Dec 2026) the REDLINE preview, for the testers only */
+  if(typeof rlHomeCard==='function') ramTop+=rlHomeCard();
   /* (26 Dec 2026) the HITFAT 28 preview, for the testers only */
   if(typeof h28Card==='function') ramTop+=h28Card();
   var rows=[], mt=null, dy=scDaily(), pn=scPlanNext(), p=pn&&pn.p, gi=pn&&pn.gi, at=pn&&pn.at;

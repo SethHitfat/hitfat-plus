@@ -37,6 +37,16 @@ cd .. && git commit -am "..." && git push               # Netlify deploys from m
 | `deploy/` | Supabase edge functions and SQL — deployed separately, not by this build |
 | `run_plus.js`, `stubp.js`, `tbody.js` | the test harness |
 
+## REDLINE Prep (preview)
+
+`redline.js` is eight weeks to REDLINE Fitness Games KL (28-30 May 2027), on
+the HYROX Race Team's screens and player (`hxteam.js`, `HXT_KINDS`). Only the
+tester accounts see it while `RL_LIVE=false`, and it has no price or sku. The
+race's distances and loads are in `RL_CAT` and `rlRace()`: check them against
+redlinefitnessgames.com before opening it, the organiser changes stations each
+year. Its pictures, `img/p/rl/`, are the ones in `img/p/hxt/` turned black,
+white and red.
+
 ## HITFAT Club
 
 `club.js` is the gym layer: overview, classes, check-in, body and rewards.
