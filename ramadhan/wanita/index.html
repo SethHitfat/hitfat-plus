@@ -4,7 +4,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex">
 <title>RAMADHAN FIT 30 untuk wanita · HITFAT+</title>
 <meta name="description" content="Baju raya dah tempah. Badan dah sedia? Pelan makan dan workout 30 hari untuk wanita. Dari 10 minit di rumah, dengan coach wanita. RM79, bayar sekali.">
 <meta name="theme-color" content="#0B0B0C">
@@ -22,9 +21,8 @@
 
      WOMEN: /ramadhan/wanita is made from this file by src/ramwanita.py at every build. Change this one, never that one.
 
-     NOT ON SALE YET. While LIVE is false a visitor sees "Coming soon"; ?uji=<code> shows the page, and
-     landing-pay takes the order only if the code is the one in plus_settings.ramfit_sale.
-     To open: LIVE=true here, robots noindex out, plus_settings.ramfit_sale='all', RAM_LIVE=true in the app. -->
+     ON SALE since 29 Dec 2026 (Seth: "live"). To close it: LIVE=false here ("Coming soon" again, and ?uji=<code> shows the page),
+     and plus_settings.ramfit_sale back to 'uji:<code>', which is what landing-pay goes by. RAM_LIVE is the app's own switch. -->
 <style>
 :root{--bg:#0E0E0E;--card:#1F1F1F;--card2:#2B2B2B;--line:rgba(255,255,255,.12);--tx:#FAFAFA;--mut:#B5B5B5;--lt:#FAFAFA;--ink:#0E0E0E;--imut:#5C5C5C;--lx:#E1FE00;--on:#0E0E0E}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -419,7 +417,7 @@ section .btn{margin-top:34px}
 </svg>
 
 <script>
-var LIVE=false;                       /* see the note at the top */
+var LIVE=true;                        /* see the note at the top */
 /* these three are checked against the app by src/build.py */
 var DAY1='2027-02-08', PRICE=79, WAS=99;
 /* RM79 is a launch price: from RISE (Malaysia) it is WAS, here, in the app (ramadhan.js) and on the server
