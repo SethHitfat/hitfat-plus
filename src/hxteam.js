@@ -181,7 +181,7 @@ var HXT_T={'HYROX Complete':'Race Mix','HYROX Aerobic':'Engine Base','HYROX Stre
 var HXT_BL={Base:'Bina asas dulu. Kemas, bukan laju.',Pace:'Cari rentak yang boleh awak kekalkan.',Accelerate:'Minggu paling kuat. Tidur cukup.',Prime:'Rasa macam race. Jaga peralihan.',Race:'Minggu race. Ringan, tajam, percaya diri.'};
 function hxtBl(b){ return (hxtK.bl||HXT_BL)[b]||''; }
 function hxtDay(w,d){ var W=hxtWeeks(), x=W[w]&&W[w].days[d]; if(!x) return null;
-  if(x.B) return {w:w,d:d,key:hxKey(hxtK.id,w,d),t:x.t,type:x.t,txt:x.B,pre:rlBoard(x.B),notes:x.notes||'',block:W[w].block,test:x.test};
+  if(x.B) return {w:w,d:d,key:hxKey(hxtK.id,w,d),t:x.t,type:x.t,txt:x.B,pre:rlBoard(x.B),notes:x.notes||'',block:W[w].block,test:x.test,img:x.img};
   return {w:w,d:d,key:hxKey(HXT_ID,w,d),t:HXT_T[x.type]||x.type.replace('HYROX ',''),type:x.type,txt:x.workout,notes:x.notes||'',block:W[w].block}; }
 function hxtFacts(x){
   var B=hxtParse(x.txt), S=hxtSteps(x.txt), seen={}, st=[], a='';
@@ -189,7 +189,7 @@ function hxtFacts(x){
   if(B) a=B.map(function(b){ return b.k==='amrap'?(b.n>1?b.n+' × ':'')+b.mins+' min':b.n>1?b.n+' rounds':''; }).filter(Boolean).join(' + ');
   if(!a && st.length===1 && B) a=B[0].mv[0].amt;
   var pic=(st.filter(function(m){ return m.s!=='run'; })[0]||{}).s;
-  return {B:B, S:S, st:st, a:a||(B?'':'At your pace'), img:x.test || x.block==='Race' && !pic?'race':pic?hxtSt(pic).img:st.length?'run':'room'};
+  return {B:B, S:S, st:st, a:a||(B?'':'At your pace'), img:x.img?x.img:x.test || x.block==='Race' && !pic?'race':pic?hxtSt(pic).img:st.length?'run':'room'};
 }
 function hxtImg(n){ return '/img/p/'+hxtK.dir+'/'+n+'.jpg'; }
 function hxtClk(s){ s=Math.max(0,Math.round(s)); var h=Math.floor(s/3600), m=Math.floor(s%3600/60); return (h?h+':'+('0'+m).slice(-2):m)+':'+('0'+s%60).slice(-2); }
@@ -207,7 +207,7 @@ function hxtOpenAs(k,sc){
   hxtK=HXT_KINDS[k]; hxtSel=hxtTmp=hxtRes=null; hxtEl().setAttribute('aria-label',hxtK.short+' '+hxtK.name);
   hxtEl().className=(hxtK.cls+' on').trim(); document.documentElement.classList.add('hxt-on');
   try{ document.querySelector('meta[name="theme-color"]').setAttribute('content','#0A0A0B'); }catch(e){}
-  hxtGo(sc||(hxtD().race?'today':'join'));
+  hxtGo(sc||(hxtD().race?'today':hxtK.first?hxtK.first():'join'));
 }
 function hxtClose(){
   hxtStop(); hxtRun=null; var e=$('hxt'); if(e){ e.className=''; e.innerHTML=''; }
@@ -219,7 +219,7 @@ function hxtClose(){
 function hxtGo(sc,a){
   hxtSc=sc; if(sc==='wk') hxtSel=a||hxtSel; if(sc==='join' && !hxtTmp) hxtTmp={race:hxtD().race||hxtK.race0()};
   if(sc!=='join') hxtTmp=null;
-  hxtEl().innerHTML='<div class="hxt-pg is-'+sc+'">'+(sc==='join'?(hxtK.join||hxtJoinHTML)():sc==='race'?rlRaceHTML():sc==='wk'?hxtWkHTML():sc==='plan'?hxtPlanHTML():sc==='team'?hxtTeamHTML():sc==='done'?hxtDoneHTML():hxtTodayHTML())+'</div>'+(/^(today|plan|team|race)$/.test(sc)?hxtNav(sc):'');
+  hxtEl().innerHTML='<div class="hxt-pg is-'+sc+'">'+(sc==='join'?(hxtK.join||hxtJoinHTML)():sc==='race'?rlRaceHTML():sc==='intro'?rlIntroHTML():sc==='wk'?(hxtK.wk||hxtWkHTML)():sc==='plan'?(hxtK.plan||hxtPlanHTML)():sc==='team'?hxtTeamHTML():sc==='done'?hxtDoneHTML():hxtTodayHTML())+'</div>'+(/^(today|plan|team|race)$/.test(sc)?hxtNav(sc):'');
   if(sc==='team'){ var g=$('hxt').querySelector('.hxt-pg'); g.scrollTop=g.scrollHeight; }
 }
 function hxtNav(sc){ return '<nav class="hxt-nav n'+hxtK.tabs.length+'">'+hxtK.tabs.map(function(x){ return '<button class="'+(x[0]===sc?'on':'')+'"'+(x[0]===sc?' aria-current="page"':'')+' onclick="hxtGo(\''+x[0]+'\')">'+hxtIc(x[0])+'<span>'+x[1]+'</span></button>'; }).join('')+'</nav>'; }
@@ -273,7 +273,6 @@ function hxtWkHTML(){
   h+='<div class="hxt-hero wk" style="background-image:url(\''+hxtImg(f.img)+'\')"></div><button class="hxt-ic hxt-fl" aria-label="Back" onclick="hxtGo(\'today\')">'+hxtIc('back')+'</button>';
   h+='<div class="hxt-wh"><i class="hxt-k">Week '+(x.w+1)+' · Day '+(x.d+1)+' · '+hesc(x.block)+'</i><h1 class="hxt-w">'+x.t.replace(' ','<br>')+'</h1><p>'+[f.a,hxtLvN(),'Gym'].filter(Boolean).map(hesc).join(' · ')+'</p></div>';
   if(s) h+='<div class="hxt-dn">'+hxtIc('check')+'<span>Done '+ramNice(String(s.date).slice(0,10))+'</span><b>'+hesc(s.res||'')+'</b></div>';
-  if(hxtK.warm && x.block!=='Race') h+='<section class="hxt-bk"><h2><b>Warm up</b><span>10 min</span></h2><p class="hxt-wm">'+hesc(hxtK.warm)+'</p></section>';
   if(f.B) f.B.forEach(function(b,i){
     var t=b.h?b.h:b.k==='amrap'?(b.n>1?b.n+' × ':'')+b.mins+' min AMRAP':b.k==='every'?'Every '+hxtClk(b.every)+' × '+b.n:b.n>1?b.n+' rounds':f.B.length>1?(i?'Then':'First'):'';
     h+='<section class="hxt-bk">'+(t||b.rest?'<h2><b>'+t+'</b>'+(b.rest?'<span>'+(b.rest>0?hxtClk(b.rest)+' rest':'Rest as needed')+'</span>':'')+'</h2>':'');

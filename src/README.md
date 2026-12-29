@@ -47,6 +47,11 @@ redlinefitnessgames.com before opening it, the organiser changes stations each
 year. Its pictures, `img/p/rl/`, are the ones in `img/p/hxt/` turned black,
 white and red.
 
+Plan and session screens (30 Dec 2026, layout ideas from a plan app the user recorded; no text, logo or picture of it is used):
+`rlIntroHTML` five intro cards, shown once (`prefs.rl.seen`); `rlPlanHTML` status card, phases to open and shut, session cards;
+`rlWkHTML` time, kit, warm up, work, cool down; `rlWall` the whiteboard; `rlDone` done without a time; `RL_ALT` / `rlSwapped`
+stand-ins for a missing machine (`prefs.rl.sw`, station -> stand-in, for every session). Minutes come from `rlSecs`, a rough guess for the card only.
+
 ## HITFAT Club
 
 `club.js` is the gym layer: overview, classes, check-in, body and rewards.
