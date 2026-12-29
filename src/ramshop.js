@@ -34,14 +34,14 @@ function rfShopQA(){ return [
   ['Tak pernah bersenam. Boleh?','Boleh. Pilih Beginner: 10–12 minit, tiada lompat, coach tunjuk satu-satu.'],
   ['Perlu gym atau alat?','Tak perlu gym. Sesetengah sesi guna barang rumah: kerusi, beg galas atau botol air.'],
   ['Dah ada HITFAT+?','Program ini dijual berasingan. Tidak termasuk dalam langganan HITFAT+ atau All Access.'],
-  ['Ada bayaran bulanan?','Tiada. Bayar sekali sahaja.'],
+  ['Sampai bila boleh guna?','Selamanya. Bayar sekali, tiada bayaran bulanan. Habis raya, workout dan resepi masih ada. Ramadhan tahun depan, program mula semula tanpa bayar lagi.'],
   ['Ada penyakit, hamil atau menyusu?','Tanya doktor dulu sebelum mula atau berpuasa.']]; }
 function rfSalesHTML(){
   var lv=RAM_TIERS.slice(0,3).map(function(t){ return '<div><b>'+t.n+'</b><span>'+t.m[0]+'</span></div>'; }).join('');
   return '<div class="lx-hd lx-over"><button class="lx-ic" aria-label="Close" onclick="rfShopX()">'+ruI('x')+'</button></div>'+
     '<div class="rs-hero"><i style="background-image:url(\'/img/p/ram/w-hero.jpg\')"></i><i class="m" style="background-image:url(\'/img/p/ram/m-hero.jpg\')"></i>'+
       '<div><span class="lx-w">'+RF_NAME+'</span><p>'+hesc(RF_SUB)+'. Di rumah, untuk lelaki dan wanita.</p></div></div>'+
-    (RF_PRICE?'<div class="rs-price">'+rfPriceHTML()+'<span>'+(rfPrice()<RF_WAS?'Harga pelancaran<br>':'')+'Bayar sekali sahaja</span></div>':'')+
+    (RF_PRICE?'<div class="rs-price">'+rfPriceHTML()+'<span>'+(rfPrice()<RF_WAS?'Harga pelancaran<br>':'')+'Bayar sekali, guna selamanya</span></div>':'')+
     '<div class="rs-facts"><div><b>30</b><span>days</span></div><div><b>'+RF_WK.length+'</b><span>workouts</span></div><div><b>3</b><span>levels</span></div></div>'+
     rfShopHas().map(function(x){ return '<div class="rs-has"><i style="background-image:url(\''+x[0]+'\')'+(x[3]?';background-position:'+x[3]:'')+'"></i><div><b>'+x[1]+'</b><span>'+x[2]+'</span></div></div>'; }).join('')+
     '<h2 class="rs-h">Pick your level</h2><div class="rs-lv">'+lv+'</div>'+

@@ -33,8 +33,22 @@
    accounts have it as if bought, with the demo buttons. ES5. */
 
 var RAM_LIVE=true, RAM_TESTERS=['sethnasser1991@gmail.com','hitfat91@gmail.com'];
-var RAM_DAY1=(typeof SC_RAMADAN!=='undefined' && SC_RAMADAN[0][0]) || '2027-02-08';
-var RAM_PREP=14, RAM_EARLY=49, RAM_DAYS=30, RAM_SYAWAL=30, RAM_STEPS=6000;
+var RAM_FIRST='2027-02-08', RAM_PREP=14, RAM_EARLY=49, RAM_DAYS=30, RAM_SYAWAL=30, RAM_STEPS=6000;
+/* bought once, kept for good (Seth, 30 Dec 2026: "bayar sekali je, lifetime"): the program runs again every
+   Ramadhan, from its Early Start. The dates are SC_RAMADAN's: add the next years there before 2029 is over */
+function rfDay1(d){
+  var L=typeof SC_RAMADAN!=='undefined'?SC_RAMADAN:[[RAM_FIRST]], i=0;
+  while(L[i+1] && d>=ramAdd(L[i+1][0],-RAM_EARLY)) i++;
+  return L[i][0];
+}
+var RAM_DAY1=rfDay1(ramToday());
+/* what belongs to one Ramadhan; level, coach, favourites and food choices stay */
+var RF_YEARLY=['q','ku','st','baju','ut','six','es','bz','sw','buy'];
+function rfNewYear(r){
+  var y=r.y||RAM_FIRST, o={}; r.y=RAM_DAY1; if(y===RAM_DAY1) return;
+  RF_YEARLY.forEach(function(k){ if(r[k]!==undefined){ o[k]=r[k]; delete r[k]; } });
+  if(Object.keys(o).length) (r.past||(r.past={}))[y]=o;
+}
 /* the program. RM79 now, RM99 after the launch (Seth, 24 Dec); 0 = not on sale. ramshop.js sells it */
 var RF_ID='ramfit', RF_NAME='RAMADHAN FIT 30', RF_SUB='30 hari kekal aktif dan sihat masa puasa', RF_SKU='prog_'+RF_ID, RF_PRICE=79, RF_WAS=99;
 /* the launch price ends when Prep starts (Seth, 25 Dec): RM99 from RF_RISE, Malaysia time. The page, landing-pay and pay-create hold the same date */
@@ -174,7 +188,7 @@ function ramTester(){ return RAM_TESTERS.indexOf(String(HF.email||'').toLowerCas
 /* sold on its own: only the purchase opens it, never HITFAT+; a tester has it as if bought */
 function rfOwned(){ return ramTester() || (typeof owns==='function' && owns('prog_'+RF_ID)); }
 function rfPriceLabel(){ return rfPrice() ? 'RM'+rfPrice() : 'Harga akan diumumkan'; }
-function ramData(){ var r=HF.data.ram||(HF.data.ram={}); if(!r.days) r.days={}; if(!r.six) r.six=[]; return r; }
+function ramData(){ var r=HF.data.ram||(HF.data.ram={}); if(r.y!==RAM_DAY1) rfNewYear(r); if(!r.days) r.days={}; if(!r.six) r.six=[]; return r; }
 
 /* ── dates: "k" is the day since the 1st of Ramadhan (Prep below 0, Syawal from 30) ── */
 function ramISO(dt){ return dt.getFullYear()+'-'+('0'+(dt.getMonth()+1)).slice(-2)+'-'+('0'+dt.getDate()).slice(-2); }

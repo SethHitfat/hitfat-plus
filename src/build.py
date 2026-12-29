@@ -143,7 +143,7 @@ print('prices match the server catalogue (%d skus)' % len(_app))
 # ── the Ramadhan sales page (../ramadhan) repeats the app's price and first day ──
 _rp, _ra = open('../ramadhan/index.html').read(), open('ramadhan.js').read()
 _pg = re.search(r"var DAY1='([\d-]+)', PRICE=(\d+), WAS=(\d+);", _rp).groups()
-_ap = (re.search(r"RAM_DAY1=.*?\|\| '([\d-]+)'", _ra).group(1),) + re.search(r'RF_PRICE=(\d+), RF_WAS=(\d+)', _ra).groups()
+_ap = (re.search(r"RAM_FIRST='([\d-]+)'", _ra).group(1),) + re.search(r'RF_PRICE=(\d+), RF_WAS=(\d+)', _ra).groups()
 if 'var PRICE=%s;' % _ap[1] not in open('../ramadhan/berjaya/index.html').read(): sys.exit('ramadhan/berjaya has another price')
 if _pg != _ap: sys.exit('ramadhan/index.html says %s, the app says %s' % (_pg, _ap))
 # ── and the day its launch price ends, in five places ──
