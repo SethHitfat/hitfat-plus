@@ -36,6 +36,7 @@ function El(id){ this.id=id; this.style={}; var cls={};
   this.offsetHeight=0; this.offsetWidth=0;
   this.appendChild=function(c){ if(c) c.parentNode=self; return c; };
   this.removeChild=function(c){ if(c) c.parentNode=null; return c; };
+  this.setAttribute=function(){};
   this.addEventListener=function(){};
   this.querySelector=function(){return new El('q');}; this.querySelectorAll=function(){return [];};
   this.getContext=function(){ return _ctx2d(); };
