@@ -83,6 +83,9 @@ MEN = ('Amir', 'Shahrul Nizam')
 
 def page():
     s = open('../ramadhan/index.html').read()
+    # a part taken out that the page's script still asks for stops the script, and nobody can pay
+    gone = [i for i in sorted(set(re.findall(r"\$\('([\w-]+)'\)", s))) if 'id="%s"' % i not in s and "id='%s'" % i not in s]
+    if gone: sys.exit('ramadhan/index.html: the script uses these ids, and the page has none of them: ' + ', '.join(gone))
     for a, b in ONE:
         if s.count(a) != 1: sys.exit('src/ramwanita.py: this is in ramadhan/index.html %d times, not once: %s' % (s.count(a), a[:140]))
         s = s.replace(a, b)
