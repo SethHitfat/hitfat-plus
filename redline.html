@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Redline Prep · HITFAT+</title><meta name="robots" content="noindex">
+<meta name="theme-color" content="#F2F2F7">
+<meta property="og:title" content="HITFAT+">
+<meta property="og:description" content="Train, eat and track with HITFAT: workouts, meal plans and your progress in one app.">
+<meta property="og:image" content="https://app.hitfat.io/img/brand/hfplus-og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="675">
+<meta property="og:url" content="https://app.hitfat.io/">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+/* Theme, set before anything paints so there is no black-to-white flash.
+   Light is the default (Seth, 21 Oct 2026; it was dark, the HITFAT ONE look,
+   until then). Anyone who prefers dark switches it in Me, and that choice is
+   kept on the device, so a member who picked dark keeps it. */
+(function(){
+  var t='light';
+  try{ var k=localStorage.getItem('hitfat_theme'); if(k==='dark'||k==='light') t=k; }catch(e){}
+  document.documentElement.setAttribute('data-theme',t);
+  var m=document.querySelector('meta[name="theme-color"]');
+  if(m) m.setAttribute('content', t==='dark' ? '#000000' : '#F2F2F7');
+})();
+/* (24 Dec 2026) the app's code or CSS did not arrive (a weak line, or the app was
+   updated that second): fetch it past the cache and start again, three times,
+   then say so. The app clears the count once it runs. */
+function hfAgain(u){
+  if(window._hfAg) return; window._hfAg=1;
+  var n=3; try{ n=+(sessionStorage.getItem('hf_again')||0); sessionStorage.setItem('hf_again',n+1); }catch(e){}
+  function go(){ setTimeout(function(){ location.reload(); },400+n*1200); }
+  if(n<3){ try{ fetch(u,{cache:'reload'}).then(go,go); }catch(e){ go(); } return; }
+  try{ sessionStorage.removeItem('hf_again'); }catch(e){}
+  var s=document.getElementById('splash'), d=document.createElement('button');
+  d.textContent='No connection. Tap to try again'; d.onclick=function(){ location.reload(); };
+  d.style.cssText='position:absolute;left:50%;top:60%;transform:translate(-50%,0);z-index:9;padding:14px 22px;border:0;border-radius:99px;background:#fff;color:#111;font:700 16px system-ui,sans-serif;white-space:nowrap';
+  if(s) s.appendChild(d);
+}
+</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Redline Prep">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>#splash{position:fixed;inset:0;z-index:99999;overflow:hidden;transition:opacity .5s ease;background:linear-gradient(180deg,#1B1B1F 0%,#141417 34%,#0B0B0D 54%,#0B0B0D 100%)}#splash.gone{opacity:0;pointer-events:none}#splash .sp-glow{position:absolute;left:50%;top:calc(22vh + env(safe-area-inset-top,0px) - 200px);width:400px;height:400px;margin-left:-200px;border-radius:50%;background:radial-gradient(circle,rgba(227,6,19,.28) 0%,rgba(227,6,19,.08) 35%,rgba(227,6,19,0) 58%);opacity:0;animation:spIn 1s ease .05s forwards}#splash .sp-top{position:absolute;left:0;right:0;top:calc(16vh + env(safe-area-inset-top,0px));display:flex;flex-direction:column;align-items:center}#splash .sp-logo{position:relative;height:84px;width:78px;opacity:0;animation:spRise .8s cubic-bezier(.2,.8,.2,1) .1s forwards}#splash .sp-mark{display:block;width:100%;height:100%}#splash .sp-plus{position:absolute;left:101.9%;top:2.1%;width:21.8%;transform:scale(0) rotate(-180deg);animation:spPlus .6s cubic-bezier(.3,1.6,.5,1) .55s forwards}#splash .sp-word{margin-top:16px;font-family:"Inter",system-ui,sans-serif;font-weight:800;font-size:32px;letter-spacing:1px;color:#FFFFFF;opacity:0;animation:spIn .6s ease .35s forwards}#splash .sp-word b{color:#FF3B30;font-weight:800}#splash .sp-star{position:absolute;left:0;right:0;top:49vh;text-align:center;opacity:0;animation:spIn .6s ease .7s forwards}#splash .sp-star span{display:block;font-family:"Inter",system-ui,sans-serif;font-size:14px;color:#8E8E93}#splash .sp-star b{display:block;font-family:"Inter",system-ui,sans-serif;font-size:26px;font-weight:800;color:#FF6B6B;margin-top:6px;letter-spacing:-.2px}#splash .sp-buddy{position:absolute;left:50%;bottom:0;width:min(74vw,400px);margin-left:calc(min(74vw,400px) / -2);transform:translateY(55%);animation:spPeek 1s cubic-bezier(.2,.9,.25,1.05) .25s forwards}#splash .sp-buddy{mix-blend-mode:lighten}#splash .sp-buddy img{display:block;width:100%;height:auto}@keyframes spPeek{to{transform:translateY(0)}}@keyframes spRise{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:none}}@keyframes spPlus{to{transform:scale(1) rotate(0)}}@keyframes spIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){#splash *{animation:none!important}#splash .sp-glow,#splash .sp-logo,#splash .sp-word,#splash .sp-star{opacity:1;transform:none}#splash .sp-plus{transform:none}#splash .sp-buddy{transform:none}}
+</style>
+<link rel="icon" type="image/png" sizes="32x32" href="/img/icon/app-fav-32.png?v=1">
+<link rel="icon" type="image/png" sizes="64x64" href="/img/icon/app-fav-64.png?v=1">
+<link rel="apple-touch-icon" href="/img/icon/rl-a3-apple-180.png?v=1">
+
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/img/splash/splash-1320x2868.png">
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/img/splash/splash-1206x2622.png">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/img/splash/splash-1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/img/splash/splash-1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/img/splash/splash-1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/img/splash/splash-1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/img/splash/splash-1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/img/splash/splash-1242x2688.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/img/splash/splash-828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/img/splash/splash-1242x2208.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/img/splash/splash-750x1334.png">
+<meta name="mobile-web-app-capable" content="yes">
+</head>
+<body>
+
+<div id="splash">
+  <div class="sp-glow"></div>
+  <div class="sp-top">
+    <div class="sp-logo" role="img" aria-label="Hitfat+">
+      <img class="sp-mark" src="/img/brand/hfplus-mark.png" alt="">
+    </div>
+    <div class="sp-word">HITFAT<b>+</b></div>
+  </div>
+  <div class="sp-star"><span>Starring</span><b>Bara</b></div>
+  <div class="sp-buddy"><img src="/img/mascot/peek.jpg" alt="Bara"></div>
+</div>
+</div>
+<link rel="stylesheet" href="/assets/app-ea69c24620.css" onerror="hfAgain(this.href)">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Oswald:wght@500;600;700&family=Archivo:wdth,wght@75,900;125,500;125,900&display=swap" rel="stylesheet">
+
+<div id="auth"><div class="authcol" id="auth-col" aria-hidden="true"></div><div class="auth-in">
+  <div class="amark">HITFAT<span class="y">+</span></div>
+  <h1 id="auth-title">Sign In</h1>
+  <div class="lead" id="auth-lead">Log in to sync your plan and progress across devices.</div>
+
+  <button class="gbtn" onclick="signInGoogle()">
+    <svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.5 2.6 30.1 0 24 0 14.6 0 6.4 5.4 2.5 13.2l7.8 6.1C12.2 13.5 17.6 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.6c0-1.6-.1-2.8-.4-4H24v7.6h12.7c-.3 2.1-1.6 5.3-4.7 7.4l7.6 5.9c4.5-4.2 7.1-10.3 7.1-16.9z"/><path fill="#FBBC05" d="M10.3 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6.1C.9 16.5 0 20.1 0 24s.9 7.5 2.5 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2 1.4-4.8 2.4-8.3 2.4-6.4 0-11.8-4-13.7-9.6l-7.8 6.1C6.4 42.6 14.6 48 24 48z"/></svg>
+    Continue with Google
+  </button>
+
+  <div class="orline">OR</div>
+
+  <div class="afields">
+    <input class="inp" id="auth-email" type="email" autocomplete="email" placeholder="Email">
+    <input class="inp" id="auth-pass" type="password" autocomplete="current-password" placeholder="Password">
+  </div>
+  <div class="authmsg" id="auth-msg"></div>
+  <button class="bigbtn" id="auth-submit" onclick="authSubmit()">Sign In</button>
+  <button class="authalt" id="auth-alt" onclick="authToggle()">New here? <b>Create an account</b></button>
+  <button class="authalt" id="auth-forgot" onclick="authForgot()" style="padding-top:0;">Forgot your password?</button>
+
+  <div class="authfoot">
+        <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a>
+  </div>
+</div></div>
+
+
+<div class="ovl" id="ob"><div class="ovl-in" id="ob-in"></div></div>
+
+<div class="app">
+    <div class="screen" id="screen">
+    <div class="topbar">
+      <div style="font-weight:800;font-size:20px;letter-spacing:-.3px;">HITFAT<span style="color:var(--hyrox);">+</span></div>
+      <div class="right"><button class="tme" id="tab-me" aria-label="My profile" onclick="switchTab('me')"><span class="av2" id="topav"></span><i class="tme-tag" id="toptag" data-noi18n></i></button></div>
+    </div>
+
+    <div id="home" class="pad" style="display:none;">
+      <div id="home-hdr"></div>
+            <div id="mascot-home"></div>
+            <div id="home-week"></div>
+            <div id="home-t42"></div>
+      <div id="home-today"></div>
+      <div id="home-activity"></div>
+      <div id="home-plans"></div>
+      <div id="home-quick"></div>
+    </div>
+
+    <div id="train" class="pad" style="display:none;">
+      <div id="tr-segs"></div>
+      <div id="tr-body"></div>
+    </div>
+
+    <div id="eat" class="pad" style="display:none;">
+      <div id="eat-segs"></div>
+      <div id="eat-body"></div>
+    </div>
+
+    <div id="progress" class="pad" style="display:none;">
+      <div id="prog-body"></div>
+    </div>
+
+    <div id="me" class="pad" style="display:none;">
+      <div id="me-body"></div>
+    </div>
+
+    <div id="progdetail" class="pad" style="display:none;">
+      <button class="back" onclick="closeProgramDetail()"><span class="bk-c" aria-hidden="true"></span>Back</button>
+      <div id="pgd-body"></div>
+    </div>
+
+    <div id="daydetail" class="pad" style="display:none;">
+      <button class="back" onclick="backToProgram()"><span class="bk-c" aria-hidden="true"></span>Back</button>
+      <div id="dd-body"></div>
+    </div>
+
+    <div id="d6c" class="pad" style="display:none;">
+      <button class="back" onclick="d6Back()"><span class="bk-c" aria-hidden="true"></span>Back</button>
+      <div id="d6c-body"></div>
+    </div>
+
+    <div id="ramp" class="pad" style="display:none;">
+      <button class="back" onclick="ramBack()"><span class="bk-c" aria-hidden="true"></span>Back</button>
+      <div id="ramp-body"></div>
+    </div>
+
+    <div id="ifp" class="pad" style="display:none;">
+      <button class="back" onclick="ifBack()"><span class="bk-c" aria-hidden="true"></span>Back</button>
+      <div id="ifp-body"></div>
+    </div>
+
+    <div id="academy" class="pad" style="display:none;">
+      <button class="back" onclick="acBack()"><span class="bk-c" aria-hidden="true"></span>Back</button>
+      <div id="ac-body"></div>
+    </div>
+
+    <div id="aicoach" class="pad" style="display:none;">
+      <button class="back" onclick="switchTab('home')"><span class="bk-c" aria-hidden="true"></span>Back</button>
+      <div id="aic-body"></div>
+    </div>
+
+    <div id="monthly" class="pad" style="display:none;">
+      <button class="back" onclick="switchTab('home')"><span class="bk-c" aria-hidden="true"></span>Back</button>
+      <div id="mth-body"></div>
+    </div>
+
+    <div id="kelas" class="pad" style="display:none;">
+      <button class="back" onclick="kelasBack()"><span class="bk-c" aria-hidden="true"></span>Back</button>
+      <div id="kelas-body"></div>
+    </div>
+
+    <div id="club" class="pad" style="display:none;">
+      <button class="back" onclick="switchTab('home')"><span class="bk-c" aria-hidden="true"></span>Back</button>
+      <div class="segs" id="club-segs">
+        <button class="seg on" data-seg="overview" onclick="clubGoOverview()">Overview</button>
+        <button class="seg" data-seg="classes" onclick="clubGoClasses()">Classes</button>
+        <button class="seg" data-seg="checkin" onclick="clubGoCheckin()">Check in</button>
+        <button class="seg" data-seg="body" onclick="clubGoBody()">Body</button>
+        <button class="seg" data-seg="rewards" onclick="clubGoRewards()">Rewards</button>
+      </div>
+      <div id="club-body"></div>
+    </div>
+
+        <div id="t42" class="pad" style="display:none;">
+      <button class="back" onclick="switchTab('home')"><span class="bk-c" aria-hidden="true"></span>Back</button>
+            <div class="segs" id="t42-segs" style="display:none;"></div>
+      <div id="t42-body"></div>
+    </div>
+
+    <div id="store" class="pad" style="display:none;">
+      <button class="back" onclick="closeStore()"><span class="bk-c" aria-hidden="true"></span>Back</button>
+      <div class="hgroup"><div class="k">Membership</div><h2>HITFAT<span class="plus-r">+</span></h2></div>
+      <div id="store-segs"></div>
+      <div id="store-body"></div>
+    </div>
+
+    <div id="mealplan" class="pad" style="display:none;">
+      <button class="back" onclick="switchTab('eat')"><span class="bk-c" aria-hidden="true"></span>Back</button>
+      <div class="hgroup"><div class="k">Meal plan</div><h2>Your meal plan</h2><p>Malaysian menus, with calories worked out from your profile.</p></div>
+      <div id="mp-view"></div>
+    </div>
+
+    <div id="recipes" class="pad" style="display:none;"><div id="rb-body"></div></div>
+    <div id="myweek" class="pad" style="display:none;"><div id="mw-body"></div></div>
+
+    <div id="library" class="pad" style="display:none;">
+      <button class="back" onclick="switchTab('train')"><span class="bk-c" aria-hidden="true"></span>Back</button>
+      <div id="lib-body"></div>
+    </div>
+  </div>
+
+  <div class="tabfade" aria-hidden="true"></div>
+  <div class="tabs" id="tabs">
+    <div class="trow">
+    <button class="tab active" id="tab-home" onclick="switchTab('home')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.6 1.9a2.2 2.2 0 0 1 2.8 0l8.5 7.2c.6.5.9 1.2.9 1.9v8.7a2.8 2.8 0 0 1-2.8 2.8h-3.3a1.5 1.5 0 0 1-1.5-1.5v-3.8a3.2 3.2 0 0 0-6.4 0V21a1.5 1.5 0 0 1-1.5 1.5H4a2.8 2.8 0 0 1-2.8-2.8V11c0-.7.3-1.4.9-1.9z"/></svg>Home</button>
+    <button class="tab" id="tab-eat" onclick="switchTab('eat')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.3 10.9a4.1 4.1 0 0 1 5-5.3 5 5 0 0 1 9.3 1.1 3.7 3.7 0 0 1 3.2 4.2z"/><path d="M1.3 12.9h21.4c.6 0 1 .5.9 1.1-.5 3.5-2.7 6.2-5.7 7.5a2 2 0 0 1-1.9 1.3H8a2 2 0 0 1-1.9-1.3C3.1 20.2.9 17.5.4 14c-.1-.6.3-1.1.9-1.1z"/></svg>Eat</button>
+    <button class="tab" id="tab-train" onclick="switchTab('train')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="0" y="2.5" width="24" height="1.7" rx=".85"/><rect x="2" y="-.3" width="2.9" height="7.3" rx="1.3"/><rect x="19.1" y="-.3" width="2.9" height="7.3" rx="1.3"/><circle cx="12" cy="7.9" r="2.5"/><path d="M6.9 3.9l1.4 7.3M17.1 3.9l-1.4 7.3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/><path d="M8 11.3c2.6.9 5.4.9 8 0 .3 1.9-.5 3.3-.8 5.6H8.8c-.3-2.3-1.1-3.7-.8-5.6z"/><path d="M10.3 16.7L8.5 22.6M13.7 16.7l1.8 5.9" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"/></svg>Train</button>
+    <button class="tab" id="tab-progress" onclick="switchTab('progress')"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.8" y="16.2" width="5.4" height="6.4" rx="2"/><rect x="9.3" y="13" width="5.4" height="9.6" rx="2"/><rect x="16.8" y="9.8" width="5.4" height="12.8" rx="2"/><path d="M2.6 11.3L8.6 6.3l4 2.6 7-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/><path d="M15.7 1.2h5.7c.4 0 .7.3.7.7v5.7z"/></svg>Progress</button>
+    </div>
+  </div>
+  <div id="ramnav"></div>
+</div>
+
+<div id="sheetbg" onclick="closeBurn();closeManual();"></div>
+<div class="sheet" id="burnsheet"><div class="sheet-in" id="burn-body"></div></div>
+<div class="sheet" id="mansheet"><div class="sheet-in" id="man-body"></div></div>
+
+<div id="scan" data-mode="meal">
+  <video id="scan-video" playsinline muted autoplay></video>
+  <img id="scan-prev" alt="">
+  <div class="sc-shade"></div>
+  <div class="sc-top">
+    <button class="sc-btn" onclick="closeScan()" aria-label="Close">✕</button>
+    <div class="sc-title">Meal Scanner</div>
+    <button class="sc-btn" id="scan-torch" hidden onclick="scanTorch()" aria-label="Flash">⚡</button>
+  </div>
+  <div class="sc-frame" id="scan-frame">
+    <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
+    <div class="line"></div>
+  </div>
+  <div class="sc-hint" id="scan-hint">Point at your plate, from above</div>
+  <div id="scan-pct"></div>
+  <div class="sc-bottom">
+    <div class="sc-modes" id="scan-modes"></div>
+    <div class="sc-ctrl">
+      <button class="sc-side" onclick="pickPhoto(false)" aria-label="Choose from photos">🖼</button>
+      <button class="sc-shut" id="scan-shut" onclick="scanShoot()" aria-label="Scan"><i></i></button>
+      <button class="sc-side" onclick="scanTypeCode()" aria-label="Type a barcode number" id="scan-typebtn">123</button>
+    </div>
+    <div class="sc-code" id="scan-code" hidden>
+      <input id="scan-code-in" inputmode="numeric" placeholder="Number under the barcode" aria-label="Barcode number"
+        onkeydown="if(event.key==='Enter')scanCodeGo()"><button onclick="scanCodeGo()">Find</button>
+    </div>
+    <div class="sc-left" id="scan-left"></div>
+    <div class="sc-tips">From above · the whole plate in view · a spoon beside it for size</div>
+    <div id="scan-err"></div>
+  </div>
+  <div class="sheet" id="scan-sheet"></div>
+</div>
+
+
+<div id="sharemodal">
+  <div class="share-in">
+    <div class="share-top"><div class="share-h">Share</div><button class="share-x" aria-label="Close" onclick="closeShare()">✕</button></div>
+    <div class="share-wrap"><img id="share-img" alt="HITFAT+ summary"><div id="share-load">Making your card…</div></div>
+    <canvas id="share-canvas" width="1080" height="1920" style="display:none;"></canvas>
+    <div class="share-btns">
+      <button class="bigbtn" onclick="shareImage()">Share to Story</button>
+      <button class="bigbtn sec" onclick="saveShare()">Save Image</button>
+    </div>
+    <div class="share-f">Or press and hold the card to save it.</div>
+  </div>
+</div>
+
+<div id="play" onclick="plTap(event)">
+  <div class="pl-fill"></div>
+  <iframe id="pl-video" allow="autoplay; picture-in-picture" frameborder="0"></iframe>
+    <iframe id="pl-video2" allow="autoplay; picture-in-picture" frameborder="0" aria-hidden="true"></iframe>
+  <div class="pl-poster" id="pl-poster"></div>
+  <div class="pl-load" id="pl-load" onclick="plLoadTap(event)"><i></i>Loading the video…</div>
+  <video id="pl-cam" autoplay playsinline muted></video>
+  <div class="nofilm" id="pl-nofilm" style="display:none;">
+    <div><div class="e"><svg class="gly" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg></div><div class="t">Clip coming soon</div>
+    <div class="m" id="pl-nofilm-m"></div></div>
+  </div>
+  <div class="pl-scrim"></div>
+  <div class="pl-vig"></div>
+
+  <div class="pl-top">
+    <button class="pl-x" onclick="plClose()">✕</button>
+    <div class="pl-hd"><div class="pl-pill" id="pl-pill"></div></div>
+    <button class="pl-ic pl-rot" id="pl-rot" onclick="plRotate()" title="Landscape" aria-label="Landscape"><svg class="gly" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 4.5h3M14 19.5h3"/></svg></button>
+    <button class="pl-ic" id="pl-sndb" onclick="coPanel()" title="Sound" aria-label="Coach voice and music"><svg class="gly" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><span class="pl-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+    <button class="pl-ic" id="pl-mode" onclick="plToggleMode()" title="Switch view"><svg class="gly" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10v17H7z"/><path d="M10 7l4-2M10 11l5-3"/></svg></button>
+    <button class="pl-ic" id="pl-camhide" onclick="plToggleCam()" title="Hide camera"><svg class="gly" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 5.5H15L17 8h3v11h-1.5M6.5 19H4V8h2.5"/><path d="M14.3 14.8a3.4 3.4 0 0 1-4.9-4.6"/></svg></button>
+  </div>
+  <div class="pl-dot" id="pl-camdot"></div>
+
+    <div class="pl-mid">
+    <button class="pl-skip" onclick="plAdjust(10)" aria-label="Back 10 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 12.4a7.5 7.5 0 1 0 2.3-5.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M6.6 3.2v3.9h3.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text x="12.2" y="15.4" text-anchor="middle" font-size="7" font-weight="700" fill="currentColor" font-family="system-ui,sans-serif">10</text></svg></button>
+    <button class="pl-go" id="pl-play" onclick="plToggle()" aria-label="Play"></button>
+    <button class="pl-skip" onclick="plAdjust(-10)" aria-label="Forward 10 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 12.4a7.5 7.5 0 1 1-2.3-5.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M17.4 3.2v3.9h-3.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text x="11.8" y="15.4" text-anchor="middle" font-size="7" font-weight="700" fill="currentColor" font-family="system-ui,sans-serif">10</text></svg></button>
+  </div>
+
+  <div class="pl-head">
+        <div class="pl-hrow"><span class="pl-ph" id="pl-ph">Work</span><span class="pl-mv" id="pl-mv"></span><span class="pl-tot" id="pl-tot"></span></div>
+    <div class="pl-segs" id="pl-segs"></div>
+        <div class="pl-learn" id="pl-learn"></div>
+    <div class="pl-sub" id="pl-sub"></div>
+  </div>
+
+  <div class="pl-bot">
+    <div class="pl-stats">
+      <div class="pl-stat pl-tm"><svg class="pl-ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="54"/><circle class="fg" id="pl-ringp" cx="60" cy="60" r="54"/></svg><b class="pl-clock" id="pl-clock">0:45</b></div>
+            <div class="pl-info">
+        <div class="pl-name" id="pl-name"></div>
+        <div class="pl-next" id="pl-next"></div>
+        <div class="pl-kc"><svg class="gly" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4 6 6.5 6 10.5A6 6 0 0 1 6 13.5C6 10 8 8 9 6c.5 2 1.5 3 3 3-1-2-.8-4 0-6z"/></svg><b id="pl-kcal">0</b> kcal<img class="pl-m2f" id="pl-m2f" alt="MAK2FIT 30"></div>
+      </div>
+    </div>
+    <div class="pl-tl">
+      <button class="pl-sm" onclick="plPrev()" aria-label="Previous exercise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 5.5l-9 6.5 9 6.5z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      <div class="pl-bar"><span id="pl-el">0:00</span><div class="pl-track"><i id="pl-fill"></i></div><span id="pl-rem">−0:45</span></div>
+      <button class="pl-sm pl-s10" onclick="plAdjust(10)" aria-label="Back 10 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 12.4a7.5 7.5 0 1 0 2.3-5.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M6.6 3.2v3.9h3.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text x="12.2" y="15.4" text-anchor="middle" font-size="7" font-weight="700" fill="currentColor" font-family="system-ui,sans-serif">10</text></svg></button>
+      <button class="pl-go pl-go2" id="pl-play2" onclick="plToggle()" aria-label="Pause"></button>
+      <button class="pl-sm pl-s10" onclick="plAdjust(-10)" aria-label="Forward 10 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 12.4a7.5 7.5 0 1 1-2.3-5.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M17.4 3.2v3.9h-3.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text x="11.8" y="15.4" text-anchor="middle" font-size="7" font-weight="700" fill="currentColor" font-family="system-ui,sans-serif">10</text></svg></button>
+      <button class="pl-sm" onclick="plNext(false)" aria-label="Next exercise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 5.5l9 6.5-9 6.5z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+    </div>
+  </div>
+
+    <div class="pl-ov" id="pl-ready">
+    <button class="pl-x rdx" aria-label="Close" onclick="plClose()">✕</button>
+    <div class="rdwrap">
+      <div class="rdk">Ready?</div>
+      <div class="rdt" id="pl-rdt">Workout</div>
+      <div class="rdm" id="pl-rdm"></div>
+      <div class="rds" id="pl-rds">Choose Your View</div>
+      <div class="pl-modes" id="pl-modes"></div>
+      <button class="bigbtn" id="pl-rdgo" onclick="plBegin()">Let's Go</button>
+      <button class="pl-rdsnd" id="pl-rdsnd" onclick="coPanel()"></button>
+      <button class="pl-rdtv" id="pl-rdtv" onclick="tvOpen()"></button>
+      <div class="pl-busy" id="pl-rdbusy">
+        <button class="bigbtn" style="margin:0;" onclick="plRetryCam()">Retry Camera</button>
+        <button class="bigbtn sec" style="margin:0;" onclick="plNoCam()">Train Without It</button>
+      </div>
+      <div class="rdf" id="pl-rdf"></div>
+    </div>
+  </div>
+
+    <div class="pl-ov pl-gr" id="pl-cd">
+    <div class="cdring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88" fill="none" stroke-width="12"/><g id="pl-cdarc"></g></svg>
+      <div class="cdn" id="pl-cdn">5</div></div>
+    <div class="cdk">Get ready!</div>
+    <div class="cdx" id="pl-cdx"></div>
+  </div>
+
+    <div class="pl-ov pl-gr" id="pl-rest">
+    <div class="rtop"><span class="rph">Rest</span><span class="rtot" id="pl-resttot"></span></div>
+    <div class="rring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88" fill="none" stroke-width="12"/><g id="pl-restarc"></g></svg>
+      <div class="rin"><div class="rn" id="pl-restn">20</div></div></div>
+    <div class="rk">Rest</div>
+    <div class="rnext"><div class="rnk">→ Up next</div><div class="rnn" id="pl-restnext"></div><div class="rnm" id="pl-restmeta"></div><div class="rtip" id="pl-resttip"></div></div>
+    <div class="rbtns"><button class="rplus" onclick="plRestAdd(20)">+20s</button><button class="rs" onclick="plSkipRest()">Skip</button></div>
+  </div>
+
+    <div class="pl-ov" id="pl-why">
+    <div class="wwrap">
+      <div class="wt">Ending early?</div>
+      <div class="ws">Nice work so far! Why are you stopping?</div>
+      <div class="wopts" id="pl-whyopts"></div>
+      <button class="wkeep" onclick="plWhyKeep()">Keep going</button>
+    </div>
+  </div>
+
+    <div class="pl-ov" id="pl-done">
+    <div class="dwrap">
+            <div class="dbara" id="pl-dn-bara"></div>
+      <div class="dk">Workout Complete</div>
+      <div class="dn" id="pl-dn-name">Workout</div>
+      <div class="dd" id="pl-dn-date"></div>
+      <div class="dscore" id="pl-dn-score"></div>
+      <div class="dgrid">
+        <div><span>Time</span><b class="hc-days" id="pl-dn-min">0</b><i>MIN</i></div>
+        <div><span>Burned</span><b class="hc-mins" id="pl-dn-kcal">0</b><i>KCAL</i></div>
+        <div><span>Moves</span><b class="hc-cons" id="pl-dn-ex">0</b><i>× <span id="pl-dn-rnd">0</span> <span id="pl-dn-ru">ROUNDS</span></i></div>
+        <div><span>Streak</span><b class="hc-streak" id="pl-dn-streak">0</b><i id="pl-dn-streak-u">DAYS</i></div>
+      </div>
+      <div class="dfeel" id="pl-dn-feel"></div>
+      <div class="dweek" id="pl-dn-week"></div>
+      <div class="dbtns"><button class="dshare" onclick="openShare('workout')">Share</button>
+      <button class="bigbtn" onclick="plClose()">Done</button></div>
+    </div>
+  </div>
+</div>
+
+<div id="cpm"><div class="cp-in" id="cp-body"></div></div>
+<div id="mpm"><div class="cp-in" id="mp-body"></div></div>
+<div id="fqm"><div class="cp-in" id="fq-body"></div></div>
+<div id="pwm"><div class="pw-in" id="pw-body"></div></div>
+<div id="scc" class="scc" style="display:none;"></div>
+<div id="scb" class="scb"></div>
+
+<div id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" crossorigin="anonymous"></script>
+<script src="/assets/app-8406e915ab.js" onerror="hfAgain(this.src)"></script>
+
+</body></html>

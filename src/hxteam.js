@@ -211,10 +211,11 @@ function hxtOpenAs(k,sc){
 }
 function hxtClose(){
   hxtStop(); hxtRun=null; var e=$('hxt'); if(e){ e.className=''; e.innerHTML=''; }
-  hxtK=HXT_KINDS.hx;
+  var rl=hxtK===HXT_KINDS.rl; hxtK=HXT_KINDS.hx;
   document.documentElement.classList.remove('hxt-on');
   try{ if(typeof ruPaintTheme==='function') ruPaintTheme(false); }catch(x){}
   if(typeof renderHome==='function' && $('home') && $('home').style.display!=='none') renderHome();
+  if(rl && typeof rlLeft==='function') rlLeft();
 }
 function hxtGo(sc,a){
   hxtSc=sc; if(sc==='wk') hxtSel=a||hxtSel; if(sc==='join' && !hxtTmp) hxtTmp={race:hxtD().race||hxtK.race0()};
