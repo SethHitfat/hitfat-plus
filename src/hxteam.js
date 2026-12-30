@@ -19,7 +19,7 @@ var HXT_KINDS={hx:{id:HXT_ID,cls:'',dir:'hxt',name:'Race Team',short:'HYROX',liv
   d:function(){ var p=HF.data.prefs; return p.hxt && typeof p.hxt==='object' ? p.hxt : (p.hxt={}); },
   weeks:function(){ return hxWeeks(hxtDef()); },lvN:function(){ var l=hxLevel(); return l==='OPEN'?'Open':l==='PRO'?'Pro':l; },
   race0:function(){ return ramAdd(hxtNow(),39); },sync:function(){ hxSync(hxtDef()); },
-  tabs:[['today','Today'],['plan','Plan'],['team','Team']],raceCue:'Mula perlahan dari yang awak rasa. Simpan tenaga untuk wall ball.'}};
+  tabs:[['today','Today'],['plan','Plan'],['team','Team']],raceCue:'Mulakan lebih perlahan daripada yang anda rasa perlu. Simpan tenaga untuk wall ball.'}};
 var hxtK=HXT_KINDS.hx;
 function hxtAs(k,fn){ var o=hxtK; hxtK=HXT_KINDS[k]; try{ return fn(); } finally{ hxtK=o; } }
 function hxtWeeks(){ return hxtK.weeks(); }
@@ -28,14 +28,14 @@ function hxtOn(){ return hxtK.live() || (typeof ramTester==='function' && ramTes
 
 /* ── the stations: what the board calls them, the picture, HITFAT's own clip and what the coach says ── */
 var HXT_ST=[
-  ['ski',/\bski\b/i,'SkiErg','ski','1183284106',['Tarik guna badan, bukan tangan sahaja.','Lutut lembut, rentak yang sama.']],
-  ['push',/sled (push|sprint)/i,'Sled Push','sled','1183284247',['Pinggul rendah, langkah pendek.','Jangan berhenti. Susah nak gerak semula.']],
+  ['ski',/\bski\b/i,'SkiErg','ski','1183284106',['Tarik menggunakan badan, bukan tangan sahaja.','Lutut lembut, rentak yang sama.']],
+  ['push',/sled (push|sprint)/i,'Sled Push','sled','1183284247',['Pinggul rendah, langkah pendek.','Jangan berhenti. Sukar untuk bergerak semula.']],
   ['pull',/sled pull/i,'Sled Pull','pull','1185408273',['Duduk rendah, tarik guna berat badan.','Jaga tali, jangan sampai terpijak.']],
-  ['bbj',/burpee broad/i,'Burpee Broad Jump','turf','1185408651',['Lompat ikut kemampuan, bukan sejauh boleh.','Rentak perlahan yang tak berhenti.']],
+  ['bbj',/burpee broad/i,'Burpee Broad Jump','turf','1185408651',['Lompat mengikut kemampuan, bukan sejauh mungkin.','Rentak perlahan yang tak berhenti.']],
   ['farmer',/farmer|loaded carry/i,'Farmer Carry','kb','1185408630',['Bahu ke bawah, pandang depan.','Langkah kecil dan laju.']],
   ['bag',/sandbag/i,'Sandbag Lunges','bag','1185408627',['Lutut belakang sentuh lantai.','Dada tegak, nafas setiap langkah.']],
-  ['wall',/wall ball/i,'Wall Balls','ball','1185408619',['Tarik nafas di bawah, lepas masa baling.','Rehat sebelum terpaksa rehat.']],
-  ['trx',/\b(ring|trx)\b/i,'Ring / TRX Row','turf','',['Badan lurus macam papan.','Tarik dada ke tangan.']],
+  ['wall',/wall ball/i,'Wall Balls','ball','1185408619',['Tarik nafas di bawah, hembus semasa membaling.','Rehat sebelum terpaksa rehat.']],
+  ['trx',/\b(ring|trx)\b/i,'Ring / TRX Row','turf','',['Badan lurus seperti papan.','Tarik dada ke tangan.']],
   ['rdl',/romanian|rdl/i,'Romanian Deadlift','db','1187991614',['Tolak pinggul ke belakang.','Belakang rata sepanjang masa.']],
   ['bdl',/deadlift/i,'KB Deadlift','kb','1187589190',['Dada tegak, tolak lantai dengan kaki.','Belakang rata, perut ketat.']],
   ['kbs',/\bkbs\b|swing/i,'KB Swing','kb','1218622531',['Kuasa dari pinggul, bukan bahu.','Kemam punggung di atas.']],
@@ -45,7 +45,7 @@ var HXT_ST=[
   ['thr',/thruster/i,'DB Thruster','db','1187991590',['Squat dalam, terus tolak ke atas.','Nafas di atas.']],
   ['snatch',/snatch/i,'Alt DB Snatch','db','',['Satu tarikan, lantai ke atas kepala.','Tukar tangan di bawah.']],
   ['clean',/hang clean/i,'DB Hang Clean','db','',['Lompat kecil, tangkap di bahu.','Siku laju ke depan.']],
-  ['ppress',/push press/i,'DB Push Press','db','',['Lutut lentur sikit, tolak guna kaki.','Perut ketat di atas.']],
+  ['ppress',/push press/i,'DB Push Press','db','',['Lutut lentur sedikit, tolak dengan kaki.','Perut ketat di atas.']],
   ['spress',/shoulder press/i,'DB Shoulder Press','db','1218622538',['Rusuk ke bawah, jangan lentik pinggang.','Tolak lurus ke atas.']],
   ['bench',/bench press/i,'Bench Press','db','1188118455',['Kaki rapat ke lantai.','Turun perlahan, tolak kuat.']],
   ['devil',/devil/i,'Devils Press','db','',['Dada ke lantai, terus ke atas kepala.','Guna pinggul untuk angkat.']],
@@ -56,19 +56,19 @@ var HXT_ST=[
   ['chin',/chin up/i,'Chin Ups','turf','',['Tarik dada ke palang.','Turun sampai tangan lurus.']],
   ['wwalk',/wall walk/i,'Wall Walks','turf','',['Perut ketat, langkah kecil.','Jangan lentik pinggang.']],
   ['kpush',/knee.*push up/i,'Push Ups','turf','1183277738',['Lutut di lantai, badan lurus.','Turunkan dada perlahan.']],
-  ['pushup',/push up/i,'Push Ups','turf','1183253182',['Badan lurus macam papan.','Pecahkan set awal, jangan sampai gagal.']],
+  ['pushup',/push up/i,'Push Ups','turf','1183253182',['Badan lurus seperti papan.','Pecahkan set awal, jangan sampai gagal.']],
   ['box',/box (step|jump)/i,'Burpee Box','turf','',['Pijak penuh atas kotak.','Turun satu kaki, jaga lutut.']],
   ['brow',/burpee over row/i,'Burpee Over Rower','row','',['Lompat rendah, jimat tenaga.','Terus sambung.']],
-  ['burpee',/burpee/i,'Burpees','turf','1183253168',['Rentak yang sama dari mula.','Nafas masa berdiri.']],
+  ['burpee',/burpee/i,'Burpees','turf','1183253168',['Rentak yang sama dari mula.','Hembus nafas semasa berdiri.']],
   ['plank',/plank/i,'Plank','turf','1183253120',['Punggung ketat, pinggang rata.','Nafas macam biasa.']],
   ['dbug',/dead bug/i,'Dead Bug','turf','',['Pinggang rapat ke lantai.','Gerak perlahan.']],
-  ['bike',/bike/i,'Bike','bike','',['Tolak dan tarik dengan tangan.','Cari rentak, jangan pecut di awal.']],
-  ['row',/\brow\b/i,'Row','row','1183288160',['Kaki dulu, lepas tu belakang, akhir tangan.','Tarikan panjang, bukan laju.']],
+  ['bike',/bike/i,'Bike','bike','',['Tolak dan tarik dengan tangan.','Cari rentak, jangan memecut di awal.']],
+  ['row',/\brow\b/i,'Row','row','1183288160',['Kaki dahulu, kemudian belakang, akhirnya tangan.','Tarikan panjang, bukan laju.']],
   ['run',/\brun|stride|pickup|\d ?m (hard|max|steady|build|brisk)/i,'Run','run','',['Bahu santai, langkah pendek.','Mula perlahan, habis kuat.']],
-  ['mach',/machine/i,'Machine','bike','',['Rentak yang boleh awak kekalkan.','Bahu santai.']]
+  ['mach',/machine/i,'Machine','bike','',['Rentak yang boleh anda kekalkan.','Bahu santai.']]
 ];
 var HXT_X={}; HXT_ST.forEach(function(x){ HXT_X[x[0]]={k:x[0],n:x[2],img:x[3],v:x[4],cue:x[5]}; });
-var HXT_BOARD={k:'board',n:'',img:'room',v:'',cue:['Ikut papan putih coach.','Kemas dulu, laju kemudian.']};
+var HXT_BOARD={k:'board',n:'',img:'room',v:'',cue:['Ikut papan putih coach.','Teknik dahulu, kelajuan kemudian.']};
 function hxtStation(t){ for(var i=0;i<HXT_ST.length;i++) if(HXT_ST[i][1].test(t)) return HXT_X[HXT_ST[i][0]]; return null; }
 function hxtSt(k){ return HXT_X[k]||HXT_BOARD; }
 
@@ -262,7 +262,7 @@ function hxtTodayHTML(){
   return h+hxtBub(hxtBl(w.block));
 }
 function hxtShort(m){ return ({ski:'Ski',push:'Sled push',pull:'Sled pull',bbj:'Broad jump',farmer:'Farmer',bag:'Sandbag',wall:'Wall balls',kbs:'Swing',bdl:'Deadlift',lunge:'Lunge',run:'Run',row:'Row',bike:'Bike'})[m.s]||hxtSt(m.s).n||m.name; }
-function hxtTodayNone(past){ return '<div class="hxt-none"><h2 class="hxt-w">'+(past?'Race done':hxtK.name)+'</h2><p>'+(past?'Tahniah. Rehat dulu, lepas tu pilih race seterusnya.':'Pilih tahap dan tarikh race dulu.')+'</p><button class="hxt-btn" onclick="hxtGo(\'join\')">'+(past?'Pick next race':'Start')+'</button></div>'; }
+function hxtTodayNone(past){ return '<div class="hxt-none"><h2 class="hxt-w">'+(past?'Race done':hxtK.name)+'</h2><p>'+(past?'Tahniah. Ambil rehat, kemudian pilih race seterusnya.':'Pilih tahap dan tarikh race anda dahulu.')+'</p><button class="hxt-btn" onclick="hxtGo(\'join\')">'+(past?'Pick next race':'Start')+'</button></div>'; }
 function hxtCard(c){ return '<div class="hxt-card '+(c.cls||'')+'"'+(c.go?' onclick="'+c.go+'" role="button" tabindex="0"':'')+' style="background-image:url(\''+hxtImg(c.img)+'\')"><div class="hxt-tags"><span class="y">'+c.tag+'</span>'+(c.tag2?'<span>'+hesc(c.tag2)+'</span>':'')+'</div><div class="hxt-ct"><b class="hxt-w">'+c.t+'</b><div><span>'+hesc(c.m)+'</span>'+(c.go?'<i class="hxt-go">'+hxtIc(c.ok?'check':'play')+'</i>':'')+'</div></div></div>'; }
 function hxtBub(t,cls){ return t?'<div class="hxt-bub '+(cls||'')+'"><i style="background-image:url(\'/img/p/ram/coach-m.jpg\')"></i><p><b>Coach Seth</b>'+hesc(t)+'</p></div>':''; }
 
@@ -330,7 +330,7 @@ function hxtResume(){
 function hxtAskBack(){
   var o=hxtKept(hxtK.cls||'hx'), S, n, i, d; if(!o) return; S=hxtSteps(o.x.txt); n=S.filter(function(q){ return q.k!=='rest'; }).length; i=S.slice(0,o.i+1).filter(function(q){ return q.k!=='rest'; }).length;
   d=document.createElement('div'); d.className='hxt-ask'; d.setAttribute('role','dialog'); d.setAttribute('aria-label','Resume workout');
-  d.innerHTML='<div><b class="hxt-w">'+(o.i>=o.n?'Save your workout?':'Resume workout?')+'</b><p>'+hesc(o.x.t)+(o.i>=o.n?' dah habis, '+hxtClk(Math.floor(o.el))+', tapi belum disimpan.':', bahagian '+Math.max(1,i)+' daripada '+n+'. '+(hxtOn1(o)?'Jam terus berjalan masa app tertutup.':'Jam berhenti di '+hxtClk(Math.floor(o.el))+'.'))+'</p><button class="hxt-btn" onclick="this.parentNode.parentNode.remove();hxtResume()">'+(o.i>=o.n?'See result':'Resume')+'</button><button class="hxt-btn gh" onclick="this.parentNode.parentNode.remove();hxtDrop()">Delete it</button></div>';
+  d.innerHTML='<div><b class="hxt-w">'+(o.i>=o.n?'Save your workout?':'Resume workout?')+'</b><p>'+hesc(o.x.t)+(o.i>=o.n?' sudah selesai, '+hxtClk(Math.floor(o.el))+', tetapi belum disimpan.':', bahagian '+Math.max(1,i)+' daripada '+n+'. '+(hxtOn1(o)?'Jam terus berjalan semasa app ditutup.':'Jam berhenti di '+hxtClk(Math.floor(o.el))+'.'))+'</p><button class="hxt-btn" onclick="this.parentNode.parentNode.remove();hxtResume()">'+(o.i>=o.n?'See result':'Resume')+'</button><button class="hxt-btn gh" onclick="this.parentNode.parentNode.remove();hxtDrop()">Delete it</button></div>';
   hxtEl().appendChild(d);
 }
 if(typeof document!=='undefined' && document.addEventListener) document.addEventListener('visibilitychange',function(){ if(!hxtRun) return; if(document.hidden) hxtKeep(); else { hxtWake(); hxtTick(); } });
@@ -369,7 +369,7 @@ function hxtStep(at){
   if(s.k==='rest'){
     n=R.S[R.i+1]; if(n) hxtShow(n.m?n.m.s:n.mv[0].s);
     s.left=s.every?Math.max(0,s.every-(R.s0-R.ev)/1000):s.sec;
-    h='<i class="hxt-k">Rest</i><h1 class="hxt-w" id="hxt-rest">'+(s.left?hxtClk(s.left):'Rest')+'</h1><p class="hxt-am">'+(s.left?'Tarik nafas. Seterusnya:':'Ambil masa awak. Seterusnya:')+' <b>'+hesc(hxtNxt(R.i))+'</b></p><button class="hxt-btn gh" onclick="hxtNext()">'+(s.left?'Skip rest':'I\'m ready')+'</button>';
+    h='<i class="hxt-k">Rest</i><h1 class="hxt-w" id="hxt-rest">'+(s.left?hxtClk(s.left):'Rest')+'</h1><p class="hxt-am">'+(s.left?'Tarik nafas. Seterusnya:':'Ambil masa anda. Seterusnya:')+' <b>'+hesc(hxtNxt(R.i))+'</b></p><button class="hxt-btn gh" onclick="hxtNext()">'+(s.left?'Skip rest':'I\'m ready')+'</button>';
     if(s.every && !s.left){ hxtNext(1); return; }
     if(s.tr) h='<i class="hxt-k">Transition</i><h1 class="hxt-w tr" id="hxt-lap">0:00</h1><p class="hxt-am">Seterusnya: <b>'+hesc(hxtNxt(R.i))+'</b></p><button class="hxt-btn" onclick="hxtNext()">Start Next</button>';
   } else if(s.k==='amrap'){
@@ -421,7 +421,7 @@ function hxtNext(auto){
 }
 function hxtQuit(){
   var R=hxtRun; if(!R) return; if(!R.pz) hxtPause();
-  var d=document.createElement('div'); d.className='hxt-ask'; d.innerHTML='<div><b class="hxt-w">End workout?</b><p>Belum siap lagi. Masa ni tak akan disimpan.</p><button class="hxt-btn" onclick="this.parentNode.parentNode.remove();hxtPause()">Keep going</button><button class="hxt-btn gh" onclick="hxtEnd()">End</button></div>';
+  var d=document.createElement('div'); d.className='hxt-ask'; d.innerHTML='<div><b class="hxt-w">End workout?</b><p>Workout belum selesai. Masa ini tidak akan disimpan.</p><button class="hxt-btn" onclick="this.parentNode.parentNode.remove();hxtPause()">Keep going</button><button class="hxt-btn gh" onclick="hxtEnd()">End</button></div>';
   $('hxt').appendChild(d);
 }
 function hxtEnd(){ hxtDrop(); hxtStop(); hxtRun=null; hxtOut(); }
@@ -441,7 +441,7 @@ function hxtDoneHTML(){
   if(sum) h+='<section class="hxt-bx"><h2>Rounds</h2><div class="hxt-rl">'+r.rds.map(function(n,i){ return '<div><b class="hxt-w">'+n+'</b><span>'+(r.rds.length>1?'Block '+(i+1):'rounds')+'</span></div>'; }).join('')+'</div></section>';
   if(hxtK.done) h+=hxtK.done(r);
   if(L.length && !r.x.sim) h+='<section class="hxt-bx"><h2>'+(r.laps>L.length?'Average per station':'Time per station')+'</h2>'+L.map(function(l){ return '<div class="hxt-br"><span>'+hesc(l.n)+'</span><i><u style="width:'+Math.max(4,Math.round(l.a/mx*100))+'%"></u></i><b>'+hxtClk(l.a)+'</b></div>'; }).join('')+'</section>';
-  return h+hxtBub('Kerja bagus. Minum, jalan perlahan 5 minit, baru duduk.')+'<div class="hxt-ft two"><button class="hxt-btn" onclick="hxtSave(1)">Save &amp; share'+(hxtK.share?'':' with Team')+'</button><button class="hxt-btn gh" onclick="hxtSave(0)">Save</button><button class="hxt-tx" onclick="hxtDrop();hxtOut()">Don\'t save</button></div>';
+  return h+hxtBub('Syabas. Minum air dan berjalan perlahan selama 5 minit sebelum duduk.')+'<div class="hxt-ft two"><button class="hxt-btn" onclick="hxtSave(1)">Save &amp; share'+(hxtK.share?'':' with Team')+'</button><button class="hxt-btn gh" onclick="hxtSave(0)">Save</button><button class="hxt-tx" onclick="hxtDrop();hxtOut()">Don\'t save</button></div>';
 }
 function hxtSave(share){
   var r=hxtRes; if(!r) return;
