@@ -299,7 +299,8 @@ function rlWkHTML(){
     '<div class="hxt-wh"><i class="hxt-k">Week '+(x.w+1)+' · Day '+(x.d+1)+' · '+hesc(x.block)+'</i><h1 class="hxt-w">'+x.t.replace(' ','<br>')+'</h1></div>';
   h+='<section class="rl-if"><p>'+rlGi('clock')+'<b>About '+rlMin(x)+' min</b><span>'+rlLvN()+'</span></p><ul>'+K.map(function(k){ return '<li>'+rlGi(k[0])+hesc(k[1])+'</li>'; }).join('')+'</ul></section>';
   if(s) h+='<div class="hxt-dn">'+hxtIc('check')+'<span>Done '+ramNice(String(s.date).slice(0,10))+'</span><b>'+hesc(s.res||'')+'</b></div>';
-  h+='<div class="rl-ac2"><button class="hxt-btn gh" onclick="rlDone()">'+(s?'Undo complete':'Mark as Complete')+'</button><button class="hxt-btn gh" onclick="rlWall()">'+rlGi('full')+'Whiteboard</button></div>';
+  h+=rlpCard(x)+'<div class="rl-ac2"><button class="hxt-btn gh" onclick="rlDone()">'+(s?'Undo complete':'Mark as Complete')+'</button><button class="hxt-btn gh" onclick="rlWall()">'+rlGi('full')+'Whiteboard</button></div>';
+  if(s) h+=rlpHTML(x,s);
   h+='<div class="rl-acc wk">'+sec('Warm up',race?5:10,rlLi(race?RL_WARM.slice(0,3):RL_WARM));
   B.forEach(function(b,i){ h+=sec(b.h||(B.length>1?'Part '+(i+1):'The work'),rlBlkMin(b),'<p>'+(b.n>1?b.n+' rounds'+(b.rest?' · '+hxtClk(b.rest)+' rest between rounds':''):x.test?'Without stopping, for time':'Once through')+(b.gap?' · then rest '+hxtClk(b.gap):'')+'</p><div class="hxt-bk">'+b.mv.map(rlMv).join('')+'</div>',1); });
   h+=sec('Cool down',5,rlLi(RL_COOL))+'</div>'+hxtBub(x.notes,'nt');
@@ -318,6 +319,89 @@ function rlWall(){
   e.innerHTML='<header><b class="hxt-w">'+hesc(x.t)+'</b><button class="hxt-ic" aria-label="Close whiteboard" onclick="this.parentNode.parentNode.remove()">'+hxtIc('x')+'</button></header><div>'+x.txt.map(function(b,i){
     return '<section><h2>'+(b.h?b.h+' · ':x.txt.length>1?'Part '+(i+1)+' · ':'')+(b.n>1?b.n+' rounds':'For time')+'</h2>'+b.mv.map(function(m){ return '<p><b>'+hesc(m.amt)+'</b> '+hesc(m.name)+(m.load?' <i>'+hesc(m.load)+'</i>':'')+'</p>'; }).join('')+(b.rest&&b.n>1?'<h3>Rest '+hxtClk(b.rest)+'</h3>':'')+(b.gap?'<h3>Then rest '+hxtClk(b.gap)+'</h3>':'')+'</section>'; }).join('')+'</div>';
   $('hxt').appendChild(e);
+}
+
+/* ── the race report (30 Dec 2026) ──
+   Half Race (week 4) and Full Race (week 6) keep every station, in race order:
+   HF.data.sessions[key].lp = [[station, seconds, machine, expected seconds], …], .cat = 'L1M'
+   Half Race: each station against RL_YARD/rlSecs, scaled to the member's own total, so it says where
+   THEIR time went and never how they rank. Full Race: against twice their Half Race (it is exactly half
+   the amount at the same load), and only where category and machine are the same. */
+var RL_YARD={spp:150};   // 60 m of sled with the turns, seconds; a draft for the coach, like rlSecs
+function rlpIs(x){ return !!(x && x.test && (x.w===3||x.w===5)); }
+/* the ten stations of a session: the Half Race's push and pull are one station */
+function rlpSlots(x){
+  var o=[]; x.txt[0].mv.forEach(function(m,i){
+    var k=m.from||m.s, sled=k==='push'||k==='pull', s=sled?'spp':k, e=!m.from&&sled?RL_YARD.spp/4:!m.from&&k==='spp'?RL_YARD.spp:rlSecs(m), l=o[o.length-1], mc=m.from?m.s:s;
+    if(l && l.s===s){ l.i.push(i); l.e+=e; if(l.mc!==mc) l.mc+='+'+mc; } else o.push({s:s,i:[i],e:e,mc:mc}); });
+  return o;
+}
+function rlpKeep(r){
+  if(!rlpIs(r.x) || !r.lap || r.lap.length!==r.x.txt[0].mv.length) return {};
+  return {cat:rlLv()+rlG(),lp:rlpSlots(r.x).map(function(q){ return [q.s,q.i.reduce(function(a,i){ return a+r.lap[i][1]; },0),q.mc,Math.round(q.e)]; })};
+}
+/* the Half Race as a yardstick for these stations: {station: seconds for the whole amount}, or why not */
+function rlpHalf(cat,mcs){
+  var s=HF.data.sessions[hxKey(RL_ID,3,4)], o={}, n=0; if(!s || !s.lp) return {no:'none'}; if(s.cat!==cat) return {no:'cat'};
+  s.lp.forEach(function(l){ if(mcs[l[0]]===l[2] && l[1]>0){ o[l[0]]=l[1]*2; n++; } });
+  return n<7?{no:'kit'}:{t:o,n:n};
+}
+function rlpMcs(a,k,m){ var o={}; a.forEach(function(q){ o[q[k]]=q[m]; }); return o; }
+/* {self, no, L:[{s,t,e,d}], fix, best}: e = what to compare with, d = seconds over it */
+function rlpRead(w,ses){
+  var H=w===5?rlpHalf(ses.cat,rlpMcs(ses.lp,0,2)):{no:'half'}, self=!!H.t, T=0, E=0, L, S;
+  ses.lp.forEach(function(l){ T+=l[1]; E+=l[3]; });
+  L=ses.lp.map(function(l){ var e=self?H.t[l[0]]:l[3]*T/Math.max(1,E); return {s:l[0],mc:l[2],t:l[1],e:e===undefined?null:Math.round(e),d:e===undefined?null:l[1]-Math.round(e)}; });
+  S=L.filter(function(l){ return l.d!==null; }).sort(function(a,b){ return b.d-a.d; });
+  var fix=S.filter(function(l){ return l.d>0; }).slice(0,3);
+  return {self:self,no:H.no,L:L,fix:fix,best:S.filter(function(l){ return fix.indexOf(l)<0; }).slice(-3).reverse()};
+}
+function rlpN(s){ return s==='spp'?'Sled Push & Pull':hxtSt(s).n; }
+function rlpD(d){ return (d>0?'+':d<0?'−':'')+hxtClk(Math.abs(d)); }
+/* where next week trains it: the first day that has the station itself */
+function rlpNext(w,s){
+  var W=rlWeeks()[w+1], j, has=function(d){ return d.B.some(function(b){ return b.mv.some(function(m){ var k=m.from||m.s; return k===s || (s==='spp'&&(k==='push'||k==='pull')); }); }); }, D='Mon Tue Wed Thu Fri'.split(' ');
+  for(j=0;j<W.days.length;j++) if(W.days[j].k!=='easy' && has(W.days[j])) return {d:j,t:'Beri tumpuan masa '+D[j]+', '+W.days[j].t+'.'};
+  return {d:3,t:'Minggu depan tiada '+rlpN(s)+' khas. Buat bahagian Easy Machine hari Thu di mesin tu.'};
+}
+function rlpHTML(x,ses){
+  if(!rlpIs(x) || !ses || !ses.lp) return '';
+  var r=rlpRead(x.w,ses), f=r.fix[0], h, nx, a=0, b=0;
+  function li(l){ return '<li><b>'+hesc(rlpN(l.s))+'</b><span>'+hxtClk(l.t)+'</span><em'+(l.d<=0?' class="g"':'')+'>'+rlpD(l.d)+'</em></li>'; }
+  h='<section class="hxt-bx rlp"><h2>Race report</h2><p>'+(r.self?'Dibanding dua kali masa Half Race awak.':'Dibanding anggaran HITFAT, dilaraskan ikut jumlah masa awak. Ini tunjuk di mana masa awak pergi, bukan kedudukan awak.'+
+      ({none:' Half Race belum direkod, jadi belum boleh banding dengan diri sendiri.',cat:' Half Race dibuat dalam kategori lain, jadi tak dibandingkan.',kit:' Mesin Half Race banyak berbeza, jadi tak dibandingkan.'}[r.no]||''))+'</p>';
+  if(r.fix.length) h+='<h3>Work on these</h3><ul>'+r.fix.map(li).join('')+'</ul>';
+  if(r.best.length) h+='<h3>Your strongest</h3><ul class="g">'+r.best.map(li).join('')+'</ul>';
+  if(f){ nx=rlpNext(x.w,f.s); h+='<div class="rlp-f"><i class="hxt-k">Focus for week '+(x.w+2)+'</i><b>'+hesc(rlpN(f.s))+'</b><p>'+hesc(nx.t)+' '+hesc(hxtSt(f.mc.split('+')[0]).cue[0])+'</p></div>'; }
+  h+='</section>';
+  if(r.self){
+    r.L.forEach(function(l){ if(l.d!==null){ a+=l.e; b+=l.t; } });
+    h+='<section class="hxt-bx rlp"><h2>Half Race vs Full Race</h2><p>Half Race separuh jumlah, jadi masanya digandakan. Anggaran sahaja: race penuh biasanya lebih perlahan sebab badan dah penat.</p><table><thead><tr><th scope="col">Station</th><th scope="col">Half × 2</th><th scope="col">Full</th><th scope="col">Diff</th></tr></thead><tbody>'+
+      r.L.map(function(l){ return '<tr><th scope="row">'+hesc(rlpN(l.s))+'</th><td>'+(l.d===null?'–':hxtClk(l.e))+'</td><td>'+hxtClk(l.t)+'</td><td'+(l.d<=0&&l.d!==null?' class="g"':'')+'>'+(l.d===null?'–':rlpD(l.d))+'</td></tr>'; }).join('')+
+      '</tbody><tfoot><tr><th scope="row">Total</th><td>'+hxtClk(a)+'</td><td>'+hxtClk(b)+'</td><td'+(b<=a?' class="g"':'')+'>'+rlpD(b-a)+'</td></tr></tfoot></table>'+(r.L.some(function(l){ return l.d===null; })?'<p>Tanda – bermaksud mesin berbeza. Stesen tu tak dikira dalam jumlah.</p>':'')+'</section>';
+  }
+  return h;
+}
+/* racing yourself: the Full Race against the Half Race's pace, live */
+function rlpRef(x){ return x&&x.test&&x.w===5?rlpHalf(rlLv()+rlG(),rlpMcs(rlpSlots(x),'s','mc')):{no:'x'}; }
+function rlpGhost(){ rlD().gh=rlD().gh===0?1:0; HF.save(); hxtGo('wk'); }
+function rlpCard(x){
+  if(!x.test || x.w!==5) return ''; var r=rlpRef(x), on=rlD().gh!==0;
+  return '<div class="rlp-c"><div><b>Race your Half Race</b><span>'+(r.t?'Nampak awal atau lewat berbanding rentak Half Race awak, sepanjang race.':{none:'Rekod Half Race minggu 4 dengan butang Start dulu, baru boleh lawan masa sendiri.',cat:'Half Race awak dalam kategori lain, jadi tak boleh dibandingkan.',kit:'Mesin sekarang banyak berbeza daripada Half Race.'}[r.no])+'</span></div>'+
+    (r.t?'<button role="switch" aria-checked="'+on+'" aria-label="Race your Half Race" onclick="rlpGhost()"><i></i></button>':'')+'</div>';
+}
+/* seconds behind (+) or ahead (−) of the pace. In a station you only fall behind once its time is used up */
+function rlpGap(R,e){
+  var g=0, n=0, t=R.gh.t, cur=R.S[R.i];
+  R.laps.forEach(function(l,i){ var q=t[R.S[i].m.from||R.S[i].m.s]; if(q){ g+=l[1]-q; n++; } });
+  var q=cur&&t[cur.m.from||cur.m.s]; if(q && e>q) g+=e-q;
+  return {g:Math.round(g),n:n,q:q||0};
+}
+function rlpTick(R,e){
+  if(R.gh===undefined) R.gh=rlD().gh===0?{}:rlpRef(R.x);
+  var p=$('hxt-gap'), r; if(!p || !R.gh.t || !R.S[R.i]) return; r=rlpGap(R,e);
+  p.hidden=false; p.className=r.g>0?'b':r.n?'a':'';
+  p.textContent=(r.g>0?hxtClk(r.g)+' behind':r.n?(r.g<0?hxtClk(-r.g)+' ahead':'On pace'):'Half Race pace')+(r.q?' · target '+hxtClk(r.q):'')+(R.i===1&&r.g<-15?' · tahan sikit':'');
 }
 
 /* ── the screens that are Redline's own ── */
@@ -350,7 +434,7 @@ function rlRaceHTML(){
     '<p class="rl-src">Dari redlinefitnessgames.com, disemak 30 Disember 2026. Semak semula sebelum race.</p></section>';
 }
 HXT_KINDS.rl={id:RL_ID,cls:'rl',dir:'rl',name:'Redline Prep',short:'REDLINE',color:'#0A0A0B',live:function(){ return RL_LIVE; },
-  d:rlD,weeks:rlWeeks,lvN:rlLvN,race0:function(){ return RL_DAYS[rlLv()]; },sync:function(){},join:rlJoinHTML,plan:rlPlanHTML,wk:rlWkHTML,first:rlFirst,
+  d:rlD,weeks:rlWeeks,lvN:rlLvN,race0:function(){ return RL_DAYS[rlLv()]; },sync:function(){},join:rlJoinHTML,plan:rlPlanHTML,wk:rlWkHTML,first:rlFirst,extra:rlpKeep,done:function(r){ return rlpHTML(r.x,rlpKeep(r)); },tick:rlpTick,
   tabs:[['today','Today'],['plan','Plan'],['race','Race'],['team','Team']],lead:'Lima hari seminggu. Sempat tiga sahaja? Buat Monday, Tuesday dan Friday.',
   home:'race',raceCue:'Kilometer pertama akan rasa mudah. Tahan diri. Race sebenar bermula di sled.',
   bl:{Base:'Bina asas dulu. Kemas, bukan laju.',Build:'Berat naik, rehat kekal. Cari rentak awak.',Redline:'Dua minggu paling kuat. Tidur dan makan cukup.',Sharpen:'Kurang kerja, kekal laju.',Race:'Minggu race. Ringan dan percaya diri.'},
