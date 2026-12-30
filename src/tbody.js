@@ -6031,6 +6031,32 @@ print("\n── REDLINE PREP (preview) ──");
   HF.data.prefs.rl.sw={ski:'bike',spull:'crow',spp:'plate'}; T=JSON.stringify(rlWeeks()[5].days[4].B); ok("a swapped machine: SkiErg 500 m is BikeErg 1000 m, and no sled is left", T.indexOf('"Bike Erg","amt":"1000 m"')>0 && T.indexOf('Seated Cable Row')>0 && T.indexOf('Plate Push')>0 && T.indexOf('Sled')<0, T); ok("...but The Race stays as the organiser lists it", rlRace()[1][1]==='Ski Erg'); delete HF.data.prefs.rl.sw;
   Object.keys(RL_CAT).forEach(function(c){ HF.data.prefs.rl.lv=c.slice(0,2); HF.data.prefs.rl.g=c.slice(2); rlWeeks().forEach(function(w,i){ w.days.forEach(function(d,j){ var x=hxtDay(i,j), m=rlMin(x); if(!(m>=15&&m<=100) || !d.img || !RL_KN[d.k] || (rlKit(x).length<1)) bad.push(c+' '+x.t+' '+m); hxtSel=x; if(/undefined|NaN/.test(rlWkHTML())) bad.push(c+x.t+' page'); }); }); });
   ok("every session has a picture, a kind, its kit and a sensible length", !bad.length, bad.join(' | '));
+  /* the race report */
+  (function(){
+    var P=HF.data.prefs.rl, k4='rl8-w4-d5', k6='rl8-w6-d5', nx={}, h, r, x, R, sv=hxtK; hxtK=HXT_KINDS.rl; HF.data.sessions={}; delete P.sw; delete P.gh;
+    Object.keys(RL_CAT).forEach(function(c){ P.lv=c.slice(0,2); P.g=c.slice(2); var a=rlpSlots(hxtDay(3,4)), b=rlpSlots(hxtDay(5,4)), hv=hxtDay(3,4).txt[0].mv, fv=hxtDay(5,4).txt[0].mv;
+      if(a.length!==10 || JSON.stringify(a.map(function(q){ return q.s+q.mc; }))!==JSON.stringify(b.map(function(q){ return q.s+q.mc; }))) bad.push(c+' stations');
+      function num(m){ var v=m.amt.replace(' km','000 m').match(/\d+/g).map(Number); return v.reduce(function(p,q){ return p*q; },1); }
+      a.forEach(function(q,i){ if(q.s!=='spp' && (num(hv[q.i[0]])*2!==num(fv[b[i].i[0]]) || hv[q.i[0]].load!==fv[b[i].i[0]].load.replace(' ball',''))) bad.push(c+' '+q.s+' '+hv[q.i[0]].amt+'/'+fv[b[i].i[0]].amt+' '+hv[q.i[0]].load+'/'+fv[b[i].i[0]].load); if(q.s==='spp' && hv[q.i[0]].load!==fv[b[i].i[0]].load) bad.push(c+' sled load'); });
+      [3,5].forEach(function(w){ a.forEach(function(q){ var n=rlpNext(w,q.s); if(!n.t || (n.d===3 && !/^(ski|row)$/.test(q.s))) bad.push(c+' next '+w+q.s); nx[n.d]=1; }); }); });
+    ok("Half Race is half of the Full Race at the same loads, in all six categories; every weak station has a day next week", !bad.length, bad.join(' | '));
+    P.lv='L2'; P.g='M';
+    function run(w,f){ var x=hxtDay(w,4), S=hxtSteps(x.txt).filter(function(s){ return s.k==='st'; }); hxtRes={x:x,t:0,st:[],rds:[],laps:S.length,old:null,lap:S.map(function(s,i){ var t=f(s.m.from||s.m.s,i); return [s.m.s,t,s.m.name]; })}; hxtRes.t=hxtRes.lap.reduce(function(a,l){ return a+l[1]; },0); }
+    run(3,function(s){ return s==='push'||s==='pull'?50:s==='ski'?300:100; }); h=hxtDoneHTML(); ok("the report is on the finish screen, before saving", h.indexOf('Race report')>0 && h.indexOf('anggaran HITFAT')>0 && h.indexOf('vs Full Race')<0);
+    hxtSave(0); r=HF.data.sessions[k4]; ok("ten stations kept, the two sleds as one, with the category", r.lp.length===10 && r.cat==='L2M' && r.lp[5][0]==='spp' && r.lp[5][1]===100 && r.sec===1200 && r.name==='REDLINE · Half Race', JSON.stringify(r));
+    r=rlpRead(3,r); ok("the slow Ski Erg is the first thing to work on", r.fix[0].s==='ski' && r.fix.length===3 && r.best.length===3 && !r.self);
+    run(5,function(s){ return s==='ski'?500:s==='row'?260:s==='bthr'?290:200; }); hxtSave(0); r=rlpRead(5,HF.data.sessions[k6]);
+    ok("Full Race: against twice the Half Race", r.self && r.fix.map(function(l){ return l.s+l.d; }).join()==='bthr90,row60' && r.best[0].s==='ski' && r.best[0].d===-100, JSON.stringify(r));
+    hxtSel=hxtDay(5,4); h=rlWkHTML(); ok("...the table on its page, with the total", h.indexOf('Half Race vs Full Race')>0 && h.indexOf('>+0:50<')>0 && !/undefined|NaN/.test(h), h.slice(h.indexOf('tfoot'),h.indexOf('tfoot')+200));
+    P.g='W'; ok("another category is not compared", rlpRef(hxtDay(5,4)).no==='cat' && rlpRead(5,Object.assign({},HF.data.sessions[k6],{cat:'L2W'})).no==='cat'); P.g='M';
+    P.sw={ski:'bike'}; x=rlpRef(hxtDay(5,4)); ok("a changed machine leaves only its own station out", x.n===9 && !x.t.ski); delete P.sw;
+    x=hxtDay(5,4); R={x:x,S:hxtSteps(x.txt),i:0,laps:[],gh:rlpRef(x)};
+    ok("racing yourself: level until the station's time is used up, then behind", rlpGap(R,199).g===0 && rlpGap(R,212).g===12 && rlpGap(R,0).q===200);
+    R.laps=[['run',180,'Run']]; R.i=1; ok("...a fast kilometre is 20 s ahead, and stays so", rlpGap(R,10).g===-20 && rlpGap(R,630).g===10);
+    ok("...the switch is on the Full Race only, and turns off", rlpCard(x).indexOf('aria-checked="true"')>0 && rlpCard(hxtDay(3,4))==='' && (hxtSel=x,rlpGhost(),rlpCard(x).indexOf('aria-checked="false"')>0));
+    HF.data.sessions={}; ok("no Half Race: it says so, no switch", rlpCard(x).indexOf('Rekod Half Race')>0 && rlpCard(x).indexOf('<button')<0);
+    run(0,function(){ return 60; }); ok("an ordinary session keeps no race laps", JSON.stringify(rlpKeep(hxtRes))==='{}'); hxtRes=null; delete P.gh; hxtK=sv;
+  })();
   ok("REDLINE: every station but the run and the seated sled pull has a clip", rlRace().filter(function(r){ return !rlClips(r[0]).length; }).map(function(r){ return r[0]; }).join()==='run,spull', rlRace().map(function(r){ return r[0]+rlClips(r[0]).length; }).join());
   hxtClose(); ok("closing hands the screens back to HYROX", hxtK===HXT_KINDS.hx);
   HF.email=keepEmail; ramToday=kt; HF.data.sessions=ks; if(kp===undefined) delete HF.data.prefs.rl; else HF.data.prefs.rl=kp;

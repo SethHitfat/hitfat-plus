@@ -292,7 +292,7 @@ function hxtStart(){
   hxtRun={x:x,S:hxtSteps(x.txt),i:0,t0:Date.now(),s0:Date.now(),off:0,laps:[],rd:0,rds:[],pz:0,clip:''};
   hxtSc='run'; hxtEl().innerHTML='<div class="hxt-run"><div class="hxt-rp" id="hxt-rp"></div><div class="hxt-rv" id="hxt-rv"></div><div class="hxt-rs"></div>'+
     '<div class="hxt-rt"><button class="hxt-ic" aria-label="End workout" onclick="hxtQuit()">'+hxtIc('x')+'</button><span class="hxt-pill" id="hxt-rn"></span><button class="hxt-ic" id="hxt-pz" aria-label="Pause" onclick="hxtPause()">'+hxtIc('pause')+'</button></div>'+
-    '<div class="hxt-rc"><b class="hxt-w" id="hxt-clk">0:00</b></div><div class="hxt-rb" id="hxt-rb"></div></div>';
+    '<div class="hxt-rc"><b class="hxt-w" id="hxt-clk">0:00</b><p id="hxt-gap" hidden></p></div><div class="hxt-rb" id="hxt-rb"></div></div>';
   try{ if(navigator.wakeLock) navigator.wakeLock.request('screen').then(function(l){ hxtWl=l; },function(){}); }catch(e){}
   try{ if(typeof hfAC==='function') hfAC(); }catch(e){}
   hxtStep(); hxtTm=setInterval(hxtTick,250);
@@ -344,6 +344,7 @@ function hxtDayN(x){ return 'Week '+(x.w+1)+' · Day '+(x.d+1); }
 function hxtTick(){
   var R=hxtRun; if(!R || !$('hxt-clk')) return; var s=R.S[R.i], e=hxtST(), el; $('hxt-clk').textContent=hxtClk(Math.floor(hxtT())); if(!s) return;
   if((el=$('hxt-lap'))) el.textContent=hxtClk(Math.floor(e));
+  if(hxtK.tick) hxtK.tick(R,e);
   var lim=s.k==='rest'?s.left:s.k==='amrap'?s.sec:0; if(!lim || R.pz) return;
   var left=Math.ceil(lim-e); if((el=$('hxt-rest'))) el.textContent=hxtClk(left);
   if(left<=3 && left>0 && R.bp!==left){ R.bp=left; if(typeof plBeep==='function') plBeep(false); }
@@ -367,19 +368,20 @@ var hxtRes=null;
 function hxtFinish(){
   var R=hxtRun, by={}, o=[]; hxtStop();
   R.laps.forEach(function(l){ var k=l[2]; if(!by[k]) o.push(by[k]={n:k,s:l[0],t:0,c:0}); by[k].t+=l[1]; by[k].c++; });
-  hxtRes={x:R.x,t:Math.round(hxtT()),st:o,rds:R.rds,laps:R.laps.length,old:HF.data.sessions[R.x.key]||null}; hxtRun=null; hxtGo('done');
+  hxtRes={x:R.x,t:Math.round(hxtT()),st:o,rds:R.rds,laps:R.laps.length,lap:R.laps,old:HF.data.sessions[R.x.key]||null}; hxtRun=null; hxtGo('done');
 }
 function hxtDoneHTML(){
   var r=hxtRes, f=hxtFacts(r.x), mx=1, sum=r.rds.reduce(function(a,b){ return a+b; },0), was=r.old&&r.old.sec, h;
   var L=r.st.map(function(s){ return {n:s.n,a:Math.round(s.t/s.c),c:s.c}; }); L.forEach(function(l){ mx=Math.max(mx,l.a); });
   h='<div class="hxt-hero dn" style="background-image:url(\''+hxtImg(f.img)+'\')"></div><div class="hxt-fh"><i class="hxt-k">Workout done</i><h1 class="hxt-w">'+hxtClk(r.t)+'</h1><p>'+hesc(r.x.t)+' · Week '+(r.x.w+1)+' Day '+(r.x.d+1)+(was?' · <b class="y">'+(was>r.t?hxtClk(was-r.t)+' faster than last time':'last time '+hxtClk(was))+'</b>':'')+'</p></div>';
   if(sum) h+='<section class="hxt-bx"><h2>Rounds</h2><div class="hxt-rl">'+r.rds.map(function(n,i){ return '<div><b class="hxt-w">'+n+'</b><span>'+(r.rds.length>1?'Block '+(i+1):'rounds')+'</span></div>'; }).join('')+'</div></section>';
+  if(hxtK.done) h+=hxtK.done(r);
   if(L.length) h+='<section class="hxt-bx"><h2>'+(r.laps>L.length?'Average per station':'Time per station')+'</h2>'+L.map(function(l){ return '<div class="hxt-br"><span>'+hesc(l.n)+'</span><i><u style="width:'+Math.max(4,Math.round(l.a/mx*100))+'%"></u></i><b>'+hxtClk(l.a)+'</b></div>'; }).join('')+'</section>';
   return h+hxtBub('Kerja bagus. Minum, jalan perlahan 5 minit, baru duduk.')+'<div class="hxt-ft two"><button class="hxt-btn" onclick="hxtSave(1)">Save &amp; share with Team</button><button class="hxt-btn gh" onclick="hxtSave(0)">Save</button><button class="hxt-tx" onclick="hxtGo(\'wk\')">Don\'t save</button></div>';
 }
 function hxtSave(share){
   var r=hxtRes; if(!r) return;
-  HF.markDone(r.x.key,{name:hxtK.short+' · '+r.x.t,mins:Math.max(1,Math.round(r.t/60)),res:hxtClk(r.t),sec:r.t,sp:r.st.map(function(s){ return [s.n,Math.round(s.t/s.c)]; })});
+  HF.markDone(r.x.key,Object.assign(hxtK.extra?hxtK.extra(r):{},{name:hxtK.short+' · '+r.x.t,mins:Math.max(1,Math.round(r.t/60)),res:hxtClk(r.t),sec:r.t,sp:r.st.map(function(s){ return [s.n,Math.round(s.t/s.c)]; })}));
   hxtK.sync(); if(typeof scEvent==='function') scEvent('workout');
   if(share) hxtPost({c:1,t:r.x.t,r:hxtClk(r.t),i:hxtFacts(r.x).img});
   HF.save(); hxtRes=null; hxtGo(share?'team':'today');
