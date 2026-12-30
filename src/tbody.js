@@ -6076,6 +6076,14 @@ print("\n── REDLINE PREP (preview) ──");
     r={x:{sim:'own',cat:'L2M',txt:rlsDay().txt},lap:[['run',100,'Run'],['_tr',9,''],['ski',90,'Ski'],['_tr',7,''],['row',80,'Row']]}; r=rlsKeep(r); ok("...stations and transitions are kept apart", r.lp.map(function(l){ return l[0]+l[1]; }).join()==='run100,ski90,row80' && r.tr.join()==='9,7');
     r=rlpGap({gh:{pb:1,t:[100,9,90]},laps:[['run',110,''],['_tr',5,'']],S:[{},{tr:1},{}],i:2},95); ok("...racing the PB, transitions and all", r.g===11 && r.q===90); ok("...pages hold no blanks", !/undefined|NaN|>null/.test(rlsHTML()+rlsCmpHTML()+rlsReport(HF.data.sessions['rlsim-a'],'rlsim-a')+rlsReport(HF.data.sessions['rlsim-c'],'rlsim-c')));
     delete P.sm; HF.data.sessions={};
+    /* after the race */
+    (function(){
+      ok("the ergs are written as the organiser writes them", !/(Ski|Row|Bike)Erg/.test(rlIntroHTML()+rlRaceHTML()+rlBoard(rlWeeks()[5].days[4].B)+['ski','row','bike'].map(rlpN).join()+rlbHTML()+rlsHTML()));
+      var N=hxtNow, R=P.race; HF.data.sessions={}; P.race='2027-05-28'; hxtNow=function(){ return '2027-06-02'; };
+      var h=rltTodayHTML(), p=rlPlanHTML(), t=rltTeamHTML(); ok("after the race: a way on, not a dead end", /Race done/.test(h) && /rlbOpen\(\)/.test(h) && /Pick next race/.test(h) && !/undefined|NaN/.test(h+p+t));
+      ok("...the plan and the coach know it is over", !/Your phase|>Today</.test(p) && /sudah tamat/.test(p) && /After the race/.test(t));
+      hxtNow=function(){ return '2027-05-28'; }; ok("...but not on the day itself", !/rlt-ov/.test(rltTodayHTML()) && /Your phase/.test(rlPlanHTML())); hxtNow=N; P.race=R;
+    })();
     /* the Library */
     (function(){
       var sv=hxtSel, F=[], seen={}; HF.data.sessions={}; rlbF={k:'',t:'',s:''};
