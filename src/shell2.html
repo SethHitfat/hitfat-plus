@@ -1341,7 +1341,7 @@ function hideSplash(){
   const s=$('splash'); if(!s || s.classList.contains('gone')) return;
   let left=0;
   try{ const calm=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-       if(!calm && typeof performance!=='undefined' && performance.now) left=SPLASH_MIN-performance.now(); }catch(e){}
+       if(!calm && typeof performance!=='undefined' && performance.now) left=Math.max(SPLASH_MIN,s._till||0)-performance.now(); }catch(e){}   // _till: Redline's own opening (rlsplash.html)
   if(left>0){ if(!s._wait) s._wait=setTimeout(()=>{ s._wait=null; hideSplash(); },left); return; }
   s.classList.add('gone'); setTimeout(()=>{s.style.display='none';},500);
 }

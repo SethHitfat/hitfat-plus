@@ -1,11 +1,16 @@
 <style>
 #splash.rl{background:#0A0A0B;}
 #splash.rl>*{position:absolute;left:0;right:0;margin:auto;}
-#splash.rl .rs-red{inset:0;background:radial-gradient(120% 62% at 50% 34%,#D5102F 0%,#8D0719 46%,#0A0A0B 100%);opacity:0;animation:rsFade .5s ease .05s forwards;}
-#splash.rl .rs-mark{top:calc(24vh + env(safe-area-inset-top,0px));height:172px;width:128px;opacity:0;animation:rsDrop .55s cubic-bezier(.2,.9,.25,1.15) .12s forwards;}
-#splash.rl .rs-line{top:calc(24vh + 200px + env(safe-area-inset-top,0px));height:4px;width:min(76vw,340px);border-radius:4px;background:#fff;transform:scaleX(0);transform-origin:left;animation:rsLine .5s cubic-bezier(.7,0,.2,1) .5s forwards;}
-#splash.rl .rs-name{top:calc(24vh + 224px + env(safe-area-inset-top,0px));width:min(76vw,340px);height:auto;opacity:0;animation:rsFade .4s ease .75s forwards;}
-#splash.rl .rs-by{bottom:calc(46px + env(safe-area-inset-bottom,0px));height:20px;width:auto;opacity:0;animation:rsFade .4s ease .9s forwards;}
+#splash.rl .rs-red{inset:0;background:radial-gradient(120% 62% at 50% 34%,#D5102F 0%,#8D0719 46%,#0A0A0B 100%);opacity:0;will-change:opacity;}
+#splash.rl .rs-mark{top:calc(24vh + env(safe-area-inset-top,0px));height:172px;width:128px;opacity:0;will-change:opacity,transform;}
+#splash.rl .rs-line{top:calc(24vh + 200px + env(safe-area-inset-top,0px));height:4px;width:min(76vw,340px);border-radius:4px;background:#fff;transform:scaleX(0);transform-origin:left;will-change:transform;}
+#splash.rl .rs-name{top:calc(24vh + 224px + env(safe-area-inset-top,0px));width:min(76vw,340px);height:auto;opacity:0;}
+#splash.rl .rs-by{bottom:calc(46px + env(safe-area-inset-bottom,0px));height:20px;width:auto;opacity:0;}
+#splash.go .rs-red{animation:rsFade .35s ease forwards;}
+#splash.go .rs-mark{animation:rsDrop .5s cubic-bezier(.2,.9,.25,1.12) forwards;}
+#splash.go .rs-line{animation:rsLine .4s cubic-bezier(.7,0,.2,1) .32s forwards;}
+#splash.go .rs-name{animation:rsFade .3s ease .56s forwards;}
+#splash.go .rs-by{animation:rsFade .3s ease .65s forwards;}
 @keyframes rsFade{to{opacity:1}}
 @keyframes rsDrop{from{opacity:0;transform:translateY(-34px) scale(1.12)}to{opacity:1;transform:none}}
 @keyframes rsLine{to{transform:none}}
@@ -20,5 +25,12 @@
   if(!G || t>G[1] || rlSum(c)!==G[0]) return;
   var s=document.getElementById('splash'); s.className='rl';
   s.innerHTML='<div class="rs-red"></div><img class="rs-mark" src="/img/p/rl/sp-mark.webp" alt=""><div class="rs-line"></div><img class="rs-name" src="/img/p/rl/sp-name.webp" alt="Redline Prep"><img class="rs-by" src="/img/p/rl/sp-hf.webp" alt="HITFAT+">';
+  /* it moves only once the picture is ready and the still page has been drawn: started at once, an iPhone was still busy
+     loading the app and dropped the kettlebell's first frames. _till keeps the splash until the run is over (hideSplash) */
+  var m=s.querySelector('.rs-mark'), gone=0, now=function(){ return performance.now(); };
+  s._till=now()+1500;
+  function go(){ if(gone) return; gone=1; s._till=now()+1000; s.classList.add('go'); }
+  function soon(){ requestAnimationFrame(function(){ requestAnimationFrame(go); }); }
+  setTimeout(go,500); if(m.decode) m.decode().then(soon,soon); else soon();
 }catch(e){} })();
 </script>
