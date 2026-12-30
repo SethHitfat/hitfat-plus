@@ -337,16 +337,32 @@ function hxtStep(){
       s.mv.map(function(m,j){ return '<button onclick="hxtShow(\''+m.s+'\')"><b>'+hesc(m.name)+'</b><span>'+hesc(hxtAmt(m))+'</span></button>'; }).join('')+'</div><button class="hxt-btn" onclick="hxtRound()">'+hxtIc('plus')+'Round Done</button>';
   } else {
     hxtShow(s.m.s); var c=hxtSt(s.m.s).cue;
+    if(hxtK.slim) h=hxtSlim(s,c[(s.r+s.b)%c.length],pos,tot.length); else
     h='<div class="hxt-cue"><i style="background-image:url(\'/img/p/ram/coach-m.jpg\')"></i><p>'+hesc(c[(s.r+s.b)%c.length])+'</p></div><i class="hxt-k">'+(tot.length>1?'Station '+pos+' of '+tot.length:hxtDayN(R.x))+'</i><h1 class="hxt-w'+(s.m.name.length>16?' l':'')+'">'+hesc(s.m.name)+'</h1>'+(s.m.amt?'<p class="hxt-am"><b>'+hesc(s.m.amt)+'</b></p>':'')+(s.nt?'<p class="hxt-nt">'+hesc(s.nt.charAt(0).toUpperCase()+s.nt.slice(1))+'</p>':'')+
       '<div class="hxt-ti"><div><i class="hxt-k">'+(s.m.load?'Load':'This station')+'</i><b'+(s.m.load?'':' id="hxt-lap"')+'>'+(s.m.load?hesc(hxtLoad(s.m.load)):'0:00')+'</b></div><div><i class="hxt-k">Next</i><b>'+hesc(hxtNxt(R.i))+'</b></div></div><button class="hxt-btn" onclick="hxtNext()">'+(R.i===R.S.length-1?'Finish':'Station Done')+'</button>';
   }
   $('hxt-rb').innerHTML=h; hxtTick();
+}
+/* the station with the clip in view (31 Dec 2026, the user's recording: the words lay over half of the athlete).
+   What must be read is a low panel under the clip; the coach's cue shrinks to his face after six seconds. */
+function hxtSlim(s,cue,pos,n){
+  var R=hxtRun, a=[s.m.amt,s.m.load?hxtLoad(s.m.load):''].filter(Boolean).join(' · ');
+  return '<button class="hxt-cue" aria-label="Coach: '+hesc(cue)+'" onclick="hxtRun.cu=hxtRun.i;this.classList.toggle(\'sm\')"><i style="background-image:url(\'/img/p/ram/coach-m.jpg\')"></i><p>'+hesc(cue)+'</p></button><i class="hxt-k">'+(s.n>1?'Round '+(s.r+1)+' of '+s.n+' · ':'')+(n>1?'Station '+pos+' of '+n:hxtDayN(R.x))+'</i>'+
+    '<div class="hxt-sl"><h1 class="hxt-w'+(s.m.name.length>14?' l':'')+'">'+hesc(s.m.name)+'</h1><b id="hxt-lap" aria-label="This station">0:00</b></div><div class="hxt-sl b"><b>'+hesc(a)+'</b><span>Next: '+hesc(hxtNxt(R.i))+'</span></div>'+(s.nt?'<p class="hxt-nt">'+hesc(s.nt.charAt(0).toUpperCase()+s.nt.slice(1))+'</p>':'')+
+    '<button class="hxt-btn" onclick="hxtNext()">'+(R.i===R.S.length-1?'Finish':'Station Done')+'</button>';
+}
+/* the clip ends where the panel starts */
+function hxtFit(R,e){
+  var b=$('hxt-rb'), r=$('hxt').querySelector('.hxt-run'), q=b&&b.offsetHeight, c=b&&b.querySelector&&b.querySelector('.hxt-cue');
+  if(q && r && q!==R.rbh){ R.rbh=q; r.style.setProperty('--rb',q+'px'); }
+  if(c && e>6 && R.cu!==R.i){ R.cu=R.i; c.classList.add('sm'); }
 }
 function hxtDayN(x){ return 'Week '+(x.w+1)+' · Day '+(x.d+1); }
 function hxtTick(){
   var R=hxtRun; if(!R || !$('hxt-clk')) return; var s=R.S[R.i], e=hxtST(), el; $('hxt-clk').textContent=hxtClk(Math.floor(hxtT())); if(!s) return;
   if((el=$('hxt-lap'))) el.textContent=hxtClk(Math.floor(e));
   if(hxtK.tick) hxtK.tick(R,e);
+  if(hxtK.slim) hxtFit(R,e);
   var lim=s.k==='rest'?s.left:s.k==='amrap'?s.sec:0; if(!lim || R.pz) return;
   var left=Math.ceil(lim-e); if((el=$('hxt-rest'))) el.textContent=hxtClk(left);
   if(left<=3 && left>0 && R.bp!==left){ R.bp=left; if(typeof plBeep==='function') plBeep(false); }
