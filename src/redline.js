@@ -285,7 +285,7 @@ function rlPlanHTML(){
   function card(p){
     var n=0, t=0, lo=999, hi=0, me=p.b===cur, op=rltO[p.b]===undefined?me:rltO[p.b];
     p.w.forEach(function(i){ W[i].days.forEach(function(d,j){ var m=rltMin(W[i],d); t++; if(HF.isDone(hxKey(RL_ID,i,j))) n++; lo=Math.min(lo,m); hi=Math.max(hi,m); }); });
-    return '<details class="rlt-ph'+(me?' me':'')+'"'+(op?' open':'')+' ontoggle="rltO[\''+p.b+'\']=this.open"><summary><i class="rlt-pp" style="background-image:url(\''+hxtImg(RL_PP[p.b])+'\')"></i><div><span class="k">'+(me?'<b>'+(A.pre?'Starts '+ramNice(A.st):'Your phase')+'</b> · ':'')+'Phase '+(p.q+1)+'</span><strong class="hxt-w">'+hesc(p.b)+'</strong><p>'+hesc(hxtBl(p.b))+'</p><ul><li>'+hxtIc('plan')+(p.w.length>1?'Week '+(p.w[0]+1)+'–'+(p.w[p.w.length-1]+1):'Week '+(p.w[0]+1))+' · '+ramNice(ramAdd(A.st,p.w[0]*7))+'</li><li>'+rlGi('clock')+(lo===hi?lo:lo+' – '+hi)+' min</li><li>'+hxtIc('check')+n+' of '+t+' done</li></ul></div><em>'+hxtIc('back')+'</em><u><i style="width:'+Math.round(n/t*100)+'%"></i></u></summary>'+
+    return '<details class="rlt-ph'+(me?' me':'')+'"'+(op?' open':'')+' ontoggle="rltO[\''+p.b+'\']=this.open"><summary class="su"><i class="rlt-pp" style="background-image:url(\''+hxtImg(RL_PP[p.b])+'\')"></i><div><span class="k">'+(me?'<b>'+(A.pre?'Starts '+ramNice(A.st):'Your phase')+'</b> · ':'')+'Phase '+(p.q+1)+'</span><strong class="hxt-w">'+hesc(p.b)+'</strong><p>'+hesc(hxtBl(p.b))+'</p><ul><li>'+hxtIc('plan')+(p.w.length>1?'Week '+(p.w[0]+1)+'–'+(p.w[p.w.length-1]+1):'Week '+(p.w[0]+1))+' · '+ramNice(ramAdd(A.st,p.w[0]*7))+'</li><li>'+rlGi('clock')+(lo===hi?lo:lo+' – '+hi)+' min</li><li>'+hxtIc('check')+n+' of '+t+' done</li></ul></div><em>'+hxtIc('back')+'</em><u><i style="width:'+Math.round(n/t*100)+'%"></i></u></summary>'+
       '<p class="rlt-pd">'+hesc(RL_PH[p.b])+'</p>'+p.w.map(function(i){ return '<h3>Week '+(i+1)+'<span>'+ramNice(ramAdd(A.st,i*7))+' – '+ramNice(ramAdd(A.st,i*7+6))+'</span></h3>'+rltRow(W[i].days.map(function(d,j){ var s=HF.data.sessions[hxKey(RL_ID,i,j)];
         return {t:d.t,m:RLT_DN[j].slice(0,3)+' · '+rltMin(W[i],d)+' min',img:d.img,go:'hxtOpen('+i+','+j+')',dn:!!s,tag:!A.pre&&i===A.w&&j===A.d?'Today':d.test&&!s?'Test':''}; })); }).join('')+'</details>';
   }
@@ -453,11 +453,30 @@ function rlRaceHTML(){
 }
 function rltJump(k){ var g=$('hxt').querySelector('.hxt-pg'), e=$('rlt-'+k), t=$('hxt').querySelector('.rlt-h'); if(!g||!e) return;
   g.scrollTo({top:e.offsetTop-t.offsetHeight-4,behavior:window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'}); }
+/* the team: the chat (still a preview, see hxtTeamHTML) in the same frame, and your own finishes to share in it */
+function rltDone(){ var o=[], S=HF.data.sessions; hxtWeeks().forEach(function(w,i){ w.days.forEach(function(d,j){ var s=S[hxKey(RL_ID,i,j)]; if(s) o.push({w:i,d:j,x:d,s:s}); }); });
+  return o.sort(function(a,b){ return String(b.s.date).localeCompare(String(a.s.date)) || b.w-a.w || b.d-a.d; }); }
+function rltTeamHead(){ return rltHead('Team',[['Chat',"rltTeam('')",hxtIc('team'),!rltT],['My Results',"rltTeam('res')",hxtIc('check'),rltT==='res'],['About',"hxtGo('about')",hxtIc('today')]]); }
+function rltTeamTop(){
+  var A=hxtAt(), w=hxtWeeks()[A.w];
+  return rltTeamHead()+'<div class="rlt-ph me tc"><div class="su"><i class="rlt-pp" style="background-image:url(/img/p/ram/coach-m.jpg)"></i><div><span class="k"><b>Your team</b> · Coach Seth</span><strong class="hxt-w">Redline<br>Prep</strong><p>Satu coach, satu race, lapan minggu.</p><ul><li>'+hxtIc('plan')+(A.pre?'Starts '+ramNice(A.st):'Week '+(A.w+1)+' · '+hesc(w.block))+'</li><li>'+rlGi('race')+(rlG()==='W'?'Women':'Men')+' · '+rlLvN()+'</li></ul></div></div></div>';
+}
+function rltTeamHTML(){
+  if(!rlD().race) return hxtTodayNone(); if(rltT!=='res') return hxtTeamHTML();
+  var D=rltDone(), m=rlD().msg||[];
+  return rltTeamHead()+'<section class="rlt-s fl"><header><h2>My results</h2><span>'+D.length+' done</span></header>'+(D.length?'<div class="rlt-mv rs">'+D.map(function(o){ var on=m.some(function(q){ return q.k===hxKey(RL_ID,o.w,o.d); });
+    return '<div><button class="g" onclick="hxtOpen('+o.w+','+o.d+')"><i style="background-image:url(\''+hxtImg(o.x.img)+'\')"></i><span><b>'+hesc(o.x.t)+'</b><small>Week '+(o.w+1)+' · '+ramNice(String(o.s.date).slice(0,10))+' · '+hesc(o.s.res||Math.round(o.s.mins||0)+' min')+'</small></span></button><button class="sh"'+(on?' disabled':'')+' onclick="rltShare('+o.w+','+o.d+')">'+(on?'Shared':'Share')+'</button></div>'; }).join('')+'</div>':
+    '<div class="rlt-no"><b class="hxt-w">No results yet</b><p>Siapkan workout pertama, keputusannya keluar di sini.</p><button class="hxt-btn" onclick="hxtGo(\'today\')">Go to today</button></div>')+'</section>';
+}
+function rltTeam(t){ rltT=t; hxtGo('team'); }
+function rltShare(w,d){ var k=hxKey(RL_ID,w,d), s=HF.data.sessions[k], x=hxtWeeks()[w].days[d]; if(!s||(rlD().msg||[]).some(function(q){ return q.k===k; })) return;
+  hxtPost({c:1,k:k,t:x.t,r:s.res||Math.round(s.mins||0)+' min',i:x.img}); rltTeam(''); }
+
 /* ── Today, and the program's own page (31 Dec 2026) ──
    The user recorded Ladder's Workout and Teams tabs and asked for that idea in Redline's look: a day a card
    to swipe, a small challenge that stays in reach, the block as a grid, shelves, and a page about the program.
    Only the idea is theirs: no text, picture or logo. Nothing is made up either: no ratings, no completions. */
-var rltV=null, rltC=null, rltFrom='today', rltTm=null, rltDay='', rltF='', rltO={}, rltY={}, rltWas='';   // the week and the card in view, the page to go back to
+var rltV=null, rltC=null, rltFrom='today', rltTm=null, rltDay='', rltF='', rltO={}, rltY={}, rltWas='', rltT='';   // the week and the card in view, the page to go back to
 var RLT_DN=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 var RLT_MUST={power:1,run:1,race:1};   // Mon, Tue, Fri: the three to keep when there is time for three
 var RLT_REST=['Jalan santai 20 minit','Regang pinggul, betis dan bahu','Makan cukup, tidur awal'];
@@ -559,7 +578,8 @@ function rltTick(){
     [Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60].forEach(function(n,i){ e.children[i].firstChild.textContent=('0'+n).slice(-Math.max(2,String(n).length)); }); });
 }
 function rltAfter(sc){
-  if(/^(today|plan|race|about)$/.test(sc)) rltFrom=sc; if(sc==='race'||sc==='about') rltFlag(sc);
+  if(/^(today|plan|race|about|team)$/.test(sc)) rltFrom=sc; if(sc==='race'||sc==='about') rltFlag(sc);
+  if(sc!=='team' && sc!=='wk') rltT='';
   if(rltTm){ clearInterval(rltTm); rltTm=null; } if($('hxt').querySelector('.rlt-cd')){ rltTick(); rltTm=setInterval(rltTick,1000); }
   var g=$('hxt').querySelector('.hxt-pg'), was=rltWas; rltWas=sc;
   if(g && g.addEventListener && /^(today|plan|race)$/.test(sc)){ if(was==='wk' && rltY[sc]) g.scrollTop=rltY[sc]; g.addEventListener('scroll',function(){ rltY[sc]=g.scrollTop; },{passive:true}); }   // back from a session: where you left the page
@@ -583,11 +603,11 @@ function rltAboutHTML(){
     '<p class="rl-src">Program latihan HITFAT, bukan program rasmi REDLINE Fitness Games.</p><div class="hxt-ft"><button class="hxt-btn" onclick="hxtGo(\''+(mem?'today':'join')+'\')">'+(mem?'Go to today':'Start Redline Prep')+'</button></div>';
 }
 
-HXT_KINDS.rl={today:rltTodayHTML,pages:{about:rltAboutHTML},after:rltAfter,id:RL_ID,cls:'rl',dir:'rl',name:'Redline Prep',short:'REDLINE',color:'#0A0A0B',live:function(){ return RL_LIVE; },
+HXT_KINDS.rl={today:rltTodayHTML,pages:{about:rltAboutHTML,team:rltTeamHTML},teamTop:rltTeamTop,after:rltAfter,id:RL_ID,cls:'rl',dir:'rl',name:'Redline Prep',short:'REDLINE',color:'#0A0A0B',live:function(){ return RL_LIVE; },
   d:rlD,weeks:rlWeeks,lvN:rlLvN,race0:function(){ return RL_DAYS[rlLv()]; },sync:function(){},join:rlJoinHTML,plan:rlPlanHTML,wk:rlWkHTML,first:rlFirst,extra:rlpKeep,done:function(r){ return rlpHTML(r.x,rlpKeep(r)); },tick:rlpTick,
   tabs:[['today','Today'],['plan','Plan'],['race','Race'],['team','Team']],lead:'Lima hari seminggu. Sempat tiga sahaja? Buat Monday, Tuesday dan Friday.',
   home:'race',raceCue:'Kilometer pertama akan rasa mudah. Tahan diri. Race sebenar bermula di sled.',
   bl:{Base:'Bina asas dulu. Kemas, bukan laju.',Build:'Berat naik, rehat kekal. Cari rentak awak.',Redline:'Dua minggu paling kuat. Tidur dan makan cukup.',Sharpen:'Kurang kerja, kekal laju.',Race:'Minggu race. Ringan dan percaya diri.'},
   ex:[{u:'Aina',c:'#5B5B63',m:'Coach, seated sled pull tu tangan saya habis dulu. Normal ke?'},{co:1,m:'Normal. Tarik panjang, bukan laju. Minggu depan genggaman awak dah lain.'},{u:'Hafiz',c:'#5B5B63',card:1,t:'First Half',r:'31:20',i:'sled'}]};
-function openRl(sc){ rltV=rltC=null; rltF=''; rltO={}; rltY={}; hxtOpenAs('rl',sc); }
+function openRl(sc){ rltV=rltC=null; rltF=rltT=''; rltO={}; rltY={}; hxtOpenAs('rl',sc); }
 function rlHomeCard(){ return hxtAs('rl',function(){ return hxtHomeCard(); }); }

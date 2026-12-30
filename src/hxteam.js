@@ -221,7 +221,7 @@ function hxtGo(sc,a){
   if(sc!=='join') hxtTmp=null;
   hxtEl().innerHTML='<div class="hxt-pg is-'+sc+'">'+(sc==='join'?(hxtK.join||hxtJoinHTML)():hxtK.pages&&hxtK.pages[sc]?hxtK.pages[sc]():sc==='race'?rlRaceHTML():sc==='intro'?rlIntroHTML():sc==='wk'?(hxtK.wk||hxtWkHTML)():sc==='plan'?(hxtK.plan||hxtPlanHTML)():sc==='team'?hxtTeamHTML():sc==='done'?hxtDoneHTML():hxtTodayHTML())+'</div>'+(/^(today|plan|team|race)$/.test(sc)?hxtNav(sc):'');
   if(hxtK.after) hxtK.after(sc);
-  if(sc==='team'){ var g=$('hxt').querySelector('.hxt-pg'); g.scrollTop=g.scrollHeight; }
+  if(sc==='team' && (!hxtK.teamTop || $('hxt-msg') && (hxtD().msg||[]).length)){ var g=$('hxt').querySelector('.hxt-pg'); g.scrollTop=g.scrollHeight; }
 }
 function hxtNav(sc){ return '<nav class="hxt-nav n'+hxtK.tabs.length+'">'+hxtK.tabs.map(function(x){ return '<button class="'+(x[0]===sc?'on':'')+'"'+(x[0]===sc?' aria-current="page"':'')+' onclick="hxtGo(\''+x[0]+'\')">'+hxtIc(x[0])+'<span>'+x[1]+'</span></button>'; }).join('')+'</nav>'; }
 function hxtTop(t,r){ return '<header class="hxt-top"><button class="hxt-ic" aria-label="Close" onclick="hxtClose()">'+hxtIc('x')+'</button><b class="hxt-w">'+t+'</b>'+(r||'<span class="hxt-ic0"></span>')+'</header>'; }
@@ -385,7 +385,7 @@ function hxtSave(share){
   var r=hxtRes; if(!r) return;
   HF.markDone(r.x.key,Object.assign(hxtK.extra?hxtK.extra(r):{},{name:hxtK.short+' · '+r.x.t,mins:Math.max(1,Math.round(r.t/60)),res:hxtClk(r.t),sec:r.t,sp:r.st.map(function(s){ return [s.n,Math.round(s.t/s.c)]; })}));
   hxtK.sync(); if(typeof scEvent==='function') scEvent('workout');
-  if(share) hxtPost({c:1,t:r.x.t,r:hxtClk(r.t),i:hxtFacts(r.x).img});
+  if(share) hxtPost({c:1,k:r.x.key,t:r.x.t,r:hxtClk(r.t),i:hxtFacts(r.x).img});
   HF.save(); hxtRes=null; hxtGo(share?'team':'today');
 }
 
@@ -408,7 +408,7 @@ function hxtTeamHTML(){
   if(!hxtD().race) return hxtTodayNone();
   var A=hxtAt(), w=hxtWeeks()[A.w], nm=(HF.data.prefs.name||'').split(' ')[0]||'You';
   function card(o,who){ return '<div class="hxt-mc"><i style="background-image:url(\''+hxtImg(o.i)+'\')"></i><div><span>'+hesc(who)+' finished</span><b class="hxt-w">'+hesc(o.t)+'</b><em>'+hesc(o.r)+'</em></div></div>'; }
-  return hxtTop('Team')+'<p class="hxt-pv">Preview. Perbualan ni contoh sahaja, dan mesej awak belum dihantar ke sesiapa.</p><div class="hxt-ms">'+hxtBub('Week '+(A.w+1)+', '+w.block+'. '+(hxtBl(w.block)))+
+  return (hxtK.teamTop?hxtK.teamTop():hxtTop('Team'))+'<p class="hxt-pv">Preview. Perbualan ni contoh sahaja, dan mesej awak belum dihantar ke sesiapa.</p><div class="hxt-ms">'+hxtBub('Week '+(A.w+1)+', '+w.block+'. '+(hxtBl(w.block)))+
     (hxtK.ex||HXT_EX).map(function(o){ return o.co?hxtBub(o.m):'<div class="hxt-tm"><i style="background:'+o.c+'">'+o.u[0]+'</i><div><b>'+o.u+' <small>Contoh</small></b>'+(o.card?card(o,o.u):'<p>'+hesc(o.m)+'</p>')+'</div></div>'; }).join('')+
     (hxtD().msg||[]).map(function(o){ return '<div class="hxt-me">'+(o.c?card(o,nm):'<p>'+hesc(o.m)+'</p>')+'</div>'; }).join('')+'</div>'+
     '<form class="hxt-in" onsubmit="hxtSend();return false"><input id="hxt-msg" maxlength="300" placeholder="Message the team" autocomplete="off" aria-label="Message the team"><button aria-label="Send">'+hxtIc('up')+'</button></form>';

@@ -57,7 +57,7 @@ strongest and next week's focus. A Half Race is read against `rlSecs`/`RL_YARD`,
 a Full Race against twice the Half Race, only where category and machine match. `rlpTick` is the live gap, `prefs.rl.gh=0` turns it off.
 Today (31 Dec 2026, the idea from a Ladder recording): `rltTodayHTML`: week and day strip, a card per day to swipe (`rltCards`), the challenge bar
 (`rltChal`, first steps in `prefs.rl.st`, then the week), the 8 x 7 grid (`rltGrid`) and shelves of stations and sessions. `rltAboutHTML` is the program's page.
-Plan and Race share the header (`rltHead`): Plan is a card per phase (`rltO` keeps them open) or one kind of session (`rltF`, the chips); Race is laid out like the program's page.
+Plan and Race share the header (`rltHead`): Plan is a card per phase (`rltO` keeps them open) or one kind of session (`rltF`, the chips); Race is laid out like the program's page. Team (`rltTeamHTML`) is the preview chat under a team card, plus My Results (`rltShare` posts one in the chat, on this phone only).
 
 ## HITFAT Club
 
