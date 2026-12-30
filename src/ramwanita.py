@@ -56,6 +56,8 @@ ONE = [
   ('src="img/w3.webp" alt="Ayah mendukung anak di taman"', 'src="img/f/w3.webp" alt="Ibu berlari bersama anak di taman"'),
   ('src="img/w4.webp" alt="Lelaki mengelap peluh selepas push up di rumah"', 'src="img/f/w4.webp" alt="Wanita tersenyum selepas workout di rumah"'),
   ('Video dan suara coach setiap gerakan', 'Video coach wanita untuk setiap gerakan'),
+  ('<div class="ch"><p><img src="/img/p/ram/coach-m.jpg"', '<div class="ch"><p><img src="/img/p/ram/coach-w.jpg"'),
+  ('</p><p><img src="/img/p/ram/coach-m.jpg"', '</p><p><img src="/img/p/ram/coach-w.jpg"'),
   ('src="img/team.webp" alt="Enam orang dewasa pelbagai umur tersenyum"', 'src="img/f/team.webp" alt="Enam wanita pelbagai umur tersenyum"'),
   # is it for me, and the questions women ask
   ('Lebih selesa bersenam di rumah</span>', 'Lebih selesa bersenam di rumah, dengan coach wanita</span>'),
@@ -75,7 +77,7 @@ ONE = [
   ("row('img/q-'+f[1]", "row('img/f/q-'+f[1]"), ("row('img/q-'+v.f[1]", "row('img/f/q-'+v.f[1]"),
   ('saya nak tanya tentang RAMADHAN FIT 30.', 'saya nak tanya tentang RAMADHAN FIT 30 untuk wanita.'),
   # screens of the app as a woman sees it
-] + [('img/%s.webp' % n, 'img/f/%s.webp' % n) for n in ('a-sahur', 'a-iftar', 'a-malam', 'km1', 'km2', 'km3', 'km4', 'km5')]
+] + [('img/%s.webp' % n, 'img/f/%s.webp' % n) for n in ('a-sahur', 'a-iftar', 'a-malam', 'km1', 'km2', 'km3', 'km4', 'km5', 'g-latih', 'g-reset', 'g-early', 'g-prep')]
 # quotes from men are left out
 MEN = ('Amir', 'Shahrul Nizam')
 
