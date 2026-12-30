@@ -55,6 +55,8 @@ Clips: `RL_V` (HITFAT's Vimeo) for the stations HYROX does not have, `rlClip` sh
 Race report (30 Dec 2026): the Half and Full Race keep each station in `sessions[key].lp` (`rlpKeep`). `rlpHTML` shows what to work on, the
 strongest and next week's focus. A Half Race is read against `rlSecs`/`RL_YARD`, drafts a coach has to check, scaled to the member's own total;
 a Full Race against twice the Half Race, only where category and machine match. `rlpTick` is the live gap, `prefs.rl.gh=0` turns it off.
+Today (31 Dec 2026, the idea from a Ladder recording): `rltTodayHTML`: week and day strip, a card per day to swipe (`rltCards`), the challenge bar
+(`rltChal`, first steps in `prefs.rl.st`, then the week), the 8 x 7 grid (`rltGrid`) and shelves of stations and sessions. `rltAboutHTML` is the program's page.
 
 ## HITFAT Club
 

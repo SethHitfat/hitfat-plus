@@ -6017,7 +6017,7 @@ print("\n── REDLINE PREP (preview) ──");
     ok("...and the whole race for the others", f('L2')==='[["1 km","1000 m","40 reps","4 × 12 m","20 × 20 m"],["15 m","15 m","15 m","15 m","1000 m","4 × 10 m","4 × 40 m","40 reps"]]' && f('L2')===f('L3'), f('L2')); P.lv=o; })();
   T=hxtSteps(rlWeeks()[4].days[4].B); ok("Split Race rests five minutes between its parts, once", T.filter(function(s){ return s.k==='rest'; }).length===1 && T[5].k==='rest' && T[5].sec===300);
   ramToday=function(){ return '2026-12-30'; };
-  delete HF.data.prefs.rl; openRl(); ok("the intro comes first, once", hxtSc==='intro'); rlIntro(99); ok("...then joining", hxtSc==='join' && rlFirst()==='join'); ok("joining starts on the level's own race day", hxtTmp.race==='2027-05-29'); rlSet('lv','L2'); ok("...and follows the level", hxtTmp.race==='2027-05-28');
+  delete HF.data.prefs.rl; openRl(); ok("the intro comes first, once", hxtSc==='intro'); rlIntro(99); ok("...then the program's page, and joining from there", hxtSc==='about' && rlFirst()==='about' && $('hxt').innerHTML.indexOf('Start Redline Prep')>0); hxtGo('join'); ok("joining starts on the level's own race day", hxtTmp.race==='2027-05-29'); rlSet('lv','L2'); ok("...and follows the level", hxtTmp.race==='2027-05-28');
   hxtRace('2027-06-20'); rlSet('lv','L1'); ok("...but not once they pick a day", hxtTmp.race==='2027-06-20'); hxtTmp.race='2027-05-28'; hxtJoinGo();
   ok("HYROX's own race is untouched", (HF.data.prefs.hxt||{}).race===kx);
   A=hxtAt(); ok("race Fri 28 May: week 1 starts Mon 5 April", A.st==='2027-04-05' && A.to===149, JSON.stringify(A));
@@ -6031,6 +6031,21 @@ print("\n── REDLINE PREP (preview) ──");
   HF.data.prefs.rl.sw={ski:'bike',spull:'crow',spp:'plate'}; T=JSON.stringify(rlWeeks()[5].days[4].B); ok("a swapped machine: SkiErg 500 m is BikeErg 1000 m, and no sled is left", T.indexOf('"Bike Erg","amt":"1000 m"')>0 && T.indexOf('Seated Cable Row')>0 && T.indexOf('Plate Push')>0 && T.indexOf('Sled')<0, T); ok("...but The Race stays as the organiser lists it", rlRace()[1][1]==='Ski Erg'); delete HF.data.prefs.rl.sw;
   Object.keys(RL_CAT).forEach(function(c){ HF.data.prefs.rl.lv=c.slice(0,2); HF.data.prefs.rl.g=c.slice(2); rlWeeks().forEach(function(w,i){ w.days.forEach(function(d,j){ var x=hxtDay(i,j), m=rlMin(x); if(!(m>=15&&m<=100) || !d.img || !RL_KN[d.k] || (rlKit(x).length<1)) bad.push(c+' '+x.t+' '+m); hxtSel=x; if(/undefined|NaN/.test(rlWkHTML())) bad.push(c+x.t+' page'); }); }); });
   ok("every session has a picture, a kind, its kit and a sensible length", !bad.length, bad.join(' | '));
+  /* Today as cards, the grid, the shelves, the challenge */
+  (function(){
+    var P=HF.data.prefs.rl, sv=hxtK, h, C, k=function(){ return rltCards(rltV).map(function(c){ return c.k+(c.j||[]).join(''); }).join(); }; hxtK=HXT_KINDS.rl; HF.data.sessions={}; delete P.st; P.race='2027-05-28'; P.lv='L2'; P.g='M';
+    ramToday=function(){ return '2026-12-31'; }; rltV=rltC=null; h=rltTodayHTML(); ok("Today before the block: week 1, its theme first, and when it starts", rltV===0 && rltC===0 && h.indexOf('Week 1 starts 5 Apr')>0 && k()==='theme,wk0,wk1,wk2,wk3,wk4,rest56,next', k());
+    ok("all 38 sessions on the shelves, all ten stations, and the grid", h.split('· Week ').length-1===38 && h.indexOf('View all (10)')>0 && h.indexOf('0 / 38')>0 && !/undefined|NaN/.test(h));
+    ok("the challenge starts with the first thing not done", rltChal().m==='Read about the program' && rltChal().p===.2);
+    hxtGo('about'); hxtGo('race'); rltFlag('clip'); ok("...opening the pages ticks them off", rltChal().m==='Finish your first workout' && rltChal().p===.8);
+    HF.data.sessions['rl8-w1-d1']={date:'2027-04-05T09:00:00Z',mins:42,res:'41:10'};
+    ramToday=function(){ return '2027-04-08'; }; rltV=rltC=null; h=rltTodayHTML(); ok("Thursday: opens on Thursday's card; after the first steps it follows the week", rltC===4 && rltChal().t==='Week 1: 1 of 5 done' && rltChal().m==='Next: Run Intervals' && h.indexOf('1 / 38')>0 && h.indexOf('Done 41:10')>0);
+    ramToday=function(){ return '2027-04-10'; }; rltV=rltC=null; h=rltTodayHTML(); ok("Saturday: rest, with what was missed", rltC===6 && h.indexOf('Catch up: Run Intervals')>0);
+    ramToday=function(){ return '2027-05-26'; }; rltV=rltC=null; h=rltTodayHTML(); ok("race week: three light days, a rest, the race, no week 9", k()==='theme,wk0,wk1,wk2,rest3,race4,rest56', k());
+    P.race='2027-05-26'; ok("a race on a Wednesday takes that day's session away", (rltV=7,k())==='theme,wk0,wk1,race2,rest3456', k()); P.race='2027-05-28';
+    h=rltAboutHTML(); ok("the program's page: ten moves, nothing made up", h.split('rlClip(').length-1===8 && h.indexOf('Go to today')>0 && !/undefined|NaN|rating|completions/i.test(h), h.split('rlClip(').length-1);
+    delete P.st; rltV=rltC=null; HF.data.sessions={}; hxtK=sv;
+  })();
   /* the race report */
   (function(){
     var P=HF.data.prefs.rl, k4='rl8-w4-d5', k6='rl8-w6-d5', nx={}, h, r, x, R, sv=hxtK; hxtK=HXT_KINDS.rl; HF.data.sessions={}; delete P.sw; delete P.gh;
