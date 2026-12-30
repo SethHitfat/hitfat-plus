@@ -6052,6 +6052,7 @@ print("\n── REDLINE PREP (preview) ──");
     C=RL_FK.slice(1).map(function(q){ rltF=q[0]; h=rlPlanHTML(); if(/undefined|NaN/.test(h)) bad.push('plan '+q[0]); return h.split('hxtOpen(').length-1; }); ok("the chips share out all 38, none twice", C.reduce(function(p,q){ return p+q; },0)===38 && !bad.length && h.indexOf('First Taste')>0, C.join()); rltF=''; rltO={};
     h=rlRaceHTML(); ok("the race: countdown, ten stations with loads, seven sessions to rehearse, the facts", h.indexOf('data-to="2027-05-28"')>0 && rlRace().every(function(r){ return h.indexOf(hesc(r[1]))>0; }) && h.indexOf('RM329')>0 && h.split('class="rlt-try"').length-1===hxtWeeks().filter(function(w){ return w.block!=='Race'; }).length && !/undefined|NaN/.test(h), h.split('class="rlt-try"').length-1);
     ramToday=function(){ return '2027-05-28'; }; ok("race day: no countdown", rlRaceHTML().indexOf('rlt-cd')<0);
+    ok("the race page has every ticket phase and the member's own start", RL_TIX.every(function(x){ return rlRaceHTML().indexOf(x[4])>0; }) && rlRaceHTML().indexOf(rlSlot())>0);
     /* Race Simulation */
     HF.data.sessions={}; delete P.sm; delete P.sw; var X=rlsDay(), Q=hxtSteps(X.txt);
     ok("simulation: ten stations with a transition between each", Q.length===19 && Q.filter(function(q){ return q.tr; }).length===9 && !Q[18].tr && X.txt[0].mv.map(function(m){ return m.s+m.amt+m.load; }).join()===rlRace().map(function(r){ return r[0]+r[2]+r[3]; }).join());

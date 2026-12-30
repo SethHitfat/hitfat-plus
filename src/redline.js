@@ -437,6 +437,9 @@ function rlJoinHTML(){
     '<button class="hxt-btn" onclick="hxtJoinGo()">'+(mem?'Save':'Start Prep')+'</button><small>Program latihan HITFAT, bukan program rasmi REDLINE Fitness Games. Perlu gym yang ada sled dan erg. Ada kecederaan? Tanya doktor dulu.</small></div>';
 }
 /* the race: a page of its own like the program's, the ten stations as its movements, then the sessions that rehearse it */
+/* the organiser's page, read 31 Dec 2026: [phase, first day, last day, who and when, RM] */
+var RL_TIX=[['Gym Access','2027-01-04','2027-01-06','Gym rakan · 4–6 Jan','RM269'],['Returning Racers','2027-01-11','2027-01-13','Peserta KL 2026 · 11–13 Jan','RM269'],['Priority Access','2027-01-18','2027-01-20','Daftar di laman web · 18–20 Jan','RM299'],['Public Access','2027-01-25','2027-01-27','Semua orang · 25–27 Jan','RM329']];
+function rlSlot(){ var l=rlLv(), m=rlG()==='M'; return 'Singles '+(m?'Men’s ':'Women’s ')+RL_LV[l]+': '+(l==='L1'?'Sabtu 29 Mei, '+(m?'tengah hari.':'lewat petang.'):'Jumaat 28 Mei, '+(l==='L3'?(m?'awal pagi.':'tengah hari.'):m?'lewat pagi.':'lewat petang.')); }
 function rlRaceHTML(){
   var r=rlD().race||RL_DAYS[rlLv()], to=ramDiff(hxtNow(),r), W=hxtWeeks(), R=[];
   W.forEach(function(w,i){ w.days.forEach(function(d,j){ if(d.k==='race' && w.block!=='Race') R.push([w,i,d,j]); }); });
@@ -449,10 +452,11 @@ function rlRaceHTML(){
       return '<button class="rlt-try" onclick="hxtOpen('+l[1]+','+l[3]+')" style="background-image:url(\''+hxtImg(l[2].img)+'\')"><i class="'+(s?'r':'')+'">'+(s?'Done'+(s.res?' '+hesc(s.res):''):'Week '+(l[1]+1))+'</i><b class="hxt-w">'+hesc(l[2].t).replace(' ','<br>')+'</b><span>'+rltMin(l[0],l[2])+' min · '+RLT_DN[l[3]]+'</span></button>'; }).join('')+'</div></section>'+
     '<section class="rlt-s" id="rlt-in"><header><h2>Good to know</h2></header><div class="rlt-ab in">'+
       it('clock','Masa siap','30 hingga 55 minit, ikut tahap dan kategori. Itu anggaran penganjur.')+
-      it('run','Hari awak','Singles Beginner: Sabtu 29 Mei. Intermediate dan Advanced: Jumaat 28 Mei. Jadual sementara, boleh berubah.')+
-      it('race','Tiket','Jualan umum 25–27 Januari 2027, RM329 untuk Singles sebelum cukai dan caj. Priority Access untuk yang daftar di laman web, 18–20 Januari, RM299.')+
+      it('run','Hari awak',rlSlot()+' Jadual sementara, boleh berubah. Masa mula sebenar keluar dekat hari race.')+
+      '<div>'+rlGi('race')+'<h2>Tiket Singles</h2><ul class="rl-tk">'+RL_TIX.map(function(t){ return '<li'+(hxtNow()>t[2]?' class="off"':'')+'><span><b>'+t[0]+'</b>'+t[3]+'</span><em>'+t[4]+'</em></li>'; }).join('')+'</ul><p>Sebelum cukai dan caj, tertakluk kepada tempat kosong.</p><a href="https://redlinefitnessgames.com/kuala-lumpur/" target="_blank" rel="noopener">Tiket di laman rasmi</a></div>'+
+      it('easy','Race pack','T-shirt, tote bag, tattoo sticker, medal dan patch finisher. Rekaan sebenar belum diumumkan.')+
       it('kb','Doubles','Berat Men’s Doubles sama dengan Advanced Men. Women’s Doubles sama dengan Intermediate Women. Mixed Doubles belum diumumkan penuh.')+'</div></section>'+
-    '<p class="rl-src">Dari redlinefitnessgames.com, disemak 30 Disember 2026. Semak semula sebelum race.</p>';
+    '<p class="rl-src">Dari redlinefitnessgames.com, disemak 31 Disember 2026. Semak semula sebelum race.</p>';
 }
 function rltJump(k){ var g=$('hxt').querySelector('.hxt-pg'), e=$('rlt-'+k), t=$('hxt').querySelector('.rlt-h'); if(!g||!e) return;
   g.scrollTo({top:e.offsetTop-t.offsetHeight-4,behavior:window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'}); }
