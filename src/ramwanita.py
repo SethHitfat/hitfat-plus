@@ -56,6 +56,8 @@ ONE = [
   ('src="img/w3.webp" alt="Ayah mendukung anak di taman"', 'src="img/f/w3.webp" alt="Ibu berlari bersama anak di taman"'),
   ('src="img/w4.webp" alt="Lelaki mengelap peluh selepas push up di rumah"', 'src="img/f/w4.webp" alt="Wanita tersenyum selepas workout di rumah"'),
   ('Video dan suara coach setiap gerakan', 'Video coach wanita untuk setiap gerakan'),
+  ('<div class="ch"><p><img src="/img/p/ram/coach-m.jpg"', '<div class="ch"><p><img src="/img/p/ram/coach-w.jpg"'),
+  ('</p><p><img src="/img/p/ram/coach-m.jpg"', '</p><p><img src="/img/p/ram/coach-w.jpg"'),
   ('src="img/team.webp" alt="Enam orang dewasa pelbagai umur tersenyum"', 'src="img/f/team.webp" alt="Enam wanita pelbagai umur tersenyum"'),
   # is it for me, and the questions women ask
   ('Lebih selesa bersenam di rumah</span>', 'Lebih selesa bersenam di rumah, dengan coach wanita</span>'),
@@ -75,12 +77,19 @@ ONE = [
   ("row('img/q-'+f[1]", "row('img/f/q-'+f[1]"), ("row('img/q-'+v.f[1]", "row('img/f/q-'+v.f[1]"),
   ('saya nak tanya tentang RAMADHAN FIT 30.', 'saya nak tanya tentang RAMADHAN FIT 30 untuk wanita.'),
   # screens of the app as a woman sees it
-] + [('img/%s.webp' % n, 'img/f/%s.webp' % n) for n in ('a-sahur', 'a-iftar', 'a-malam', 'km1', 'km2', 'km3', 'km4', 'km5')]
+] + [('img/%s.webp' % n, 'img/f/%s.webp' % n) for n in ('a-sahur', 'a-iftar', 'a-malam', 'km1', 'km2', 'km3', 'km4', 'km5', 'g-latih', 'g-reset', 'g-early', 'g-prep', 'g-set', 'g-set-m')]
 # quotes from men are left out
 MEN = ('Amir', 'Shahrul Nizam')
 
+# On hold (31 Dec 2026, Seth): the women's page stays as it was before the picture cards of #dapat. page() is still
+# checked at every build. To let it follow again: HOLD=False, and `git checkout a5f66d2 -- ramadhan/img/f` for its pictures.
+HOLD = True
+
 def page():
     s = open('../ramadhan/index.html').read()
+    # a part taken out that the page's script still asks for stops the script, and nobody can pay
+    gone = [i for i in sorted(set(re.findall(r"\$\('([\w-]+)'\)", s))) if 'id="%s"' % i not in s and "id='%s'" % i not in s]
+    if gone: sys.exit('ramadhan/index.html: the script uses these ids, and the page has none of them: ' + ', '.join(gone))
     for a, b in ONE:
         if s.count(a) != 1: sys.exit('src/ramwanita.py: this is in ramadhan/index.html %d times, not once: %s' % (s.count(a), a[:140]))
         s = s.replace(a, b)
@@ -92,4 +101,9 @@ def page():
 
 def write():
     s = page()   # first, so a line that has changed leaves the last good page
+    if HOLD:
+        old = open('../ramadhan/wanita/index.html').read()
+        v = lambda t: re.findall(r'^var [A-Z].*', t, re.M)
+        if v(s) != v(old): sys.exit('src/ramwanita.py: HOLD is on, but the price, its dates or LIVE changed in ramadhan/index.html; the women\'s page would keep the old ones')
+        return
     open('../ramadhan/wanita/index.html', 'w').write(s)
