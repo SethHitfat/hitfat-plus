@@ -6058,6 +6058,8 @@ print("\n── REDLINE PREP (preview) ──");
       localStorage.setItem('hf_rl_guest','abd'); ok("a wrong code opens nothing", !hxtOn()); localStorage.setItem('hf_rl_guest','abc'); ok("the trial link opens Redline", hxtOn()); hxtK=HXT_KINDS.hx; ok("...and not HYROX", !hxtOn()); hxtK=HXT_KINDS.rl;
       ramToday=function(){ return '2027-03-01'; }; ok("...until its last day", !hxtOn()); RL_GUEST=null; ok("...or until it is shut", !hxtOn());
       RL_GUEST=G; ramToday=D; ramTester=T; hxtK=k; if(L===null) localStorage.removeItem('hf_rl_guest'); else localStorage.setItem('hf_rl_guest',L); })();
+    (function(){ var U=rltShareUp, D=rltDraw, S=HF.data.sessions, o=null; rltShareUp=function(x){ o=x; }; HF.data.sessions={}; HF.data.sessions[hxKey(RL_ID,0,0)]={date:'2027-04-05',mins:40,res:'40:10',sp:[['Sled Push',62],['Squat',48]]};
+      rltShare(0,0); ok("sharing a workout carries its stations, marked as averages", o.sp.length===2 && o.avg && o.r==='40:10'); HF.data.sessions[hxKey(RL_ID,0,0)]={date:'2027-04-05',mins:40}; rltShare(0,0); ok("...and one ticked by hand has none", !o.sp.length); rltShareUp=U; rltDraw=D; HF.data.sessions=S; })();
     /* Race Simulation */
     HF.data.sessions={}; delete P.sm; delete P.sw; var X=rlsDay(), Q=hxtSteps(X.txt);
     ok("simulation: ten stations with a transition between each", Q.length===19 && Q.filter(function(q){ return q.tr; }).length===9 && !Q[18].tr && X.txt[0].mv.map(function(m){ return m.s+m.amt+m.load; }).join()===rlRace().map(function(r){ return r[0]+r[2]+r[3]; }).join());
