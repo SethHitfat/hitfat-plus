@@ -1,0 +1,24 @@
+<style>
+#splash.rl{background:#0A0A0B;}
+#splash.rl>*{position:absolute;left:0;right:0;margin:auto;}
+#splash.rl .rs-red{inset:0;background:radial-gradient(120% 62% at 50% 34%,#D5102F 0%,#8D0719 46%,#0A0A0B 100%);opacity:0;animation:rsFade .5s ease .05s forwards;}
+#splash.rl .rs-mark{top:calc(24vh + env(safe-area-inset-top,0px));height:172px;width:128px;opacity:0;animation:rsDrop .55s cubic-bezier(.2,.9,.25,1.15) .12s forwards;}
+#splash.rl .rs-line{top:calc(24vh + 200px + env(safe-area-inset-top,0px));height:4px;width:min(76vw,340px);border-radius:4px;background:#fff;transform:scaleX(0);transform-origin:left;animation:rsLine .5s cubic-bezier(.7,0,.2,1) .5s forwards;}
+#splash.rl .rs-name{top:calc(24vh + 224px + env(safe-area-inset-top,0px));width:min(76vw,340px);height:auto;opacity:0;animation:rsFade .4s ease .75s forwards;}
+#splash.rl .rs-by{bottom:calc(46px + env(safe-area-inset-bottom,0px));height:20px;width:auto;opacity:0;animation:rsFade .4s ease .9s forwards;}
+@keyframes rsFade{to{opacity:1}}
+@keyframes rsDrop{from{opacity:0;transform:translateY(-34px) scale(1.12)}to{opacity:1;transform:none}}
+@keyframes rsLine{to{transform:none}}
+@media(prefers-reduced-motion:reduce){#splash.rl>*{opacity:1;transform:none;}}
+</style>
+<script>
+/* Redline's own opening, for a phone that holds the trial code. Anyone else at /redline keeps HITFAT+'s (src/rlsplash.html) */
+(function(){ try{
+  __RLSUM__
+  var G=__RLGUEST__, d=new Date(), t=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2), c=new URLSearchParams(location.search).get('k');
+  if(c===null) c=localStorage.getItem('hf_rl_guest')||'';
+  if(!G || t>G[1] || rlSum(c)!==G[0]) return;
+  var s=document.getElementById('splash'); s.className='rl';
+  s.innerHTML='<div class="rs-red"></div><img class="rs-mark" src="/img/p/rl/sp-mark.webp" alt=""><div class="rs-line"></div><img class="rs-name" src="/img/p/rl/sp-name.webp" alt="Redline Prep"><img class="rs-by" src="/img/p/rl/sp-hf.webp" alt="HITFAT+">';
+}catch(e){} })();
+</script>
