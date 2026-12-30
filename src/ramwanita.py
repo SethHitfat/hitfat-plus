@@ -81,6 +81,10 @@ ONE = [
 # quotes from men are left out
 MEN = ('Amir', 'Shahrul Nizam')
 
+# On hold (31 Dec 2026, Seth): the women's page stays as it was before the picture cards of #dapat. page() is still
+# checked at every build. To let it follow again: HOLD=False, and `git checkout a5f66d2 -- ramadhan/img/f` for its pictures.
+HOLD = True
+
 def page():
     s = open('../ramadhan/index.html').read()
     # a part taken out that the page's script still asks for stops the script, and nobody can pay
@@ -97,4 +101,9 @@ def page():
 
 def write():
     s = page()   # first, so a line that has changed leaves the last good page
+    if HOLD:
+        old = open('../ramadhan/wanita/index.html').read()
+        v = lambda t: re.findall(r'^var [A-Z].*', t, re.M)
+        if v(s) != v(old): sys.exit('src/ramwanita.py: HOLD is on, but the price, its dates or LIVE changed in ramadhan/index.html; the women\'s page would keep the old ones')
+        return
     open('../ramadhan/wanita/index.html', 'w').write(s)
