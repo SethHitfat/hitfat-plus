@@ -28,18 +28,20 @@ var RL_CAT={
  ['spull','Seated Sled Pull','pull',['Duduk tegak, tumit tekan lantai.','Tarik panjang, tangan bergilir. Jaga genggaman.']],
  ['shut','Shuttle Run','turf',['Dua kaki dan satu tangan sentuh lantai lepas garisan.','Rendahkan badan awal sebelum pusing.']],
  ['spp','Sled Push & Pull','sled',['Tolak dengan langkah pendek, pinggul rendah.','Masa tarik, hadap sled dan undur.']],
+ ['emach','Easy Machine','bike',['Rentak yang boleh awak kekalkan.','Bahu santai.']],
  ['bthr','Burpee Thruster','ball',['Dada sentuh lantai, terus angkat bola ke atas kepala.','Satu nafas satu rep. Jangan pecut di awal.']]
 ].forEach(function(x){ HXT_X[x[0]]={k:x[0],n:x[1],img:x[2],v:'',cue:x[3]}; });
 
 /* HITFAT's own clips (Vimeo) for them. A station made of two moves has a clip of each. The seated sled pull
    has none: the one we have is standing, and would teach it wrong. */
 var RL_V={
+  emach:[['1183288160','Row']],   /* any machine; its own key, so HYROX's "Machine" stays as it is */
   step:[['1183237101','Step up']],
   shut:[['1257681331','Shuttle run']],
   spp:[['1183284247','Sled push'],['1185408273','Sled pull']],
   bthr:[['1183253168','Burpee'],['1189280849','Thruster']]
 };
-var RL_VN={bthr:'Dalam race, dua gerakan ni jadi satu rep, dan guna bola.',spp:'Tolak 15 m, kemudian tarik 15 m. Dua kali.',step:'Dalam race, pegang bola masa naik.'};
+var RL_VN={emach:'Klip ni tunjuk Row. Ski atau basikal pun boleh, asalkan perlahan.',bthr:'Dalam race, dua gerakan ni jadi satu rep, dan guna bola.',spp:'Tolak 15 m, kemudian tarik 15 m. Dua kali.',step:'Dalam race, pegang bola masa naik.'};
 Object.keys(RL_V).forEach(function(k){ HXT_X[k].v=RL_V[k][0][0]; });
 function rlClips(k){ return RL_V[k]||(hxtSt(k).v?[[hxtSt(k).v,hxtSt(k).n]]:[]); }
 /* the clip, to watch before starting. It opens over the page, which stays where it was */
@@ -180,7 +182,7 @@ function rlWeeks(){
 
     /* Thu · easy */
     if(w<7){ var t=[30,35,40,30,45,45,30][w]-v(5,0,0), a=Math.round(t*.6/5)*5;
-      day('Easy Engine',[rlR(1,0,[run(a+' min',v('Easy Run / Walk','Easy Run','Easy Run')),rlM('mach',(t-a)+' min','','Easy Machine'),rlM('dbug','10 reps each side')])],'Perlahan sampai boleh berbual. Hari ni bina enjin dan pulihkan kaki, bukan tambah penat.'); }
+      day('Easy Engine',[rlR(1,0,[run(a+' min',v('Easy Run / Walk','Easy Run','Easy Run')),rlM('emach',(t-a)+' min','','Easy Machine'),rlM('dbug','10 reps each side')])],'Perlahan sampai boleh berbual. Hari ni bina enjin dan pulihkan kaki, bukan tambah penat.'); }
 
     /* Fri · race mix */
     if(w===0) day('First Taste',[rlR(3,120,[run('400 m'),ski(.5),step(12),bag(1),bt(8)])],'Rasa dulu lima daripada sepuluh stesen. Kemas, bukan laju.');
@@ -259,7 +261,7 @@ var RL_GI={
   easy:'<path d="M3 12h4l2-6 4 12 2-6h6"/>',race:'<path d="M6 21V4M6 5h12l-2.500 4L18 13H6"/>',clock:'<circle cx="12" cy="13" r="7.500"/><path d="M12 9v4l2.500 2M10 2.500h4"/>',full:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'
 };
 function rlGi(k){ return '<svg viewBox="0 0 24 24" aria-hidden="true">'+RL_GI[k]+'</svg>'; }
-var RL_KIT={ski:['ski','SkiErg'],row:['row','RowErg'],bike:['bike','BikeErg'],mach:['bike','Any machine'],push:['sled','Sled'],pull:['sled','Sled'],spp:['sled','Sled'],spull:['rope','Sled and rope'],step:['box','Box'],farmer:['kb','Kettlebells'],goblet:['kb','Kettlebells'],
+var RL_KIT={ski:['ski','SkiErg'],row:['row','RowErg'],bike:['bike','BikeErg'],emach:['bike','Any machine'],push:['sled','Sled'],pull:['sled','Sled'],spp:['sled','Sled'],spull:['rope','Sled and rope'],step:['box','Box'],farmer:['kb','Kettlebells'],goblet:['kb','Kettlebells'],
   bag:['bag','Sandbag'],bthr:['ball','Wall ball'],rdl:['db','Dumbbells'],split:['db','Dumbbells'],crow:['rope','Cable'],brow2:['rope','Band'],trx:['rope','TRX or rings'],plate:['mat','Plate'],run:['run','Running space'],shut:['run','Running space']};
 function rlKit(x){ var o=[], s={}; x.txt.forEach(function(b){ b.mv.forEach(function(m){ var k=RL_KIT[m.s]; if(k && !s[k[1]]){ s[k[1]]=1; o.push(k); } }); }); return o; }
 function rlKitRow(x,n){ var K=rlKit(x); return '<span class="rl-kit" role="img" aria-label="'+hesc(K.map(function(k){ return k[1]; }).join(', '))+'">'+K.slice(0,n).map(function(k){ return rlGi(k[0]); }).join('')+(K.length>n?'<em>+'+(K.length-n)+'</em>':'')+'</span>'; }

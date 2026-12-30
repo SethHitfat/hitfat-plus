@@ -6053,6 +6053,7 @@ print("\n── REDLINE PREP (preview) ──");
     h=rlRaceHTML(); ok("the race: countdown, ten stations with loads, seven sessions to rehearse, the facts", h.indexOf('data-to="2027-05-28"')>0 && rlRace().every(function(r){ return h.indexOf(hesc(r[1]))>0; }) && h.indexOf('RM329')>0 && h.split('class="rlt-try"').length-1===hxtWeeks().filter(function(w){ return w.block!=='Race'; }).length && !/undefined|NaN/.test(h), h.split('class="rlt-try"').length-1);
     ramToday=function(){ return '2027-05-28'; }; ok("race day: no countdown", rlRaceHTML().indexOf('rlt-cd')<0);
     /* Team: no chat */
+    ok("Easy Machine shows the row clip, and HYROX's Machine is left alone", rlClips('emach')[0][0]===HXT_X.row.v && !HXT_X.mach.v);
     HF.data.sessions={}; hxtRun={x:hxtDay(5,4),S:hxtSteps(hxtDay(5,4).txt),i:1}; h=hxtSlim(hxtRun.S[1],'Tarik.',2,10); ok("the station panel: which, how much, its time and what is next", h.indexOf('Station 2 of 10')>0 && h.indexOf('1000 m')>0 && h.indexOf('hxt-lap')>0 && h.indexOf('Next: ')>0 && h.indexOf('Station Done')>0 && !/undefined|NaN/.test(h)); hxtRun=null;
     ramToday=function(){ return '2027-04-14'; }; HF.data.sessions={}; h=rltTeamHTML(); ok("the team: your card, week 2's note, no chat and nobody made up", h.indexOf('Your team')>0 && h.indexOf(hesc(RL_NOTE[1]))>0 && h.indexOf('Earlier notes')>0 && h.indexOf('No results yet')>0 && !/hxt-msg|Contoh|Aina|Hafiz/.test(h));
     ok("a note for each of the eight weeks", RL_NOTE.length===HXT_WEEKS);
