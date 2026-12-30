@@ -1,35 +1,34 @@
 <style>
-#splash.rl{background:#0A0A0B;}
+#splash.rl{background:#0A0A0B;--up:56%;}
 #splash.rl>*{position:absolute;left:0;right:0;margin:auto;}
-#splash.rl .rs-red{inset:0;background:radial-gradient(120% 62% at 50% 34%,#D5102F 0%,#8D0719 46%,#0A0A0B 100%);opacity:0;will-change:opacity;}
-#splash.rl .rs-mark{top:calc(24vh + env(safe-area-inset-top,0px));height:172px;width:128px;opacity:0;will-change:opacity,transform;}
-#splash.rl .rs-line{top:calc(24vh + 200px + env(safe-area-inset-top,0px));height:4px;width:min(76vw,340px);border-radius:4px;background:#fff;transform:scaleX(0);transform-origin:left;will-change:transform;}
-#splash.rl .rs-name{top:calc(24vh + 224px + env(safe-area-inset-top,0px));width:min(76vw,340px);height:auto;opacity:0;}
-#splash.rl .rs-by{bottom:calc(46px + env(safe-area-inset-bottom,0px));height:20px;width:auto;opacity:0;}
-#splash.go .rs-red{animation:rsFade .35s ease forwards;}
-#splash.go .rs-mark{animation:rsDrop .5s cubic-bezier(.2,.9,.25,1.12) forwards;}
-#splash.go .rs-line{animation:rsLine .4s cubic-bezier(.7,0,.2,1) .32s forwards;}
-#splash.go .rs-name{animation:rsFade .3s ease .56s forwards;}
-#splash.go .rs-by{animation:rsFade .3s ease .65s forwards;}
+#splash.rl .rs-red{inset:0;background:radial-gradient(105% 58% at 50% 44%,rgba(206,14,45,.62) 0%,rgba(141,7,25,.34) 42%,rgba(10,10,11,0) 100%);opacity:0;will-change:opacity;}
+#splash.rl .rs-mark{bottom:calc(var(--up) - 52px);height:104px;width:auto;will-change:transform;}
+#splash.rl .rs-name{bottom:calc(var(--up) - 110px);width:min(50vw,210px);height:auto;opacity:0;will-change:opacity;}
+#splash.go .rs-red{animation:rsFade 1.1s ease-out forwards;}
+#splash.go .rs-mark{animation:rsGrow 1.7s cubic-bezier(.3,.1,.3,1) forwards;}
+#splash.go .rs-name{animation:rsFade .6s ease .3s forwards;}
 @keyframes rsFade{to{opacity:1}}
-@keyframes rsDrop{from{opacity:0;transform:translateY(-34px) scale(1.12)}to{opacity:1;transform:none}}
-@keyframes rsLine{to{transform:none}}
-@media(prefers-reduced-motion:reduce){#splash.rl>*{opacity:1;transform:none;}}
+@keyframes rsGrow{to{transform:scale(1.16)}}
+@media(prefers-reduced-motion:reduce){#splash.rl>*{opacity:1!important;}}
 </style>
 <script>
-/* Redline's own opening, for a phone that holds the trial code. Anyone else at /redline keeps HITFAT+'s (src/rlsplash.html) */
+/* Redline's own opening, for a phone that holds the trial code. Anyone else at /redline keeps HITFAT+'s (src/rlsplash.html).
+   One movement: the kettlebell is there from the start, where the iPhone's own launch picture (img/splash/rl-*) has it, and
+   grows slowly while the red comes up behind it. The picture is inside the page, so there is no empty screen before it. */
 (function(){ try{
   __RLSUM__
   var G=__RLGUEST__, d=new Date(), t=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2), c=new URLSearchParams(location.search).get('k');
   if(c===null) c=localStorage.getItem('hf_rl_guest')||'';
   if(!G || t>G[1] || rlSum(c)!==G[0]) return;
   var s=document.getElementById('splash'); s.className='rl';
-  s.innerHTML='<div class="rs-red"></div><img class="rs-mark" src="/img/p/rl/sp-mark.webp" alt=""><div class="rs-line"></div><img class="rs-name" src="/img/p/rl/sp-name.webp" alt="Redline Prep"><img class="rs-by" src="/img/p/rl/sp-hf.webp" alt="HITFAT+">';
-  /* it moves only once the picture is ready and the still page has been drawn: started at once, an iPhone was still busy
-     loading the app and dropped the kettlebell's first frames. _till keeps the splash until the run is over (hideSplash) */
+  /* measured from the foot of the screen: a saved app's page starts under the status bar, the launch picture does not */
+  if(navigator.standalone) s.style.setProperty('--up',Math.round(screen.height*.56)+'px');
+  s.innerHTML='<div class="rs-red"></div><img class="rs-mark" src="__RLMARK__" alt=""><img class="rs-name" src="/img/p/rl/sp-name.webp" alt="Redline Prep">';
+  /* it moves only once a still page has been drawn: started at once, an iPhone was still busy loading the app and
+     dropped the first frames. _till keeps the splash until the run is over (hideSplash) */
   var m=s.querySelector('.rs-mark'), gone=0, now=function(){ return performance.now(); };
-  s._till=now()+1500;
-  function go(){ if(gone) return; gone=1; s._till=now()+1000; s.classList.add('go'); }
+  s._till=now()+1600;
+  function go(){ if(gone) return; gone=1; s._till=now()+1100; s.classList.add('go'); }
   function soon(){ requestAnimationFrame(function(){ requestAnimationFrame(go); }); }
   setTimeout(go,500); if(m.decode) m.decode().then(soon,soon); else soon();
 }catch(e){} })();

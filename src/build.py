@@ -119,8 +119,11 @@ for _a,_b in (('<title>HITFAT+</title>','<title>Redline Prep · HITFAT+</title><
               ('<link rel="manifest" href="/manifest.webmanifest">','')):
     if _rl.count(_a)!=1: sys.exit('redline.html: cannot find '+_a)
     _rl=_rl.replace(_a,_b)
+if _rl.count('/img/splash/splash-')!=11: sys.exit('redline.html: eleven launch pictures expected')
+_rl=_rl.replace('/img/splash/splash-','/img/splash/rl-')   # an iPhone's launch pictures, made to match rlsplash.html's first frame
 _rj=rd('redline.js'); _rs=rd('rlsplash.html')   # its own opening, straight after the splash it replaces
-for _a,_b in (('__RLSUM__',_rj[_rj.index('function rlSum'):_rj.index('function rlGuest')]),('__RLGUEST__',re.search(r"var RL_GUEST=(.*?);",_rj).group(1))):
+for _a,_b in (('__RLSUM__',_rj[_rj.index('function rlSum'):_rj.index('function rlGuest')]),('__RLGUEST__',re.search(r"var RL_GUEST=(.*?);",_rj).group(1)),
+              ('__RLMARK__','data:image/webp;base64,'+__import__('base64').b64encode(open('../img/p/rl/sp-mark.webp','rb').read()).decode())):
     if _rs.count(_a)!=1: sys.exit('rlsplash.html: marker '+_a)
     _rs=_rs.replace(_a,_b)
 _a='<link rel="stylesheet" href="%s"'%_cssf
