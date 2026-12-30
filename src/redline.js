@@ -77,7 +77,7 @@ function rlSwapped(m){
 function rlSwap(k,to){
   if(!RL_ALT[k]) return; var d=rlD(), g, y; d.sw=d.sw||{};
   if(RL_ALT[k].some(function(x){ return x[0]===to; })) d.sw[k]=to; else delete d.sw[k];
-  HF.save(); hxtSel=hxtDay(hxtSel.w,hxtSel.d); g=$('hxt').querySelector('.hxt-pg'); y=g?g.scrollTop:0; hxtGo('wk'); g=$('hxt').querySelector('.hxt-pg'); if(g) g.scrollTop=y;
+  HF.save(); if(hxtSel&&hxtSel.sim) return rlsRe(); hxtSel=hxtDay(hxtSel.w,hxtSel.d); g=$('hxt').querySelector('.hxt-pg'); y=g?g.scrollTop:0; hxtGo('wk'); g=$('hxt').querySelector('.hxt-pg'); if(g) g.scrollTop=y;
 }
 function rlD(){ var p=HF.data.prefs; return p.rl && typeof p.rl==='object' ? p.rl : (p.rl={}); }
 function rlLv(){ var l=rlD().lv; return RL_LV[l]?l:'L1'; }
@@ -406,16 +406,17 @@ function rlpCard(x){
 }
 /* seconds behind (+) or ahead (−) of the pace. In a station you only fall behind once its time is used up */
 function rlpGap(R,e){
-  var g=0, n=0, t=R.gh.t, cur=R.S[R.i];
+  var g=0, n=0, t=R.gh.t, cur=R.S[R.i], z;
+  if(R.gh.pb){ R.laps.forEach(function(l,i){ g+=l[1]-t[i]; n++; }); z=t[R.i]; if(e>z) g+=e-z; return {g:Math.round(g),n:n,q:cur&&cur.tr?0:z||0}; }
   R.laps.forEach(function(l,i){ var q=t[R.S[i].m.from||R.S[i].m.s]; if(q){ g+=l[1]-q; n++; } });
   var q=cur&&t[cur.m.from||cur.m.s]; if(q && e>q) g+=e-q;
   return {g:Math.round(g),n:n,q:q||0};
 }
 function rlpTick(R,e){
-  if(R.gh===undefined) R.gh=rlD().gh===0?{}:rlpRef(R.x);
+  if(R.gh===undefined) R.gh=R.x.sim?rlsRef(R.x):rlD().gh===0?{}:rlpRef(R.x);
   var p=$('hxt-gap'), r; if(!p || !R.gh.t || !R.S[R.i]) return; r=rlpGap(R,e);
   p.hidden=false; p.className=r.g>0?'b':r.n?'a':'';
-  p.textContent=(r.g>0?hxtClk(r.g)+' behind':r.n?(r.g<0?hxtClk(-r.g)+' ahead':'On pace'):'Half Race pace')+(r.q?' · target '+hxtClk(r.q):'')+(R.i===1&&r.g<-15?' · tahan sikit':'');
+  p.textContent=(r.g>0?hxtClk(r.g)+' behind':r.n?(r.g<0?hxtClk(-r.g)+' ahead':'On pace'):R.gh.pb?'PB pace':'Half Race pace')+(r.q?' · target '+hxtClk(r.q):'')+(R.i===1&&r.g<-15?' · tahan sikit':'');
 }
 
 /* ── the screens that are Redline's own ── */
@@ -440,9 +441,9 @@ function rlRaceHTML(){
   var r=rlD().race||RL_DAYS[rlLv()], to=ramDiff(hxtNow(),r), W=hxtWeeks(), R=[];
   W.forEach(function(w,i){ w.days.forEach(function(d,j){ if(d.k==='race' && w.block!=='Race') R.push([w,i,d,j]); }); });
   function it(g,t,b){ return '<div>'+rlGi(g)+'<h2>'+t+'</h2><p>'+b+'</p></div>'; }
-  return '<div class="rlt-ah rc" style="background-image:url(\''+hxtImg('race')+'\')"></div>'+rltHead('The Race',[['Edit Category',"hxtGo('join')",hxtIc('plan')],['Stations',"rltJump('st')",rlGi('sled')],['Rehearse',"rltJump('re')",rlGi('race')],['Good to Know',"rltJump('in')",hxtIc('team')]])+
+  return '<div class="rlt-ah rc" style="background-image:url(\''+hxtImg('race')+'\')"></div>'+rltHead('The Race',[['Edit Category',"hxtGo('join')",hxtIc('plan')],['Simulation',"hxtGo('sim')",rlGi('clock')],['Stations',"rltJump('st')",rlGi('sled')],['Rehearse',"rltJump('re')",rlGi('race')],['Good to Know',"rltJump('in')",hxtIc('team')]])+
     '<div class="rlt-at rc"><span>Kuala Lumpur · 28–30 May 2027</span><h1 class="hxt-w">10 stations.<br>1 finish line.</h1><p>'+(rlG()==='W'?'Women':'Men')+' · '+rlLvN()+'</p>'+(to>0?rltCount(r):'<p><b>'+(to===0?'Hari ni. Pergi ambil.':'Race dah lepas.')+'</b></p>')+'</div>'+
-    '<section class="rlt-ab"><div class="two">'+it('race','Your race',rlNiceD(r))+it('clock','Finish time','30 – 55 min')+'</div></section>'+
+    '<section class="rlt-ab"><div class="two">'+it('race','Your race',rlNiceD(r))+it('clock','Finish time','30 – 55 min')+'</div></section>'+rlsCard()+
     '<section class="rlt-s" id="rlt-st"><header><h2>The 10 Stations</h2></header><div class="rlt-mv n">'+rlRace().map(function(r,i){ var c=rlClips(r[0]).length; return '<'+(c?'button aria-label="Watch '+hesc(r[1])+'" onclick="rlClip(\''+r[0]+'\')"':'div')+'><i style="background-image:url(\''+hxtImg(hxtSt(r[0]).img)+'\')">'+(c?hxtIc('play'):'')+'<u class="hxt-w">'+(i+1)+'</u></i><span><b>'+hesc(r[1])+'</b><strong>'+hesc([r[2],r[3]].filter(Boolean).join(' · '))+'</strong><small>'+hesc(r[4])+'</small></span></'+(c?'button':'div')+'>'; }).join('')+'</div></section>'+
     '<section class="rlt-s" id="rlt-re"><header><h2>Rehearse the race</h2><button onclick="rltKind(\'race\')">View all</button></header><div class="rlt-rh">'+R.map(function(l){ var s=HF.data.sessions[hxKey(RL_ID,l[1],l[3])];
       return '<button class="rlt-try" onclick="hxtOpen('+l[1]+','+l[3]+')" style="background-image:url(\''+hxtImg(l[2].img)+'\')"><i class="'+(s?'r':'')+'">'+(s?'Done'+(s.res?' '+hesc(s.res):''):'Week '+(l[1]+1))+'</i><b class="hxt-w">'+hesc(l[2].t).replace(' ','<br>')+'</b><span>'+rltMin(l[0],l[2])+' min · '+RLT_DN[l[3]]+'</span></button>'; }).join('')+'</div></section>'+
@@ -485,16 +486,20 @@ function rltTeamHTML(){
 }
 /* sharing a finish: a tall picture is drawn first and shown, so the tap on Share can hand it straight to the phone */
 var rltSh=null;
-function rltShare(w,d){
+function rltShare(w,d,day){
+  if(day&&day.sim) return rlsShare(day.key);
   var s=HF.data.sessions[hxKey(RL_ID,w,d)], W=hxtWeeks()[w], x=W&&W.days[d]; if(!s||!x) return;
-  rltShareShut(); var me=rltSh={text:x.t+' siap: '+rltTime(s)+'. Redline Prep, Week '+(w+1)+' di HITFAT+.',file:null,url:''}, e=document.createElement('div');
+  rltShareUp({text:x.t+' siap: '+rltTime(s)+'. Redline Prep, Week '+(w+1)+' di HITFAT+.',img:hxtImg(x.img),t:x.t,k:'Week '+(w+1)+' · '+W.block,r:rltTime(s),c:(rlG()==='W'?'Women':'Men')+' · '+rlLvN(),f:'week-'+(w+1)});
+}
+function rltShareUp(o){
+  rltShareShut(); var me=rltSh={text:o.text,file:null,url:''}, e=document.createElement('div');
   e.className='hxt-ask rlt-sq'; e.setAttribute('role','dialog'); e.setAttribute('aria-label','Share your result');
   e.innerHTML='<div><b class="hxt-w">Share your result</b><div class="rlt-pv"><span>Preparing the picture…</span></div><button class="hxt-btn" disabled onclick="rltShareGo()">Share</button><button class="hxt-btn gh" disabled onclick="rltShareSave()">Save picture</button><button class="hxt-tx" onclick="rltShareShut()">Close</button></div>';
   hxtEl().appendChild(e);
-  rltDraw({img:hxtImg(x.img),t:x.t,k:'Week '+(w+1)+' · '+W.block,r:rltTime(s),c:(rlG()==='W'?'Women':'Men')+' · '+rlLvN()},function(b){
+  rltDraw(o,function(b){
     if(rltSh!==me) return; var pv=e.querySelector('.rlt-pv'), B=e.querySelectorAll('.hxt-btn'); B[0].disabled=false;
     if(!b){ pv.innerHTML='<span>The picture could not be made. You can still share it in words.</span>'; return; }
-    try{ me.file=new File([b],'hitfat-redline-week-'+(w+1)+'.jpg',{type:'image/jpeg'}); }catch(q){}
+    try{ me.file=new File([b],'hitfat-redline-'+o.f+'.jpg',{type:'image/jpeg'}); }catch(q){}
     me.url=URL.createObjectURL(b); pv.innerHTML='<img alt="'+hesc(me.text)+'" src="'+me.url+'">'; B[1].disabled=false;
   });
 }
@@ -521,6 +526,98 @@ function rltDraw(o,cb){
   function go(){ var f=document.fonts; if(f&&f.load) Promise.race([f.load("900 100px Archivo"),new Promise(function(r){ setTimeout(r,1500); })]).then(draw,draw); else draw(); }
   im.onload=im.onerror=go; im.src=o.img; setTimeout(function(){ end(null); },8000);
 }
+
+/* ── Race Simulation (31 Dec 2026) ──
+   The race, or half of it, or the stations you pick, on any day and as often as you like. Each one is a
+   session of its own, HF.data.sessions['rlsim-<time>'], so it never touches the program's 38:
+   .sim full|half|own  .cat 'L1M'  .lp [[station, seconds, machine], …]  .tr [seconds between them, …]
+   The clock never stops: Station Done starts a transition, Start Next ends it. */
+var RLS_ID='rlsim', RLS_N={full:'Full Race',half:'Half Race',own:'Pick Stations'}, RLS_T={full:'Race Simulation',half:'Half Simulation',own:'Station Test'};
+var RLS_H={run:'500 m',step:'20 reps',spull:'2 × 12 m',shut:'10 × 20 m',spp:'15 m + 15 m',bag:'2 × 10 m',farmer:'2 × 40 m',bthr:'20 reps'};
+var rlsV=null, rlsC=null;   // the one in view, the two being compared
+function rlsD(){ var d=rlD(); if(!d.sm||typeof d.sm!=='object') d.sm={k:'full',own:['run','ski','row']}; return d.sm; }
+function rlsMoves(k,own){
+  return rlRace().filter(function(r){ return k!=='own' || own.indexOf(r[0])>=0; }).map(function(r){
+    var a=k!=='half'?r[2]:RLS_H[r[0]]||Math.round(parseInt(r[2],10)/2/50)*50+' m', m=rlSwapped(rlM(r[0],a,r[3],r[1]));
+    if(k==='half' && m.from==='spp') m.amt='2 × 15 m'; return m; });
+}
+function rlsDay(){ var s=rlsD(); return {w:-1,d:0,key:RLS_ID,sim:s.k,cat:rlLv()+rlG(),t:RLS_T[s.k],type:RLS_T[s.k],txt:[Object.assign(rlR(1,0,rlsMoves(s.k,s.own)),{tr:1})],notes:'',block:'',img:'race'}; }
+function rlsCat(c){ return (c.slice(-1)==='W'?'Women':'Men')+' · '+(RL_LV[c.slice(0,2)]||''); }
+function rlsAll(){ var S=HF.data.sessions; return Object.keys(S).filter(function(k){ return k.indexOf(RLS_ID+'-')===0 && S[k] && S[k].lp; }).map(function(k){ return {k:k,s:S[k]}; }).sort(function(a,b){ return String(b.s.date).localeCompare(String(a.s.date)) || (a.k<b.k?1:-1); }); }
+/* a personal best is only against the same thing: same kind, stations, category and machines */
+function rlsSame(s){ return [s.sim,s.cat,s.lp.map(function(l){ return l[0]+':'+l[2]; }).join()].join('|'); }
+function rlsBest(s,not){ var q=rlsSame(s); return rlsAll().filter(function(o){ return o.k!==not && rlsSame(o.s)===q; }).sort(function(a,b){ return a.s.sec-b.s.sec || String(a.s.date).localeCompare(String(b.s.date)); })[0]||null; }
+function rlsIsPB(o){ return rlsBest(o.s).k===o.k; }
+function rlsSum(a){ return (a||[]).reduce(function(x,y){ return x+y; },0); }
+function rlsKeep(r){
+  var M=r.x.txt[0].mv, L=(r.lap||[]).filter(function(l){ return l[0]!=='_tr'; });
+  return {sim:r.x.sim,cat:r.x.cat,lp:L.map(function(l,i){ return [M[i].from||M[i].s,l[1],M[i].s]; }),tr:(r.lap||[]).filter(function(l){ return l[0]==='_tr'; }).map(function(l){ return l[1]; })};
+}
+/* the best one's pace, step by step, for the clock */
+function rlsRef(x){
+  if(rlD().gh===0) return {}; var b=rlsBest({sim:x.sim,cat:x.cat,lp:x.txt[0].mv.map(function(m){ return [m.from||m.s,0,m.s]; })}), t=[]; if(!b) return {};
+  b.s.lp.forEach(function(l,i){ if(i) t.push(b.s.tr[i-1]||0); t.push(l[1]); }); return {t:t,pb:1};
+}
+function rlsSet(k){ rlsD().k=k; HF.save(); rlsRe(); }
+function rlsTog(s){ var d=rlsD(), i=d.own.indexOf(s); if(i<0) d.own.push(s); else if(d.own.length>2) d.own.splice(i,1); else return toast('Pilih sekurang-kurangnya dua stesen'); HF.save(); rlsRe(); }
+function rlsRe(){ var g=$('hxt').querySelector('.hxt-pg'), y=g?g.scrollTop:0; hxtGo('sim'); g=$('hxt').querySelector('.hxt-pg'); if(g) g.scrollTop=y; }
+function rlsGo(){ hxtSel=rlsDay(); hxtSel.key=RLS_ID+'-'+Date.now().toString(36); hxtStart(); }
+function rlsMin(x){ return Math.max(5,Math.round((x.txt[0].mv.reduce(function(a,m){ return a+(m.s==='spp'?RL_YARD.spp/(x.sim==='half'?2:1):rlSecs(m))+20; },0))/300)*5); }
+function rlsTop(t,back){ if(back==='race' && !rlD().race) back='about'; return '<header class="rls-h"><button class="hxt-ic" aria-label="Back" onclick="hxtGo(\''+back+'\')">'+hxtIc('back')+'</button><h1>'+t+'</h1></header>'; }
+function rlsHTML(){
+  var d=rlsD(), x=hxtSel=rlsDay(), A=rlsAll(), b=rlsBest({sim:x.sim,cat:x.cat,lp:x.txt[0].mv.map(function(m){ return [m.from||m.s,0,m.s]; })}), h;
+  h=rlsTop('Race Simulation','race')+'<p class="rls-p">Uji diri bila-bila masa. Setiap simulation disimpan, dan tak kacau sesi program.</p>'+
+    '<div class="hxt-lv" role="group" aria-label="Simulation">'+Object.keys(RLS_N).map(function(k){ return '<button aria-pressed="'+(k===d.k)+'" onclick="rlsSet(\''+k+'\')">'+RLS_N[k]+'</button>'; }).join('')+'</div>'+
+    '<div class="rls-i"><span>'+rlGi('clock')+'About '+rlsMin(x)+' min</span><button onclick="hxtGo(\'join\')">'+rlsCat(x.cat)+hxtIc('back')+'</button></div>';
+  if(b) h+='<div class="rlp-c"><div><b>Race your PB</b><span>'+hxtClk(b.s.sec)+' pada '+ramNice(String(b.s.date).slice(0,10))+'. Nampak awal atau lewat sepanjang simulation.</span></div><button role="switch" aria-checked="'+(rlD().gh!==0)+'" aria-label="Race your PB" onclick="rlD().gh=rlD().gh===0?1:0;HF.save();rlsRe()"><i></i></button></div>';
+  if(d.k==='own') h+='<section class="rlt-s"><header><h2>Pick your stations</h2><span>'+x.txt[0].mv.length+' of 10</span></header><div class="rls-o">'+rlRace().map(function(r){ var on=d.own.indexOf(r[0])>=0; return '<button aria-pressed="'+on+'" onclick="rlsTog(\''+r[0]+'\')"><i style="background-image:url(\''+hxtImg(hxtSt(r[0]).img)+'\')"></i><span><b>'+hesc(r[1])+'</b><small>'+hesc([r[2],r[3]].filter(Boolean).join(' · '))+'</small></span><em>'+(on?hxtIc('check'):'')+'</em></button>'; }).join('')+'</div></section>';
+  h+='<div class="rl-acc wk"><details'+(d.k==='own'?'':' open')+'><summary><b>'+(d.k==='own'?'Clips and swaps':'The stations')+'</b><span>'+x.txt[0].mv.length+'</span></summary><div class="hxt-bk">'+x.txt[0].mv.map(rlMv).join('')+'</div></details></div>';
+  h+='<section class="rlt-s"><header><h2>Your simulations</h2>'+(A.length>1?'<button onclick="rlsC=null;hxtGo(\'simc\')">Compare</button>':'')+'</header>'+(A.length?'<div class="rls-l">'+A.map(function(o){
+      return '<button onclick="rlsOpen(\''+o.k+'\')"><span><b>'+hesc(RLS_T[o.s.sim]||'Simulation')+'</b><small>'+ramNice(String(o.s.date).slice(0,10))+' · '+rlsCat(o.s.cat)+(o.s.sim==='own'?' · '+o.s.lp.length+' stations':'')+'</small></span>'+(rlsIsPB(o)?'<i>PB</i>':'')+'<strong>'+hxtClk(o.s.sec)+'</strong></button>'; }).join('')+'</div>':'<div class="rlt-em"><b class="hxt-w">No simulations yet</b><p>Yang pertama jadi penanda awak. Lepas tu, lawan masa sendiri.</p></div>')+'</section>';
+  return h+'<div class="hxt-ft"><button class="hxt-btn" onclick="rlsGo()">Start '+RLS_T[d.k]+'</button></div>';
+}
+function rlsRow(n,a,b,d,cls){ return '<tr'+(cls?' class="'+cls+'"':'')+'><th scope="row">'+n+'</th><td>'+a+'</td><td>'+b+'</td><td'+(d!==null&&d<=0?' class="g"':'')+'>'+(d===null?'–':rlpD(d))+'</td></tr>'; }
+/* one simulation: every station and the moves between them, beside the best other one of its kind */
+function rlsReport(s,k){
+  var b=rlsBest(s,k), tr=rlsSum(s.tr), slow=s.tr.reduce(function(m,v,i){ return v>s.tr[m]?i:m; },0), h;
+  h='<section class="hxt-bx rlp"><h2>Your stations</h2><p>'+(b?'Dibanding masa terbaik awak yang lain, '+hxtClk(b.s.sec)+' pada '+ramNice(String(b.s.date).slice(0,10))+'.':'Simulation pertama jenis ni. Masa ni jadi PB awak.')+'</p><table class="'+(b?'':'solo')+'"><thead><tr><th scope="col">Station</th><th scope="col">'+(b?'Best':'')+'</th><th scope="col">Time</th><th scope="col">'+(b?'Diff':'')+'</th></tr></thead><tbody>'+
+    s.lp.map(function(l,i){ var o=b&&b.s.lp[i][1]; return rlsRow(hesc(rlpN(l[0])),b?hxtClk(o):'',hxtClk(l[1]),b?l[1]-o:null); }).join('')+rlsRow('Transitions',b?hxtClk(rlsSum(b.s.tr)):'',hxtClk(tr),b?tr-rlsSum(b.s.tr):null,'tr')+
+    '</tbody><tfoot>'+rlsRow('Total',b?hxtClk(b.s.sec):'',hxtClk(s.sec),b?s.sec-b.s.sec:null)+'</tfoot></table>';
+  if(s.tr.length) h+='<div class="rlp-f"><i class="hxt-k">Between stations</i><b>'+hxtClk(tr)+' · '+Math.round(tr/Math.max(1,s.sec)*100)+'% of your time</b><p>Paling lama: '+hesc(rlpN(s.lp[slow][0]))+' ke '+hesc(rlpN(s.lp[slow+1][0]))+', '+hxtClk(s.tr[slow])+'.</p></div>';
+  return h+'</section>';
+}
+function rlsOpen(k){ rlsV=k; hxtGo('simr'); }
+function rlsOneHTML(){
+  var s=HF.data.sessions[rlsV]; if(!s||!s.lp) return rlsHTML(); var pb=rlsIsPB({k:rlsV,s:s});
+  return rlsTop(RLS_T[s.sim],'sim')+'<div class="rls-r"><i class="hxt-k">'+rlNiceD(String(s.date).slice(0,10))+' · '+rlsCat(s.cat)+'</i><b class="hxt-w">'+hxtClk(s.sec)+'</b>'+(pb?'<em>PB</em>':'')+'</div>'+rlsReport(s,rlsV)+
+    '<div class="hxt-ft two"><button class="hxt-btn" onclick="rlsShare(rlsV)">Share</button>'+(rlsAll().length>1?'<button class="hxt-btn gh" onclick="rlsC=null;hxtGo(\'simc\')">Compare</button>':'')+'<button class="hxt-tx" onclick="rlsAsk()">Delete</button></div>';
+}
+function rlsAsk(){ var d=document.createElement('div'); d.className='hxt-ask'; d.setAttribute('role','dialog'); d.setAttribute('aria-label','Delete simulation'); d.innerHTML='<div><b class="hxt-w">Delete this one?</b><p>Masa dan semua stesennya akan dipadam.</p><button class="hxt-btn" onclick="this.parentNode.parentNode.remove()">Keep it</button><button class="hxt-btn gh" onclick="HF.undone(rlsV);hxtGo(\'sim\')">Delete</button></div>'; $('hxt').appendChild(d); }
+/* any two, side by side. A half counts double against a full; a different machine is not compared */
+function rlsPair(a,b){
+  var x=a.sim==='half'&&b.sim!=='half'?2:1, y=b.sim==='half'&&a.sim!=='half'?2:1, o={a:x,b:y,L:[],A:0,B:0};
+  rlRace().forEach(function(r){ var p=a.lp.filter(function(l){ return l[0]===r[0]; })[0], q=b.lp.filter(function(l){ return l[0]===r[0]; })[0]; if(!p&&!q) return;
+    var ok=p&&q&&p[2]===q[2], e={s:r[0],a:p?p[1]*x:null,b:q?q[1]*y:null}; e.d=ok?e.b-e.a:null; if(ok){ o.A+=e.a; o.B+=e.b; o.n=(o.n||0)+1; } o.L.push(e); });
+  return o;
+}
+function rlsCmpHTML(){
+  var A=rlsAll(), S=HF.data.sessions, a, b, p; if(A.length<2) return rlsHTML();
+  if(!rlsC || !S[rlsC[0]] || !S[rlsC[1]]){ b=rlsV&&S[rlsV]?rlsV:A[0].k; a=(A.filter(function(o){ return o.k!==b && rlsSame(o.s)===rlsSame(S[b]); })[0]||A.filter(function(o){ return o.k!==b; })[0]).k; rlsC=String(S[a].date)>String(S[b].date)?[b,a]:[a,b]; }
+  a=S[rlsC[0]]; b=S[rlsC[1]]; p=rlsPair(a,b);
+  function sel(i){ return '<label><span>'+(i?'With':'Compare')+'</span><select aria-label="'+(i?'Second':'First')+' simulation" onchange="rlsC['+i+']=this.value;hxtGo(\'simc\')">'+A.map(function(o){ return '<option value="'+o.k+'"'+(o.k===rlsC[i]?' selected':'')+(o.k===rlsC[1-i]?' disabled':'')+'>'+ramNice(String(o.s.date).slice(0,10))+' · '+RLS_T[o.s.sim]+' · '+hxtClk(o.s.sec)+'</option>'; }).join('')+'</select></label>'; }
+  var same=p.a===1&&p.b===1&&a.lp.length===b.lp.length&&p.n===a.lp.length, N=[]; if(p.a>1||p.b>1) N.push('Half dikira dua kali ganda, jadi ini anggaran sahaja.'); if(a.cat!==b.cat) N.push('Kategori berbeza, jadi berat dan jarak tak sama.'); if(p.L.some(function(l){ return l.d===null; })) N.push('Tanda – bermaksud stesen tiada dalam satu daripadanya, atau mesin berbeza. Ia tak dikira dalam jumlah.');
+  function c(v){ return v===null?'–':hxtClk(v); }
+  return rlsTop('Compare','sim')+'<div class="rls-s">'+sel(0)+sel(1)+'</div><section class="hxt-bx rlp"><h2>'+(p.n?p.B-p.A<0?hxtClk(p.A-p.B)+' faster':p.B-p.A>0?hxtClk(p.B-p.A)+' slower':'Same time':'Nothing in common')+'</h2>'+N.map(function(t){ return '<p>'+t+'</p>'; }).join('')+
+    '<table><thead><tr><th scope="col">Station</th><th scope="col">'+ramNice(String(a.date).slice(0,10))+(p.a>1?' ×2':'')+'</th><th scope="col">'+ramNice(String(b.date).slice(0,10))+(p.b>1?' ×2':'')+'</th><th scope="col">Diff</th></tr></thead><tbody>'+p.L.map(function(l){ return rlsRow(hesc(rlpN(l.s)),c(l.a),c(l.b),l.d); }).join('')+
+    '</tbody><tfoot>'+(same?rlsRow('Transitions',hxtClk(rlsSum(a.tr)),hxtClk(rlsSum(b.tr)),rlsSum(b.tr)-rlsSum(a.tr))+rlsRow('Total',hxtClk(a.sec),hxtClk(b.sec),b.sec-a.sec):p.n?rlsRow('Stations',c(p.A),c(p.B),p.B-p.A):'')+'</tfoot></table></section>';
+}
+function rlsShare(k){
+  var s=HF.data.sessions[k]; if(!s||!s.lp) return; var pb=rlsIsPB({k:k,s:s})&&!!rlsBest(s,k), t=RLS_T[s.sim];
+  rltShareUp({text:t+' siap: '+hxtClk(s.sec)+(pb?', PB baru':'')+'. Redline Prep di HITFAT+.',img:hxtImg('race'),t:t,k:(pb?'New PB · ':'')+rlNiceD(String(s.date).slice(0,10)),r:hxtClk(s.sec),c:rlsCat(s.cat),f:'simulation'});
+}
+/* the way in, on the Race page */
+function rlsCard(){ var A=rlsAll(), f=A.filter(function(o){ return o.s.sim==='full'; }), b=f.length?rlsBest(f[0].s):null;
+  return '<button class="rls-c" onclick="hxtGo(\'sim\')" style="background-image:url(\''+hxtImg('hero')+'\')"><span class="hxt-k">'+(A.length?A.length+(A.length===1?' simulation':' simulations')+(b?' · PB '+hxtClk(b.s.sec):''):'Any day, as often as you like')+'</span><b class="hxt-w">Race<br>Simulation</b><span>Full, Half atau stesen pilihan awak. Setiap stesen direkod.</span></button>'; }
 
 /* ── Today, and the program's own page (31 Dec 2026) ──
    The user recorded Ladder's Workout and Teams tabs and asked for that idea in Redline's look: a day a card
@@ -594,7 +691,7 @@ function rltShelves(){
     [['race','Race Mix'],['power','Sled &amp; Power'],['run','Run'],['grip','Pull &amp; Grip'],['easy','Engine']].map(function(k){ return rltShelf(k[1],'rltKind(\''+k[0]+'\')',by[k[0]]); }).join('');
 }
 function rltHead(t,chips){
-  var to=hxtAt().to;
+  var to=rlD().race?hxtAt().to:-1;
   return '<header class="rlt-h"><div>'+(t?'<h1 class="rlt-n">'+t+'</h1>':'<button class="rlt-n" onclick="hxtGo(\'about\')"><span>'+hesc(hxtK.name)+'</span>'+hxtIc('back')+'</button>')+(to>=0?'<button class="hxt-pill" aria-label="'+to+' days to race" onclick="hxtGo(\'race\')">'+rlGi('race')+(to===0?'Today':to+(to===1?' day':' days'))+'</button>':'')+'<button class="hxt-ic" aria-label="Close" onclick="hxtClose()">'+hxtIc('x')+'</button></div><nav aria-label="'+(t||'Shortcuts')+'">'+
     chips.map(function(p){ return '<button onclick="'+p[1]+'"'+(p[3]===undefined?'':' aria-pressed="'+p[3]+'"')+'>'+p[2]+hesc(p[0])+'</button>'; }).join('')+'</nav></header>';
 }
@@ -649,12 +746,12 @@ function rltAboutHTML(){
     it('run','Designed for','<p>Awak yang nak masuk REDLINE Kuala Lumpur, 28–30 Mei 2027, dan nak rasa setiap stesen sebelum hari race.</p><p>Pilih kategori sekali. Jarak dan berat terus ikut nombor race awak.</p>')+
     it('easy','Weekly split','<ul>'+['Sled and legs','Running','Pull and grip','Easy engine','Race mix','Rest','Rest'].map(function(t,i){ return '<li><b>'+'MTWTFSS'[i]+'</b>'+t+'</li>'; }).join('')+'</ul>')+'</section>'+
     '<section class="rlt-s"><header><h2>Try it now</h2></header>'+'<button class="rlt-try" onclick="hxtOpen(0,4)" style="background-image:url(\''+hxtImg(d.img)+'\')"><b class="hxt-w">'+hesc(d.t).replace(' ','<br>')+'</b><span>'+rltMin(W[0],d)+' min · Race mix</span></button></section>'+
-    '<section class="rlt-s"><header><h2>Key movements</h2></header><div class="rlt-mv">'+rlRace().map(function(r){ var c=rlClips(r[0]).length; return '<'+(c?'button onclick="rlClip(\''+r[0]+'\')"':'div')+'><i style="background-image:url(\''+hxtImg(hxtSt(r[0]).img)+'\')">'+(c?hxtIc('play'):'')+'</i><span><b>'+hesc(r[1])+'</b><small>'+hesc([r[2],r[3]].filter(Boolean).join(' · '))+'</small></span></'+(c?'button':'div')+'>'; }).join('')+'</div></section>'+
+    rlsCard()+'<section class="rlt-s"><header><h2>Key movements</h2></header><div class="rlt-mv">'+rlRace().map(function(r){ var c=rlClips(r[0]).length; return '<'+(c?'button onclick="rlClip(\''+r[0]+'\')"':'div')+'><i style="background-image:url(\''+hxtImg(hxtSt(r[0]).img)+'\')">'+(c?hxtIc('play'):'')+'</i><span><b>'+hesc(r[1])+'</b><small>'+hesc([r[2],r[3]].filter(Boolean).join(' · '))+'</small></span></'+(c?'button':'div')+'>'; }).join('')+'</div></section>'+
     '<p class="rl-src">Program latihan HITFAT, bukan program rasmi REDLINE Fitness Games.</p><div class="hxt-ft"><button class="hxt-btn" onclick="hxtGo(\''+(mem?'today':'join')+'\')">'+(mem?'Go to today':'Start Redline Prep')+'</button></div>';
 }
 
-HXT_KINDS.rl={slim:1,today:rltTodayHTML,pages:{about:rltAboutHTML,team:rltTeamHTML},share:rltShare,after:rltAfter,id:RL_ID,cls:'rl',dir:'rl',name:'Redline Prep',short:'REDLINE',color:'#0A0A0B',live:function(){ return RL_LIVE; },
-  d:rlD,weeks:rlWeeks,lvN:rlLvN,race0:function(){ return RL_DAYS[rlLv()]; },sync:function(){},join:rlJoinHTML,plan:rlPlanHTML,wk:rlWkHTML,first:rlFirst,extra:rlpKeep,done:function(r){ return rlpHTML(r.x,rlpKeep(r)); },tick:rlpTick,
+HXT_KINDS.rl={slim:1,today:rltTodayHTML,pages:{about:rltAboutHTML,team:rltTeamHTML,sim:rlsHTML,simr:rlsOneHTML,simc:rlsCmpHTML},share:rltShare,after:rltAfter,id:RL_ID,cls:'rl',dir:'rl',name:'Redline Prep',short:'REDLINE',color:'#0A0A0B',live:function(){ return RL_LIVE; },
+  d:rlD,weeks:rlWeeks,lvN:rlLvN,race0:function(){ return RL_DAYS[rlLv()]; },sync:function(){},join:rlJoinHTML,plan:rlPlanHTML,wk:rlWkHTML,first:rlFirst,extra:function(r){ return r.x.sim?rlsKeep(r):rlpKeep(r); },done:function(r){ return r.x.sim?rlsReport(Object.assign(rlsKeep(r),{sec:r.t}),r.x.key):rlpHTML(r.x,rlpKeep(r)); },tick:rlpTick,
   tabs:[['today','Today'],['plan','Plan'],['race','Race'],['team','Team','crew']],lead:'Lima hari seminggu. Sempat tiga sahaja? Buat Monday, Tuesday dan Friday.',
   home:'race',raceCue:'Kilometer pertama akan rasa mudah. Tahan diri. Race sebenar bermula di sled.',
   bl:{Base:'Bina asas dulu. Kemas, bukan laju.',Build:'Berat naik, rehat kekal. Cari rentak awak.',Redline:'Dua minggu paling kuat. Tidur dan makan cukup.',Sharpen:'Kurang kerja, kekal laju.',Race:'Minggu race. Ringan dan percaya diri.'}};
