@@ -73,7 +73,7 @@ function rlCoverGo(up){ rlCover.done=1; var e=$('rld'); if(e) e.remove(); if((au
    '' takes it out of every screen and picture; then delete the file too. */
 var RL_LOGO='/img/p/rl/rfg.webp';
 function rlLogo(){ return RL_LOGO?'<img class="rl-lg" src="'+RL_LOGO+'" alt="REDLINE Fitness Games">':''; }
-function rlLogoNote(){ return RL_LOGO?' Logo REDLINE Fitness Games milik Fresh Events Asia, ditunjuk untuk versi cadangan ini.':''; }
+function rlLogoNote(){ return RL_LOGO?' Logo REDLINE Fitness Games milik Fresh Events Asia, dipaparkan untuk versi cadangan ini sahaja.':''; }
 var RL_DAYS={L1:'2027-05-29',L2:'2027-05-28',L3:'2027-05-28'};   // the provisional schedule, singles
 var RL_LV={L1:'Beginner',L2:'Intermediate',L3:'Advanced'};
 /* race loads: m = ski and row metres, kg for the rest; 0 = bodyweight */
@@ -86,12 +86,12 @@ var RL_CAT={
   L3M:{m:1000,box:18,pull:80,sled:130,bag:20,farm:32,ball:12}
 };
 /* the stations HYROX does not have, for the player: the picture, and what the coach says */
-[['step','Box Step-Up','box',['Pijak penuh, tolak guna tumit.','Tukar kaki ikut rentak, jangan melompat turun.']],
+[['step','Box Step-Up','box',['Pijak penuh, tolak guna tumit.','Tukar kaki mengikut rentak, jangan melompat turun.']],
  ['spull','Seated Sled Pull','pull',['Duduk tegak, tumit tekan lantai.','Tarik panjang, tangan bergilir. Jaga genggaman.']],
- ['shut','Shuttle Run','turf',['Dua kaki dan satu tangan sentuh lantai lepas garisan.','Rendahkan badan awal sebelum pusing.']],
- ['spp','Sled Push & Pull','sled',['Tolak dengan langkah pendek, pinggul rendah.','Masa tarik, hadap sled dan undur.']],
- ['emach','Easy Machine','bike',['Rentak yang boleh awak kekalkan.','Bahu santai.']],
- ['bthr','Burpee Thruster','ball',['Dada sentuh lantai, terus angkat bola ke atas kepala.','Satu nafas satu rep. Jangan pecut di awal.']]
+ ['shut','Shuttle Run','turf',['Dua kaki dan satu tangan menyentuh lantai selepas garisan.','Rendahkan badan awal sebelum pusing.']],
+ ['spp','Sled Push & Pull','sled',['Tolak dengan langkah pendek, pinggul rendah.','Semasa menarik, hadap sled dan bergerak ke belakang.']],
+ ['emach','Easy Machine','bike',['Rentak yang boleh anda kekalkan.','Bahu santai.']],
+ ['bthr','Burpee Thruster','ball',['Dada sentuh lantai, terus angkat bola ke atas kepala.','Satu nafas, satu rep. Jangan memecut di awal.']]
 ].forEach(function(x){ HXT_X[x[0]]={k:x[0],n:x[1],img:x[2],v:'',cue:x[3]}; });
 
 /* HITFAT's own clips (Vimeo) for them. A station made of two moves has a clip of each. The seated sled pull
@@ -103,7 +103,7 @@ var RL_V={
   spp:[['1183284247','Sled push'],['1185408273','Sled pull']],
   bthr:[['1183253168','Burpee'],['1189280849','Thruster']]
 };
-var RL_VN={emach:'Klip ni tunjuk Row. Ski atau basikal pun boleh, asalkan perlahan.',bthr:'Dalam race, dua gerakan ni jadi satu rep, dan guna bola.',spp:'Tolak 15 m, kemudian tarik 15 m. Dua kali.',step:'Dalam race, pegang bola masa naik.'};
+var RL_VN={emach:'Klip ini menunjukkan Row. Ski atau basikal juga boleh, asalkan perlahan.',bthr:'Dalam race, dua gerakan ini menjadi satu rep dan menggunakan bola.',spp:'Tolak 15 m, kemudian tarik 15 m. Dua kali.',step:'Dalam race, pegang bola semasa naik.'};
 Object.keys(RL_V).forEach(function(k){ HXT_X[k].v=RL_V[k][0][0]; });
 function rlClips(k){ return RL_V[k]||(hxtSt(k).v?[[hxtSt(k).v,hxtSt(k).n]]:[]); }
 /* the clip, to watch before starting. It opens over the page, which stays where it was */
@@ -159,13 +159,13 @@ function rlTx(k,kg){ return !kg?'Bodyweight':k==='farm'?'2 × '+kg+' kg':kg+' kg
 function rlRace(){
   var c=rlCat(), m=c.m+' m', ball=c.box?c.box+' kg ball':'Bodyweight';
   return [
-    ['run','Run','1 km','','Mula ikut rentak sendiri. Sembilan stesen lagi menunggu.'],
-    ['ski','Ski Erg',m,'','Tarik guna berat badan, bukan tangan sahaja.'],
+    ['run','Run','1 km','','Mulakan pada rentak sendiri. Sembilan stesen lagi menunggu.'],
+    ['ski','Ski Erg',m,'','Tarik menggunakan berat badan, bukan tangan sahaja.'],
     ['step','Box Step-Up','40 reps',ball,'Berdiri tegak di atas kotak setiap rep.'],
-    ['spull','Seated Sled Pull','4 × 12 m',c.pull+' kg','Duduk dan tarik. Genggaman paling cepat penat.'],
-    ['shut','Shuttle Run','20 × 20 m','','Dua kaki dan satu tangan mesti sentuh lantai lepas garisan.'],
+    ['spull','Seated Sled Pull','4 × 12 m',c.pull+' kg','Duduk dan tarik. Di sini genggaman paling cepat letih.'],
+    ['shut','Shuttle Run','20 × 20 m','','Dua kaki dan satu tangan mesti menyentuh lantai selepas garisan.'],
     ['spp','Sled Push & Pull','2 × (15 m + 15 m)',c.sled+' kg','60 m semuanya. Tolak 15 m, tarik 15 m, ulang.'],
-    ['row','Row Erg',m,'','Kaki dulu, akhir sekali tangan.'],
+    ['row','Row Erg',m,'','Kaki dahulu, akhir sekali tangan.'],
     ['bag','Sandbag Lunges','4 × 10 m',c.bag?c.bag+' kg':'Bodyweight','Beg di atas bahu, lutut belakang sentuh lantai.'],
     ['farmer','Farmer’s Carry','4 × 40 m','2 × '+c.farm+' kg','Bahu ke bawah, langkah kecil dan laju.'],
     ['bthr','Burpee Thruster','40 reps',c.ball+' kg','Dada ke lantai, bola ke atas kepala.']
@@ -201,14 +201,14 @@ function rlWeeks(){
         rlR([4,5,5,4,5,6,3][w],120,[push(15),pull(15)]),
         w%2?rlR(w===6?2:3,75,[rlM('rdl','10 reps','RPE 7'),rlM('split','8 reps each leg','RPE 7'),rlM('dbug','10 reps each side')])
            :rlR(w===6?2:3,75,[rlM('goblet','12 reps','RPE 7'),step([16,0,20,0,24,0,16][w]),rlM('plank','40 sec')])
-      ],[ 'Berat ringan minggu ni memang sengaja. Cari langkah pendek dan pinggul rendah dulu.',
-          'Sama macam minggu lepas, berat naik sikit. Jangan berhenti di tengah lorong.',
+      ],[ 'Minggu ini sengaja ringan. Kuasai langkah pendek dan pinggul rendah dahulu.',
+          'Sama seperti minggu lepas dengan berat yang meningkat. Jangan berhenti di tengah lorong.',
           'Rehat penuh 2 minit. Setiap set mesti sama laju dengan set pertama.',
-          'Minggu ringan sikit. Simpan tenaga untuk Half Race hari Jumaat.',
-          'Hari ni berat race sebenar. Rasa macam mana 15 meter dengan berat tu.',
-          'Lebih berat dari race, supaya hari race rasa ringan. Kalau sled tak bergerak, turunkan berat.',
-          'Tajam, bukan penat. Berhenti masa masih rasa kuat.'][w]);
-    } else day('Openers',[rlR(2,120,[run('400 m'),ski(.25),push(15),bt(6)])],'Buka badan sahaja. Kalau rasa nak buat lebih, itu tanda awak dah sedia.');
+          'Minggu yang lebih ringan. Simpan tenaga untuk Half Race pada hari Jumaat.',
+          'Hari ini menggunakan berat race sebenar. Biasakan diri dengan 15 meter pada berat ini.',
+          'Lebih berat daripada race, supaya hari race terasa ringan. Jika sled tidak bergerak, kurangkan berat.',
+          'Tajam, bukan letih. Berhenti semasa masih kuat.'][w]);
+    } else day('Openers',[rlR(2,120,[run('400 m'),ski(.25),push(15),bt(6)])],'Sekadar mengaktifkan badan. Jika terasa ingin buat lebih, itu tanda anda sudah bersedia.');
 
     /* Tue · running */
     if(w<7) day(['Run Intervals','Run Intervals','Race Kilometre','Kilometre Test','Run Intervals','Run & Ski','Race Pace'][w],[
@@ -219,45 +219,45 @@ function rlWeeks(){
         [rlR(v(3,4,5),120,[run('800 m')]), rlR(3,75,[shut(10)])],
         [rlR(v(2,3,3),180,[run('1 km'),ski(.5)]), rlR(2,90,[shut(10)])],
         [rlR(v(3,4,4),90,[run('400 m')]), rlR(2,90,[shut(6)])]
-      ][w],['Lari pada rentak yang awak boleh sebut satu ayat pendek. Set akhir sama laju dengan set pertama.',
-        'Lebih jauh, rentak sama. Masa shuttle, latih sentuhan tangan setiap kali pusing.',
-        'Ini jarak pembuka race. Cari rentak yang masih tinggalkan tenaga untuk Ski Erg.',
-        'Ujian. Lari 1 km sekuat boleh, rehat 4 minit, lepas tu 20 shuttle macam race. Simpan masa ni.',
-        'Rentak 1 km race awak, cuma dipecahkan. Jangan lebih laju di dua set pertama.',
-        'Lari terus ke Ski Erg, macam race. Belajar turunkan nadi sambil bergerak.',
-        'Rentak race, badan segar. Habis awal pun tak apa.'][w]);
-    else day('Easy Run',[rlR(1,0,[run('15 min','Easy Run')]), rlR(4,40,[run('20 sec','Strides')])],'Lari santai. Strides laju tapi lembut, bukan pecut.');
+      ][w],['Lari pada rentak yang masih membolehkan anda menyebut satu ayat pendek. Kekalkan kelajuan yang sama hingga set terakhir.',
+        'Lebih jauh, rentak yang sama. Semasa shuttle, latih sentuhan tangan pada setiap pusingan.',
+        'Ini jarak pembuka race. Cari rentak yang masih meninggalkan tenaga untuk SkiErg.',
+        'Hari ujian. Lari 1 km sepantas mungkin, rehat 4 minit, kemudian 20 shuttle seperti dalam race. Simpan masa anda.',
+        'Rentak 1 km race anda, dipecahkan kepada beberapa set. Tahan kelajuan pada dua set pertama.',
+        'Lari terus ke SkiErg, seperti dalam race. Belajar menurunkan kadar nadi sambil bergerak.',
+        'Rentak race dengan badan yang segar. Tidak mengapa jika selesai awal.'][w]);
+    else day('Easy Run',[rlR(1,0,[run('15 min','Easy Run')]), rlR(4,40,[run('20 sec','Strides')])],'Lari santai. Strides laju tetapi lembut, bukan pecut.');
 
     /* Wed · pull and grip */
     if(w<7) day('Pull & Grip',[
         rlR([4,4,5,3,5,6,3][w],90,[seat(1),farm(w<2?1:2,p)]),
         rlR(3,60,[rlM('trx','10 reps'),rlM('pushup',v('8','12','15')+' reps')]),
         rlR([4,4,3,3,4,4,3][w],75,[(w%2?ski:row)([.25,.25,.5,.25,.5,.5,.25][w])])
-      ],['Tarik sambil duduk ni baru untuk ramai orang. Belakang tegak, jangan hayun.',
-        'Genggaman akan penat dulu. Itu memang tujuannya.',
-        'Carry dua pusingan sekarang. Letak bila perlu, tapi angkat balik cepat.',
+      ],['Tarikan sambil duduk mungkin baharu bagi anda. Tegakkan belakang dan elakkan menghayun.',
+        'Genggaman akan letih dahulu, dan itulah tujuannya.',
+        'Carry kini dua pusingan. Letakkan jika perlu, tetapi angkat semula dengan segera.',
         'Minggu ringan. Fokus pada tarikan panjang.',
-        'Berat race hari ni. Kira berapa tarikan untuk 12 meter, dan ingat nombor tu.',
-        'Lebih berat dari race. Guna kapur kalau ada.',
-        'Pendek dan kemas.'][w]);
-    else day('Primer',[rlR(3,90,[run('200 m'),bt(4)])],'Sepuluh minit sahaja. Lepas ni rehat, makan elok, tidur awal.');
+        'Berat race hari ini. Kira jumlah tarikan untuk 12 meter dan ingat nombor itu.',
+        'Lebih berat daripada race. Gunakan kapur jika ada.',
+        'Sesi pendek. Utamakan teknik yang kemas.'][w]);
+    else day('Primer',[rlR(3,90,[run('200 m'),bt(4)])],'Sepuluh minit sahaja. Selepas ini, rehat, makan dengan baik dan tidur awal.');
 
     /* Thu · easy */
     if(w<7){ var t=[30,35,40,30,45,45,30][w]-v(5,0,0), a=Math.round(t*.6/5)*5;
-      day('Easy Engine',[rlR(1,0,[run(a+' min',v('Easy Run / Walk','Easy Run','Easy Run')),rlM('emach',(t-a)+' min','','Easy Machine'),rlM('dbug','10 reps each side')])],'Perlahan sampai boleh berbual. Hari ni bina enjin dan pulihkan kaki, bukan tambah penat.'); }
+      day('Easy Engine',[rlR(1,0,[run(a+' min',v('Easy Run / Walk','Easy Run','Easy Run')),rlM('emach',(t-a)+' min','','Easy Machine'),rlM('dbug','10 reps each side')])],'Kekalkan rentak yang membolehkan anda berbual. Sesi ini membina enjin dan memulihkan kaki, bukan menambah keletihan.'); }
 
     /* Fri · race mix */
-    if(w===0) day('First Taste',[rlR(3,120,[run('400 m'),ski(.5),step(12),bag(1),bt(8)])],'Rasa dulu lima daripada sepuluh stesen. Kemas, bukan laju.');
-    if(w===1) day('First Half',[rlR(2,180,[run('500 m'),ski(.5),step(20),seat(2,q),shut(10)])],'Lima stesen pertama race, ikut turutan sebenar, separuh jumlah. Dua pusingan.');
-    if(w===2) day('Second Half',[rlR(2,180,[push(15,q),pull(15,q),row(.5),bag(2),farm(2),bt(20)])],'Lima stesen terakhir, separuh jumlah. Di sinilah race dimenangi, masa kaki dah berat.');
-    if(w===3) day('Half Race',[rlR(1,0,[run('500 m'),ski(.5),step(20),seat(2,1),shut(10),push(15,1),pull(15,1),row(.5),bag(2),farm(2),bt(20)].map(rlFull))],'Sepuluh stesen, separuh jumlah, berat race. Jangan berhenti jam antara stesen. Ini penanda awak.',{test:1});
+    if(w===0) day('First Taste',[rlR(3,120,[run('400 m'),ski(.5),step(12),bag(1),bt(8)])],'Kenali lima daripada sepuluh stesen dahulu. Utamakan teknik sebelum kelajuan.');
+    if(w===1) day('First Half',[rlR(2,180,[run('500 m'),ski(.5),step(20),seat(2,q),shut(10)])],'Lima stesen pertama race, mengikut turutan sebenar, separuh jumlah. Dua pusingan.');
+    if(w===2) day('Second Half',[rlR(2,180,[push(15,q),pull(15,q),row(.5),bag(2),farm(2),bt(20)])],'Lima stesen terakhir, separuh jumlah. Di sinilah race dimenangi, ketika kaki sudah berat.');
+    if(w===3) day('Half Race',[rlR(1,0,[run('500 m'),ski(.5),step(20),seat(2,1),shut(10),push(15,1),pull(15,1),row(.5),bag(2),farm(2),bt(20)].map(rlFull))],'Sepuluh stesen, separuh jumlah, berat race. Biarkan jam berjalan antara stesen. Ini penanda aras anda.',{test:1});
     /* a Beginner does half of it: the Full Race a week later is their first whole one (the user, 30 Dec 2026) */
     if(w===4){ var hf=L===0; day('Split Race',[
         rlR(1,0,[run(hf?'500 m':'1 km'),ski(hf?.5:1),step(hf?20:40),seat(hf?2:4,1),shut(hf?10:20)],{gap:300,h:'Part 1'}),
         rlR(1,0,[push(15,1),pull(15,1)].concat(hf?[]:[push(15,1),pull(15,1)],[row(hf?.5:1),bag(hf?2:4),farm(hf?2:4),bt(hf?20:40)]),{h:'Part 2'})],
-        (hf?'Sepuluh stesen, separuh jumlah, dipecah dua dengan rehat 5 minit.':'Race penuh, dipecah dua dengan rehat 5 minit.')+' Latih minum dan tarik nafas dalam rehat tu.'); }
-    if(w===5) day('Full Race',[rlR(1,0,rlRace().map(function(r){ return rlM(r[0],r[2],r[3],r[1]); }))],'Raptai penuh, dua minggu sebelum race. Pakai kasut dan baju race, makan macam hari race. Rentak terkawal sampai sled, lepas tu habiskan.',{test:1});
-    if(w===6) day('Last Mix',[rlR(2,150,[run('400 m'),push(15,q),pull(15,q),bag(1),farm(1),bt(10)])],'Mix terakhir. Kerja berat dah selesai. Dari sini, rehat pun latihan.');
+        (hf?'Sepuluh stesen, separuh jumlah, dipecah dua dengan rehat 5 minit.':'Race penuh, dipecah dua dengan rehat 5 minit.')+' Gunakan rehat itu untuk melatih cara minum dan mengawal nafas.'); }
+    if(w===5) day('Full Race',[rlR(1,0,rlRace().map(function(r){ return rlM(r[0],r[2],r[3],r[1]); }))],'Raptai penuh, dua minggu sebelum race. Pakai kasut dan baju race, dan makan seperti hari race. Kawal rentak sehingga sled, kemudian habiskan dengan kuat.',{test:1});
+    if(w===6) day('Last Mix',[rlR(2,150,[run('400 m'),push(15,q),pull(15,q),bag(1),farm(1),bt(10)])],'Mix terakhir. Kerja berat sudah selesai. Mulai sekarang, rehat juga sebahagian daripada latihan.');
 
     var im=[['sled','db','sled','kb','sled','db','sled','sled'],['run','turf','run','turf','run','ski','run','run'],['pull','kb','row','pull','kb','ski','row','ball'],['room','bike','run','bike','room','bike','room'],['ball','ski','bag','race','row','race','kb']];
     days.forEach(function(d,j){ d.img=im[j][w]; d.k=w===7?(j===1?'easy':'race'):RL_KIND[j]; d.B.forEach(function(b){ b.mv=b.mv.map(rlSwapped); }); });
@@ -290,11 +290,11 @@ var RL_COOL=['3 min easy walk','Hip flexor stretch, 45 sec each side','Calf and 
 /* ── the intro: five cards, shown once before joining, and again from the plan ── */
 var rlIn=0;
 var RL_INTRO=[
-  ['Dari hari pertama sampai garisan penamat','Lapan minggu, lima fasa. Setiap fasa ada satu kerja, dan semuanya menuju ke satu hari race.'],
-  ['Lima jenis latihan','Setiap minggu ada lima sesi berbeza: Power, Run, Grip, Engine dan Race. Bersama-sama, sepuluh stesen semuanya dilatih.'],
-  ['Berat ikut kategori awak','Pilih kategori sekali. Jarak dan berat setiap sesi terus ikut nombor race awak.'],
-  ['Gym awak tak cukup alat?','Tukar mesin dalam sesi. Tiada SkiErg? Pilih Row atau Bike, jaraknya berubah sekali.'],
-  ['Nampak perubahan awak','Half Race di minggu 4, Full Race di minggu 6. Masa setiap stesen disimpan, jadi awak tahu mana yang perlu dibaiki.']
+  ['Dari hari pertama hingga garisan penamat','Lapan minggu, lima fasa. Setiap fasa mempunyai satu tujuan, dan semuanya membawa anda ke hari race.'],
+  ['Lima jenis latihan','Setiap minggu ada lima sesi berbeza: Power, Run, Grip, Engine dan Race. Kesemua sepuluh stesen dilatih.'],
+  ['Berat mengikut kategori anda','Pilih kategori sekali. Jarak dan berat setiap sesi disesuaikan dengan piawaian race anda.'],
+  ['Peralatan gym tidak lengkap?','Tukar mesin dalam sesi. Tiada SkiErg? Pilih Row atau Bike, jaraknya disesuaikan secara automatik.'],
+  ['Lihat kemajuan anda','Half Race di minggu 4, Full Race di minggu 6. Masa setiap stesen disimpan, jadi anda tahu bahagian yang perlu diperbaiki.']
 ];
 function rlFirst(){ if(rlD().seen) return 'about'; rlIn=0; return 'intro'; }
 function rlIntroArt(i){
@@ -329,10 +329,10 @@ function rlKit(x){ var o=[], s={}; x.txt.forEach(function(b){ b.mv.forEach(funct
 function rlKitRow(x,n){ var K=rlKit(x); return '<span class="rl-kit" role="img" aria-label="'+hesc(K.map(function(k){ return k[1]; }).join(', '))+'">'+K.slice(0,n).map(function(k){ return rlGi(k[0]); }).join('')+(K.length>n?'<em>+'+(K.length-n)+'</em>':'')+'</span>'; }
 
 /* ── the plan: a big card for each phase, yours first, its weeks inside; the chips show one kind of session ── */
-var RL_PH={Base:'Dua minggu belajar setiap stesen dengan berat ringan. Kaki, paru-paru dan genggaman dibina sekali, tanpa terburu-buru.',
-  Build:'Berat naik dan rehat dijaga. Di hujung fasa ni ada Half Race, gambaran jujur pertama tentang rentak awak.',
-  Redline:'Berat race dan lebih. Dua minggu ni paling mencabar, dan ditutup dengan raptai penuh sepuluh stesen.',
-  Sharpen:'Kerja dikurangkan supaya badan pulih, tapi rentak kekal laju.',
+var RL_PH={Base:'Dua minggu belajar setiap stesen dengan berat ringan. Kaki, paru-paru dan genggaman dibina bersama, tanpa tergesa-gesa.',
+  Build:'Berat meningkat dan rehat kekal. Di hujung fasa ini ada Half Race, gambaran sebenar pertama tentang rentak anda.',
+  Redline:'Berat race dan lebih. Dua minggu ini paling mencabar, dan ditutup dengan raptai penuh sepuluh stesen.',
+  Sharpen:'Kerja dikurangkan supaya badan pulih, tetapi rentak kekal pantas.',
   Race:'Tiga sesi pendek, dua hari rehat, kemudian race.'};
 var RL_PP={Base:'hero',Build:'sled',Redline:'ski',Sharpen:'row',Race:'race'};
 var RL_FK=[['','All'],['power','Power'],['run','Run'],['grip','Pull & Grip'],['easy','Engine'],['race','Race Mix']];
@@ -438,23 +438,23 @@ function rlpD(d){ return (d>0?'+':d<0?'−':'')+hxtClk(Math.abs(d)); }
 function rlpNext(w,s){
   var W=rlWeeks()[w+1], j, has=function(d){ return d.B.some(function(b){ return b.mv.some(function(m){ var k=m.from||m.s; return k===s || (s==='spp'&&(k==='push'||k==='pull')); }); }); }, D='Mon Tue Wed Thu Fri'.split(' ');
   for(j=0;j<W.days.length;j++) if(W.days[j].k!=='easy' && has(W.days[j])) return {d:j,t:'Beri tumpuan masa '+D[j]+', '+W.days[j].t+'.'};
-  return {d:3,t:'Minggu depan tiada '+rlpN(s)+' khas. Buat bahagian Easy Machine hari Thu di mesin tu.'};
+  return {d:3,t:'Minggu depan tiada '+rlpN(s)+' khas. Lakukan bahagian Easy Machine pada hari Thu dengan mesin tersebut.'};
 }
 function rlpHTML(x,ses){
   if(!rlpIs(x) || !ses || !ses.lp) return '';
   var r=rlpRead(x.w,ses), f=r.fix[0], h, nx, a=0, b=0;
   function li(l){ return '<li><b>'+hesc(rlpN(l.s))+'</b><span>'+hxtClk(l.t)+'</span><em'+(l.d<=0?' class="g"':'')+'>'+rlpD(l.d)+'</em></li>'; }
-  h='<section class="hxt-bx rlp"><h2>Race report</h2><p>'+(r.self?'Dibanding dua kali masa Half Race awak.':'Dibanding anggaran HITFAT, dilaraskan ikut jumlah masa awak. Ini tunjuk di mana masa awak pergi, bukan kedudukan awak.'+
-      ({none:' Half Race belum direkod, jadi belum boleh banding dengan diri sendiri.',cat:' Half Race dibuat dalam kategori lain, jadi tak dibandingkan.',kit:' Mesin Half Race banyak berbeza, jadi tak dibandingkan.'}[r.no]||''))+'</p>';
+  h='<section class="hxt-bx rlp"><h2>Race report</h2><p>'+(r.self?'Dibandingkan dengan dua kali masa Half Race anda.':'Dibandingkan dengan anggaran HITFAT, dilaraskan mengikut jumlah masa anda. Laporan ini menunjukkan di mana masa anda digunakan, bukan kedudukan anda.'+
+      ({none:' Half Race belum direkod, jadi perbandingan dengan masa sendiri belum tersedia.',cat:' Half Race dibuat dalam kategori lain, jadi tidak dibandingkan.',kit:' Mesin Half Race banyak berbeza, jadi tidak dibandingkan.'}[r.no]||''))+'</p>';
   if(r.fix.length) h+='<h3>Work on these</h3><ul>'+r.fix.map(li).join('')+'</ul>';
   if(r.best.length) h+='<h3>Your strongest</h3><ul class="g">'+r.best.map(li).join('')+'</ul>';
   if(f){ nx=rlpNext(x.w,f.s); h+='<div class="rlp-f"><i class="hxt-k">Focus for week '+(x.w+2)+'</i><b>'+hesc(rlpN(f.s))+'</b><p>'+hesc(nx.t)+' '+hesc(hxtSt(f.mc.split('+')[0]).cue[0])+'</p></div>'; }
   h+='</section>';
   if(r.self){
     r.L.forEach(function(l){ if(l.d!==null){ a+=l.e; b+=l.t; } });
-    h+='<section class="hxt-bx rlp"><h2>Half Race vs Full Race</h2><p>Half Race separuh jumlah, jadi masanya digandakan. Anggaran sahaja: race penuh biasanya lebih perlahan sebab badan dah penat.</p><table><thead><tr><th scope="col">Station</th><th scope="col">Half × 2</th><th scope="col">Full</th><th scope="col">Diff</th></tr></thead><tbody>'+
+    h+='<section class="hxt-bx rlp"><h2>Half Race vs Full Race</h2><p>Half Race separuh jumlah, jadi masanya digandakan. Ini anggaran sahaja kerana race penuh biasanya lebih perlahan apabila badan letih.</p><table><thead><tr><th scope="col">Station</th><th scope="col">Half × 2</th><th scope="col">Full</th><th scope="col">Diff</th></tr></thead><tbody>'+
       r.L.map(function(l){ return '<tr><th scope="row">'+hesc(rlpN(l.s))+'</th><td>'+(l.d===null?'–':hxtClk(l.e))+'</td><td>'+hxtClk(l.t)+'</td><td'+(l.d<=0&&l.d!==null?' class="g"':'')+'>'+(l.d===null?'–':rlpD(l.d))+'</td></tr>'; }).join('')+
-      '</tbody><tfoot><tr><th scope="row">Total</th><td>'+hxtClk(a)+'</td><td>'+hxtClk(b)+'</td><td'+(b<=a?' class="g"':'')+'>'+rlpD(b-a)+'</td></tr></tfoot></table>'+(r.L.some(function(l){ return l.d===null; })?'<p>Tanda – bermaksud mesin berbeza. Stesen tu tak dikira dalam jumlah.</p>':'')+'</section>';
+      '</tbody><tfoot><tr><th scope="row">Total</th><td>'+hxtClk(a)+'</td><td>'+hxtClk(b)+'</td><td'+(b<=a?' class="g"':'')+'>'+rlpD(b-a)+'</td></tr></tfoot></table>'+(r.L.some(function(l){ return l.d===null; })?'<p>Tanda – bermaksud mesin berbeza. Stesen itu tidak dikira dalam jumlah.</p>':'')+'</section>';
   }
   return h;
 }
@@ -463,7 +463,7 @@ function rlpRef(x){ return x&&x.test&&x.w===5?rlpHalf(rlLv()+rlG(),rlpMcs(rlpSlo
 function rlpGhost(){ rlD().gh=rlD().gh===0?1:0; HF.save(); hxtGo('wk'); }
 function rlpCard(x){
   if(!x.test || x.w!==5) return ''; var r=rlpRef(x), on=rlD().gh!==0;
-  return '<div class="rlp-c"><div><b>Race your Half Race</b><span>'+(r.t?'Nampak awal atau lewat berbanding rentak Half Race awak, sepanjang race.':{none:'Rekod Half Race minggu 4 dengan butang Start dulu, baru boleh lawan masa sendiri.',cat:'Half Race awak dalam kategori lain, jadi tak boleh dibandingkan.',kit:'Mesin sekarang banyak berbeza daripada Half Race.'}[r.no])+'</span></div>'+
+  return '<div class="rlp-c"><div><b>Race your Half Race</b><span>'+(r.t?'Lihat sama ada anda di hadapan atau di belakang rentak Half Race anda, sepanjang race.':{none:'Rekod Half Race minggu 4 dengan butang Start untuk mengaktifkan ciri ini.',cat:'Half Race anda dalam kategori lain, jadi tidak boleh dibandingkan.',kit:'Mesin sekarang banyak berbeza daripada Half Race.'}[r.no])+'</span></div>'+
     (r.t?'<button role="switch" aria-checked="'+on+'" aria-label="Race your Half Race" onclick="rlpGhost()"><i></i></button>':'')+'</div>';
 }
 /* seconds behind (+) or ahead (−) of the pace. In a station you only fall behind once its time is used up */
@@ -478,7 +478,7 @@ function rlpTick(R,e){
   if(R.gh===undefined) R.gh=R.x.sim?rlsRef(R.x):rlD().gh===0?{}:rlpRef(R.x);
   var p=$('hxt-gap'), r; if(!p || !R.gh.t || !R.S[R.i]) return; r=rlpGap(R,e);
   p.hidden=false; p.className=r.g>0?'b':r.n?'a':'';
-  p.textContent=(r.g>0?hxtClk(r.g)+' behind':r.n?(r.g<0?hxtClk(-r.g)+' ahead':'On pace'):R.gh.pb?'PB pace':'Half Race pace')+(r.q?' · target '+hxtClk(r.q):'')+(R.i===1&&r.g<-15?' · tahan sikit':'');
+  p.textContent=(r.g>0?hxtClk(r.g)+' behind':r.n?(r.g<0?hxtClk(-r.g)+' ahead':'On pace'):R.gh.pb?'PB pace':'Half Race pace')+(r.q?' · target '+hxtClk(r.q):'')+(R.i===1&&r.g<-15?' · perlahankan':'');
 }
 
 /* ── the screens that are Redline's own ── */
@@ -492,11 +492,11 @@ function rlSet(k,x){
 function rlJoinHTML(){
   var r=hxtTmp.race, mem=!!rlD().race;
   return '<div class="hxt-hero" style="background-image:url(\''+hxtImg('hero')+'\')"></div><button class="hxt-ic hxt-fl" aria-label="Close" onclick="'+(mem?"hxtGo('today')":'hxtClose()')+'">'+hxtIc('x')+'</button>'+
-    '<div class="hxt-jn">'+rlLogo()+'<i class="hxt-k">8 weeks · 10 stations</i><h1 class="hxt-w">Redline<br>Prep</h1><p>Daripada larian 1 km sampai burpee terakhir. Awak akan dah buat semuanya sebelum hari race.</p>'+
+    '<div class="hxt-jn">'+rlLogo()+'<i class="hxt-k">8 weeks · 10 stations</i><h1 class="hxt-w">Redline<br>Prep</h1><p>Daripada larian 1 km hingga burpee terakhir, anda akan melatih semuanya sebelum hari race.</p>'+
     '<div class="hxt-lv two" role="group" aria-label="Category">'+[['W','Women'],['M','Men']].map(function(g){ return '<button aria-pressed="'+(g[0]===rlG())+'" onclick="rlSet(\'g\',\''+g[0]+'\')">'+g[1]+'</button>'; }).join('')+'</div>'+
     '<div class="hxt-lv" role="group" aria-label="Level">'+Object.keys(RL_LV).map(function(l){ return '<button aria-pressed="'+(l===rlLv())+'" onclick="rlSet(\'lv\',\''+l+'\')">'+RL_LV[l]+'</button>'; }).join('')+'</div>'+
     '<label class="hxt-rd"><span>Race date</span><b>'+rlNiceD(r)+'</b><input type="date" aria-label="Race date" min="'+hxtNow()+'" value="'+r+'" onchange="hxtRace(this.value)"></label>'+
-    '<button class="hxt-btn" onclick="hxtJoinGo()">'+(mem?'Save':'Start Prep')+'</button><small>Program latihan HITFAT, bukan program rasmi REDLINE Fitness Games. Perlu gym yang ada sled dan erg. Ada kecederaan? Tanya doktor dulu.</small></div>';
+    '<button class="hxt-btn" onclick="hxtJoinGo()">'+(mem?'Save':'Start Prep')+'</button><small>Program latihan HITFAT, bukan program rasmi REDLINE Fitness Games. Memerlukan gym dengan sled dan erg. Jika anda mengalami kecederaan, dapatkan nasihat doktor dahulu.</small></div>';
 }
 /* the race: a page of its own like the program's, the ten stations as its movements, then the sessions that rehearse it */
 /* the organiser's page, read 31 Dec 2026: [phase, first day, last day, who and when, RM] */
@@ -507,14 +507,14 @@ function rlRaceHTML(){
   W.forEach(function(w,i){ w.days.forEach(function(d,j){ if(d.k==='race' && w.block!=='Race') R.push([w,i,d,j]); }); });
   function it(g,t,b){ return '<div>'+rlGi(g)+'<h2>'+t+'</h2><p>'+b+'</p></div>'; }
   return '<div class="rlt-ah rc" style="background-image:url(\''+hxtImg('race')+'\')"></div>'+rltHead('The Race',[['Edit Category',"hxtGo('join')",hxtIc('plan')],['Simulation',"hxtGo('sim')",rlGi('clock')],['Stations',"rltJump('st')",rlGi('sled')],['Rehearse',"rltJump('re')",rlGi('race')],['Share',"rltShareRace()",rltCam],['Good to Know',"rltJump('in')",hxtIc('team')]])+
-    '<div class="rlt-at rc">'+rlLogo()+'<span>Kuala Lumpur · 28–30 May 2027</span><h1 class="hxt-w">10 stations.<br>1 finish line.</h1><p>'+(rlG()==='W'?'Women':'Men')+' · '+rlLvN()+'</p>'+(to>0?rltCount(r):'<p><b>'+(to===0?'Hari ni. Pergi ambil.':'Race dah lepas.')+'</b></p>')+'</div>'+
+    '<div class="rlt-at rc">'+rlLogo()+'<span>Kuala Lumpur · 28–30 May 2027</span><h1 class="hxt-w">10 stations.<br>1 finish line.</h1><p>'+(rlG()==='W'?'Women':'Men')+' · '+rlLvN()+'</p>'+(to>0?rltCount(r):'<p><b>'+(to===0?'Harinya sudah tiba.':'Race sudah berlalu.')+'</b></p>')+'</div>'+
     '<section class="rlt-ab"><div class="two">'+it('race','Your race',rlNiceD(r))+it('clock','Finish time','30 – 55 min')+'</div></section>'+rlsCard()+
     '<section class="rlt-s" id="rlt-st"><header><h2>The 10 Stations</h2></header><div class="rlt-mv n">'+rlRace().map(function(r,i){ var c=rlClips(r[0]).length; return '<'+(c?'button aria-label="Watch '+hesc(r[1])+'" onclick="rlClip(\''+r[0]+'\')"':'div')+'><i style="background-image:url(\''+hxtImg(hxtSt(r[0]).img)+'\')">'+(c?hxtIc('play'):'')+'<u class="hxt-w">'+(i+1)+'</u></i><span><b>'+hesc(r[1])+'</b><strong>'+hesc([r[2],r[3]].filter(Boolean).join(' · '))+'</strong><small>'+hesc(r[4])+'</small></span></'+(c?'button':'div')+'>'; }).join('')+'</div></section>'+
     '<section class="rlt-s" id="rlt-re"><header><h2>Rehearse the race</h2><button onclick="rltKind(\'race\')">View all</button></header><div class="rlt-rh">'+R.map(function(l){ var s=HF.data.sessions[hxKey(RL_ID,l[1],l[3])];
       return '<button class="rlt-try" onclick="hxtOpen('+l[1]+','+l[3]+')" style="background-image:url(\''+hxtImg(l[2].img)+'\')"><i class="'+(s?'r':'')+'">'+(s?'Done'+(s.res?' '+hesc(s.res):''):'Week '+(l[1]+1))+'</i><b class="hxt-w">'+hesc(l[2].t).replace(' ','<br>')+'</b><span>'+rltMin(l[0],l[2])+' min · '+RLT_DN[l[3]]+'</span></button>'; }).join('')+'</div></section>'+
     '<section class="rlt-s" id="rlt-in"><header><h2>Good to know</h2></header><div class="rlt-ab in">'+
-      it('clock','Masa siap','30 hingga 55 minit, ikut tahap dan kategori. Itu anggaran penganjur.')+
-      it('run','Hari awak',rlSlot()+' Jadual sementara, boleh berubah. Masa mula sebenar keluar dekat hari race.')+
+      it('clock','Masa siap','30 hingga 55 minit, mengikut tahap dan kategori. Itu anggaran penganjur.')+
+      it('run','Hari anda',rlSlot()+' Jadual sementara, boleh berubah. Masa mula rasmi diumumkan menjelang hari race.')+
       '<div>'+rlGi('race')+'<h2>Tiket Singles</h2><ul class="rl-tk">'+RL_TIX.map(function(t){ return '<li'+(hxtNow()>t[2]?' class="off"':'')+'><span><b>'+t[0]+'</b>'+t[3]+'</span><em>'+t[4]+'</em></li>'; }).join('')+'</ul><p>Sebelum cukai dan caj, tertakluk kepada tempat kosong.</p><a href="https://redlinefitnessgames.com/kuala-lumpur/" target="_blank" rel="noopener">Tiket di laman rasmi</a></div>'+
       it('easy','Race pack','T-shirt, tote bag, tattoo sticker, medal dan patch finisher. Rekaan sebenar belum diumumkan.')+
       it('kb','Doubles','Berat Men’s Doubles sama dengan Advanced Men. Women’s Doubles sama dengan Intermediate Women. Mixed Doubles belum diumumkan penuh.')+'</div></section>'+
@@ -526,14 +526,14 @@ function rltJump(k){ var g=$('hxt').querySelector('.hxt-pg'), e=$('rlt-'+k), t=$
    is on duty to answer one. RL_WA is the WhatsApp group's invite link; while it is empty there is no button. */
 var RL_WA='';
 /* DRAFT, for Coach Seth to read before members see them: they speak in his name */
-var RL_NOTE=['Minggu ni kita kenal stesen dulu. Pilih berat yang awak boleh kawal sampai rep terakhir. Hari Jumaat, First Taste.',
-  'Badan dah mula faham. Jaga rehat antara set, jangan potong. Jumaat ni separuh pertama race, jadi mula perlahan.',
-  'Berat naik minggu ni. Kalau bentuk mula lari, turunkan sikit dan habiskan dengan kemas. Itu bukan kalah.',
-  'Jumaat ni Half Race. Jangan kejar orang lain, kejar rentak yang awak boleh ulang dua kali. Tulis masa awak.',
-  'Tengok laporan Half Race. Stesen paling lemah tu yang kita kerjakan minggu ni. Tidur awal, makan cukup.',
-  'Minggu paling berat, dan Jumaat ni raptai penuh. Pakai kasut dan baju yang awak nak pakai masa race.',
-  'Kerja berat dah siap. Minggu ni pendek dan tajam. Kalau rasa nak buat lebih, tahan.',
-  'Awak dah buat semuanya. Tiga sesi ringan, rehat, kemudian nikmati race tu.'];
+var RL_NOTE=['Minggu ini kita mengenali setiap stesen. Pilih berat yang boleh anda kawal hingga rep terakhir. Hari Jumaat, First Taste.',
+  'Badan mula menyesuaikan diri. Ambil rehat penuh antara set. Jumaat ini separuh pertama race, jadi mulakan dengan perlahan.',
+  'Berat naik minggu ini. Jika teknik mula terjejas, kurangkan berat dan habiskan dengan kemas.',
+  'Jumaat ini Half Race. Fokus pada rentak yang boleh anda ulang dua kali, bukan pada orang lain. Rekod masa anda.',
+  'Semak laporan Half Race anda. Minggu ini kita tumpukan pada stesen yang paling lemah. Tidur awal dan makan secukupnya.',
+  'Minggu paling berat, dengan raptai penuh pada hari Jumaat. Pakai kasut dan baju yang akan anda gunakan semasa race.',
+  'Kerja berat sudah selesai. Minggu ini pendek dan tajam. Tahan diri jika terasa ingin buat lebih.',
+  'Persiapan anda lengkap. Tiga sesi ringan, rehat, kemudian nikmati race anda.'];
 function rltDone(){ var o=[], S=HF.data.sessions; hxtWeeks().forEach(function(w,i){ w.days.forEach(function(d,j){ var s=S[hxKey(RL_ID,i,j)]; if(s) o.push({w:i,d:j,x:d,s:s}); }); });
   return o.sort(function(a,b){ return String(b.s.date).localeCompare(String(a.s.date)) || b.w-a.w || b.d-a.d; }); }
 function rltTime(s){ return s.res||Math.round(s.mins||0)+' min'; }
@@ -543,12 +543,12 @@ function rltTeamHTML(){
   function note(v){ return '<div class="rlt-nt"><i style="background-image:url(/img/p/ram/coach-m.jpg)"></i><div><b>Week '+(v+1)+' · '+hesc(W[v].block)+'</b><p>'+hesc(RL_NOTE[v])+'</p></div></div>'; }
   for(i=A.w-1;i>=0;i--) old+=note(i);
   return rltHead('Team',[['Coach’s Note',"rltJump('no')",hxtIc('team')],['My Results',"rltJump('my')",hxtIc('check')],['About',"hxtGo('about')",hxtIc('today')]])+
-    '<div class="rlt-ph me tc"><div class="su"><i class="rlt-pp" style="background-image:url(/img/p/ram/coach-m.jpg)"></i><div><span class="k"><b>Your team</b> · Coach Seth</span><strong class="hxt-w">Redline<br>Prep</strong><p>Satu coach, satu race, lapan minggu.</p><ul><li>'+hxtIc('plan')+(A.pre?'Starts '+ramNice(A.st):'Week '+(A.w+1)+' · '+hesc(w.block))+'</li><li>'+rlGi('race')+(rlG()==='W'?'Women':'Men')+' · '+rlLvN()+'</li></ul></div></div></div>'+
+    '<div class="rlt-ph me tc"><div class="su"><i class="rlt-pp" style="background-image:url(/img/p/ram/coach-m.jpg)"></i><div><span class="k"><b>Your team</b> · Coach Seth</span><strong class="hxt-w">Redline<br>Prep</strong><p>Satu coach. Satu race. Lapan minggu.</p><ul><li>'+hxtIc('plan')+(A.pre?'Starts '+ramNice(A.st):'Week '+(A.w+1)+' · '+hesc(w.block))+'</li><li>'+rlGi('race')+(rlG()==='W'?'Women':'Men')+' · '+rlLvN()+'</li></ul></div></div></div>'+
     (/^https:\/\/chat\.whatsapp\.com\/\w+/.test(RL_WA)?'<a class="hxt-btn rlt-wa" href="'+hesc(RL_WA)+'" target="_blank" rel="noopener">Join the WhatsApp group</a>':'')+
     '<section class="rlt-s" id="rlt-no"><header><h2>Coach’s note</h2></header>'+note(A.w)+(old?'<details class="rlt-ol"><summary>Earlier notes</summary>'+old+'</details>':'')+'</section>'+
     '<section class="rlt-s" id="rlt-my"><header><h2>My results</h2><span>'+D.length+' done</span></header>'+(D.length?'<div class="rlt-mv rs">'+D.map(function(o){
       return '<div><button class="g" onclick="'+o.go+'"><i style="background-image:url(\''+hxtImg(o.img)+'\')"></i><span><b>'+hesc(o.t)+'</b><small>'+o.m+' · '+ramNice(String(o.s.date).slice(0,10))+' · '+hesc(rltTime(o.s))+'</small></span></button><button class="sh" aria-label="Share '+hesc(o.t)+'" onclick="'+o.sh+'">Share</button></div>'; }).join('')+'</div>':
-      '<div class="rlt-em"><b class="hxt-w">No results yet</b><p>Siapkan workout pertama, keputusannya keluar di sini.</p><button class="hxt-btn" onclick="hxtGo(\'today\')">Go to today</button></div>')+'</section>';
+      '<div class="rlt-em"><b class="hxt-w">No results yet</b><p>Keputusan akan dipaparkan di sini selepas workout pertama anda.</p><button class="hxt-btn" onclick="hxtGo(\'today\')">Go to today</button></div>')+'</section>';
 }
 /* sharing a finish: a tall picture is drawn first and shown, so the tap on Share can hand it straight to the phone */
 var rltSh=null;
@@ -573,7 +573,7 @@ function rltShareUp(o){
 var rltCam='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3.5L9 5.5h6L16.5 8H20v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>', rltPic='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 16l5-5 4 4 2.5-2.5L20 17"/><circle cx="15.5" cy="9" r="1.3"/></svg>';
 function rltSharePh(i){
   var m=rltSh, f=i&&i.files&&i.files[0]; if(!m || (i&&!f)) return;
-  if(f && f.type && !/^image\//.test(f.type)) return toast('Pilih gambar sahaja');
+  if(f && f.type && !/^image\//.test(f.type)) return toast('Sila pilih fail gambar');
   if(m.ph) URL.revokeObjectURL(m.ph); m.ph=f?URL.createObjectURL(f):''; if(i) i.value=''; rltSharePaint();
 }
 function rltShareLy(k){ if(rltSh){ rltSh.ly=k; rltSharePaint(); } }
@@ -583,7 +583,7 @@ function rltSharePaint(){
   if(!m.url) pv.innerHTML='<span>Preparing the picture…</span>';
   rltDraw(Object.assign({},m.o,{ph:m.ph,ly:m.ly}),function(b,bad){
     if(rltSh!==m || m.n!==n) return; B[0].disabled=false;
-    if(bad){ URL.revokeObjectURL(m.ph); m.ph=''; toast('Gambar tu tak boleh dibuka. Cuba yang lain.'); return rltSharePaint(); }
+    if(bad){ URL.revokeObjectURL(m.ph); m.ph=''; toast('Gambar itu tidak dapat dibuka. Sila cuba gambar lain.'); return rltSharePaint(); }
     if(m.url) URL.revokeObjectURL(m.url); m.url=''; m.file=null;
     if(!b){ pv.innerHTML='<span>The picture could not be made. You can still share it in words.</span>'; return; }
     try{ m.file=new File([b],'hitfat-redline-'+m.o.f+'.jpg',{type:'image/jpeg'}); }catch(q){}
@@ -591,7 +591,7 @@ function rltSharePaint(){
   });
 }
 function rltShareRace(){ var r=rlD().race||RL_DAYS[rlLv()], n=ramDiff(hxtNow(),r); if(n<0) return;
-  rltShareUp({text:n?n+' hari'+' lagi ke REDLINE Kuala Lumpur 2027.':'Hari ni REDLINE Kuala Lumpur 2027.',img:hxtImg('race'),t:n?'Days to go':'Race day',k:'Redline Kuala Lumpur · '+rlNiceD(r),r:n?String(n):'Today',c:(rlG()==='W'?'Women':'Men')+' · '+rlLvN(),f:'countdown',lb:n?'Days to go':'Race day',n:'I’m racing Redline'}); }
+  rltShareUp({text:n?n+' hari'+' lagi menuju REDLINE Kuala Lumpur 2027.':'Hari ini REDLINE Kuala Lumpur 2027.',img:hxtImg('race'),t:n?'Days to go':'Race day',k:'Redline Kuala Lumpur · '+rlNiceD(r),r:n?String(n):'Today',c:(rlG()==='W'?'Women':'Men')+' · '+rlLvN(),f:'countdown',lb:n?'Days to go':'Race day',n:'I’m racing Redline'}); }
 function rltShareShut(){ var e=$('hxt')&&$('hxt').querySelector('.rlt-sq'); if(e) e.remove(); if(rltSh){ if(rltSh.url) URL.revokeObjectURL(rltSh.url); if(rltSh.ph) URL.revokeObjectURL(rltSh.ph); } rltSh=null; }
 function rltShareGo(){
   var m=rltSh, n=navigator; if(!m) return; function no(){}
@@ -669,21 +669,21 @@ function rlsMin(x){ return Math.max(5,Math.round((x.txt[0].mv.reduce(function(a,
 function rlsTop(t,back){ if(back==='race' && !rlD().race) back='about'; return '<header class="rls-h"><button class="hxt-ic" aria-label="Back" onclick="hxtGo(\''+back+'\')">'+hxtIc('back')+'</button><h1>'+t+'</h1></header>'; }
 function rlsHTML(){
   var d=rlsD(), x=hxtSel=rlsDay(), A=rlsAll(), b=rlsBest({sim:x.sim,cat:x.cat,lp:x.txt[0].mv.map(function(m){ return [m.from||m.s,0,m.s]; })}), h;
-  h=rlsTop('Race Simulation','race')+'<p class="rls-p">Uji diri bila-bila masa. Setiap simulation disimpan, dan tak kacau sesi program.</p>'+
+  h=rlsTop('Race Simulation','race')+'<p class="rls-p">Uji prestasi anda pada bila-bila masa. Keputusan disimpan berasingan daripada program.</p>'+
     '<div class="hxt-lv" role="group" aria-label="Simulation">'+Object.keys(RLS_N).map(function(k){ return '<button aria-pressed="'+(k===d.k)+'" onclick="rlsSet(\''+k+'\')">'+RLS_N[k]+'</button>'; }).join('')+'</div>'+
     '<div class="rls-i"><span>'+rlGi('clock')+'About '+rlsMin(x)+' min</span><button onclick="hxtGo(\'join\')">'+rlsCat(x.cat)+hxtIc('back')+'</button></div>';
-  if(b) h+='<div class="rlp-c"><div><b>Race your PB</b><span>'+hxtClk(b.s.sec)+' pada '+ramNice(String(b.s.date).slice(0,10))+'. Nampak awal atau lewat sepanjang simulation.</span></div><button role="switch" aria-checked="'+(rlD().gh!==0)+'" aria-label="Race your PB" onclick="rlD().gh=rlD().gh===0?1:0;HF.save();rlsRe()"><i></i></button></div>';
+  if(b) h+='<div class="rlp-c"><div><b>Race your PB</b><span>'+hxtClk(b.s.sec)+' pada '+ramNice(String(b.s.date).slice(0,10))+'. Lihat kedudukan anda berbanding masa ini sepanjang simulation.</span></div><button role="switch" aria-checked="'+(rlD().gh!==0)+'" aria-label="Race your PB" onclick="rlD().gh=rlD().gh===0?1:0;HF.save();rlsRe()"><i></i></button></div>';
   if(d.k==='own') h+='<section class="rlt-s"><header><h2>Pick your stations</h2><span>'+x.txt[0].mv.length+' of 10</span></header><div class="rls-o">'+rlRace().map(function(r){ var on=d.own.indexOf(r[0])>=0; return '<button aria-pressed="'+on+'" onclick="rlsTog(\''+r[0]+'\')"><i style="background-image:url(\''+hxtImg(hxtSt(r[0]).img)+'\')"></i><span><b>'+hesc(r[1])+'</b><small>'+hesc([r[2],r[3]].filter(Boolean).join(' · '))+'</small></span><em>'+(on?hxtIc('check'):'')+'</em></button>'; }).join('')+'</div></section>';
   h+='<div class="rl-acc wk"><details'+(d.k==='own'?'':' open')+'><summary><b>'+(d.k==='own'?'Clips and swaps':'The stations')+'</b><span>'+x.txt[0].mv.length+'</span></summary><div class="hxt-bk">'+x.txt[0].mv.map(rlMv).join('')+'</div></details></div>';
   h+='<section class="rlt-s"><header><h2>Your simulations</h2>'+(A.length>1?'<button onclick="rlsC=null;hxtGo(\'simc\')">Compare</button>':'')+'</header>'+(A.length?'<div class="rls-l">'+A.map(function(o){
-      return '<button onclick="rlsOpen(\''+o.k+'\')"><span><b>'+hesc(RLS_T[o.s.sim]||'Simulation')+'</b><small>'+ramNice(String(o.s.date).slice(0,10))+' · '+rlsCat(o.s.cat)+(o.s.sim==='own'?' · '+o.s.lp.length+' stations':'')+'</small></span>'+(rlsIsPB(o)?'<i>PB</i>':'')+'<strong>'+hxtClk(o.s.sec)+'</strong></button>'; }).join('')+'</div>':'<div class="rlt-em"><b class="hxt-w">No simulations yet</b><p>Yang pertama jadi penanda awak. Lepas tu, lawan masa sendiri.</p></div>')+'</section>';
+      return '<button onclick="rlsOpen(\''+o.k+'\')"><span><b>'+hesc(RLS_T[o.s.sim]||'Simulation')+'</b><small>'+ramNice(String(o.s.date).slice(0,10))+' · '+rlsCat(o.s.cat)+(o.s.sim==='own'?' · '+o.s.lp.length+' stations':'')+'</small></span>'+(rlsIsPB(o)?'<i>PB</i>':'')+'<strong>'+hxtClk(o.s.sec)+'</strong></button>'; }).join('')+'</div>':'<div class="rlt-em"><b class="hxt-w">No simulations yet</b><p>Simulation pertama menjadi penanda aras anda untuk diperbaiki.</p></div>')+'</section>';
   return h+'<div class="hxt-ft"><button class="hxt-btn" onclick="rlsGo()">Start '+RLS_T[d.k]+'</button></div>';
 }
 function rlsRow(n,a,b,d,cls){ return '<tr'+(cls?' class="'+cls+'"':'')+'><th scope="row">'+n+'</th><td>'+a+'</td><td>'+b+'</td><td'+(d!==null&&d<=0?' class="g"':'')+'>'+(d===null?'–':rlpD(d))+'</td></tr>'; }
 /* one simulation: every station and the moves between them, beside the best other one of its kind */
 function rlsReport(s,k){
   var b=rlsBest(s,k), tr=rlsSum(s.tr), slow=s.tr.reduce(function(m,v,i){ return v>s.tr[m]?i:m; },0), h;
-  h='<section class="hxt-bx rlp"><h2>Your stations</h2><p>'+(b?'Dibanding masa terbaik awak yang lain, '+hxtClk(b.s.sec)+' pada '+ramNice(String(b.s.date).slice(0,10))+'.':'Simulation pertama jenis ni. Masa ni jadi PB awak.')+'</p><table class="'+(b?'':'solo')+'"><thead><tr><th scope="col">Station</th><th scope="col">'+(b?'Best':'')+'</th><th scope="col">Time</th><th scope="col">'+(b?'Diff':'')+'</th></tr></thead><tbody>'+
+  h='<section class="hxt-bx rlp"><h2>Your stations</h2><p>'+(b?'Dibandingkan dengan masa terbaik anda yang lain, '+hxtClk(b.s.sec)+' pada '+ramNice(String(b.s.date).slice(0,10))+'.':'Simulation pertama bagi jenis ini. Masa ini menjadi PB anda.')+'</p><table class="'+(b?'':'solo')+'"><thead><tr><th scope="col">Station</th><th scope="col">'+(b?'Best':'')+'</th><th scope="col">Time</th><th scope="col">'+(b?'Diff':'')+'</th></tr></thead><tbody>'+
     s.lp.map(function(l,i){ var o=b&&b.s.lp[i][1]; return rlsRow(hesc(rlpN(l[0])),b?hxtClk(o):'',hxtClk(l[1]),b?l[1]-o:null); }).join('')+rlsRow('Transitions',b?hxtClk(rlsSum(b.s.tr)):'',hxtClk(tr),b?tr-rlsSum(b.s.tr):null,'tr')+
     '</tbody><tfoot>'+rlsRow('Total',b?hxtClk(b.s.sec):'',hxtClk(s.sec),b?s.sec-b.s.sec:null)+'</tfoot></table>';
   if(s.tr.length) h+='<div class="rlp-f"><i class="hxt-k">Between stations</i><b>'+hxtClk(tr)+' · '+Math.round(tr/Math.max(1,s.sec)*100)+'% of your time</b><p>Paling lama: '+hesc(rlpN(s.lp[slow][0]))+' ke '+hesc(rlpN(s.lp[slow+1][0]))+', '+hxtClk(s.tr[slow])+'.</p></div>';
@@ -695,7 +695,7 @@ function rlsOneHTML(){
   return rlsTop(RLS_T[s.sim],'sim')+'<div class="rls-r"><i class="hxt-k">'+rlNiceD(String(s.date).slice(0,10))+' · '+rlsCat(s.cat)+'</i><b class="hxt-w">'+hxtClk(s.sec)+'</b>'+(pb?'<em>PB</em>':'')+'</div>'+rlsReport(s,rlsV)+
     '<div class="hxt-ft two"><button class="hxt-btn" onclick="rlsShare(rlsV)">Share</button>'+(rlsAll().length>1?'<button class="hxt-btn gh" onclick="rlsC=null;hxtGo(\'simc\')">Compare</button>':'')+'<button class="hxt-tx" onclick="rlsAsk()">Delete</button></div>';
 }
-function rlsAsk(){ var d=document.createElement('div'); d.className='hxt-ask'; d.setAttribute('role','dialog'); d.setAttribute('aria-label','Delete simulation'); d.innerHTML='<div><b class="hxt-w">Delete this one?</b><p>Masa dan semua stesennya akan dipadam.</p><button class="hxt-btn" onclick="this.parentNode.parentNode.remove()">Keep it</button><button class="hxt-btn gh" onclick="HF.undone(rlsV);hxtGo(\'sim\')">Delete</button></div>'; $('hxt').appendChild(d); }
+function rlsAsk(){ var d=document.createElement('div'); d.className='hxt-ask'; d.setAttribute('role','dialog'); d.setAttribute('aria-label','Delete simulation'); d.innerHTML='<div><b class="hxt-w">Delete this one?</b><p>Masa dan rekod setiap stesen akan dipadamkan.</p><button class="hxt-btn" onclick="this.parentNode.parentNode.remove()">Keep it</button><button class="hxt-btn gh" onclick="HF.undone(rlsV);hxtGo(\'sim\')">Delete</button></div>'; $('hxt').appendChild(d); }
 /* any two, side by side. A half counts double against a full; a different machine is not compared */
 function rlsPair(a,b){
   var x=a.sim==='half'&&b.sim!=='half'?2:1, y=b.sim==='half'&&a.sim!=='half'?2:1, o={a:x,b:y,L:[],A:0,B:0};
@@ -708,7 +708,7 @@ function rlsCmpHTML(){
   if(!rlsC || !S[rlsC[0]] || !S[rlsC[1]]){ b=rlsV&&S[rlsV]?rlsV:A[0].k; a=(A.filter(function(o){ return o.k!==b && rlsSame(o.s)===rlsSame(S[b]); })[0]||A.filter(function(o){ return o.k!==b; })[0]).k; rlsC=String(S[a].date)>String(S[b].date)?[b,a]:[a,b]; }
   a=S[rlsC[0]]; b=S[rlsC[1]]; p=rlsPair(a,b);
   function sel(i){ return '<label><span>'+(i?'With':'Compare')+'</span><select aria-label="'+(i?'Second':'First')+' simulation" onchange="rlsC['+i+']=this.value;hxtGo(\'simc\')">'+A.map(function(o){ return '<option value="'+o.k+'"'+(o.k===rlsC[i]?' selected':'')+(o.k===rlsC[1-i]?' disabled':'')+'>'+ramNice(String(o.s.date).slice(0,10))+' · '+RLS_T[o.s.sim]+' · '+hxtClk(o.s.sec)+'</option>'; }).join('')+'</select></label>'; }
-  var same=p.a===1&&p.b===1&&a.lp.length===b.lp.length&&p.n===a.lp.length, N=[]; if(p.a>1||p.b>1) N.push('Half dikira dua kali ganda, jadi ini anggaran sahaja.'); if(a.cat!==b.cat) N.push('Kategori berbeza, jadi berat dan jarak tak sama.'); if(p.L.some(function(l){ return l.d===null; })) N.push('Tanda – bermaksud stesen tiada dalam satu daripadanya, atau mesin berbeza. Ia tak dikira dalam jumlah.');
+  var same=p.a===1&&p.b===1&&a.lp.length===b.lp.length&&p.n===a.lp.length, N=[]; if(p.a>1||p.b>1) N.push('Half dikira dua kali ganda, jadi ini anggaran sahaja.'); if(a.cat!==b.cat) N.push('Kategori berbeza, jadi berat dan jarak tidak sama.'); if(p.L.some(function(l){ return l.d===null; })) N.push('Tanda – bermaksud stesen tiada dalam satu daripadanya, atau mesin berbeza. Ia tidak dikira dalam jumlah.');
   function c(v){ return v===null?'–':hxtClk(v); }
   return rlsTop('Compare','sim')+'<div class="rls-s">'+sel(0)+sel(1)+'</div><section class="hxt-bx rlp"><h2>'+(p.n?p.B-p.A<0?hxtClk(p.A-p.B)+' faster':p.B-p.A>0?hxtClk(p.B-p.A)+' slower':'Same time':'Nothing in common')+'</h2>'+N.map(function(t){ return '<p>'+t+'</p>'; }).join('')+
     '<table><thead><tr><th scope="col">Station</th><th scope="col">'+ramNice(String(a.date).slice(0,10))+(p.a>1?' ×2':'')+'</th><th scope="col">'+ramNice(String(b.date).slice(0,10))+(p.b>1?' ×2':'')+'</th><th scope="col">Diff</th></tr></thead><tbody>'+p.L.map(function(l){ return rlsRow(hesc(rlpN(l.s)),c(l.a),c(l.b),l.d); }).join('')+
@@ -721,7 +721,7 @@ function rlsShare(k){
 }
 /* the way in, on the Race page */
 function rlsCard(){ var A=rlsAll(), f=A.filter(function(o){ return o.s.sim==='full'; }), b=f.length?rlsBest(f[0].s):null;
-  return '<button class="rls-c" onclick="hxtGo(\'sim\')" style="background-image:url(\''+hxtImg('hero')+'\')"><span class="hxt-k">'+(A.length?A.length+(A.length===1?' simulation':' simulations')+(b?' · PB '+hxtClk(b.s.sec):''):'Any day, as often as you like')+'</span><b class="hxt-w">Race<br>Simulation</b><span>Full, Half atau stesen pilihan awak. Setiap stesen direkod.</span></button>'; }
+  return '<button class="rls-c" onclick="hxtGo(\'sim\')" style="background-image:url(\''+hxtImg('hero')+'\')"><span class="hxt-k">'+(A.length?A.length+(A.length===1?' simulation':' simulations')+(b?' · PB '+hxtClk(b.s.sec):''):'Any day, as often as you like')+'</span><b class="hxt-w">Race<br>Simulation</b><span>Full, Half atau stesen pilihan anda, dengan masa direkod bagi setiap stesen.</span></button>'; }
 
 /* ── the Library (31 Dec 2026) ──
    Workouts to pick from on any day: before week 1, after the race, or for one weak station. They are the
@@ -730,28 +730,28 @@ function rlsCard(){ var A=rlsAll(), f=A.filter(function(o){ return o.s.sim==='fu
    [id, name, kind, week, day, picture, coach's note]. An id is stored: never use one again for another workout. */
 var RLB_ID='rllib';
 var RLB=[
-  ['p1','Sled Starter','power',0,0,'sled','Berat ringan. Cari langkah pendek dan pinggul rendah dulu.'],
-  ['p2','Sled & Hinge','power',1,0,'db','Sled dulu, kemudian belakang paha. Jangan berhenti di tengah lorong.'],
-  ['p3','Quick Sled','power',6,0,'kb','Tiga set sled sahaja. Berhenti masa masih rasa kuat.'],
-  ['p4','Heavy Sled','power',5,0,'sled','Lebih berat dari race. Buat kalau awak dah biasa dengan sled. Kalau sled tak bergerak, turunkan berat.'],
-  ['r1','400s & Shuttles','run',0,1,'run','Lari pada rentak yang awak boleh sebut satu ayat pendek. Set akhir sama laju dengan set pertama.'],
-  ['r2','600s & Shuttles','run',1,1,'turf','Masa shuttle, latih sentuhan tangan setiap kali pusing.'],
-  ['r3','Kilometre Repeats','run',2,1,'run','Ini jarak pembuka race. Cari rentak yang boleh diulang.'],
-  ['r4','800s & Shuttles','run',4,1,'turf','Jangan lebih laju di dua set pertama.'],
-  ['r5','Run & Ski','run',5,1,'ski','Lari terus ke Ski Erg. Belajar turunkan nadi sambil bergerak.'],
-  ['r6','1 km Test','run',3,1,'race','Lari 1 km sekuat boleh, rehat 4 minit, lepas tu 20 shuttle. Ulang sebulan sekali dan banding masa.'],
-  ['r7','Easy Run & Strides','run',7,1,'run','Lari santai. Strides laju tapi lembut, bukan pecut.'],
-  ['g1','Pull & Carry','grip',0,2,'pull','Belakang tegak masa tarik, jangan hayun.'],
-  ['g2','Grip Builder','grip',4,2,'kb','Genggaman akan penat dulu. Itu memang tujuannya. Letak bila perlu, tapi angkat balik cepat.'],
-  ['g3','Quick Grip','grip',6,2,'row','Pendek dan kemas.'],
-  ['e1','Easy Engine','easy',0,3,'room','Perlahan sampai boleh berbual.'],
-  ['e2','Long Engine','easy',5,3,'bike','Lebih lama, bukan lebih laju. Masih boleh berbual sampai habis.'],
-  ['m1','Five Station Mix','race',0,4,'ball','Lima stesen, tiga pusingan. Kemas, bukan laju.'],
-  ['m2','First Half','race',1,4,'ski','Lima stesen pertama race, ikut turutan sebenar, separuh jumlah. Dua pusingan.'],
-  ['m3','Second Half','race',2,4,'bag','Lima stesen terakhir, separuh jumlah. Di sini kaki dah berat.'],
-  ['m4','Sled & Burpee Mix','race',6,4,'kb','Dua pusingan. Rentak sama dari mula sampai habis.'],
-  ['m5','Four Station Sprint','race',7,0,'sled','Dua pusingan pendek. Sesuai bila masa tak banyak.'],
-  ['m6','Run & Burpee','race',7,2,'ball','Tiga pusingan. Satu nafas satu rep.']
+  ['p1','Sled Starter','power',0,0,'sled','Berat ringan. Kuasai langkah pendek dan pinggul rendah dahulu.'],
+  ['p2','Sled & Hinge','power',1,0,'db','Sled dahulu, diikuti belakang paha. Jangan berhenti di tengah lorong.'],
+  ['p3','Quick Sled','power',6,0,'turf','Tiga set sled sahaja. Berhenti semasa masih kuat.'],
+  ['p4','Heavy Sled','power',5,0,'kb','Lebih berat daripada race dan sesuai jika anda sudah biasa dengan sled. Kurangkan berat jika sled tidak bergerak.'],
+  ['r1','400s & Shuttles','run',0,1,'run','Lari pada rentak yang masih membolehkan anda menyebut satu ayat pendek. Kekalkan kelajuan yang sama hingga set terakhir.'],
+  ['r2','600s & Shuttles','run',1,1,'turf','Semasa shuttle, latih sentuhan tangan pada setiap pusingan.'],
+  ['r3','Kilometre Repeats','run',2,1,'room','Jarak pembuka race. Cari rentak yang boleh diulang.'],
+  ['r4','800s & Shuttles','run',4,1,'turf','Tahan kelajuan pada dua set pertama.'],
+  ['r5','Run & Ski','run',5,1,'ski','Lari terus ke SkiErg. Belajar menurunkan kadar nadi sambil bergerak.'],
+  ['r6','1 km Test','run',3,1,'race','Lari 1 km sepantas mungkin, rehat 4 minit, kemudian 20 shuttle. Ulang setiap bulan dan bandingkan masa anda.'],
+  ['r7','Easy Run & Strides','run',7,1,'run','Lari santai. Strides laju tetapi lembut, bukan pecut.'],
+  ['g1','Pull & Carry','grip',0,2,'pull','Tegakkan belakang semasa menarik. Elakkan menghayun.'],
+  ['g2','Grip Builder','grip',4,2,'kb','Genggaman akan letih dahulu, dan itulah tujuannya. Letakkan jika perlu, tetapi angkat semula dengan segera.'],
+  ['g3','Quick Grip','grip',6,2,'row','Sesi pendek. Utamakan teknik yang kemas.'],
+  ['e1','Easy Engine','easy',0,3,'room','Kekalkan rentak yang membolehkan anda berbual.'],
+  ['e2','Long Engine','easy',5,3,'bike','Lebih lama, bukan lebih laju. Anda sepatutnya masih boleh berbual hingga tamat.'],
+  ['m1','Five Station Mix','race',0,4,'ball','Lima stesen, tiga pusingan. Utamakan teknik sebelum kelajuan.'],
+  ['m2','First Half','race',1,4,'ski','Lima stesen pertama race, mengikut turutan sebenar, separuh jumlah. Dua pusingan.'],
+  ['m3','Second Half','race',2,4,'bag','Lima stesen terakhir, separuh jumlah. Latihan untuk bergerak dengan kaki yang letih.'],
+  ['m4','Sled & Burpee Mix','race',6,4,'kb','Dua pusingan pada rentak yang sama dari mula hingga tamat.'],
+  ['m5','Four Station Sprint','race',7,0,'sled','Dua pusingan pendek. Sesuai apabila masa terhad.'],
+  ['m6','Run & Burpee','race',7,2,'ball','Tiga pusingan. Satu nafas, satu rep.']
 ];
 var RLB_T=[['','Any time'],['s','Up to 30 min'],['m','35–40 min'],['l','45 min +']];
 var rlbF={k:'',t:'',s:''}, rlbFrom='plan';
@@ -774,16 +774,20 @@ function rlbOpen(){ rlbFrom=/^(today|plan|about|team)$/.test(hxtSc)?hxtSc:'plan'
 function rlbSet(q,v){ rlbF[q]=v; rltY.lib=0; hxtGo('lib'); }
 function rlbGo(id,key){ var x=rlbDay(id,key); if(x) hxtGo('wk',x); }
 function rlbStart(){ var x=hxtSel; if(HF.data.sessions[x.key]) x.key=rlbKey(x.lib); hxtStart(); }   // again is a new one, the old result stays
+/* one row of focus, two boxes beside each other, then the list: by focus until one is picked */
 function rlbHTML(){
   var L=rlbList(), any=rlbF.k||rlbF.t||rlbF.s, n=L.length;
-  function row(l,q,O,ic){ return '<nav aria-label="'+l+'">'+O.map(function(o){ return '<button aria-pressed="'+(rlbF[q]===o[0])+'" onclick="rlbSet(\''+q+'\',\''+o[0]+'\')">'+(ic?o[0]?rlGi(o[0]):hxtIc('plan'):'')+hesc(o[1])+'</button>'; }).join('')+'</nav>'; }
-  return rlsTop('Library',rlbFrom)+'<p class="rls-p">Pilih satu, buat bila-bila masa. Direkod sendiri, tak kacau program 8 minggu.</p>'+
-    '<div class="rlb-f">'+row('Focus','k',RL_FK,1)+row('Time','t',RLB_T)+'<label><span>Station</span><select aria-label="Station" onchange="rlbSet(\'s\',this.value)"><option value="">Any station</option>'+rlRace().map(function(r){ return '<option value="'+r[0]+'"'+(rlbF.s===r[0]?' selected':'')+'>'+hesc(r[1])+'</option>'; }).join('')+'</select></label></div>'+
-    '<div class="rls-i"><span aria-live="polite">'+n+(n===1?' workout':' workouts')+'</span><button onclick="hxtGo(\'join\')">'+rlsCat(rlLv()+rlG())+hxtIc('back')+'</button></div>'+
-    (n?'<div class="rlt-mv rlb">'+L.map(function(x){ var D=rlbAll(x.lib), K=rlKit(x).map(function(k){ return k[1]; });
-      return '<button onclick="rlbGo(\''+x.lib+'\')"><i style="background-image:url(\''+hxtImg(x.img)+'\')">'+(D.length?hxtIc('check'):'')+'</i><span><b>'+hesc(x.t)+'</b><small>'+x.m+' min · '+hesc(K.slice(0,3).join(', '))+(K.length>3?' +'+(K.length-3):'')+'</small>'+(D.length?'<small class="d">Done '+D.length+'× · last '+hesc(rltTime(D[0].s))+'</small>':'')+'</span></button>'; }).join('')+'</div>':
-      '<div class="rlt-em"><b class="hxt-w">Nothing fits</b><p>Tiada workout untuk pilihan ni. Cuba buang satu pilihan.</p></div>')+
-    (any?'<button class="hxt-btn gh rlb-c" onclick="rlbF={k:\'\',t:\'\',s:\'\'};hxtGo(\'lib\')">Clear filters</button>':'')+
+  function sel(l,q,O){ return '<label class="'+(rlbF[q]?'on':'')+'"><span>'+l+'</span><select aria-label="'+l+'" onchange="rlbSet(\''+q+'\',this.value)">'+O.map(function(o){ return '<option value="'+o[0]+'"'+(rlbF[q]===o[0]?' selected':'')+'>'+hesc(o[1])+'</option>'; }).join('')+'</select>'+hxtIc('back')+'</label>'; }
+  function row(x){
+    var D=rlbAll(x.lib), K=rlKit(x).map(function(k){ return k[1]; });
+    return '<button onclick="rlbGo(\''+x.lib+'\')"><i style="background-image:url(\''+hxtImg(x.img)+'\')">'+(D.length?hxtIc('check'):'')+'</i><span><b>'+hesc(x.t)+'</b><small'+(D.length?' class="d">Last result '+hesc(rltTime(D[0].s)):'>'+hesc(K.slice(0,2).join(', '))+(K.length>2?' +'+(K.length-2):''))+'</small></span><em>'+x.m+' min</em></button>';
+  }
+  function sec(t,A){ return A.length?'<section class="rlt-s rlb"><header><h2>'+hesc(t)+'</h2>'+(any?'':'<span>'+A.length+(A.length===1?' workout':' workouts')+'</span>')+'</header>'+A.map(row).join('')+'</section>':''; }
+  return rlsTop('Library',rlbFrom).replace('</header>','<button class="hxt-pill" aria-label="Change category: '+rlsCat(rlLv()+rlG())+'" onclick="hxtGo(\'join\')">'+rlsCat(rlLv()+rlG())+'</button></header>')+
+    '<p class="rls-p">Pilih workout mengikut fokus, masa atau stesen.</p>'+
+    '<div class="rlb-f"><nav aria-label="Focus">'+RL_FK.map(function(o){ return '<button aria-pressed="'+(rlbF.k===o[0])+'" onclick="rlbSet(\'k\',\''+o[0]+'\')">'+hesc(o[1])+'</button>'; }).join('')+'</nav><div>'+sel('Time','t',RLB_T)+sel('Station','s',[['','Any station']].concat(rlRace()))+'</div></div>'+
+    (any?'<div class="rlb-n"><span aria-live="polite">'+n+(n===1?' workout':' workouts')+'</span><button onclick="rlbF={k:\'\',t:\'\',s:\'\'};hxtGo(\'lib\')">Clear filters</button></div>':'')+
+    (n?RL_FK.slice(1).map(function(k){ return sec(k[1],L.filter(function(x){ return x.k===k[0]; })); }).join(''):'<div class="rlt-em"><b class="hxt-w">No match</b><p>Tiada workout yang sepadan dengan pilihan ini. Kosongkan penapis dan cuba semula.</p></div>')+
     (!any||rlbF.k==='race'?'<div class="rlb-s">'+rlsCard()+'</div>':'');
 }
 /* on the workout's own page: every time it was done */
@@ -825,11 +829,11 @@ function rltCardHTML(c,v,i){
       '<div class="rlt-b"><h2 class="hxt-w">'+hesc(c.d.t).replace(' ','<br>')+'</h2><p>'+rltMin(w,c.d)+' min · '+RL_KN[c.d.k]+'</p><div>'+rlKitRow({txt:c.d.B},4)+'<span class="hxt-go">'+hxtIc(s?'check':'play')+'</span></div></div>','hxtOpen('+v+','+c.j[0]+')');
   }
   if(c.k==='theme') return box('th','hero','<i>Weekly theme</i>','<div class="rlt-b"><h2 class="hxt-w">Week '+(v+1)+'<br>'+hesc(w.block)+'</h2><p>'+w.days.length+' sessions · '+ramNice(ramAdd(A.st,v*7))+' – '+ramNice(ramAdd(A.st,v*7+6))+'</p>'+hxtBub(hxtBl(w.block))+'</div>');
-  if(c.k==='race') return box('rc','race','<i>'+tag+'</i><i class="r">'+rlGi('race')+'Race day</i>','<div class="rlt-b"><h2 class="hxt-w">Go<br>Race</h2><p>'+hesc(rlNiceD(A.race))+'</p>'+(A.to>0?rltCount(A.race):'<p>Awak dah buat kerja. Sekarang nikmati.</p>')+'</div>','hxtGo(\'race\')');
+  if(c.k==='race') return box('rc','race','<i>'+tag+'</i><i class="r">'+rlGi('race')+'Race day</i>','<div class="rlt-b"><h2 class="hxt-w">Go<br>Race</h2><p>'+hesc(rlNiceD(A.race))+'</p>'+(A.to>0?rltCount(A.race):'<p>Persiapan anda sudah lengkap. Nikmati race anda.</p>')+'</div>','hxtGo(\'race\')');
   if(c.k==='next') return box('nx','','<i>Next up</i>','<div class="rlt-m"><h2 class="hxt-w">Week '+(v+2)+'<br>'+hesc(W[v+1].block)+'</h2><p>'+hesc(hxtBl(W[v+1].block))+'</p>'+(!A.pre&&v===A.w?rltCount(ramAdd(A.st,(v+1)*7)):'<p><b>'+ramNice(ramAdd(A.st,(v+1)*7))+' – '+ramNice(ramAdd(A.st,(v+1)*7+6))+'</b></p>')+'<button class="hxt-btn" onclick="rltWeek('+(v+1)+')">See week '+(v+2)+'</button></div>');
-  if(c.after) return box('nx','','<i>'+tag+'</i>','<div class="rlt-m"><h2 class="hxt-w">Race<br>done</h2><p>Rehat betul-betul. Awak dah habiskan lapan minggu.</p></div>');
+  if(c.after) return box('nx','','<i>'+tag+'</i>','<div class="rlt-m"><h2 class="hxt-w">Race<br>done</h2><p>Tahniah, anda sudah menamatkan lapan minggu. Ambil rehat secukupnya.</p></div>');
   miss=!A.pre&&v<=A.w?w.days.map(function(d,q){ return q; }).filter(function(q){ return (v<A.w||q<c.j[0]) && !HF.isDone(hxKey(RL_ID,v,q)); }):[];
-  return box('nx','','<i>'+tag+' · Rest day</i>','<div class="rlt-m"><h2 class="hxt-w">Rest &amp;<br>Reload</h2><p>'+(v===7?'Simpan semuanya untuk race.':'Badan jadi kuat masa rehat, bukan masa latihan.')+'</p><ul>'+RLT_REST.map(function(t){ return '<li>'+hxtIc('check')+hesc(t)+'</li>'; }).join('')+'</ul>'+(miss.length&&v!==7?'<button class="hxt-btn gh" onclick="hxtOpen('+v+','+miss[0]+')">Catch up: '+hesc(w.days[miss[0]].t)+'</button>':'')+'</div>');
+  return box('nx','','<i>'+tag+' · Rest day</i>','<div class="rlt-m"><h2 class="hxt-w">Rest &amp;<br>Reload</h2><p>'+(v===7?'Simpan semuanya untuk race.':'Badan menjadi kuat semasa rehat, bukan semasa latihan.')+'</p><ul>'+RLT_REST.map(function(t){ return '<li>'+hxtIc('check')+hesc(t)+'</li>'; }).join('')+'</ul>'+(miss.length&&v!==7?'<button class="hxt-btn gh" onclick="hxtOpen('+v+','+miss[0]+')">Catch up: '+hesc(w.days[miss[0]].t)+'</button>':'')+'</div>');
 }
 /* the small challenge: five first steps, then the week itself */
 function rltFlag(k){ var d=rlD(), o=d.st||(d.st={}); if(!o[k]){ o[k]=1; HF.save(); } }
@@ -838,7 +842,7 @@ function rltChal(){
   n=S.filter(function(s){ return s[0]; }).length;
   if(n<S.length){ i=S.filter(function(s){ return !s[0]; })[0]; return {p:n/S.length,t:'Get Race Ready',m:i[1],go:i[2]}; }
   w=hxtWeeks()[A.w]; i=w.days.map(function(x,j){ return j; }).filter(function(j){ return !HF.isDone(hxKey(RL_ID,A.w,j)); }); n=w.days.length-i.length;
-  return {p:n/w.days.length,t:'Week '+(A.w+1)+': '+n+' of '+w.days.length+' done',m:i.length?'Next: '+w.days[i[0]].t:'Semua siap. Padu.',go:i.length?'hxtOpen('+A.w+','+i[0]+')':"hxtGo('plan')"};
+  return {p:n/w.days.length,t:'Week '+(A.w+1)+': '+n+' of '+w.days.length+' done',m:i.length?'Next: '+w.days[i[0]].t:'Semua sesi selesai. Syabas.',go:i.length?'hxtOpen('+A.w+','+i[0]+')':"hxtGo('plan')"};
 }
 function rltBar(){
   var c=rltChal(), p=Math.round(c.p*100);
@@ -882,7 +886,7 @@ function rltTodayHTML(){
   if(rltDay!==hxtNow()){ rltDay=hxtNow(); rltV=rltC=null; }   // a new day opens on that day
   if(rltV===null) rltV=A.w; v=rltV; C=rltCards(v); if(rltC===null||rltC>=C.length) rltC=rltFirst(C,v);
   h=rltHead('',rltTodayChips());
-  if(A.pre) h+='<div class="rlt-pre"><div><b>Week 1 starts '+ramNice(A.st)+'</b><p>Sementara tunggu, pilih workout dari Library.</p></div><button onclick="rlbOpen()">Open Library</button></div>';
+  if(A.pre) h+='<div class="rlt-pre"><div><b>Week 1 starts '+ramNice(A.st)+'</b><p>Mulakan lebih awal dengan workout daripada Library.</p></div><button onclick="rlbOpen()">Open Library</button></div>';
   h+='<div class="rlt-w"><button class="hxt-ic" aria-label="Previous week"'+(v?'':' disabled')+' onclick="rltWeek('+(v-1)+')">'+hxtIc('back')+'</button><div><b>Week '+(v+1)+' of 8</b><span>'+hesc(hxtWeeks()[v].block)+(v===A.w&&!A.pre?' · this week':'')+'</span></div><button class="hxt-ic f" aria-label="Next week"'+(v<7?'':' disabled')+' onclick="rltWeek('+(v+1)+')">'+hxtIc('back')+'</button></div>';
   h+='<div class="rlt-d">'+RLT_DN.map(function(n,j){ var dt=ramAdd(A.st,v*7+j), i=0; C.forEach(function(c,q){ if(c.j&&c.j.indexOf(j)>=0) i=q; });
     return '<button data-i="'+i+'" class="'+(dt===hxtNow()?'nw':'')+(HF.isDone(hxKey(RL_ID,v,j))?' dn':'')+'" aria-label="'+n+' '+ramDate(dt).getDate()+'" onclick="rltTo('+i+')"><span>'+n.slice(0,3)+'</span><b>'+ramDate(dt).getDate()+'</b></button>'; }).join('')+'</div>';
@@ -920,7 +924,7 @@ function rltAboutHTML(){
     '<div class="rlt-at">'+rlLogo()+'<span>HITFAT · 8 weeks</span><h1 class="hxt-w">Redline Prep</h1><p>Lapan minggu ke 10 stesen dan satu garisan penamat.</p></div>'+
     '<section class="rlt-ab"><div class="two">'+it('power','Skill level','<p>Beginner – Advanced</p>')+it('clock','Avg. length','<p>About '+m+' min</p>')+'</div>'+
     it('race','Workout style','<p>Sled, larian, genggaman dan enjin. '+n+' sesi semuanya.</p>')+it('sled','Equipment','<p>Sled, SkiErg, RowErg, box, sandbag, kettlebell dan wall ball. Tiada mesin? Tukar dalam sesi.</p>')+
-    it('run','Designed for','<p>Awak yang nak masuk REDLINE Kuala Lumpur, 28–30 Mei 2027, dan nak rasa setiap stesen sebelum hari race.</p><p>Pilih kategori sekali. Jarak dan berat terus ikut nombor race awak.</p>')+
+    it('run','Designed for','<p>Peserta REDLINE Kuala Lumpur, 28–30 Mei 2027, yang ingin melatih setiap stesen sebelum hari race.</p><p>Pilih kategori sekali. Jarak dan berat disesuaikan dengan piawaian race anda.</p>')+
     it('easy','Weekly split','<ul>'+['Sled and legs','Running','Pull and grip','Easy engine','Race mix','Rest','Rest'].map(function(t,i){ return '<li><b>'+'MTWTFSS'[i]+'</b>'+t+'</li>'; }).join('')+'</ul>')+'</section>'+
     '<section class="rlt-s"><header><h2>Try it now</h2></header>'+'<button class="rlt-try" onclick="hxtOpen(0,4)" style="background-image:url(\''+hxtImg(d.img)+'\')"><b class="hxt-w">'+hesc(d.t).replace(' ','<br>')+'</b><span>'+rltMin(W[0],d)+' min · Race mix</span></button></section>'+
     rlsCard()+'<section class="rlt-s"><header><h2>Key movements</h2></header><div class="rlt-mv">'+rlRace().map(function(r){ var c=rlClips(r[0]).length; return '<'+(c?'button onclick="rlClip(\''+r[0]+'\')"':'div')+'><i style="background-image:url(\''+hxtImg(hxtSt(r[0]).img)+'\')">'+(c?hxtIc('play'):'')+'</i><span><b>'+hesc(r[1])+'</b><small>'+hesc([r[2],r[3]].filter(Boolean).join(' · '))+'</small></span></'+(c?'button':'div')+'>'; }).join('')+'</div></section>'+
@@ -929,9 +933,9 @@ function rltAboutHTML(){
 
 HXT_KINDS.rl={slim:1,today:rltTodayHTML,pages:{about:rltAboutHTML,team:rltTeamHTML,lib:rlbHTML,sim:rlsHTML,simr:rlsOneHTML,simc:rlsCmpHTML},share:rltShare,after:rltAfter,id:RL_ID,cls:'rl',dir:'rl',name:'Redline Prep',short:'REDLINE',color:'#0A0A0B',live:function(){ return RL_LIVE||rlGuest(); },
   d:rlD,weeks:rlWeeks,lvN:rlLvN,race0:function(){ return RL_DAYS[rlLv()]; },sync:function(){},join:rlJoinHTML,plan:rlPlanHTML,wk:rlWkHTML,first:rlFirst,old:function(x){ return x.lib?rlbLast(x):null; },extra:function(r){ return r.x.sim?rlsKeep(r):r.x.lib?{lib:r.x.lib,cat:rlLv()+rlG()}:rlpKeep(r); },done:function(r){ return r.x.sim?rlsReport(Object.assign(rlsKeep(r),{sec:r.t}),r.x.key):rlpHTML(r.x,rlpKeep(r)); },tick:rlpTick,
-  tabs:[['today','Today'],['plan','Plan'],['race','Race'],['team','Team','crew']],lead:'Lima hari seminggu. Sempat tiga sahaja? Buat Monday, Tuesday dan Friday.',
-  home:'race',raceCue:'Kilometer pertama akan rasa mudah. Tahan diri. Race sebenar bermula di sled.',
-  bl:{Base:'Bina asas dulu. Kemas, bukan laju.',Build:'Berat naik, rehat kekal. Cari rentak awak.',Redline:'Dua minggu paling kuat. Tidur dan makan cukup.',Sharpen:'Kurang kerja, kekal laju.',Race:'Minggu race. Ringan dan percaya diri.'}};
+  tabs:[['today','Today'],['plan','Plan'],['race','Race'],['team','Team','crew']],lead:'Lima hari seminggu. Jika hanya ada tiga hari, pilih Monday, Tuesday dan Friday.',
+  home:'race',raceCue:'Kilometer pertama akan terasa mudah. Kawal rentak anda. Race sebenar bermula di sled.',
+  bl:{Base:'Bina asas dahulu. Teknik sebelum kelajuan.',Build:'Berat meningkat, rehat kekal. Cari rentak anda.',Redline:'Dua minggu paling mencabar. Tidur dan makan secukupnya.',Sharpen:'Kurang kerja, kekal laju.',Race:'Minggu race. Ringan dan percaya diri.'}};
 function openRl(sc){ rltV=rltC=null; rltF=''; rltO={}; rltY={}; hxtOpenAs('rl',sc); }
 function rlHomeCard(){ return hxtAs('rl',function(){ return hxtHomeCard(); }); }
 /* last: it needs everything above */

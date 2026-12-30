@@ -6089,7 +6089,7 @@ print("\n── REDLINE PREP (preview) ──");
       ok("...the time to beat is the last one in the same category", hxtK.old(rlbDay('p1')).sec===1800 && !hxtK.old(rlbDay('p2')) && !hxtK.old(hxtDay(0,0)));
       var st=hxtStart; hxtStart=function(){}; hxtSel=rlbDay('p1','rllib-p1-a'); rlbStart(); hxtStart=st; ok("...doing it again never writes over a result", hxtSel.key!=='rllib-p1-a' && /^rllib-p1-/.test(hxtSel.key));
       ok("...pages hold no blanks", !/undefined|NaN|>null|Week 0/.test(rlbHTML()+rlWkHTML()+rltTeamHTML()) && rltTeamHTML().indexOf('Sled Starter')>0);
-      rlbF.s='zz'; ok("...nothing found says so and offers a way out", /Nothing fits/.test(rlbHTML()) && /Clear filters/.test(rlbHTML())); rlbF={k:'',t:'',s:''}; hxtSel=sv; HF.data.sessions={};
+      rlbF.s='zz'; ok("...nothing found says so and offers a way out", /No match/.test(rlbHTML()) && /Clear filters/.test(rlbHTML())); rlbF={k:'',t:'',s:''}; hxtSel=sv; HF.data.sessions={};
     })();
     /* Team: no chat */
     HF.data.sessions={}; hxtRun={x:hxtDay(5,4),S:hxtSteps(hxtDay(5,4).txt),i:7,t0:Date.now()-1800000,s0:Date.now()-60000,laps:[['run',300,'Run']],rds:[],rd:0,pz:0}; hxtKeep(); hxtRun=null;
