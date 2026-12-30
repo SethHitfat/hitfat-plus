@@ -77,7 +77,7 @@ ONE = [
   ("row('img/q-'+f[1]", "row('img/f/q-'+f[1]"), ("row('img/q-'+v.f[1]", "row('img/f/q-'+v.f[1]"),
   ('saya nak tanya tentang RAMADHAN FIT 30.', 'saya nak tanya tentang RAMADHAN FIT 30 untuk wanita.'),
   # screens of the app as a woman sees it
-] + [('img/%s.webp' % n, 'img/f/%s.webp' % n) for n in ('a-sahur', 'a-iftar', 'a-malam', 'km1', 'km2', 'km3', 'km4', 'km5', 'g-latih', 'g-reset', 'g-early', 'g-prep')]
+] + [('img/%s.webp' % n, 'img/f/%s.webp' % n) for n in ('a-sahur', 'a-iftar', 'a-malam', 'km1', 'km2', 'km3', 'km4', 'km5', 'g-latih', 'g-reset', 'g-early', 'g-prep', 'g-set', 'g-set-m')]
 # quotes from men are left out
 MEN = ('Amir', 'Shahrul Nizam')
 

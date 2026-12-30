@@ -169,22 +169,23 @@ section .btn{margin-top:34px}
 .one div{flex:1;max-width:124px;background:#ECECEC;border-radius:16px;padding:16px 6px;font-weight:600;font-size:15px}.one b{display:block;font-size:30px;line-height:1.1;font-weight:800}
 /* the list: what you get, in pictures (31 Dec 2026, Seth). The dishes, the times, the calendar and the coach's words are the app's own */
 #dapat{background:#ECECEA}
-.bx{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:34px;text-align:left}
+.pk{display:block;margin-top:30px}.pk img{display:block;width:100%;height:auto;border-radius:22px}
+.bx{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;text-align:left}
 .bx article{position:relative;overflow:hidden;border-radius:22px;background:#141414;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;min-height:250px}
 .bx article>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .bx article>img+.t{background:linear-gradient(180deg,transparent,rgba(10,10,10,.82) 34%,rgba(10,10,10,.95))}
 .bx .t{position:relative;padding:60px 16px 16px}.bx h3{font-size:19px;line-height:1.2;font-weight:800}.bx h3 b{display:block;font-size:68px;line-height:.95;letter-spacing:-.03em;color:var(--lx)}
 .bx .t p{margin-top:5px;font-size:15px;line-height:1.42;color:#D6D6D6}
-.b1,.b2,.b5,.b6,.b7{grid-column:1/-1}.b7>img{object-position:50% 46%}.bx .b1{min-height:470px}.bx .b1 h3,.bx .b2 h3{font-size:23px}.b1>img{object-position:50% 12%}
-.bx .b2>img{position:static;height:auto;aspect-ratio:3/2}.bx .b2 .t{margin-top:-74px}
+.b1,.b2,.b5,.b6,.b7{grid-column:1/-1}.b7>img{object-position:50% 100%}.bx .b1 h3,.bx .b2 h3{font-size:23px}
+.bx .b1>img,.bx .b2>img{position:static;height:auto;aspect-ratio:3/2}.bx .b1 .t,.bx .b2 .t{margin-top:-74px}
 .sc{position:relative;flex:1;min-height:150px;margin:8px 8px 0;border-radius:16px;overflow:hidden}.sc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .sc i{position:absolute;inset:14px;--c:var(--lx);background:linear-gradient(var(--c) 0 0) 0 0/22px 3px,linear-gradient(var(--c) 0 0) 0 0/3px 22px,linear-gradient(var(--c) 0 0) 100% 0/22px 3px,linear-gradient(var(--c) 0 0) 100% 0/3px 22px,linear-gradient(var(--c) 0 0) 0 100%/22px 3px,linear-gradient(var(--c) 0 0) 0 100%/3px 22px,linear-gradient(var(--c) 0 0) 100% 100%/22px 3px,linear-gradient(var(--c) 0 0) 100% 100%/3px 22px;background-repeat:no-repeat}
 .sc span{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);padding:5px 12px;border-radius:999px;background:rgba(14,14,14,.86);font-size:13.5px;font-weight:600;white-space:nowrap}.sc span b{color:var(--lx);font-weight:800}
 .b4 .t,.b5 .t{padding-top:14px}.b6 .t{padding-top:12px}.bx .b6>img{position:static;height:auto;flex:1 1 auto;min-height:0}.bx .b6>img+.t{background:none}.bx .b6{min-height:0}
 .ch{flex:1;display:grid;align-content:center;gap:10px;padding:22px 16px 8px}.ch p{display:flex;align-items:flex-end;gap:8px;font-size:15.5px;line-height:1.4}.ch img{width:32px;height:32px;border-radius:50%;object-fit:cover}
 .ch span{max-width:250px;padding:10px 14px;border-radius:18px 18px 18px 5px;background:#2B2B2B}.ch .me{justify-content:flex-end}.ch .me span{background:var(--lx);color:var(--on);font-weight:700;border-radius:18px 18px 5px 18px}
-.bh{margin:34px 0 14px;font-size:20px;font-weight:800}
-.bs{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;text-align:left}.bs li{flex:1 1 calc(50% - 5px);background:#fff;border-radius:18px;overflow:hidden}.bs img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 14%}.bs li:nth-child(4) img{object-position:50% 0}
+.bh{margin:28px 0 12px;font-size:20px;font-weight:800}
+.bs{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;text-align:left}.bs li{flex:1 1 calc(50% - 5px);background:#fff;border-radius:18px;overflow:hidden}.bs img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 14%}.bs li:nth-child(4) img{object-position:50% 0}
 .bs div{padding:12px 14px 15px;font-size:14.5px;line-height:1.4;color:var(--imut)}.bs b{display:block;font-size:16.5px;font-weight:800;color:var(--ink)}
 .bt{margin-top:34px;font-size:22px;font-weight:800}#dapat .btn{margin-top:16px}
 /* price */
@@ -251,7 +252,7 @@ section .btn{margin-top:34px}
   .hero:after{background:linear-gradient(90deg,rgba(14,14,14,.8) 18%,transparent 58%),linear-gradient(180deg,transparent 70%,var(--bg))}
   .hero .in{position:absolute;left:max(40px,calc(50vw - 520px));top:50%;transform:translateY(-50%);margin:0;padding:0;text-align:left;width:460px}
   .chips{justify-content:flex-start}.hero .pl{margin-left:0}.hero h1{font-size:54px}.hero p{font-size:18px;margin-left:0}
-  .pain{grid-template-columns:repeat(4,1fr)}.fit{grid-template-columns:1fr 1fr}.menu{grid-template-columns:repeat(3,1fr);max-width:none}.kt figure{flex-basis:250px}.kt figure:nth-child(5){display:none}.bx{grid-template-columns:repeat(12,1fr);gap:14px;margin-top:44px}.bx article{min-height:300px}.bx .b1{grid-column:span 5;grid-row:span 2;min-height:0}.bx .b2{grid-column:span 7}.bx .b2>img{aspect-ratio:auto;height:300px}.bx .b3{grid-column:span 3}.bx .b4{grid-column:span 4}.bx .b5{grid-column:span 5}.bx .b6{grid-column:span 4}.bx .b7{grid-column:span 3}.bx .b6{background:linear-gradient(#1E0C28,#251128 26%,#141414 60%)}.bx .b6>img{flex:none;margin-top:auto}.bs{gap:14px}.bs li{flex:1 1 0;max-width:252px}.bh{margin-top:48px}.ba{justify-content:center;flex-wrap:wrap;padding:0 20px}.ba figure{flex-basis:200px}
+  .pain{grid-template-columns:repeat(4,1fr)}.fit{grid-template-columns:1fr 1fr}.menu{grid-template-columns:repeat(3,1fr);max-width:none}.kt figure{flex-basis:250px}.kt figure:nth-child(5){display:none}.pk{margin-top:44px}.bx{grid-template-columns:repeat(12,1fr);gap:14px;margin-top:14px}.bx article{min-height:300px}.bx .b1,.bx .b2{grid-column:span 6}.bx .b3,.bx .b4,.bx .b7{grid-column:span 4}.bx .b7{order:1}.bx .b5{grid-column:span 7;order:2}.bx .b6{grid-column:span 5;order:2}.bx .b6{background:linear-gradient(#1E0C28,#251128 26%,#141414 60%)}.bx .b6>img{flex:none;margin-top:auto}.bs{gap:14px}.bs li{flex:1 1 0;max-width:252px}.bh{margin-top:48px}.ba{justify-content:center;flex-wrap:wrap;padding:0 20px}.ba figure{flex-basis:200px}
   .car{justify-content:center;padding:0 20px}.cd{flex-basis:256px}.cd h3{font-size:29px}.dots{display:none}
   .qa{max-width:760px}
   .end img{max-width:1080px;margin:60px auto 0;border-radius:22px 22px 0 0}
@@ -357,17 +358,18 @@ section .btn{margin-top:34px}
 </div></section>
 <section class="lt" id="dapat"><div class="w">
   <h2><small>Bayar sekali, guna selamanya</small>Semua ni anda dapat</h2>
+  <picture class="pk"><source media="(min-width:700px)" srcset="img/g-set.webp" width="1760" height="893"><img src="img/g-set-m.webp" alt="RAMADHAN FIT 30 di atas meja: menu, workout dan kiraan hari ke Raya dalam telefon, dengan kalendar bercetak" loading="lazy" width="980" height="999"></picture>
   <div class="bx">
-    <article class="b1"><img src="img/g-latih.webp" alt="Coach menunjukkan gerakan workout" loading="lazy" width="800" height="1000"><div class="t"><h3><b>38</b>workout di rumah</h3><p>Video dan suara coach setiap gerakan. Ada tahap Beginner, Regular dan Fit.</p></div></article>
+    <article class="b1"><img src="img/g-latih.webp" alt="Coach HITFAT menunjukkan enam gerakan workout" loading="lazy" width="1212" height="806"><div class="t"><h3><b>38</b>workout di rumah</h3><p>Video dan suara coach setiap gerakan. Ada tahap Beginner, Regular dan Fit.</p></div></article>
     <article class="b2"><img src="img/g-menu.webp" alt="Enam hidangan daripada menu: ayam panggang, mi sup ayam, udang masak merah, asam pedas, ikan masak lemak, yogurt dan betik" loading="lazy" width="1080" height="720"><div class="t"><h3><b>34</b>hidangan makanan kita</h3><p>Menu sahur, berbuka dan malam untuk 30 hari, siap dengan senarai barang dapur.</p></div></article>
     <article class="b3"><img src="img/g-bazar.webp" alt="Murtabak di bazar Ramadhan" loading="lazy" width="640" height="511"><div class="t"><h3>Bazar Mode</h3><p>22 makanan bazar. Tahu mana nak pilih.</p></div></article>
     <article class="b4"><div class="sc"><img src="img/g-scan.webp" alt="Ayam panggang dengan nasi dan ulam" loading="lazy" width="440" height="440"><i></i><span><b>480</b> kcal</span></div><div class="t"><h3>30 scan makanan</h3><p>Ambil gambar, nampak anggaran kalori dan protein.</p></div></article>
     <article class="b5"><div class="ch"><p><img src="/img/p/ram/coach-m.jpg" alt="" loading="lazy" width="40" height="40"><span>Macam mana badan anda hari ini?</span></p><p class="me"><span>Penat</span></p><p><img src="/img/p/ram/coach-m.jpg" alt="" loading="lazy" width="40" height="40"><span>Faham. Saya dah pendekkan sesi hari ini.</span></p></div><div class="t"><h3>Coach setiap hari</h3><p>30 pelajaran dan misi, Team Chat, dan ruang tanya coach secara peribadi.</p></div></article>
     <article class="b6"><img src="img/g-waktu.webp" alt="Skrin app: masa ke waktu berbuka, imsak dan maghrib" loading="lazy" width="780" height="415"><div class="t"><h3>Waktu berbuka dan imsak</h3><p>Ikut negeri anda (anggaran).</p></div></article>
-    <article class="b7"><img src="img/g-reset.webp" alt="Coach duduk bersila selepas regangan" loading="lazy" width="560" height="700"><div class="t"><h3>Reset 8</h3><p>Regangan 8 minit untuk hari penat.</p></div></article>
+    <article class="b7"><img src="img/g-reset.webp" alt="Coach membuat gerakan ringan" loading="lazy" width="640" height="640"><div class="t"><h3>Reset 8</h3><p>Sesi ringan 8 minit untuk hari penat.</p></div></article>
   </div>
   <h3 class="bh">Bonus, tanpa bayaran tambahan</h3>
-  <ul class="bs"><li id="bearly"><img src="img/g-early.webp" alt="Coach memanaskan badan" loading="lazy" width="400" height="500"><div><b>Early Start</b>3 sesi seminggu, dari hari anda bayar.</div></li><li id="bprep"><img src="img/g-prep.webp" alt="Coach membuat lunge" loading="lazy" width="400" height="500"><div><b>2 minggu Prep</b>Badan sedia sebelum puasa.</div></li><li><img src="img/g-raya.webp" alt="Ketupat nasi impit dan kuah kacang" loading="lazy" width="400" height="400"><div><b>Raya Mode</b>Untuk musim rumah terbuka.</div></li><li><img src="img/g-kal.webp" alt="Kalendar RAMADHAN FIT 30 untuk dicetak" loading="lazy" width="520" height="736"><div><b>Kalendar cetak</b>Tampal di peti ais, tanda setiap hari.</div></li></ul>
+  <ul class="bs"><li id="bearly"><img src="img/g-early.webp" alt="Coach bersedia untuk mula" loading="lazy" width="480" height="480"><div><b>Early Start</b>3 sesi seminggu, dari hari anda bayar.</div></li><li id="bprep"><img src="img/g-prep.webp" alt="Coach berlatih di gym HITFAT" loading="lazy" width="480" height="480"><div><b>2 minggu Prep</b>Badan sedia sebelum puasa.</div></li><li><img src="img/g-raya.webp" alt="Ketupat nasi impit dan kuah kacang" loading="lazy" width="400" height="400"><div><b>Raya Mode</b>Untuk musim rumah terbuka.</div></li><li><img src="img/g-kal.webp" alt="Kalendar RAMADHAN FIT 30 untuk dicetak" loading="lazy" width="520" height="736"><div><b>Kalendar cetak</b>Tampal di peti ais, tanda setiap hari.</div></li></ul>
   <p class="bt">Semua ini, sekali bayar.</p>
   <button class="btn buy" type="button">Join now · <span data-price>RM79</span></button>
 </div></section>
