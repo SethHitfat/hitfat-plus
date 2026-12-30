@@ -187,9 +187,11 @@ function rlWeeks(){
     if(w===1) day('First Half',[rlR(2,180,[run('500 m'),ski(.5),step(20),seat(2,q),shut(10)])],'Lima stesen pertama race, ikut turutan sebenar, separuh jumlah. Dua pusingan.');
     if(w===2) day('Second Half',[rlR(2,180,[push(15,q),pull(15,q),row(.5),bag(2),farm(2),bt(20)])],'Lima stesen terakhir, separuh jumlah. Di sinilah race dimenangi, masa kaki dah berat.');
     if(w===3) day('Half Race',[rlR(1,0,[run('500 m'),ski(.5),step(20),seat(2,1),shut(10),push(15,1),pull(15,1),row(.5),bag(2),farm(2),bt(20)].map(rlFull))],'Sepuluh stesen, separuh jumlah, berat race. Jangan berhenti jam antara stesen. Ini penanda awak.',{test:1});
-    if(w===4) day('Split Race',[
-        rlR(1,0,[run('1 km'),ski(1),step(40),seat(4,1),shut(20)],{gap:300,h:'Part 1'}),
-        rlR(1,0,[push(15,1),pull(15,1),push(15,1),pull(15,1),row(1),bag(4),farm(4),bt(40)],{h:'Part 2'})],'Race penuh, dipecah dua dengan rehat 5 minit. Latih minum dan tarik nafas dalam rehat tu.');
+    /* a Beginner does half of it: the Full Race a week later is their first whole one (the user, 30 Dec 2026) */
+    if(w===4){ var hf=L===0; day('Split Race',[
+        rlR(1,0,[run(hf?'500 m':'1 km'),ski(hf?.5:1),step(hf?20:40),seat(hf?2:4,1),shut(hf?10:20)],{gap:300,h:'Part 1'}),
+        rlR(1,0,[push(15,1),pull(15,1)].concat(hf?[]:[push(15,1),pull(15,1)],[row(hf?.5:1),bag(hf?2:4),farm(hf?2:4),bt(hf?20:40)]),{h:'Part 2'})],
+        (hf?'Sepuluh stesen, separuh jumlah, dipecah dua dengan rehat 5 minit.':'Race penuh, dipecah dua dengan rehat 5 minit.')+' Latih minum dan tarik nafas dalam rehat tu.'); }
     if(w===5) day('Full Race',[rlR(1,0,rlRace().map(function(r){ return rlM(r[0],r[2],r[3],r[1]); }))],'Raptai penuh, dua minggu sebelum race. Pakai kasut dan baju race, makan macam hari race. Rentak terkawal sampai sled, lepas tu habiskan.',{test:1});
     if(w===6) day('Last Mix',[rlR(2,150,[run('400 m'),push(15,q),pull(15,q),bag(1),farm(1),bt(10)])],'Mix terakhir. Kerja berat dah selesai. Dari sini, rehat pun latihan.');
 
