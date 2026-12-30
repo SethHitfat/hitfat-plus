@@ -6044,6 +6044,14 @@ print("\n── REDLINE PREP (preview) ──");
     ramToday=function(){ return '2027-05-26'; }; rltV=rltC=null; h=rltTodayHTML(); ok("race week: three light days, a rest, the race, no week 9", k()==='theme,wk0,wk1,wk2,rest3,race4,rest56', k());
     P.race='2027-05-26'; ok("a race on a Wednesday takes that day's session away", (rltV=7,k())==='theme,wk0,wk1,race2,rest3456', k()); P.race='2027-05-28';
     h=rltAboutHTML(); ok("the program's page: ten moves, nothing made up", h.split('rlClip(').length-1===8 && h.indexOf('Go to today')>0 && !/undefined|NaN|rating|completions/i.test(h), h.split('rlClip(').length-1);
+    /* Plan and Race in the same frame */
+    HF.data.sessions={'rl8-w1-d1':{date:'2027-04-05T09:00:00Z',mins:42,res:'41:10'}}; ramToday=function(){ return '2027-05-05'; }; rltF=''; rltO={}; h=rlPlanHTML();
+    ok("the plan: your phase first and open, the finished ones last", h.indexOf('Your phase</b> · Phase 3')>0 && h.indexOf('Your phase')<h.indexOf('Phase 4') && h.indexOf('Phase 5')<h.indexOf('Behind you') && h.indexOf('Behind you')<h.indexOf('Phase 1') && h.split(' open ontoggle').length===2 && h.indexOf('1 of 10 done')>0);
+    ok("...with all 38 sessions in it", h.split('hxtOpen(').length-1===38);
+    rltO={Base:true,Redline:false}; h=rlPlanHTML(); ok("...and a phase stays as it was left", h.split(' open ontoggle').length===2 && /<details class="rlt-ph" open/.test(h));
+    C=RL_FK.slice(1).map(function(q){ rltF=q[0]; h=rlPlanHTML(); if(/undefined|NaN/.test(h)) bad.push('plan '+q[0]); return h.split('hxtOpen(').length-1; }); ok("the chips share out all 38, none twice", C.reduce(function(p,q){ return p+q; },0)===38 && !bad.length && h.indexOf('First Taste')>0, C.join()); rltF=''; rltO={};
+    h=rlRaceHTML(); ok("the race: countdown, ten stations with loads, seven sessions to rehearse, the facts", h.indexOf('data-to="2027-05-28"')>0 && rlRace().every(function(r){ return h.indexOf(hesc(r[1]))>0; }) && h.indexOf('RM329')>0 && h.split('class="rlt-try"').length-1===hxtWeeks().filter(function(w){ return w.block!=='Race'; }).length && !/undefined|NaN/.test(h), h.split('class="rlt-try"').length-1);
+    ramToday=function(){ return '2027-05-28'; }; ok("race day: no countdown", rlRaceHTML().indexOf('rlt-cd')<0);
     delete P.st; rltV=rltC=null; HF.data.sessions={}; hxtK=sv;
   })();
   /* the race report */
