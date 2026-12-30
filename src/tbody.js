@@ -6052,11 +6052,12 @@ print("\n── REDLINE PREP (preview) ──");
     C=RL_FK.slice(1).map(function(q){ rltF=q[0]; h=rlPlanHTML(); if(/undefined|NaN/.test(h)) bad.push('plan '+q[0]); return h.split('hxtOpen(').length-1; }); ok("the chips share out all 38, none twice", C.reduce(function(p,q){ return p+q; },0)===38 && !bad.length && h.indexOf('First Taste')>0, C.join()); rltF=''; rltO={};
     h=rlRaceHTML(); ok("the race: countdown, ten stations with loads, seven sessions to rehearse, the facts", h.indexOf('data-to="2027-05-28"')>0 && rlRace().every(function(r){ return h.indexOf(hesc(r[1]))>0; }) && h.indexOf('RM329')>0 && h.split('class="rlt-try"').length-1===hxtWeeks().filter(function(w){ return w.block!=='Race'; }).length && !/undefined|NaN/.test(h), h.split('class="rlt-try"').length-1);
     ramToday=function(){ return '2027-05-28'; }; ok("race day: no countdown", rlRaceHTML().indexOf('rlt-cd')<0);
-    /* Team */
-    ramToday=function(){ return '2027-04-14'; }; delete P.msg; h=rltTeamHTML(); ok("the team: your card, and the chat still says it is a preview", h.indexOf('Your team')>0 && h.indexOf('contoh sahaja')>0 && h.indexOf('hxt-msg')>0);
-    HF.data.sessions={}; rltT='res'; ok("no results yet says so", rltTeamHTML().indexOf('No results yet')>0);
+    /* Team: no chat */
+    ramToday=function(){ return '2027-04-14'; }; HF.data.sessions={}; h=rltTeamHTML(); ok("the team: your card, week 2's note, no chat and nobody made up", h.indexOf('Your team')>0 && h.indexOf(hesc(RL_NOTE[1]))>0 && h.indexOf('Earlier notes')>0 && h.indexOf('No results yet')>0 && !/hxt-msg|Contoh|Aina|Hafiz/.test(h));
+    ok("a note for each of the eight weeks", RL_NOTE.length===HXT_WEEKS);
     HF.data.sessions={'rl8-w1-d1':{date:'2027-04-05T09:00:00Z',mins:42},'rl8-w1-d2':{date:'2027-04-06T09:00:00Z',mins:40,res:'41:10'}}; h=rltTeamHTML(); ok("results: newest first, no time made up", h.indexOf('41:10')>0 && h.indexOf('41:10')<h.indexOf('42 min') && h.split('>Share<').length===3);
-    rltShare(0,1); rltShare(0,1); rltT='res'; h=rltTeamHTML(); ok("shared once, and only the once", P.msg.length===1 && P.msg[0].r==='41:10' && h.split('>Shared<').length===2 && h.split('>Share<').length===2); rltT=''; ok("...and it shows in the chat", rltTeamHTML().indexOf('finished</span><b class="hxt-w">'+P.msg[0].t)>0); delete P.msg;
+    C=RL_WA; ok("no WhatsApp button until there is a link", h.indexOf('WhatsApp')<0); RL_WA='https://chat.whatsapp.com/AbC123'; ok("...then there is", rltTeamHTML().indexOf('href="https://chat.whatsapp.com/AbC123"')>0); RL_WA='javascript:alert(1)'; ok("...and only for a group link", rltTeamHTML().indexOf('WhatsApp')<0); RL_WA=C;
+    C=rltShare; r=''; HXT_KINDS.rl.share=function(w,d){ r=w+'-'+d; }; delete P.msg; HF.data.sessions={}; hxtRes={x:hxtDay(1,1),t:1500,st:[],rds:[],laps:1,old:null}; h=hxtDoneHTML(); hxtSave(1); ok("Save & share: saved, then the share sheet, nothing posted", r==='1-1' && !P.msg && !!HF.data.sessions['rl8-w2-d2'] && h.indexOf('with Team')<0); HXT_KINDS.rl.share=C;
     delete P.st; rltV=rltC=null; HF.data.sessions={}; hxtK=sv;
   })();
   /* the race report */

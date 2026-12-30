@@ -193,7 +193,7 @@ function hxtFacts(x){
 }
 function hxtImg(n){ return '/img/p/'+hxtK.dir+'/'+n+'.jpg'; }
 function hxtClk(s){ s=Math.max(0,Math.round(s)); var h=Math.floor(s/3600), m=Math.floor(s%3600/60); return (h?h+':'+('0'+m).slice(-2):m)+':'+('0'+s%60).slice(-2); }
-var HXT_I={x:'<path d="M6 6l12 12M18 6L6 18"/>',back:'<path d="M15 5l-7 7 7 7"/>',play:'<path d="M8 5.500v13l10.500-6.500z" fill="currentColor"/>',pause:'<path d="M8.500 6v12M15.500 6v12"/>',check:'<path d="M5 12.500l4.500 4.500L19 7.500"/>',plus:'<path d="M12 5v14M5 12h14"/>',up:'<path d="M12 19V5M6 11l6-6 6 6"/>',
+var HXT_I={crew:'<circle cx="9" cy="8.500" r="3.500"/><path d="M2.500 19.500c.6-3.600 3.200-5.500 6.500-5.500s5.900 1.900 6.500 5.500M16 5.300a3.500 3.500 0 0 1 0 6.400M18 14.500c2 .8 3.200 2.500 3.500 5"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',back:'<path d="M15 5l-7 7 7 7"/>',play:'<path d="M8 5.500v13l10.500-6.500z" fill="currentColor"/>',pause:'<path d="M8.500 6v12M15.500 6v12"/>',check:'<path d="M5 12.500l4.500 4.500L19 7.500"/>',plus:'<path d="M12 5v14M5 12h14"/>',up:'<path d="M12 19V5M6 11l6-6 6 6"/>',
   today:'<path d="M12 3.500l2.600 5.300 5.900.900-4.300 4.100 1 5.800-5.200-2.700-5.200 2.700 1-5.800-4.300-4.100 5.900-.900z"/>',race:'<path d="M6 21V4M6 5h12l-2.500 4L18 13H6"/>',plan:'<rect x="4" y="5.500" width="16" height="14.500" rx="3"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4"/>',team:'<path d="M20 11.500a7.500 7.500 0 0 1-11 6.600L4.500 19.500l1.300-4A7.500 7.500 0 1 1 20 11.500z"/>'};
 function hxtIc(k){ return '<svg viewBox="0 0 24 24" aria-hidden="true">'+HXT_I[k]+'</svg>'; }
 
@@ -221,9 +221,9 @@ function hxtGo(sc,a){
   if(sc!=='join') hxtTmp=null;
   hxtEl().innerHTML='<div class="hxt-pg is-'+sc+'">'+(sc==='join'?(hxtK.join||hxtJoinHTML)():hxtK.pages&&hxtK.pages[sc]?hxtK.pages[sc]():sc==='race'?rlRaceHTML():sc==='intro'?rlIntroHTML():sc==='wk'?(hxtK.wk||hxtWkHTML)():sc==='plan'?(hxtK.plan||hxtPlanHTML)():sc==='team'?hxtTeamHTML():sc==='done'?hxtDoneHTML():hxtTodayHTML())+'</div>'+(/^(today|plan|team|race)$/.test(sc)?hxtNav(sc):'');
   if(hxtK.after) hxtK.after(sc);
-  if(sc==='team' && (!hxtK.teamTop || $('hxt-msg') && (hxtD().msg||[]).length)){ var g=$('hxt').querySelector('.hxt-pg'); g.scrollTop=g.scrollHeight; }
+  if(sc==='team' && !(hxtK.pages&&hxtK.pages.team)){ var g=$('hxt').querySelector('.hxt-pg'); g.scrollTop=g.scrollHeight; }
 }
-function hxtNav(sc){ return '<nav class="hxt-nav n'+hxtK.tabs.length+'">'+hxtK.tabs.map(function(x){ return '<button class="'+(x[0]===sc?'on':'')+'"'+(x[0]===sc?' aria-current="page"':'')+' onclick="hxtGo(\''+x[0]+'\')">'+hxtIc(x[0])+'<span>'+x[1]+'</span></button>'; }).join('')+'</nav>'; }
+function hxtNav(sc){ return '<nav class="hxt-nav n'+hxtK.tabs.length+'">'+hxtK.tabs.map(function(x){ return '<button class="'+(x[0]===sc?'on':'')+'"'+(x[0]===sc?' aria-current="page"':'')+' onclick="hxtGo(\''+x[0]+'\')">'+hxtIc(x[2]||x[0])+'<span>'+x[1]+'</span></button>'; }).join('')+'</nav>'; }
 function hxtTop(t,r){ return '<header class="hxt-top"><button class="hxt-ic" aria-label="Close" onclick="hxtClose()">'+hxtIc('x')+'</button><b class="hxt-w">'+t+'</b>'+(r||'<span class="hxt-ic0"></span>')+'</header>'; }
 
 /* 1 · join */
@@ -379,14 +379,14 @@ function hxtDoneHTML(){
   if(sum) h+='<section class="hxt-bx"><h2>Rounds</h2><div class="hxt-rl">'+r.rds.map(function(n,i){ return '<div><b class="hxt-w">'+n+'</b><span>'+(r.rds.length>1?'Block '+(i+1):'rounds')+'</span></div>'; }).join('')+'</div></section>';
   if(hxtK.done) h+=hxtK.done(r);
   if(L.length) h+='<section class="hxt-bx"><h2>'+(r.laps>L.length?'Average per station':'Time per station')+'</h2>'+L.map(function(l){ return '<div class="hxt-br"><span>'+hesc(l.n)+'</span><i><u style="width:'+Math.max(4,Math.round(l.a/mx*100))+'%"></u></i><b>'+hxtClk(l.a)+'</b></div>'; }).join('')+'</section>';
-  return h+hxtBub('Kerja bagus. Minum, jalan perlahan 5 minit, baru duduk.')+'<div class="hxt-ft two"><button class="hxt-btn" onclick="hxtSave(1)">Save &amp; share with Team</button><button class="hxt-btn gh" onclick="hxtSave(0)">Save</button><button class="hxt-tx" onclick="hxtGo(\'wk\')">Don\'t save</button></div>';
+  return h+hxtBub('Kerja bagus. Minum, jalan perlahan 5 minit, baru duduk.')+'<div class="hxt-ft two"><button class="hxt-btn" onclick="hxtSave(1)">Save &amp; share'+(hxtK.share?'':' with Team')+'</button><button class="hxt-btn gh" onclick="hxtSave(0)">Save</button><button class="hxt-tx" onclick="hxtGo(\'wk\')">Don\'t save</button></div>';
 }
 function hxtSave(share){
   var r=hxtRes; if(!r) return;
   HF.markDone(r.x.key,Object.assign(hxtK.extra?hxtK.extra(r):{},{name:hxtK.short+' · '+r.x.t,mins:Math.max(1,Math.round(r.t/60)),res:hxtClk(r.t),sec:r.t,sp:r.st.map(function(s){ return [s.n,Math.round(s.t/s.c)]; })}));
   hxtK.sync(); if(typeof scEvent==='function') scEvent('workout');
-  if(share) hxtPost({c:1,k:r.x.key,t:r.x.t,r:hxtClk(r.t),i:hxtFacts(r.x).img});
-  HF.save(); hxtRes=null; hxtGo(share?'team':'today');
+  if(share && !hxtK.share) hxtPost({c:1,t:r.x.t,r:hxtClk(r.t),i:hxtFacts(r.x).img});
+  HF.save(); hxtRes=null; hxtGo(share&&!hxtK.share?'team':'today'); if(share && hxtK.share) hxtK.share(r.x.w,r.x.d);
 }
 
 /* 6 · the plan */
@@ -408,7 +408,7 @@ function hxtTeamHTML(){
   if(!hxtD().race) return hxtTodayNone();
   var A=hxtAt(), w=hxtWeeks()[A.w], nm=(HF.data.prefs.name||'').split(' ')[0]||'You';
   function card(o,who){ return '<div class="hxt-mc"><i style="background-image:url(\''+hxtImg(o.i)+'\')"></i><div><span>'+hesc(who)+' finished</span><b class="hxt-w">'+hesc(o.t)+'</b><em>'+hesc(o.r)+'</em></div></div>'; }
-  return (hxtK.teamTop?hxtK.teamTop():hxtTop('Team'))+'<p class="hxt-pv">Preview. Perbualan ni contoh sahaja, dan mesej awak belum dihantar ke sesiapa.</p><div class="hxt-ms">'+hxtBub('Week '+(A.w+1)+', '+w.block+'. '+(hxtBl(w.block)))+
+  return hxtTop('Team')+'<p class="hxt-pv">Preview. Perbualan ni contoh sahaja, dan mesej awak belum dihantar ke sesiapa.</p><div class="hxt-ms">'+hxtBub('Week '+(A.w+1)+', '+w.block+'. '+(hxtBl(w.block)))+
     (hxtK.ex||HXT_EX).map(function(o){ return o.co?hxtBub(o.m):'<div class="hxt-tm"><i style="background:'+o.c+'">'+o.u[0]+'</i><div><b>'+o.u+' <small>Contoh</small></b>'+(o.card?card(o,o.u):'<p>'+hesc(o.m)+'</p>')+'</div></div>'; }).join('')+
     (hxtD().msg||[]).map(function(o){ return '<div class="hxt-me">'+(o.c?card(o,nm):'<p>'+hesc(o.m)+'</p>')+'</div>'; }).join('')+'</div>'+
     '<form class="hxt-in" onsubmit="hxtSend();return false"><input id="hxt-msg" maxlength="300" placeholder="Message the team" autocomplete="off" aria-label="Message the team"><button aria-label="Send">'+hxtIc('up')+'</button></form>';
