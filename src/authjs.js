@@ -2,7 +2,7 @@
    Same flow as HITFAT HYBRID against the same Supabase project, so an athlete
    who already has a Hybrid account signs straight in — no second sign-up. ── */
 let authMode='in';
-function showAuth(){ authCollage(); if(typeof hfInAppNote==='function') hfInAppNote(); $('auth').classList.add('on'); hideSplash(); }
+function showAuth(){ authCollage(); if(typeof hfInAppNote==='function') hfInAppNote(); $('auth').classList.add('on'); if(typeof rlCover==='function') rlCover(); hideSplash(); }
 /* The Fitness+ way in: a collage of the training it opens, fading into
    the page. Drawn when shown, from the same photographs the app uses. */
 function authCollage(){
@@ -23,7 +23,8 @@ function authToggle(){
     ? 'New here? <b>Create an account</b>' : 'Already have an account? <b>Sign in</b>';
   authMsg('');
 }
-function redirectURL(){ return location.origin + location.pathname; }
+/* from Redline's door back to the address Supabase already allows; redline.js remembers where to go */
+function redirectURL(){ return location.origin + (typeof rlPath==='function' && rlPath() ? '/' : location.pathname); }
 /* inside Instagram's or Facebook's browser Google answers "disallowed_useragent":
    point at the way out instead of sending them to that error */
 function signInGoogle(){

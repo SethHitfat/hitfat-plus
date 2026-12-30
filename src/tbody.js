@@ -6056,6 +6056,10 @@ print("\n── REDLINE PREP (preview) ──");
     /* the organiser's trial link */
     (function(){ var T=ramTester, G=RL_GUEST, L=localStorage.getItem('hf_rl_guest'), D=ramToday, k=hxtK; ramTester=function(){ return false; }; hxtK=HXT_KINDS.rl; RL_GUEST=[rlSum('abc'),'2027-02-28']; ramToday=function(){ return '2027-01-05'; };
       localStorage.setItem('hf_rl_guest','abd'); ok("a wrong code opens nothing", !hxtOn()); localStorage.setItem('hf_rl_guest','abc'); ok("the trial link opens Redline", hxtOn()); hxtK=HXT_KINDS.hx; ok("...and not HYROX", !hxtOn()); hxtK=HXT_KINDS.rl;
+      (function(){ var P=rlPath, O=openRl, A=startOnboarding, d=HF.data.onboarded, n=0, m=0; openRl=function(){ n++; }; startOnboarding=function(){ m++; }; HF.data.onboarded=false; rlPath=function(){ return false; }; rlIn=0;
+        ok("Redline's door: the plain address does not open it", !rlEnter() && !n); rlPath=function(){ return true; }; ok("...its own does, once", rlEnter() && !rlEnter() && n===1); rlLeft(); rlLeft(); ok("...and HITFAT+'s questions come once, after it", m===1);
+        ok("...sign-in returns to the allowed address", /[^e]\/$/.test(redirectURL())); ramToday=function(){ return '2027-05-31'; }; RL_GUEST[1]='2027-12-31'; rlIn=0; ok("...and after the race it is plain HITFAT+", hxtOn() && !rlEnter()); RL_GUEST[1]='2027-02-28';
+        rlPath=P; openRl=O; startOnboarding=A; HF.data.onboarded=d; rlIn=0; rlHeld=0; })();
       ramToday=function(){ return '2027-03-01'; }; ok("...until its last day", !hxtOn()); RL_GUEST=null; ok("...or until it is shut", !hxtOn());
       RL_GUEST=G; ramToday=D; ramTester=T; hxtK=k; if(L===null) localStorage.removeItem('hf_rl_guest'); else localStorage.setItem('hf_rl_guest',L); })();
     (function(){ var U=rltShareUp, D=rltDraw, S=HF.data.sessions, o=null; rltShareUp=function(x){ o=x; }; HF.data.sessions={}; HF.data.sessions[hxKey(RL_ID,0,0)]={date:'2027-04-05',mins:40,res:'40:10',sp:[['Sled Push',62],['Squat',48]]};

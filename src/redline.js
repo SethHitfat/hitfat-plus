@@ -22,11 +22,47 @@ function rlSum(s){
   return x(b)+x(a);
 }
 function rlGuest(){ if(!RL_GUEST || ramToday()>RL_GUEST[1]) return false; try{ return rlSum(localStorage.getItem('hf_rl_guest')||'')===RL_GUEST[0]; }catch(e){ return false; } }
+/* Redline's own door (31 Dec 2026): app.hitfat.io/redline?k=<code> is the same app with Redline's icon and a co-branded
+   first page; it opens on Redline every time until the race is over, then it is plain HITFAT+. The code stays in the
+   address there: an iPhone saves the address with the icon and gives the saved app an empty storage of its own. */
+var RL_LAST='2027-05-30', rlIn=0, rlAsk=null, rlHeld=0;
+function rlPath(){ return /^\/redline\/?$/.test(location.pathname); }
+function rlDoor(){ return rlPath() && ramToday()<=RL_LAST && hxtAs('rl',hxtOn); }
 (function(){ try{
-  var q=new URLSearchParams(location.search), c=q.get('redline'); if(c===null) return;
-  if(RL_GUEST && rlSum(c)===RL_GUEST[0]){ localStorage.setItem('hf_rl_guest',c); localStorage.setItem('hf_push_go','redline'); }
-  q.delete('redline'); c=q.toString(); history.replaceState(null,'',location.pathname+(c?'?'+c:'')+location.hash);
+  var q=new URLSearchParams(location.search), c=q.get('redline')||(rlPath()?q.get('k'):null); if(c===null) return;
+  if(RL_GUEST && rlSum(c)===RL_GUEST[0]){
+    localStorage.setItem('hf_rl_guest',c); localStorage.setItem('hf_push_go','redline');
+    q.delete('redline'); q.set('k',c); history.replaceState(null,'','/redline?'+q.toString()+location.hash); return;
+  }
+  q.delete('redline'); q.delete('k'); c=q.toString(); history.replaceState(null,'',(rlPath()?'/':location.pathname)+(c?'?'+c:'')+location.hash);
 }catch(e){} })();
+/* the icon and name a phone saves. An iPhone goes by the address, so it gets no manifest (its start_url would drop the code) */
+function rlHead(){
+  if(!rlDoor()) return; function at(s,k,v){ var e=document.querySelector(s); if(e) e.setAttribute(k,v); }
+  at('link[rel="apple-touch-icon"]','href','/img/icon/rl-apple-180.png'); at('meta[name="apple-mobile-web-app-title"]','content','Redline Prep'); document.title='Redline Prep · HITFAT+';
+  if(hfPhone()==='ios'){ var m=document.querySelector('link[rel="manifest"]'); if(m) m.remove(); } else at('link[rel="manifest"]','href','/redline.webmanifest');
+}
+/* signed in through the door: straight to Redline. HITFAT+'s own questions wait until Redline is closed */
+function rlEnter(){
+  if(rlIn || !rlDoor()) return false; rlIn=1; rlHeld=!HF.data.onboarded; rlHead();
+  try{ if(localStorage.getItem('hf_push_go')==='redline') localStorage.removeItem('hf_push_go'); }catch(e){}
+  openRl(); return true;
+}
+function rlLeft(){ if(rlHeld){ rlHeld=0; if(!HF.data.onboarded) startOnboarding(); } }
+/* the first page, over the sign-in screen */
+function rlCover(step){
+  var a=$('auth'), e=$('rld'), ph=hfPhone(), save=ph && !pushStandalone() && !hfInApp(); if(!a || !rlDoor() || (rlCover.done && !step)) return;
+  if(!e){ e=document.createElement('div'); e.id='rld'; a.appendChild(e); }
+  e.innerHTML='<div class="rld-in"><div class="rld-lk"><b class="hxt-w">HITFAT+</b>'+(RL_LOGO?'<i>×</i>'+rlLogo():'')+'</div>'+
+    (step?'<h1 class="hxt-w">Save the app</h1><p>It opens straight to your prep, full screen. No '+(ph==='ios'?'App':'Play')+' Store needed.</p><ol>'+
+        hfInstallSteps(hfBrowser()||'safari').map(function(t){ return '<li>'+t.replace('HITFAT+','Redline Prep').replace('<b>app.hitfat.io</b>','this link')+'</li>'; }).join('')+'</ol><button class="rld-b gh" onclick="rlCoverGo(1)">Continue here instead</button>'
+      :'<h1 class="hxt-w">Redline Prep</h1><p>8 weeks to 10 stations and one finish line.</p><small>Kuala Lumpur · 28–30 May 2027</small>'+
+        (save?'<button class="rld-b" onclick="rlSave()">Save the app</button><button class="rld-b gh" onclick="rlCoverGo(1)">Continue in browser</button>':'<button class="rld-b" onclick="rlCoverGo(1)">Get started</button>')+
+        '<button class="rld-t" onclick="rlCoverGo(0)">I have a HITFAT+ account</button>')+
+    '<em>Preview. Not an official REDLINE Fitness Games product.'+(RL_LOGO?' Logo © Fresh Events Asia.':'')+'</em></div>';
+}
+function rlSave(){ var p=rlAsk; rlAsk=null; if(!p) return rlCover(1); try{ p.prompt(); }catch(e){ rlCover(1); } }
+function rlCoverGo(up){ rlCover.done=1; var e=$('rld'); if(e) e.remove(); if((authMode==='up')!==!!up) authToggle(); }
 /* REDLINE Fitness Games' logo belongs to Fresh Events Asia; it is here for the talks with them (the user's call, 31 Dec 2026).
    '' takes it out of every screen and picture; then delete the file too. */
 var RL_LOGO='/img/p/rl/rfg.webp';
@@ -819,3 +855,5 @@ HXT_KINDS.rl={slim:1,today:rltTodayHTML,pages:{about:rltAboutHTML,team:rltTeamHT
   bl:{Base:'Bina asas dulu. Kemas, bukan laju.',Build:'Berat naik, rehat kekal. Cari rentak awak.',Redline:'Dua minggu paling kuat. Tidur dan makan cukup.',Sharpen:'Kurang kerja, kekal laju.',Race:'Minggu race. Ringan dan percaya diri.'}};
 function openRl(sc){ rltV=rltC=null; rltF=''; rltO={}; rltY={}; hxtOpenAs('rl',sc); }
 function rlHomeCard(){ return hxtAs('rl',function(){ return hxtHomeCard(); }); }
+/* last: it needs everything above */
+if(rlPath() && window.addEventListener){ rlHead(); window.addEventListener('beforeinstallprompt',function(e){ if(rlDoor()){ e.preventDefault(); rlAsk=e; } }); }
