@@ -514,16 +514,17 @@ function rltShareSave(){ if(!rltSh||!rltSh.url) return; var a=document.createEle
 function rltDraw(o,cb){
   var im=new Image(), done=0; function end(b){ if(!done){ done=1; cb(b); } }
   function draw(){ try{
-    var c=document.createElement('canvas'), g=c.getContext('2d'), W=1080, H=1920, q, z, y=1290, F='Archivo, Inter, sans-serif'; c.width=W; c.height=H;
+    var c=document.createElement('canvas'), g=c.getContext('2d'), W=1080, H=1920, q, z, y=1040, F='Archivo, Inter, sans-serif'; c.width=W; c.height=H;
     g.fillStyle='#0A0A0B'; g.fillRect(0,0,W,H);
     if(im.naturalWidth){ z=Math.max(W/im.naturalWidth,1440/im.naturalHeight); g.drawImage(im,(W-im.naturalWidth*z)/2,0,im.naturalWidth*z,im.naturalHeight*z); }
-    q=g.createLinearGradient(0,0,0,H); [[0,.6],[.16,.1],[.42,.1],[.66,.94],[1,1]].forEach(function(s){ q.addColorStop(s[0],'rgba(10,10,11,'+s[1]+')'); }); g.fillStyle=q; g.fillRect(0,0,W,H);
+    q=g.createLinearGradient(0,0,0,H); [[0,.6],[.2,.25],[.34,.1],[.54,.92],[.7,1],[1,1]].forEach(function(s){ q.addColorStop(s[0],'rgba(10,10,11,'+s[1]+')'); }); g.fillStyle=q; g.fillRect(0,0,W,H);
     function tx(t,x,y,px,col,wt,wide,al){ g.font=(wt||900)+' '+px+'px '+(wide?F:'Inter, sans-serif'); try{ g.fontStretch=wide?'expanded':'normal'; }catch(e){} g.textAlign=al||'left'; g.fillStyle=col; g.fillText(t,x,y,W-160); }
-    tx('HITFAT+',80,150,50,'#fff',900,1); tx('REDLINE PREP',W-80,150,34,'#fff',800,0,'right');
+    /* Instagram covers about 250 px at the top and 340 at the bottom of a story: words stay between them */
+    tx('HITFAT+',80,320,50,'#fff',900,1); tx('REDLINE PREP',W-80,320,34,'#fff',800,0,'right');
     tx(o.k,80,y-130,42,'#FF8794',800); o.t.toUpperCase().split(' ').reduce(function(a,w){ if(a.length<2) a.push(w); else a[1]+=' '+w; return a; },[]).forEach(function(l){ tx(l,80,y,116,'#fff',900,1); y+=118; });
     g.fillStyle='#CE0E2D'; g.fillRect(80,y-56,150,10); tx(o.r,80,y+130,168,'#fff',900,1); tx(o.c,80,y+214,42,'rgba(255,255,255,.85)',600);
     c.toBlob(end,'image/jpeg',.9); }catch(e){ end(null); } }
-  function go(){ var f=document.fonts; if(f&&f.load) Promise.race([f.load("900 100px Archivo"),new Promise(function(r){ setTimeout(r,1500); })]).then(draw,draw); else draw(); }
+  function go(){ var f=document.fonts; if(f&&f.load) Promise.race([Promise.all([f.load('900 100px Archivo'),f.load('800 42px Inter'),f.load('600 42px Inter')]),new Promise(function(r){ setTimeout(r,1500); })]).then(draw,draw); else draw(); }
   im.onload=im.onerror=go; im.src=o.img; setTimeout(function(){ end(null); },8000);
 }
 
