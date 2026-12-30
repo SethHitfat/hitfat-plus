@@ -31,6 +31,29 @@ var RL_CAT={
  ['bthr','Burpee Thruster','ball',['Dada sentuh lantai, terus angkat bola ke atas kepala.','Satu nafas satu rep. Jangan pecut di awal.']]
 ].forEach(function(x){ HXT_X[x[0]]={k:x[0],n:x[1],img:x[2],v:'',cue:x[3]}; });
 
+/* HITFAT's own clips (Vimeo) for them. A station made of two moves has a clip of each. The seated sled pull
+   has none: the one we have is standing, and would teach it wrong. */
+var RL_V={
+  step:[['1183237101','Step up']],
+  shut:[['1257681331','Shuttle run']],
+  spp:[['1183284247','Sled push'],['1185408273','Sled pull']],
+  bthr:[['1183253168','Burpee'],['1189280849','Thruster']]
+};
+var RL_VN={bthr:'Dalam race, dua gerakan ni jadi satu rep, dan guna bola.',spp:'Tolak 15 m, kemudian tarik 15 m. Dua kali.',step:'Dalam race, pegang bola masa naik.'};
+Object.keys(RL_V).forEach(function(k){ HXT_X[k].v=RL_V[k][0][0]; });
+function rlClips(k){ return RL_V[k]||(hxtSt(k).v?[[hxtSt(k).v,hxtSt(k).n]]:[]); }
+/* the clip, to watch before starting. It opens over the page, which stays where it was */
+function rlClip(k,i){
+  var C=rlClips(k), s=hxtSt(k), e=$('hxt').querySelector('.rl-vid'), from=e?e.from:document.activeElement, still=!!(window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches); if(!C.length) return; i=i||0;
+  if(!e){ e=document.createElement('div'); e.className='rl-vid'; e.from=from; e.setAttribute('role','dialog'); e.setAttribute('aria-modal','true'); e.setAttribute('aria-label',s.n); e.onkeydown=function(q){ if(q.key==='Escape') rlClipX(); }; $('hxt').appendChild(e); }
+  e.innerHTML='<header><h2>'+hesc(s.n)+'</h2><button class="hxt-ic" aria-label="Close video" onclick="rlClipX()">'+hxtIc('x')+'</button></header>'+
+    (C.length>1?'<div class="rl-vt">'+C.map(function(c,j){ return '<button aria-pressed="'+(j===i)+'" onclick="rlClip(\''+k+'\','+j+')">'+(j+1)+' · '+hesc(c[1])+'</button>'; }).join('')+'</div>':'')+
+    '<div class="rl-vf" style="background-image:url(\''+hxtImg(s.img)+'\')"><iframe title="'+hesc(C[i][1])+'" src="https://player.vimeo.com/video/'+C[i][0]+'?'+(still?'':'autoplay=1&')+'muted=1&loop=1&title=0&byline=0&portrait=0&dnt=1&playsinline=1" allow="autoplay; fullscreen"></iframe></div>'+
+    '<ul>'+s.cue.concat(RL_VN[k]||[]).map(function(t){ return '<li>'+hesc(t)+'</li>'; }).join('')+'</ul>';
+  var b=e.querySelector('header button'); if(b && b.focus) b.focus();
+}
+function rlClipX(){ var e=$('hxt').querySelector('.rl-vid'), f=e&&e.from; if(!e) return; e.remove(); if(f && f.focus) f.focus(); }
+
 /* a gym without the machine: what stands in for it. [station, name, amount, load] from the move */
 var RL_ALT={
   ski:[['row','Row Erg',1],['bike','Bike Erg',2]],
@@ -264,7 +287,8 @@ function rlLi(a){ return '<ul class="rl-li">'+a.map(function(t){ return '<li>'+h
 function rlMv(m){
   var k=m.from||m.s, A=RL_ALT[k], sel='';
   if(A) sel='<label class="rl-sw"><select aria-label="Swap '+hesc(hxtSt(k).n)+'" onchange="rlSwap(\''+k+'\',this.value)"><option value="">'+hesc(hxtSt(k).n)+'</option>'+A.map(function(a){ return '<option value="'+a[0]+'"'+(m.from&&a[0]===m.s?' selected':'')+'>'+hesc(a[1])+'</option>'; }).join('')+'</select><span>Swap</span></label>';
-  return '<div class="hxt-rw"><i style="background-image:url(\''+hxtImg(hxtSt(m.s).img)+'\')"></i><div><b>'+hesc(m.name)+'</b><span>'+hesc(hxtAmt(m))+'</span></div>'+sel+'</div>';
+  var pic='style="background-image:url(\''+hxtImg(hxtSt(m.s).img)+'\')"';
+  return '<div class="hxt-rw">'+(rlClips(m.s).length?'<button class="rl-pb" '+pic+' aria-label="Watch '+hesc(m.name)+'" onclick="rlClip(\''+m.s+'\')">'+hxtIc('play')+'</button>':'<i '+pic+'></i>')+'<div><b>'+hesc(m.name)+'</b><span>'+hesc(hxtAmt(m))+'</span></div>'+sel+'</div>';
 }
 function rlWkHTML(){
   var x=hxtSel, s=HF.data.sessions[x.key], race=x.block==='Race', K=rlKit(x), B=x.txt, h;
@@ -314,7 +338,7 @@ function rlJoinHTML(){
 function rlRaceHTML(){
   return hxtTop('The Race','<button class="hxt-pill" onclick="hxtGo(\'join\')">Edit</button>')+
     '<section class="rl-hd"><i class="hxt-k">Kuala Lumpur · 28–30 May 2027</i><h1 class="hxt-w">10 stations.<br>1 finish line.</h1><p>'+(rlG()==='W'?'Women':'Men')+' · '+rlLvN()+'</p></section>'+
-    '<ol class="rl-st">'+rlRace().map(function(r,i){ return '<li style="background-image:url(\''+hxtImg(hxtSt(r[0]).img)+'\')"><u class="hxt-w">'+(i+1)+'</u><div><b>'+hesc(r[1])+'</b><strong>'+hesc([r[2],r[3]].filter(Boolean).join(' · '))+'</strong><span>'+hesc(r[4])+'</span></div></li>'; }).join('')+'</ol>'+
+    '<ol class="rl-st">'+rlRace().map(function(r,i){ return '<li style="background-image:url(\''+hxtImg(hxtSt(r[0]).img)+'\')"><u class="hxt-w">'+(i+1)+'</u><div><b>'+hesc(r[1])+'</b><strong>'+hesc([r[2],r[3]].filter(Boolean).join(' · '))+'</strong><span>'+hesc(r[4])+'</span></div>'+(rlClips(r[0]).length?'<button class="rl-pb" aria-label="Watch '+hesc(r[1])+'" onclick="rlClip(\''+r[0]+'\')">'+hxtIc('play')+'</button>':'')+'</li>'; }).join('')+'</ol>'+
     '<section class="hxt-bx"><h2>Good to know</h2>'+[
       ['Masa siap','30 hingga 55 minit, ikut tahap dan kategori. Itu anggaran penganjur.'],
       ['Hari awak','Singles Beginner: Sabtu 29 Mei. Intermediate dan Advanced: Jumaat 28 Mei. Jadual sementara, boleh berubah.'],
