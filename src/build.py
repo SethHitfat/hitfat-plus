@@ -115,7 +115,7 @@ open('../index.html','w').write(_page)
 _rl=_page
 for _a,_b in (('<title>HITFAT+</title>','<title>Redline Prep · HITFAT+</title><meta name="robots" content="noindex">'),
               ('<meta name="apple-mobile-web-app-title" content="Hitfat+">','<meta name="apple-mobile-web-app-title" content="Redline Prep">'),
-              ('href="/img/icon/app-apple-180.png?v=1"','href="/img/icon/rl-apple-180.png?v=1"'),
+              ('href="/img/icon/app-apple-180.png?v=1"','href="/img/icon/rl-a3-apple-180.png?v=1"'),
               ('<link rel="manifest" href="/manifest.webmanifest">','')):
     if _rl.count(_a)!=1: sys.exit('redline.html: cannot find '+_a)
     _rl=_rl.replace(_a,_b)
