@@ -6076,6 +6076,21 @@ print("\n── REDLINE PREP (preview) ──");
     r={x:{sim:'own',cat:'L2M',txt:rlsDay().txt},lap:[['run',100,'Run'],['_tr',9,''],['ski',90,'Ski'],['_tr',7,''],['row',80,'Row']]}; r=rlsKeep(r); ok("...stations and transitions are kept apart", r.lp.map(function(l){ return l[0]+l[1]; }).join()==='run100,ski90,row80' && r.tr.join()==='9,7');
     r=rlpGap({gh:{pb:1,t:[100,9,90]},laps:[['run',110,''],['_tr',5,'']],S:[{},{tr:1},{}],i:2},95); ok("...racing the PB, transitions and all", r.g===11 && r.q===90); ok("...pages hold no blanks", !/undefined|NaN|>null/.test(rlsHTML()+rlsCmpHTML()+rlsReport(HF.data.sessions['rlsim-a'],'rlsim-a')+rlsReport(HF.data.sessions['rlsim-c'],'rlsim-c')));
     delete P.sm; HF.data.sessions={};
+    /* the Library */
+    (function(){
+      var sv=hxtSel, F=[], seen={}; HF.data.sessions={}; rlbF={k:'',t:'',s:''};
+      ok("library: ids are one of a kind and every workout is real", RLB.every(function(e){ if(seen[e[0]]) return false; seen[e[0]]=1; var x=rlbDay(e[0]); return x && hxtSteps(x.txt).length && RL_KN[e[2]] && /^[a-z]\d+$/.test(e[0]); }) && rlbList().length===RLB.length);
+      seen={}; ok("...no two are the same work", RLB.every(function(e){ var t=rlBoard(rlbDay(e[0]).txt); if(seen[t]) return false; seen[t]=1; return true; }));
+      ok("...every focus, every time and every race station finds something", RL_FK.every(function(k){ rlbF={k:k[0],t:'',s:''}; return rlbList().length>0; }) && RLB_T.every(function(k){ rlbF={k:'',t:k[0],s:''}; return rlbList().length>0; }) && rlRace().every(function(r){ rlbF={k:'',t:'',s:r[0]}; if(!rlbList().length) F.push(r[0]); return rlbList().length>0; }), F.join());
+      ok("...the times split the list with none left out", ['s','m','l'].reduce(function(a,t){ rlbF={k:'',t:t,s:''}; return a+rlbList().length; },0)===RLB.length);
+      rlbF={k:'',t:'',s:''}; hxtSel=rlbDay('p1'); rlDone(); var k1=hxtSel.key; ok("...a finished one is kept apart from the program", rlbAll('p1').length===1 && hxtDoneN()===0 && rltDone().length===0 && HF.data.sessions[k1].lib==='p1');
+      ok("...and can be taken back", (rlDone(),rlbAll().length===0));
+      HF.data.sessions={'rllib-p1-a':{date:'2027-01-03T09:00:00Z',mins:30,sec:1800,res:'30:00',cat:rlLv()+rlG(),lib:'p1'},'rllib-p1-b':{date:'2027-01-05T09:00:00Z',mins:30,sec:1700,res:'28:20',cat:'xx',lib:'p1'}};
+      ok("...the time to beat is the last one in the same category", hxtK.old(rlbDay('p1')).sec===1800 && !hxtK.old(rlbDay('p2')) && !hxtK.old(hxtDay(0,0)));
+      var st=hxtStart; hxtStart=function(){}; hxtSel=rlbDay('p1','rllib-p1-a'); rlbStart(); hxtStart=st; ok("...doing it again never writes over a result", hxtSel.key!=='rllib-p1-a' && /^rllib-p1-/.test(hxtSel.key));
+      ok("...pages hold no blanks", !/undefined|NaN|>null|Week 0/.test(rlbHTML()+rlWkHTML()+rltTeamHTML()) && rltTeamHTML().indexOf('Sled Starter')>0);
+      rlbF.s='zz'; ok("...nothing found says so and offers a way out", /Nothing fits/.test(rlbHTML()) && /Clear filters/.test(rlbHTML())); rlbF={k:'',t:'',s:''}; hxtSel=sv; HF.data.sessions={};
+    })();
     /* Team: no chat */
     HF.data.sessions={}; hxtRun={x:hxtDay(5,4),S:hxtSteps(hxtDay(5,4).txt),i:7,t0:Date.now()-1800000,s0:Date.now()-60000,laps:[['run',300,'Run']],rds:[],rd:0,pz:0}; hxtKeep(); hxtRun=null;
     r=hxtKept('rl'); ok("a workout under way is kept on the phone, for its own program", !!r && r.i===7 && Math.round(r.el)===1800 && Math.round(r.s)===1740 && r.laps.length===1 && !hxtKept('hx') && hxtOn1(r));
