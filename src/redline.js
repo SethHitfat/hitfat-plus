@@ -272,7 +272,7 @@ function rlIntro(d){ rlIn=Math.max(0,rlIn+d); if(rlIn<RL_INTRO.length) return hx
 
 /* ── small pictures of the kit, drawn here ── */
 var RL_GI={
-  ski:'<path d="M8 3h8M12 3v12M8 3l2 7M16 3l-2 7M8 21h8M9 15h6v3H9z"/>',row:'<circle cx="6" cy="13" r="3.500"/><path d="M9.500 14.500L21 17M9 11l6-3M13 14v-2h4v3M4 20h17"/>',
+  ski:'<path d="M8 3h8M12 3v12M8 3l2 7M16 3l-2 7M8 21h8M9 15h6v3H9z"/>',row:'<circle cx="6" cy="13" r="3.5"/><path d="M9.500 14.500L21 17M9 11l6-3M13 14v-2h4v3M4 20h17"/>',
   bike:'<circle cx="6" cy="16" r="4"/><circle cx="18" cy="16" r="3"/><path d="M6 16l4-8h5l3 8M10 8L8 5M15 8l1-3h2"/>',sled:'<path d="M3 19h18M6 19v-3h12v3M8 16V4M16 16V4M10 13h4"/>',
   rope:'<path d="M3 18h7v-4H3zM10 16c3 0 3-4 6-4s3-4 5-4"/>',box:'<path d="M4 9l8-4 8 4v8l-8 4-8-4zM4 9l8 4 8-4M12 13v8"/>',kb:'<path d="M9 9a3.500 3.500 0 1 1 6 0M8.500 9h7a6 6 0 1 1-7 0z"/>',
   bag:'<rect x="3" y="9" width="18" height="8" rx="4"/><path d="M8 9V7h8v2M8 9v8M16 9v8"/>',ball:'<circle cx="12" cy="12" r="8"/><path d="M5 8c4 3 10 3 14 0M5 16c4-3 10-3 14 0"/>',db:'<path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/>',
@@ -334,7 +334,7 @@ function rlWkHTML(){
   h+='<section class="rl-if"><p>'+rlGi('clock')+'<b>About '+rlMin(x)+' min</b><span>'+rlLvN()+'</span></p><ul>'+K.map(function(k){ return '<li>'+rlGi(k[0])+hesc(k[1])+'</li>'; }).join('')+'</ul></section>';
   if(s) h+='<div class="hxt-dn">'+hxtIc('check')+'<span>Done '+ramNice(String(s.date).slice(0,10))+'</span><b>'+hesc(s.res||'')+'</b></div>';
   h+=rlpCard(x)+'<div class="rl-ac2"><button class="hxt-btn gh" onclick="rlDone()">'+(s?'Undo complete':'Mark as Complete')+'</button><button class="hxt-btn gh" onclick="rlWall()">'+rlGi('full')+'Whiteboard</button></div>';
-  if(s) h+=rlpHTML(x,s);
+  if(s) h+='<button class="hxt-btn gh rl-sh" onclick="rltShare('+x.w+','+x.d+')">Share result</button>'+rlpHTML(x,s);
   h+='<div class="rl-acc wk">'+sec('Warm up',race?5:10,rlLi(race?RL_WARM.slice(0,3):RL_WARM));
   B.forEach(function(b,i){ h+=sec(b.h||(B.length>1?'Part '+(i+1):'The work'),rlBlkMin(b),'<p>'+(b.n>1?b.n+' rounds'+(b.rest?' · '+hxtClk(b.rest)+' rest between rounds':''):x.test?'Without stopping, for time':'Once through')+(b.gap?' · then rest '+hxtClk(b.gap):'')+'</p><div class="hxt-bk">'+b.mv.map(rlMv).join('')+'</div>',1); });
   h+=sec('Cool down',5,rlLi(RL_COOL))+'</div>'+hxtBub(x.notes,'nt');
@@ -464,7 +464,7 @@ function rlRaceHTML(){
   var r=rlD().race||RL_DAYS[rlLv()], to=ramDiff(hxtNow(),r), W=hxtWeeks(), R=[];
   W.forEach(function(w,i){ w.days.forEach(function(d,j){ if(d.k==='race' && w.block!=='Race') R.push([w,i,d,j]); }); });
   function it(g,t,b){ return '<div>'+rlGi(g)+'<h2>'+t+'</h2><p>'+b+'</p></div>'; }
-  return '<div class="rlt-ah rc" style="background-image:url(\''+hxtImg('race')+'\')"></div>'+rltHead('The Race',[['Edit Category',"hxtGo('join')",hxtIc('plan')],['Simulation',"hxtGo('sim')",rlGi('clock')],['Stations',"rltJump('st')",rlGi('sled')],['Rehearse',"rltJump('re')",rlGi('race')],['Good to Know',"rltJump('in')",hxtIc('team')]])+
+  return '<div class="rlt-ah rc" style="background-image:url(\''+hxtImg('race')+'\')"></div>'+rltHead('The Race',[['Edit Category',"hxtGo('join')",hxtIc('plan')],['Simulation',"hxtGo('sim')",rlGi('clock')],['Stations',"rltJump('st')",rlGi('sled')],['Rehearse',"rltJump('re')",rlGi('race')],['Share',"rltShareRace()",rltCam],['Good to Know',"rltJump('in')",hxtIc('team')]])+
     '<div class="rlt-at rc">'+rlLogo()+'<span>Kuala Lumpur · 28–30 May 2027</span><h1 class="hxt-w">10 stations.<br>1 finish line.</h1><p>'+(rlG()==='W'?'Women':'Men')+' · '+rlLvN()+'</p>'+(to>0?rltCount(r):'<p><b>'+(to===0?'Hari ni. Pergi ambil.':'Race dah lepas.')+'</b></p>')+'</div>'+
     '<section class="rlt-ab"><div class="two">'+it('race','Your race',rlNiceD(r))+it('clock','Finish time','30 – 55 min')+'</div></section>'+rlsCard()+
     '<section class="rlt-s" id="rlt-st"><header><h2>The 10 Stations</h2></header><div class="rlt-mv n">'+rlRace().map(function(r,i){ var c=rlClips(r[0]).length; return '<'+(c?'button aria-label="Watch '+hesc(r[1])+'" onclick="rlClip(\''+r[0]+'\')"':'div')+'><i style="background-image:url(\''+hxtImg(hxtSt(r[0]).img)+'\')">'+(c?hxtIc('play'):'')+'<u class="hxt-w">'+(i+1)+'</u></i><span><b>'+hesc(r[1])+'</b><strong>'+hesc([r[2],r[3]].filter(Boolean).join(' · '))+'</strong><small>'+hesc(r[4])+'</small></span></'+(c?'button':'div')+'>'; }).join('')+'</div></section>'+
@@ -513,21 +513,44 @@ var rltSh=null;
 function rltShare(w,d,day){
   if(day&&day.sim) return rlsShare(day.key);
   var s=HF.data.sessions[hxKey(RL_ID,w,d)], W=hxtWeeks()[w], x=W&&W.days[d]; if(!s||!x) return;
-  rltShareUp({text:x.t+' siap: '+rltTime(s)+'. Redline Prep, Week '+(w+1)+' di HITFAT+.',img:hxtImg(x.img),t:x.t,k:'Week '+(w+1)+' · '+W.block,r:rltTime(s),c:(rlG()==='W'?'Women':'Men')+' · '+rlLvN(),f:'week-'+(w+1)});
+  rltShareUp({text:x.t+' siap: '+rltTime(s)+'. Redline Prep, Week '+(w+1)+' di HITFAT+.',img:hxtImg(x.img),t:x.t,k:'Week '+(w+1)+' · '+W.block,r:rltTime(s),c:(rlG()==='W'?'Women':'Men')+' · '+rlLvN(),f:'week-'+(w+1),n:x.t,
+    sp:s.lp?s.lp.map(function(l){ return [rlpN(l[0]),l[1]]; }):s.sp||[],avg:!s.lp,x:[['Week',(w+1)+' of 8']]});
 }
+/* the member's own photo can be the picture (the user's ask, 31 Dec 2026). It is opened and drawn on this phone only:
+   never uploaded, never kept. o.sp = [[station, seconds], …] gives the second layout, o.x a number more beside the time */
 function rltShareUp(o){
-  rltShareShut(); var me=rltSh={text:o.text,file:null,url:''}, e=document.createElement('div');
+  rltShareShut(); rltSh={o:o,text:o.text,file:null,url:'',ph:'',ly:'time',n:0}; var e=document.createElement('div');
+  function pick(n,ic,cap){ return '<label>'+ic+n+'<input type="file" accept="image/*"'+(cap?' capture="'+cap+'"':'')+' aria-label="'+n+'" onchange="rltSharePh(this)"></label>'; }
   e.className='hxt-ask rlt-sq'; e.setAttribute('role','dialog'); e.setAttribute('aria-label','Share your result');
-  e.innerHTML='<div><b class="hxt-w">Share your result</b><div class="rlt-pv"><span>Preparing the picture…</span></div><button class="hxt-btn" disabled onclick="rltShareGo()">Share</button><button class="hxt-btn gh" disabled onclick="rltShareSave()">Save picture</button><button class="hxt-tx" onclick="rltShareShut()">Close</button></div>';
-  hxtEl().appendChild(e);
-  rltDraw(o,function(b){
-    if(rltSh!==me) return; var pv=e.querySelector('.rlt-pv'), B=e.querySelectorAll('.hxt-btn'); B[0].disabled=false;
+  e.innerHTML='<div><header><b class="hxt-w">Share</b><button class="hxt-ic" aria-label="Close share" onclick="rltShareShut()">'+hxtIc('x')+'</button></header><div class="rlt-pv" aria-live="polite"></div>'+
+    '<div class="rlt-pk">'+pick('Selfie',rltCam,'user')+pick('Camera',rltCam,'environment')+pick('Gallery',rltPic,'')+'<button hidden onclick="rltSharePh(null)">'+hxtIc('x')+'No photo</button></div>'+
+    (o.sp&&o.sp.length>1?'<div class="hxt-lv two" role="group" aria-label="Layout"><button aria-pressed="true" onclick="rltShareLy(\'time\')">Big time</button><button aria-pressed="false" onclick="rltShareLy(\'st\')">All stations</button></div>':'')+
+    '<div class="rlt-sb"><button class="hxt-btn" onclick="rltShareGo()">Share</button><button class="hxt-btn gh" onclick="rltShareSave()">Save</button></div></div>';
+  hxtEl().appendChild(e); rltSharePaint();
+}
+var rltCam='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3.5L9 5.5h6L16.5 8H20v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>', rltPic='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 16l5-5 4 4 2.5-2.5L20 17"/><circle cx="15.5" cy="9" r="1.3"/></svg>';
+function rltSharePh(i){
+  var m=rltSh, f=i&&i.files&&i.files[0]; if(!m || (i&&!f)) return;
+  if(f && f.type && !/^image\//.test(f.type)) return toast('Pilih gambar sahaja');
+  if(m.ph) URL.revokeObjectURL(m.ph); m.ph=f?URL.createObjectURL(f):''; if(i) i.value=''; rltSharePaint();
+}
+function rltShareLy(k){ if(rltSh){ rltSh.ly=k; rltSharePaint(); } }
+function rltSharePaint(){
+  var m=rltSh, e=$('hxt').querySelector('.rlt-sq'), n, pv, B; if(!m||!e) return; n=++m.n; pv=e.querySelector('.rlt-pv'); B=e.querySelectorAll('.rlt-sb button');
+  B[0].disabled=B[1].disabled=true; e.querySelector('.rlt-pk>button').hidden=!m.ph; e.querySelectorAll('.hxt-lv button').forEach(function(b,i){ b.setAttribute('aria-pressed',String((i?'st':'time')===m.ly)); });
+  if(!m.url) pv.innerHTML='<span>Preparing the picture…</span>';
+  rltDraw(Object.assign({},m.o,{ph:m.ph,ly:m.ly}),function(b,bad){
+    if(rltSh!==m || m.n!==n) return; B[0].disabled=false;
+    if(bad){ URL.revokeObjectURL(m.ph); m.ph=''; toast('Gambar tu tak boleh dibuka. Cuba yang lain.'); return rltSharePaint(); }
+    if(m.url) URL.revokeObjectURL(m.url); m.url=''; m.file=null;
     if(!b){ pv.innerHTML='<span>The picture could not be made. You can still share it in words.</span>'; return; }
-    try{ me.file=new File([b],'hitfat-redline-'+o.f+'.jpg',{type:'image/jpeg'}); }catch(q){}
-    me.url=URL.createObjectURL(b); pv.innerHTML='<img alt="'+hesc(me.text)+'" src="'+me.url+'">'; B[1].disabled=false;
+    try{ m.file=new File([b],'hitfat-redline-'+m.o.f+'.jpg',{type:'image/jpeg'}); }catch(q){}
+    m.url=URL.createObjectURL(b); pv.innerHTML='<img alt="'+hesc(m.text)+'" src="'+m.url+'">'; B[1].disabled=false;
   });
 }
-function rltShareShut(){ var e=$('hxt')&&$('hxt').querySelector('.rlt-sq'); if(e) e.remove(); if(rltSh&&rltSh.url) URL.revokeObjectURL(rltSh.url); rltSh=null; }
+function rltShareRace(){ var r=rlD().race||RL_DAYS[rlLv()], n=ramDiff(hxtNow(),r); if(n<0) return;
+  rltShareUp({text:n?n+' hari'+' lagi ke REDLINE Kuala Lumpur 2027.':'Hari ni REDLINE Kuala Lumpur 2027.',img:hxtImg('race'),t:n?'Days to go':'Race day',k:'Redline Kuala Lumpur · '+rlNiceD(r),r:n?String(n):'Today',c:(rlG()==='W'?'Women':'Men')+' · '+rlLvN(),f:'countdown',lb:n?'Days to go':'Race day',n:'I’m racing Redline'}); }
+function rltShareShut(){ var e=$('hxt')&&$('hxt').querySelector('.rlt-sq'); if(e) e.remove(); if(rltSh){ if(rltSh.url) URL.revokeObjectURL(rltSh.url); if(rltSh.ph) URL.revokeObjectURL(rltSh.ph); } rltSh=null; }
 function rltShareGo(){
   var m=rltSh, n=navigator; if(!m) return; function no(){}
   if(m.file && n.canShare && n.canShare({files:[m.file]})) n.share({files:[m.file],text:m.text}).catch(no);
@@ -536,20 +559,33 @@ function rltShareGo(){
 }
 function rltShareSave(){ if(!rltSh||!rltSh.url) return; var a=document.createElement('a'); a.href=rltSh.url; a.download='hitfat-redline.jpg'; document.body.appendChild(a); a.click(); a.remove(); }
 function rltDraw(o,cb){
-  var im=new Image(), lg=new Image(), done=0, left=RL_LOGO?2:1; function end(b){ if(!done){ done=1; cb(b); } }
+  var im=new Image(), lg=new Image(), done=0, left=RL_LOGO?2:1; function end(b,bad){ if(!done){ done=1; cb(b,bad); } }
   function draw(){ try{
     var c=document.createElement('canvas'), g=c.getContext('2d'), W=1080, H=1920, q, z, y=1040, F='Archivo, Inter, sans-serif'; c.width=W; c.height=H;
     g.fillStyle='#0A0A0B'; g.fillRect(0,0,W,H);
-    if(im.naturalWidth){ z=Math.max(W/im.naturalWidth,1440/im.naturalHeight); g.drawImage(im,(W-im.naturalWidth*z)/2,0,im.naturalWidth*z,im.naturalHeight*z); }
-    q=g.createLinearGradient(0,0,0,H); [[0,.6],[.2,.25],[.34,.1],[.54,.92],[.7,1],[1,1]].forEach(function(s){ q.addColorStop(s[0],'rgba(10,10,11,'+s[1]+')'); }); g.fillStyle=q; g.fillRect(0,0,W,H);
+    if(o.ph && !im.naturalWidth) return end(null,1);
+    if(im.naturalWidth){ z=Math.max(W/im.naturalWidth,(o.ph?H:1440)/im.naturalHeight); g.drawImage(im,(W-im.naturalWidth*z)/2,o.ph?(H-im.naturalHeight*z)/2:0,im.naturalWidth*z,im.naturalHeight*z); }
+    q=g.createLinearGradient(0,0,0,H); (!o.ph?[[0,.6],[.2,.25],[.34,.1],[.54,.92],[.7,1],[1,1]]:o.ly==='st'?[[0,.55],[.2,.2],[.32,0],[.5,.72],[.62,.88],[1,.92]]:[[0,.55],[.2,.2],[.3,0],[.53,0],[.65,.74],[.8,.86],[1,.9]]).forEach(function(s){ q.addColorStop(s[0],'rgba(10,10,11,'+s[1]+')'); }); g.fillStyle=q; g.fillRect(0,0,W,H);
     function tx(t,x,y,px,col,wt,wide,al){ g.font=(wt||900)+' '+px+'px '+(wide?F:'Inter, sans-serif'); try{ g.fontStretch=wide?'expanded':'normal'; }catch(e){} g.textAlign=al||'left'; g.fillStyle=col; g.fillText(t,x,y,W-160); }
     /* Instagram covers about 250 px at the top and 340 at the bottom of a story: words stay between them */
     tx('HITFAT+',80,320,50,'#fff',900,1); if(RL_LOGO && lg.naturalWidth){ g.drawImage(lg,W-380,252,300,300*lg.naturalHeight/lg.naturalWidth); tx('PREVIEW',W-80,374,24,'rgba(255,255,255,.8)',800,0,'right'); } else tx('REDLINE PREP',W-80,320,34,'#fff',800,0,'right');
+    if(o.ly==='st'){
+      var P=o.sp.slice(0,10), rows=Math.ceil(P.length/(P.length>5?2:1)), top=1535-rows*66, two=P.length>5;
+      tx(o.k,80,top-262,38,o.ph?'#fff':'#FF8794',800); tx(o.t.toUpperCase(),80,top-186,68,'#fff',900,1); tx(o.r,80,top-62,112,'#fff',900,1); tx(o.avg?'Average per station':o.c,W-80,top-66,32,'rgba(255,255,255,.85)',600,0,'right');
+      P.forEach(function(p,i){ var a=two&&i>=rows?570:80, b=two?a+430:W-80, v=top+38+(i%rows)*66; g.fillStyle='rgba(255,255,255,.3)'; g.fillRect(a,v-42,b-a,2); g.font='600 31px Inter, sans-serif'; g.textAlign='left'; g.fillStyle='#fff'; g.fillText(p[0],a,v+4,b-a-110); tx(hxtClk(p[1]),b,v+4,32,'#fff',800,0,'right'); });
+      return c.toBlob(end,'image/jpeg',.9);
+    }
+    if(o.ph){
+      tx(o.k,80,1216,38,'#fff',800); tx((o.n||o.t).toUpperCase(),80,1294,68,'#fff',900,1); g.fillStyle='#CE0E2D'; g.fillRect(80,1326,150,8);
+      tx(o.lb||'Time',80,1392,32,'rgba(255,255,255,.85)',600); tx(o.r,80,1490,104,'#fff',900,1);
+      (o.x||[]).slice(0,1).forEach(function(p){ tx(p[0],W-80,1392,32,'rgba(255,255,255,.85)',600,0,'right'); tx(p[1],W-80,1486,62,'#fff',900,1,'right'); });
+      tx(o.c,80,1550,36,'rgba(255,255,255,.9)',600); return c.toBlob(end,'image/jpeg',.9);
+    }
     tx(o.k,80,y-130,42,'#FF8794',800); o.t.toUpperCase().split(' ').reduce(function(a,w){ if(a.length<2) a.push(w); else a[1]+=' '+w; return a; },[]).forEach(function(l){ tx(l,80,y,116,'#fff',900,1); y+=118; });
     g.fillStyle='#CE0E2D'; g.fillRect(80,y-56,150,10); tx(o.r,80,y+130,168,'#fff',900,1); tx(o.c,80,y+214,42,'rgba(255,255,255,.85)',600);
     c.toBlob(end,'image/jpeg',.9); }catch(e){ end(null); } }
   function go(){ if(--left) return; var f=document.fonts; if(f&&f.load) Promise.race([Promise.all([f.load('900 100px Archivo'),f.load('800 42px Inter'),f.load('600 42px Inter')]),new Promise(function(r){ setTimeout(r,1500); })]).then(draw,draw); else draw(); }
-  im.onload=im.onerror=go; im.src=o.img; if(RL_LOGO){ lg.onload=lg.onerror=go; lg.src=RL_LOGO; } setTimeout(function(){ end(null); },8000);
+  im.onload=im.onerror=go; im.src=o.ph||o.img; if(RL_LOGO){ lg.onload=lg.onerror=go; lg.src=RL_LOGO; } setTimeout(function(){ end(null); },8000);
 }
 
 /* ── Race Simulation (31 Dec 2026) ──
@@ -638,7 +674,8 @@ function rlsCmpHTML(){
 }
 function rlsShare(k){
   var s=HF.data.sessions[k]; if(!s||!s.lp) return; var pb=rlsIsPB({k:k,s:s})&&!!rlsBest(s,k), t=RLS_T[s.sim];
-  rltShareUp({text:t+' siap: '+hxtClk(s.sec)+(pb?', PB baru':'')+'. Redline Prep di HITFAT+.',img:hxtImg('race'),t:t,k:(pb?'New PB · ':'')+rlNiceD(String(s.date).slice(0,10)),r:hxtClk(s.sec),c:rlsCat(s.cat),f:'simulation'});
+  rltShareUp({text:t+' siap: '+hxtClk(s.sec)+(pb?', PB baru':'')+'. Redline Prep di HITFAT+.',img:hxtImg('race'),t:t,k:(pb?'New PB · ':'')+rlNiceD(String(s.date).slice(0,10)),r:hxtClk(s.sec),c:rlsCat(s.cat),f:'simulation',
+    sp:s.lp.map(function(l){ return [rlpN(l[0]),l[1]]; }),x:s.tr.length?[['Transitions',hxtClk(rlsSum(s.tr))]]:[]});
 }
 /* the way in, on the Race page */
 function rlsCard(){ var A=rlsAll(), f=A.filter(function(o){ return o.s.sim==='full'; }), b=f.length?rlsBest(f[0].s):null;
