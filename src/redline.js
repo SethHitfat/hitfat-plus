@@ -285,7 +285,7 @@ function rlPlanHTML(){
   function card(p){
     var n=0, t=0, lo=999, hi=0, me=p.b===cur, op=rltO[p.b]===undefined?me:rltO[p.b];
     p.w.forEach(function(i){ W[i].days.forEach(function(d,j){ var m=rltMin(W[i],d); t++; if(HF.isDone(hxKey(RL_ID,i,j))) n++; lo=Math.min(lo,m); hi=Math.max(hi,m); }); });
-    return '<details class="rlt-ph'+(me?' me':'')+'"'+(op?' open':'')+' ontoggle="rltO[\''+p.b+'\']=this.open"><summary><i class="rlt-pp" style="background-image:url(\''+hxtImg(RL_PP[p.b])+'\')"></i><div><span class="k">'+(me?'<b>'+(A.pre?'Starts '+ramNice(A.st):'Your phase')+'</b> · ':'')+'Phase '+(p.q+1)+'</span><strong class="hxt-w">'+hesc(p.b)+'</strong><p>'+hesc(hxtBl(p.b))+'</p><ul><li>'+hxtIc('plan')+(p.w.length>1?'Week '+(p.w[0]+1)+'–'+(p.w[p.w.length-1]+1):'Week '+(p.w[0]+1))+' · '+ramNice(ramAdd(A.st,p.w[0]*7))+'</li><li>'+rlGi('clock')+(lo===hi?lo:lo+' – '+hi)+' min</li><li>'+hxtIc('check')+n+' of '+t+' done</li></ul></div><em>'+hxtIc('back')+'</em><u><i style="width:'+Math.round(n/t*100)+'%"></i></u></summary>'+
+    return '<details class="rlt-ph'+(me?' me':'')+'"'+(op?' open':'')+' ontoggle="rltO[\''+p.b+'\']=this.open"><summary class="su"><i class="rlt-pp" style="background-image:url(\''+hxtImg(RL_PP[p.b])+'\')"></i><div><span class="k">'+(me?'<b>'+(A.pre?'Starts '+ramNice(A.st):'Your phase')+'</b> · ':'')+'Phase '+(p.q+1)+'</span><strong class="hxt-w">'+hesc(p.b)+'</strong><p>'+hesc(hxtBl(p.b))+'</p><ul><li>'+hxtIc('plan')+(p.w.length>1?'Week '+(p.w[0]+1)+'–'+(p.w[p.w.length-1]+1):'Week '+(p.w[0]+1))+' · '+ramNice(ramAdd(A.st,p.w[0]*7))+'</li><li>'+rlGi('clock')+(lo===hi?lo:lo+' – '+hi)+' min</li><li>'+hxtIc('check')+n+' of '+t+' done</li></ul></div><em>'+hxtIc('back')+'</em><u><i style="width:'+Math.round(n/t*100)+'%"></i></u></summary>'+
       '<p class="rlt-pd">'+hesc(RL_PH[p.b])+'</p>'+p.w.map(function(i){ return '<h3>Week '+(i+1)+'<span>'+ramNice(ramAdd(A.st,i*7))+' – '+ramNice(ramAdd(A.st,i*7+6))+'</span></h3>'+rltRow(W[i].days.map(function(d,j){ var s=HF.data.sessions[hxKey(RL_ID,i,j)];
         return {t:d.t,m:RLT_DN[j].slice(0,3)+' · '+rltMin(W[i],d)+' min',img:d.img,go:'hxtOpen('+i+','+j+')',dn:!!s,tag:!A.pre&&i===A.w&&j===A.d?'Today':d.test&&!s?'Test':''}; })); }).join('')+'</details>';
   }
@@ -453,6 +453,73 @@ function rlRaceHTML(){
 }
 function rltJump(k){ var g=$('hxt').querySelector('.hxt-pg'), e=$('rlt-'+k), t=$('hxt').querySelector('.rlt-h'); if(!g||!e) return;
   g.scrollTo({top:e.offsetTop-t.offsetHeight-4,behavior:window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'}); }
+/* the team: the coach's word for the week and your own finishes. No chat (the user's call, 31 Dec 2026): nobody
+   is on duty to answer one. RL_WA is the WhatsApp group's invite link; while it is empty there is no button. */
+var RL_WA='';
+/* DRAFT, for Coach Seth to read before members see them: they speak in his name */
+var RL_NOTE=['Minggu ni kita kenal stesen dulu. Pilih berat yang awak boleh kawal sampai rep terakhir. Hari Jumaat, First Taste.',
+  'Badan dah mula faham. Jaga rehat antara set, jangan potong. Jumaat ni separuh pertama race, jadi mula perlahan.',
+  'Berat naik minggu ni. Kalau bentuk mula lari, turunkan sikit dan habiskan dengan kemas. Itu bukan kalah.',
+  'Jumaat ni Half Race. Jangan kejar orang lain, kejar rentak yang awak boleh ulang dua kali. Tulis masa awak.',
+  'Tengok laporan Half Race. Stesen paling lemah tu yang kita kerjakan minggu ni. Tidur awal, makan cukup.',
+  'Minggu paling berat, dan Jumaat ni raptai penuh. Pakai kasut dan baju yang awak nak pakai masa race.',
+  'Kerja berat dah siap. Minggu ni pendek dan tajam. Kalau rasa nak buat lebih, tahan.',
+  'Awak dah buat semuanya. Tiga sesi ringan, rehat, kemudian nikmati race tu.'];
+function rltDone(){ var o=[], S=HF.data.sessions; hxtWeeks().forEach(function(w,i){ w.days.forEach(function(d,j){ var s=S[hxKey(RL_ID,i,j)]; if(s) o.push({w:i,d:j,x:d,s:s}); }); });
+  return o.sort(function(a,b){ return String(b.s.date).localeCompare(String(a.s.date)) || b.w-a.w || b.d-a.d; }); }
+function rltTime(s){ return s.res||Math.round(s.mins||0)+' min'; }
+function rltTeamHTML(){
+  if(!rlD().race) return hxtTodayNone();
+  var A=hxtAt(), W=hxtWeeks(), w=W[A.w], D=rltDone(), i, old='';
+  function note(v){ return '<div class="rlt-nt"><i style="background-image:url(/img/p/ram/coach-m.jpg)"></i><div><b>Week '+(v+1)+' · '+hesc(W[v].block)+'</b><p>'+hesc(RL_NOTE[v])+'</p></div></div>'; }
+  for(i=A.w-1;i>=0;i--) old+=note(i);
+  return rltHead('Team',[['Coach’s Note',"rltJump('no')",hxtIc('team')],['My Results',"rltJump('my')",hxtIc('check')],['About',"hxtGo('about')",hxtIc('today')]])+
+    '<div class="rlt-ph me tc"><div class="su"><i class="rlt-pp" style="background-image:url(/img/p/ram/coach-m.jpg)"></i><div><span class="k"><b>Your team</b> · Coach Seth</span><strong class="hxt-w">Redline<br>Prep</strong><p>Satu coach, satu race, lapan minggu.</p><ul><li>'+hxtIc('plan')+(A.pre?'Starts '+ramNice(A.st):'Week '+(A.w+1)+' · '+hesc(w.block))+'</li><li>'+rlGi('race')+(rlG()==='W'?'Women':'Men')+' · '+rlLvN()+'</li></ul></div></div></div>'+
+    (/^https:\/\/chat\.whatsapp\.com\/\w+/.test(RL_WA)?'<a class="hxt-btn rlt-wa" href="'+hesc(RL_WA)+'" target="_blank" rel="noopener">Join the WhatsApp group</a>':'')+
+    '<section class="rlt-s" id="rlt-no"><header><h2>Coach’s note</h2></header>'+note(A.w)+(old?'<details class="rlt-ol"><summary>Earlier notes</summary>'+old+'</details>':'')+'</section>'+
+    '<section class="rlt-s" id="rlt-my"><header><h2>My results</h2><span>'+D.length+' done</span></header>'+(D.length?'<div class="rlt-mv rs">'+D.map(function(o){
+      return '<div><button class="g" onclick="hxtOpen('+o.w+','+o.d+')"><i style="background-image:url(\''+hxtImg(o.x.img)+'\')"></i><span><b>'+hesc(o.x.t)+'</b><small>Week '+(o.w+1)+' · '+ramNice(String(o.s.date).slice(0,10))+' · '+hesc(rltTime(o.s))+'</small></span></button><button class="sh" aria-label="Share '+hesc(o.x.t)+'" onclick="rltShare('+o.w+','+o.d+')">Share</button></div>'; }).join('')+'</div>':
+      '<div class="rlt-em"><b class="hxt-w">No results yet</b><p>Siapkan workout pertama, keputusannya keluar di sini.</p><button class="hxt-btn" onclick="hxtGo(\'today\')">Go to today</button></div>')+'</section>';
+}
+/* sharing a finish: a tall picture is drawn first and shown, so the tap on Share can hand it straight to the phone */
+var rltSh=null;
+function rltShare(w,d){
+  var s=HF.data.sessions[hxKey(RL_ID,w,d)], W=hxtWeeks()[w], x=W&&W.days[d]; if(!s||!x) return;
+  rltShareShut(); var me=rltSh={text:x.t+' siap: '+rltTime(s)+'. Redline Prep, Week '+(w+1)+' di HITFAT+.',file:null,url:''}, e=document.createElement('div');
+  e.className='hxt-ask rlt-sq'; e.setAttribute('role','dialog'); e.setAttribute('aria-label','Share your result');
+  e.innerHTML='<div><b class="hxt-w">Share your result</b><div class="rlt-pv"><span>Preparing the picture…</span></div><button class="hxt-btn" disabled onclick="rltShareGo()">Share</button><button class="hxt-btn gh" disabled onclick="rltShareSave()">Save picture</button><button class="hxt-tx" onclick="rltShareShut()">Close</button></div>';
+  hxtEl().appendChild(e);
+  rltDraw({img:hxtImg(x.img),t:x.t,k:'Week '+(w+1)+' · '+W.block,r:rltTime(s),c:(rlG()==='W'?'Women':'Men')+' · '+rlLvN()},function(b){
+    if(rltSh!==me) return; var pv=e.querySelector('.rlt-pv'), B=e.querySelectorAll('.hxt-btn'); B[0].disabled=false;
+    if(!b){ pv.innerHTML='<span>The picture could not be made. You can still share it in words.</span>'; return; }
+    try{ me.file=new File([b],'hitfat-redline-week-'+(w+1)+'.jpg',{type:'image/jpeg'}); }catch(q){}
+    me.url=URL.createObjectURL(b); pv.innerHTML='<img alt="'+hesc(me.text)+'" src="'+me.url+'">'; B[1].disabled=false;
+  });
+}
+function rltShareShut(){ var e=$('hxt')&&$('hxt').querySelector('.rlt-sq'); if(e) e.remove(); if(rltSh&&rltSh.url) URL.revokeObjectURL(rltSh.url); rltSh=null; }
+function rltShareGo(){
+  var m=rltSh, n=navigator; if(!m) return; function no(){}
+  if(m.file && n.canShare && n.canShare({files:[m.file]})) n.share({files:[m.file],text:m.text}).catch(no);
+  else if(n.share) n.share({text:m.text}).catch(no);
+  else window.open('https://wa.me/?text='+encodeURIComponent(m.text),'_blank','noopener');
+}
+function rltShareSave(){ if(!rltSh||!rltSh.url) return; var a=document.createElement('a'); a.href=rltSh.url; a.download='hitfat-redline.jpg'; document.body.appendChild(a); a.click(); a.remove(); }
+function rltDraw(o,cb){
+  var im=new Image(), done=0; function end(b){ if(!done){ done=1; cb(b); } }
+  function draw(){ try{
+    var c=document.createElement('canvas'), g=c.getContext('2d'), W=1080, H=1920, q, z, y=1290, F='Archivo, Inter, sans-serif'; c.width=W; c.height=H;
+    g.fillStyle='#0A0A0B'; g.fillRect(0,0,W,H);
+    if(im.naturalWidth){ z=Math.max(W/im.naturalWidth,1440/im.naturalHeight); g.drawImage(im,(W-im.naturalWidth*z)/2,0,im.naturalWidth*z,im.naturalHeight*z); }
+    q=g.createLinearGradient(0,0,0,H); [[0,.6],[.16,.1],[.42,.1],[.66,.94],[1,1]].forEach(function(s){ q.addColorStop(s[0],'rgba(10,10,11,'+s[1]+')'); }); g.fillStyle=q; g.fillRect(0,0,W,H);
+    function tx(t,x,y,px,col,wt,wide,al){ g.font=(wt||900)+' '+px+'px '+(wide?F:'Inter, sans-serif'); try{ g.fontStretch=wide?'expanded':'normal'; }catch(e){} g.textAlign=al||'left'; g.fillStyle=col; g.fillText(t,x,y,W-160); }
+    tx('HITFAT+',80,150,50,'#fff',900,1); tx('REDLINE PREP',W-80,150,34,'#fff',800,0,'right');
+    tx(o.k,80,y-130,42,'#FF8794',800); o.t.toUpperCase().split(' ').reduce(function(a,w){ if(a.length<2) a.push(w); else a[1]+=' '+w; return a; },[]).forEach(function(l){ tx(l,80,y,116,'#fff',900,1); y+=118; });
+    g.fillStyle='#CE0E2D'; g.fillRect(80,y-56,150,10); tx(o.r,80,y+130,168,'#fff',900,1); tx(o.c,80,y+214,42,'rgba(255,255,255,.85)',600);
+    c.toBlob(end,'image/jpeg',.9); }catch(e){ end(null); } }
+  function go(){ var f=document.fonts; if(f&&f.load) Promise.race([f.load("900 100px Archivo"),new Promise(function(r){ setTimeout(r,1500); })]).then(draw,draw); else draw(); }
+  im.onload=im.onerror=go; im.src=o.img; setTimeout(function(){ end(null); },8000);
+}
+
 /* ── Today, and the program's own page (31 Dec 2026) ──
    The user recorded Ladder's Workout and Teams tabs and asked for that idea in Redline's look: a day a card
    to swipe, a small challenge that stays in reach, the block as a grid, shelves, and a page about the program.
@@ -559,10 +626,11 @@ function rltTick(){
     [Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60].forEach(function(n,i){ e.children[i].firstChild.textContent=('0'+n).slice(-Math.max(2,String(n).length)); }); });
 }
 function rltAfter(sc){
-  if(/^(today|plan|race|about)$/.test(sc)) rltFrom=sc; if(sc==='race'||sc==='about') rltFlag(sc);
+  if(/^(today|plan|race|about|team)$/.test(sc)) rltFrom=sc; if(sc==='race'||sc==='about') rltFlag(sc);
+  if(rltSh) rltShareShut();
   if(rltTm){ clearInterval(rltTm); rltTm=null; } if($('hxt').querySelector('.rlt-cd')){ rltTick(); rltTm=setInterval(rltTick,1000); }
   var g=$('hxt').querySelector('.hxt-pg'), was=rltWas; rltWas=sc;
-  if(g && g.addEventListener && /^(today|plan|race)$/.test(sc)){ if(was==='wk' && rltY[sc]) g.scrollTop=rltY[sc]; g.addEventListener('scroll',function(){ rltY[sc]=g.scrollTop; },{passive:true}); }   // back from a session: where you left the page
+  if(g && g.addEventListener && /^(today|plan|race|team)$/.test(sc)){ if(was==='wk' && rltY[sc]) g.scrollTop=rltY[sc]; g.addEventListener('scroll',function(){ rltY[sc]=g.scrollTop; },{passive:true}); }   // back from a session: where you left the page
   var pr=$('hxt').querySelector('.rlt-h [aria-pressed="true"]'); if(pr && pr.parentNode) pr.parentNode.scrollLeft=pr.offsetLeft-60;
   if(sc!=='today') return;
   var c=$('hxt').querySelector('.rlt-car'); if(!c || !c.querySelector) return; rltTo(rltC||0,1);
@@ -583,11 +651,10 @@ function rltAboutHTML(){
     '<p class="rl-src">Program latihan HITFAT, bukan program rasmi REDLINE Fitness Games.</p><div class="hxt-ft"><button class="hxt-btn" onclick="hxtGo(\''+(mem?'today':'join')+'\')">'+(mem?'Go to today':'Start Redline Prep')+'</button></div>';
 }
 
-HXT_KINDS.rl={today:rltTodayHTML,pages:{about:rltAboutHTML},after:rltAfter,id:RL_ID,cls:'rl',dir:'rl',name:'Redline Prep',short:'REDLINE',color:'#0A0A0B',live:function(){ return RL_LIVE; },
+HXT_KINDS.rl={slim:1,today:rltTodayHTML,pages:{about:rltAboutHTML,team:rltTeamHTML},share:rltShare,after:rltAfter,id:RL_ID,cls:'rl',dir:'rl',name:'Redline Prep',short:'REDLINE',color:'#0A0A0B',live:function(){ return RL_LIVE; },
   d:rlD,weeks:rlWeeks,lvN:rlLvN,race0:function(){ return RL_DAYS[rlLv()]; },sync:function(){},join:rlJoinHTML,plan:rlPlanHTML,wk:rlWkHTML,first:rlFirst,extra:rlpKeep,done:function(r){ return rlpHTML(r.x,rlpKeep(r)); },tick:rlpTick,
-  tabs:[['today','Today'],['plan','Plan'],['race','Race'],['team','Team']],lead:'Lima hari seminggu. Sempat tiga sahaja? Buat Monday, Tuesday dan Friday.',
+  tabs:[['today','Today'],['plan','Plan'],['race','Race'],['team','Team','crew']],lead:'Lima hari seminggu. Sempat tiga sahaja? Buat Monday, Tuesday dan Friday.',
   home:'race',raceCue:'Kilometer pertama akan rasa mudah. Tahan diri. Race sebenar bermula di sled.',
-  bl:{Base:'Bina asas dulu. Kemas, bukan laju.',Build:'Berat naik, rehat kekal. Cari rentak awak.',Redline:'Dua minggu paling kuat. Tidur dan makan cukup.',Sharpen:'Kurang kerja, kekal laju.',Race:'Minggu race. Ringan dan percaya diri.'},
-  ex:[{u:'Aina',c:'#5B5B63',m:'Coach, seated sled pull tu tangan saya habis dulu. Normal ke?'},{co:1,m:'Normal. Tarik panjang, bukan laju. Minggu depan genggaman awak dah lain.'},{u:'Hafiz',c:'#5B5B63',card:1,t:'First Half',r:'31:20',i:'sled'}]};
+  bl:{Base:'Bina asas dulu. Kemas, bukan laju.',Build:'Berat naik, rehat kekal. Cari rentak awak.',Redline:'Dua minggu paling kuat. Tidur dan makan cukup.',Sharpen:'Kurang kerja, kekal laju.',Race:'Minggu race. Ringan dan percaya diri.'}};
 function openRl(sc){ rltV=rltC=null; rltF=''; rltO={}; rltY={}; hxtOpenAs('rl',sc); }
 function rlHomeCard(){ return hxtAs('rl',function(){ return hxtHomeCard(); }); }
