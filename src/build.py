@@ -119,6 +119,13 @@ for _a,_b in (('<title>HITFAT+</title>','<title>Redline Prep · HITFAT+</title><
               ('<link rel="manifest" href="/manifest.webmanifest">','')):
     if _rl.count(_a)!=1: sys.exit('redline.html: cannot find '+_a)
     _rl=_rl.replace(_a,_b)
+_rj=rd('redline.js'); _rs=rd('rlsplash.html')   # its own opening, straight after the splash it replaces
+for _a,_b in (('__RLSUM__',_rj[_rj.index('function rlSum'):_rj.index('function rlGuest')]),('__RLGUEST__',re.search(r"var RL_GUEST=(.*?);",_rj).group(1))):
+    if _rs.count(_a)!=1: sys.exit('rlsplash.html: marker '+_a)
+    _rs=_rs.replace(_a,_b)
+_a='<link rel="stylesheet" href="%s"'%_cssf
+if _rl.count(_a)!=1: sys.exit('redline.html: cannot find the app CSS')
+_rl=_rl.replace(_a,_rs+_a)
 open('../redline.html','w').write(_rl)
 print('page %d KB, code %d KB, css %d KB'%tuple(os.path.getsize('../'+f.lstrip('/'))//1024 for f in ('index.html',_jsf,_cssf)))
 # ── the TV's page, app.hitfat.io/play (24 Dec 2026) ──

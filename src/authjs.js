@@ -2,7 +2,7 @@
    Same flow as HITFAT HYBRID against the same Supabase project, so an athlete
    who already has a Hybrid account signs straight in — no second sign-up. ── */
 let authMode='in';
-function showAuth(){ authCollage(); if(typeof hfInAppNote==='function') hfInAppNote(); $('auth').classList.add('on'); if(typeof rlCover==='function') rlCover(); hideSplash(); }
+function showAuth(){ authCollage(); if(typeof hfInAppNote==='function') hfInAppNote(); $('auth').classList.add('on'); if(typeof rlCover==='function'){ rlAuth(); rlCover(); } hideSplash(); }
 /* The Fitness+ way in: a collage of the training it opens, fading into
    the page. Drawn when shown, from the same photographs the app uses. */
 function authCollage(){
@@ -21,6 +21,7 @@ function authToggle(){
   $('auth-submit').textContent = authMode==='in' ? 'Sign In' : 'Create Account';
   $('auth-alt').innerHTML = authMode==='in'
     ? 'New here? <b>Create an account</b>' : 'Already have an account? <b>Sign in</b>';
+  if(typeof rlAuth==='function') rlAuth();
   authMsg('');
 }
 /* from Redline's door back to the address Supabase already allows; redline.js remembers where to go */

@@ -50,6 +50,12 @@ function rlEnter(){
 }
 function rlLeft(){ if(rlHeld){ rlHeld=0; if(!HF.data.onboarded) startOnboarding(); } }
 /* the first page, over the sign-in screen */
+/* the sign-in screen itself in Redline's colours, only at the door: a class, so HITFAT+'s own stays as it is */
+function rlAuth(){
+  var a=$('auth'), on=rlDoor(), k; if(!a || !a.classList) return; a.classList.toggle('rl',!!on); if(!on) return;
+  if(!$('rla')){ k=document.createElement('div'); k.id='rla'; k.className='rld-lk'; k.innerHTML='<b class="hxt-w">HITFAT+</b>'+(RL_LOGO?'<i>×</i>'+rlLogo():''); a.insertBefore(k,a.firstChild); }
+  if(authMode!=='reset') $('auth-lead').textContent=authMode==='up'?'One HITFAT+ account for your 8 weeks. Your results follow you to any phone.':'Sign in with your HITFAT+ account to open your prep.';
+}
 function rlCover(step){
   var a=$('auth'), e=$('rld'), ph=hfPhone(), save=ph && !pushStandalone() && !hfInApp(); if(!a || !rlDoor() || (rlCover.done && !step)) return;
   if(!e){ e=document.createElement('div'); e.id='rld'; a.appendChild(e); }
