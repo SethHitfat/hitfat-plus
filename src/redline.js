@@ -613,7 +613,7 @@ function rltTodayHTML(){
   h+='<div class="rlt-d">'+RLT_DN.map(function(n,j){ var dt=ramAdd(A.st,v*7+j), i=0; C.forEach(function(c,q){ if(c.j&&c.j.indexOf(j)>=0) i=q; });
     return '<button data-i="'+i+'" class="'+(dt===hxtNow()?'nw':'')+(HF.isDone(hxKey(RL_ID,v,j))?' dn':'')+'" aria-label="'+n+' '+ramDate(dt).getDate()+'" onclick="rltTo('+i+')"><span>'+n.slice(0,3)+'</span><b>'+ramDate(dt).getDate()+'</b></button>'; }).join('')+'</div>';
   h+='<div class="rlt-car" tabindex="0" aria-label="Week '+(v+1)+', day by day">'+C.map(function(c,i){ return rltCardHTML(c,v,i); }).join('')+'</div>';
-  return h+rltGrid()+rltShelves()+rltBar();
+  return h+rltBar()+rltGrid()+rltShelves();
 }
 function rltWeek(v){ if(v<0||v>7) return; rltV=v; rltC=v===hxtAt().w?null:0; var g=$('hxt').querySelector('.hxt-pg'), y=g?g.scrollTop:0; hxtGo('today'); g=$('hxt').querySelector('.hxt-pg'); if(g) g.scrollTop=y; }
 function rltTo(i,now){

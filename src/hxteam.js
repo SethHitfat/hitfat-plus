@@ -207,7 +207,7 @@ function hxtOpenAs(k,sc){
   hxtK=HXT_KINDS[k]; hxtSel=hxtTmp=hxtRes=null; hxtEl().setAttribute('aria-label',hxtK.short+' '+hxtK.name);
   hxtEl().className=(hxtK.cls+' on').trim(); document.documentElement.classList.add('hxt-on');
   try{ document.querySelector('meta[name="theme-color"]').setAttribute('content','#0A0A0B'); }catch(e){}
-  hxtGo(sc||(hxtD().race?'today':hxtK.first?hxtK.first():'join'));
+  hxtGo(sc||(hxtD().race?'today':hxtK.first?hxtK.first():'join')); hxtAskBack();
 }
 function hxtClose(){
   hxtStop(); hxtRun=null; var e=$('hxt'); if(e){ e.className=''; e.innerHTML=''; }
@@ -291,20 +291,59 @@ function hxtWkHTML(){
 var hxtRun=null, hxtTm=null, hxtWl=null;
 function hxtStart(){
   var x=hxtSel; if(!x) return;
-  hxtRun={x:x,S:hxtSteps(x.txt),i:0,t0:Date.now(),s0:Date.now(),off:0,laps:[],rd:0,rds:[],pz:0,clip:''};
+  hxtBoot({x:x,S:hxtSteps(x.txt),i:0,t0:Date.now(),s0:Date.now(),off:0,laps:[],rd:0,rds:[],pz:0,clip:''});
+}
+function hxtBoot(R,at){
+  var rd=R.rd; hxtRun=R; R.clip=''; R.rbh=0;
   hxtSc='run'; hxtEl().innerHTML='<div class="hxt-run"><div class="hxt-rp" id="hxt-rp"></div><div class="hxt-rv" id="hxt-rv"></div><div class="hxt-rs"></div>'+
     '<div class="hxt-rt"><button class="hxt-ic" aria-label="End workout" onclick="hxtQuit()">'+hxtIc('x')+'</button><span class="hxt-pill" id="hxt-rn"></span><button class="hxt-ic" id="hxt-pz" aria-label="Pause" onclick="hxtPause()">'+hxtIc('pause')+'</button></div>'+
     '<div class="hxt-rc"><b class="hxt-w" id="hxt-clk">0:00</b><p id="hxt-gap" hidden></p></div><div class="hxt-rb" id="hxt-rb"></div></div>';
-  try{ if(navigator.wakeLock) navigator.wakeLock.request('screen').then(function(l){ hxtWl=l; },function(){}); }catch(e){}
-  try{ if(typeof hfAC==='function') hfAC(); }catch(e){}
-  hxtStep(); hxtTm=setInterval(hxtTick,250);
+  hxtWake(); try{ if(typeof hfAC==='function') hfAC(); }catch(e){}
+  if(R.pz){ $('hxt-pz').innerHTML=hxtIc('play'); $('hxt-pz').setAttribute('aria-label','Resume'); }
+  if(hxtTm) clearInterval(hxtTm); hxtTm=setInterval(hxtTick,250); hxtStep(at); hxtRd(rd);
 }
+function hxtRd(n){ var e=$('hxt-rd'); if(hxtRun && n && e){ hxtRun.rd=n; e.textContent=n; } }
+/* the phone drops the lock whenever the app is left (to change a song), so it is asked for again on the way back */
+function hxtWake(){ try{ if(!hxtWl && navigator.wakeLock) navigator.wakeLock.request('screen').then(function(l){ if(!hxtRun || hxtWl) return l.release(); hxtWl=l; if(l.addEventListener) l.addEventListener('release',function(){ if(hxtWl===l) hxtWl=null; }); },function(){}); }catch(e){} }
+
+/* a workout under way is kept on this phone, so an app that is closed in the middle of it loses nothing.
+   Times are kept as seconds since the start. */
+var HXT_KEEP=12*3600, HXT_AWAY=600;
+function hxtKey(){ return 'hf_hxt_run_'+(HF.userId||''); }
+function hxtKeep(fin){
+  var R=hxtRun; if(!R) return; R.kp=Date.now();
+  try{ localStorage.setItem(hxtKey(),JSON.stringify({k:hxtK.cls||'hx',x:R.x,i:R.i,n:R.S.length,el:hxtT(),s:(R.s0-R.t0)/1000,ev:R.ev?(R.ev-R.t0)/1000:null,laps:R.laps,rds:R.rds,rd:R.rd,pz:R.pz||fin?1:0,at:R.kp})); }catch(e){}
+}
+function hxtDrop(){ try{ localStorage.removeItem(hxtKey()); }catch(e){} }
+function hxtKept(k){
+  var o; try{ o=JSON.parse(localStorage.getItem(hxtKey())||'null'); }catch(e){} var a=o?(Date.now()-o.at)/1000:0;
+  return o && o.k===k && o.x && o.x.txt && a>=0 && a<HXT_KEEP && hxtSteps(o.x.txt).length===o.n ? o : null;
+}
+/* gone for ten minutes or less: the clock ran on, as in a race. Longer: it waits, paused, where it was */
+function hxtOn1(o){ return !o.pz && (Date.now()-o.at)/1000<=HXT_AWAY; }
+function hxtResume(){
+  var o=hxtKept(hxtK.cls||'hx'), n=Date.now(), on, R; if(!o || hxtRun) return; on=hxtOn1(o);
+  R={x:o.x,S:hxtSteps(o.x.txt),i:o.i,t0:n-o.el*1000-(on?n-o.at:0),laps:o.laps||[],rds:o.rds||[],rd:o.rd||0,pz:on?0:n};
+  R.s0=R.t0+o.s*1000; if(o.ev!==null) R.ev=R.t0+o.ev*1000; hxtSel=o.x; hxtBoot(R,R.s0);
+}
+function hxtAskBack(){
+  var o=hxtKept(hxtK.cls||'hx'), S, n, i, d; if(!o) return; S=hxtSteps(o.x.txt); n=S.filter(function(q){ return q.k!=='rest'; }).length; i=S.slice(0,o.i+1).filter(function(q){ return q.k!=='rest'; }).length;
+  d=document.createElement('div'); d.className='hxt-ask'; d.setAttribute('role','dialog'); d.setAttribute('aria-label','Resume workout');
+  d.innerHTML='<div><b class="hxt-w">'+(o.i>=o.n?'Save your workout?':'Resume workout?')+'</b><p>'+hesc(o.x.t)+(o.i>=o.n?' dah habis, '+hxtClk(Math.floor(o.el))+', tapi belum disimpan.':', bahagian '+Math.max(1,i)+' daripada '+n+'. '+(hxtOn1(o)?'Jam terus berjalan masa app tertutup.':'Jam berhenti di '+hxtClk(Math.floor(o.el))+'.'))+'</p><button class="hxt-btn" onclick="this.parentNode.parentNode.remove();hxtResume()">'+(o.i>=o.n?'See result':'Resume')+'</button><button class="hxt-btn gh" onclick="this.parentNode.parentNode.remove();hxtDrop()">Delete it</button></div>';
+  hxtEl().appendChild(d);
+}
+if(typeof document!=='undefined' && document.addEventListener) document.addEventListener('visibilitychange',function(){ if(!hxtRun) return; if(document.hidden) hxtKeep(); else { hxtWake(); hxtTick(); } });
+/* a tap too soon: the last one can be taken back for half a minute, with the station's clock as if it never happened */
+function hxtUndo(){
+  var R=hxtRun, u=R&&R.u; if(!u) return; R.u=null; R.i=u.i; R.laps.length=u.l; R.rds.length=u.r; if(u.ev!==null) R.ev=R.t0+u.ev; hxtStep(R.t0+u.s); hxtRd(u.rd); hxtKeep();
+}
+function hxtUnfinish(){ var R=hxtRes&&hxtRes.R, u=R&&R.u; if(!u) return; hxtRes=null; R.pz=0; R.u=null; R.i=u.i; R.laps.length=u.l; R.rds.length=u.r; R.rd=u.rd; if(u.ev!==null) R.ev=R.t0+u.ev; hxtBoot(R,R.t0+u.s); hxtKeep(); }
 function hxtStop(){ if(hxtTm) clearInterval(hxtTm); hxtTm=null; try{ if(hxtWl) hxtWl.release(); }catch(e){} hxtWl=null; }
 function hxtT(){ var R=hxtRun; return ((R.pz||Date.now())-R.t0)/1000; }
 function hxtST(){ var R=hxtRun; return ((R.pz||Date.now())-R.s0)/1000; }
 function hxtPause(){
   var R=hxtRun; if(!R) return; if(R.pz){ var d=Date.now()-R.pz; R.t0+=d; R.s0+=d; if(R.ev) R.ev+=d; R.pz=0; } else R.pz=Date.now();
-  $('hxt-pz').innerHTML=hxtIc(R.pz?'play':'pause'); $('hxt-pz').setAttribute('aria-label',R.pz?'Resume':'Pause'); $('hxt').querySelector('.hxt-run').classList.toggle('pz',!!R.pz);
+  $('hxt-pz').innerHTML=hxtIc(R.pz?'play':'pause'); $('hxt-pz').setAttribute('aria-label',R.pz?'Resume':'Pause'); $('hxt').querySelector('.hxt-run').classList.toggle('pz',!!R.pz); hxtKeep();
 }
 /* the picture first; HITFAT's clip over it where one is filmed, and only once it really plays */
 function hxtShow(k){
@@ -319,9 +358,9 @@ window.addEventListener && window.addEventListener('message',function(e){
   if(d.event==='play' || d.event==='playProgress') v.className='hxt-rv on';
 });
 function hxtNxt(i){ var S=hxtRun.S; for(i++;i<S.length;i++){ if(S[i].k==='rest') return 'Rest'; if(S[i].k==='amrap') return S[i].mins||'AMRAP'; if(S[i].m) return [S[i].m.amt&&S[i].m.amt.length<9?S[i].m.amt.replace(' reps',''):'',S[i].m.name].filter(Boolean).join(' '); } return 'Finish'; }
-function hxtStep(){
+function hxtStep(at){
   var R=hxtRun, s=R.S[R.i], h='', n, tot, pos; if(!s) return hxtFinish();
-  R.s0=R.pz||Date.now(); R.bp=0; R.rd=0;
+  R.s0=at||R.pz||Date.now(); R.bp=0; R.rd=0;
   tot=R.S.filter(function(q){ return q.b===s.b && q.r===s.r && q.k!=='rest'; }); pos=tot.indexOf(s)+1;
   $('hxt-rn').textContent=s.n>1?'Round '+(s.r+1)+' of '+s.n:'Step '+(R.S.slice(0,R.i+1).filter(function(q){ return q.k!=='rest'; }).length)+' of '+R.S.filter(function(q){ return q.k!=='rest'; }).length;
   $('hxt').querySelector('.hxt-run').className='hxt-run is-'+s.k+(R.pz?' pz':'');
@@ -330,7 +369,7 @@ function hxtStep(){
     n=R.S[R.i+1]; if(n) hxtShow(n.m?n.m.s:n.mv[0].s);
     s.left=s.every?Math.max(0,s.every-(R.s0-R.ev)/1000):s.sec;
     h='<i class="hxt-k">Rest</i><h1 class="hxt-w" id="hxt-rest">'+(s.left?hxtClk(s.left):'Rest')+'</h1><p class="hxt-am">'+(s.left?'Tarik nafas. Seterusnya:':'Ambil masa awak. Seterusnya:')+' <b>'+hesc(hxtNxt(R.i))+'</b></p><button class="hxt-btn gh" onclick="hxtNext()">'+(s.left?'Skip rest':'I\'m ready')+'</button>';
-    if(s.every && !s.left){ hxtNext(); return; }
+    if(s.every && !s.left){ hxtNext(1); return; }
   } else if(s.k==='amrap'){
     hxtShow(s.mv[0].s);
     h='<div class="hxt-ah"><div><i class="hxt-k">Time left</i><h1 class="hxt-w" id="hxt-rest">'+hxtClk(s.sec)+'</h1></div><div><i class="hxt-k">Rounds</i><h1 class="hxt-w y" id="hxt-rd">0</h1></div></div><div class="hxt-al">'+
@@ -341,7 +380,7 @@ function hxtStep(){
     h='<div class="hxt-cue"><i style="background-image:url(\'/img/p/ram/coach-m.jpg\')"></i><p>'+hesc(c[(s.r+s.b)%c.length])+'</p></div><i class="hxt-k">'+(tot.length>1?'Station '+pos+' of '+tot.length:hxtDayN(R.x))+'</i><h1 class="hxt-w'+(s.m.name.length>16?' l':'')+'">'+hesc(s.m.name)+'</h1>'+(s.m.amt?'<p class="hxt-am"><b>'+hesc(s.m.amt)+'</b></p>':'')+(s.nt?'<p class="hxt-nt">'+hesc(s.nt.charAt(0).toUpperCase()+s.nt.slice(1))+'</p>':'')+
       '<div class="hxt-ti"><div><i class="hxt-k">'+(s.m.load?'Load':'This station')+'</i><b'+(s.m.load?'':' id="hxt-lap"')+'>'+(s.m.load?hesc(hxtLoad(s.m.load)):'0:00')+'</b></div><div><i class="hxt-k">Next</i><b>'+hesc(hxtNxt(R.i))+'</b></div></div><button class="hxt-btn" onclick="hxtNext()">'+(R.i===R.S.length-1?'Finish':'Station Done')+'</button>';
   }
-  $('hxt-rb').innerHTML=h; hxtTick();
+  $('hxt-rb').innerHTML=h+(R.u?'<button class="hxt-un" id="hxt-un" onclick="hxtUndo()">Undo</button>':''); $('hxt-rb').classList.toggle('un',!!R.u); hxtTick();
 }
 /* the station with the clip in view (31 Dec 2026, the user's recording: the words lay over half of the athlete).
    What must be read is a low panel under the clip; the coach's cue shrinks to his face after six seconds. */
@@ -360,6 +399,8 @@ function hxtFit(R,e){
 function hxtDayN(x){ return 'Week '+(x.w+1)+' · Day '+(x.d+1); }
 function hxtTick(){
   var R=hxtRun; if(!R || !$('hxt-clk')) return; var s=R.S[R.i], e=hxtST(), el; $('hxt-clk').textContent=hxtClk(Math.floor(hxtT())); if(!s) return;
+  if(!R.kp || Date.now()-R.kp>4000) hxtKeep();
+  if(R.u && hxtT()-R.u.t>30){ R.u=null; if((el=$('hxt-un'))){ el.remove(); $('hxt-rb').classList.remove('un'); } }
   if((el=$('hxt-lap'))) el.textContent=hxtClk(Math.floor(e));
   if(hxtK.tick) hxtK.tick(R,e);
   if(hxtK.slim) hxtFit(R,e);
@@ -368,41 +409,43 @@ function hxtTick(){
   if(left<=3 && left>0 && R.bp!==left){ R.bp=left; if(typeof plBeep==='function') plBeep(false); }
   if(left<=0){ if(typeof plBeep==='function') plBeep(true); hxtNext(1); }
 }
-function hxtRound(){ var R=hxtRun; if(!R || R.pz) return; R.rd++; $('hxt-rd').textContent=R.rd; try{ navigator.vibrate&&navigator.vibrate(20); }catch(e){} }
+function hxtRound(){ var R=hxtRun; if(!R || R.pz) return; R.rd++; $('hxt-rd').textContent=R.rd; hxtKeep(); try{ navigator.vibrate&&navigator.vibrate(20); }catch(e){} }
 function hxtNext(auto){
   var R=hxtRun; if(!R) return; var s=R.S[R.i], n=Date.now(); if(!auto && R.tap && n-R.tap<350) return; R.tap=n; if(R.pz) hxtPause();
+  var at=auto?Math.min(n,R.s0+(s?s.k==='rest'?s.left:s.sec||0:0)*1000):0;   // a rest that ran out while the phone was away ended on time
+  if(!auto) R.u={i:R.i,s:R.s0-R.t0,ev:R.ev?R.ev-R.t0:null,l:R.laps.length,r:R.rds.length,rd:R.rd,t:hxtT()}; else if(R.i===R.S.length-1) R.u=null;
   if(s){ if(s.k==='st') R.laps.push([s.m.s,Math.round(hxtST()),s.m.name]); if(s.k==='amrap') R.rds.push(R.rd); }
-  R.i++; hxtStep();
+  R.i++; hxtStep(at); hxtKeep();
 }
 function hxtQuit(){
   var R=hxtRun; if(!R) return; if(!R.pz) hxtPause();
   var d=document.createElement('div'); d.className='hxt-ask'; d.innerHTML='<div><b class="hxt-w">End workout?</b><p>Belum siap lagi. Masa ni tak akan disimpan.</p><button class="hxt-btn" onclick="this.parentNode.parentNode.remove();hxtPause()">Keep going</button><button class="hxt-btn gh" onclick="hxtEnd()">End</button></div>';
   $('hxt').appendChild(d);
 }
-function hxtEnd(){ hxtStop(); hxtRun=null; hxtGo('wk'); }
+function hxtEnd(){ hxtDrop(); hxtStop(); hxtRun=null; hxtGo('wk'); }
 
 /* 5 · done */
 var hxtRes=null;
 function hxtFinish(){
-  var R=hxtRun, by={}, o=[]; hxtStop();
+  var R=hxtRun, by={}, o=[]; hxtKeep(1); hxtStop();
   R.laps.forEach(function(l){ var k=l[2]; if(!by[k]) o.push(by[k]={n:k,s:l[0],t:0,c:0}); by[k].t+=l[1]; by[k].c++; });
-  hxtRes={x:R.x,t:Math.round(hxtT()),st:o,rds:R.rds,laps:R.laps.length,lap:R.laps,old:HF.data.sessions[R.x.key]||null}; hxtRun=null; hxtGo('done');
+  hxtRes={x:R.x,t:Math.round(hxtT()),st:o,rds:R.rds,laps:R.laps.length,lap:R.laps,old:HF.data.sessions[R.x.key]||null,R:R}; hxtRun=null; hxtGo('done');
 }
 function hxtDoneHTML(){
   var r=hxtRes, f=hxtFacts(r.x), mx=1, sum=r.rds.reduce(function(a,b){ return a+b; },0), was=r.old&&r.old.sec, h;
   var L=r.st.map(function(s){ return {n:s.n,a:Math.round(s.t/s.c),c:s.c}; }); L.forEach(function(l){ mx=Math.max(mx,l.a); });
-  h='<div class="hxt-hero dn" style="background-image:url(\''+hxtImg(f.img)+'\')"></div><div class="hxt-fh"><i class="hxt-k">Workout done</i><h1 class="hxt-w">'+hxtClk(r.t)+'</h1><p>'+hesc(r.x.t)+' · Week '+(r.x.w+1)+' Day '+(r.x.d+1)+(was?' · <b class="y">'+(was>r.t?hxtClk(was-r.t)+' faster than last time':'last time '+hxtClk(was))+'</b>':'')+'</p></div>';
+  h='<div class="hxt-hero dn" style="background-image:url(\''+hxtImg(f.img)+'\')"></div>'+(r.R&&r.R.u?'<button class="hxt-pill hxt-nf" onclick="hxtUnfinish()">Not finished? Go back</button>':'')+'<div class="hxt-fh"><i class="hxt-k">Workout done</i><h1 class="hxt-w">'+hxtClk(r.t)+'</h1><p>'+hesc(r.x.t)+' · Week '+(r.x.w+1)+' Day '+(r.x.d+1)+(was?' · <b class="y">'+(was>r.t?hxtClk(was-r.t)+' faster than last time':'last time '+hxtClk(was))+'</b>':'')+'</p></div>';
   if(sum) h+='<section class="hxt-bx"><h2>Rounds</h2><div class="hxt-rl">'+r.rds.map(function(n,i){ return '<div><b class="hxt-w">'+n+'</b><span>'+(r.rds.length>1?'Block '+(i+1):'rounds')+'</span></div>'; }).join('')+'</div></section>';
   if(hxtK.done) h+=hxtK.done(r);
   if(L.length) h+='<section class="hxt-bx"><h2>'+(r.laps>L.length?'Average per station':'Time per station')+'</h2>'+L.map(function(l){ return '<div class="hxt-br"><span>'+hesc(l.n)+'</span><i><u style="width:'+Math.max(4,Math.round(l.a/mx*100))+'%"></u></i><b>'+hxtClk(l.a)+'</b></div>'; }).join('')+'</section>';
-  return h+hxtBub('Kerja bagus. Minum, jalan perlahan 5 minit, baru duduk.')+'<div class="hxt-ft two"><button class="hxt-btn" onclick="hxtSave(1)">Save &amp; share'+(hxtK.share?'':' with Team')+'</button><button class="hxt-btn gh" onclick="hxtSave(0)">Save</button><button class="hxt-tx" onclick="hxtGo(\'wk\')">Don\'t save</button></div>';
+  return h+hxtBub('Kerja bagus. Minum, jalan perlahan 5 minit, baru duduk.')+'<div class="hxt-ft two"><button class="hxt-btn" onclick="hxtSave(1)">Save &amp; share'+(hxtK.share?'':' with Team')+'</button><button class="hxt-btn gh" onclick="hxtSave(0)">Save</button><button class="hxt-tx" onclick="hxtDrop();hxtGo(\'wk\')">Don\'t save</button></div>';
 }
 function hxtSave(share){
   var r=hxtRes; if(!r) return;
   HF.markDone(r.x.key,Object.assign(hxtK.extra?hxtK.extra(r):{},{name:hxtK.short+' · '+r.x.t,mins:Math.max(1,Math.round(r.t/60)),res:hxtClk(r.t),sec:r.t,sp:r.st.map(function(s){ return [s.n,Math.round(s.t/s.c)]; })}));
   hxtK.sync(); if(typeof scEvent==='function') scEvent('workout');
   if(share && !hxtK.share) hxtPost({c:1,t:r.x.t,r:hxtClk(r.t),i:hxtFacts(r.x).img});
-  HF.save(); hxtRes=null; hxtGo(share&&!hxtK.share?'team':'today'); if(share && hxtK.share) hxtK.share(r.x.w,r.x.d);
+  HF.save(); hxtDrop(); hxtRes=null; hxtGo(share&&!hxtK.share?'team':'today'); if(share && hxtK.share) hxtK.share(r.x.w,r.x.d);
 }
 
 /* 6 · the plan */
@@ -435,5 +478,5 @@ function hxtSend(){ var v=String(($('hxt-msg')||{}).value||'').trim(); if(!v) re
 function hxtHomeCard(){
   if(!hxtOn()) return '';
   var r=hxtD().race, A=r?hxtAt():null, on=A&&A.to>=0, x=on&&!A.pre&&A.to>0?hxtDay(A.w,A.d):null;
-  return '<div class="hxt-hc '+hxtK.cls+'" role="button" tabindex="0" onclick="'+(hxtK.cls?'openRl':'openHxt')+'()" style="background-image:url(\''+hxtImg(x?hxtFacts(x).img:hxtK.home||'sled')+'\')"><i class="hxt-k">'+hxtK.short+' · Preview</i><b class="hxt-w">'+(on?A.to===0?'Race day':A.to+(A.to===1?' day':' days')+' to race':hxtK.name)+'</b><div><span>'+(x?hesc(x.t)+(HF.isDone(x.key)?' · done':''):on?'Week '+(A.w+1)+' of 8':'8 minggu ke '+hxtK.short)+'</span><em>'+(on?'Open':'Start')+'</em></div></div>';
+  return '<div class="hxt-hc '+hxtK.cls+'" role="button" tabindex="0" onclick="'+(hxtK.cls?'openRl':'openHxt')+'()" style="background-image:url(\''+hxtImg(x?hxtFacts(x).img:hxtK.home||'sled')+'\')"><i class="hxt-k">'+hxtK.short+' · Preview</i><b class="hxt-w">'+(on?A.to===0?'Race day':A.to+(A.to===1?' day':' days')+' to race':hxtK.name)+'</b><div><span>'+(x?hesc(x.t)+(HF.isDone(x.key)?' · done':''):on?'Week '+(A.w+1)+' of 8':'8 minggu ke '+hxtK.short)+'</span><em>'+(hxtKept(hxtK.cls||'hx')?'Resume':on?'Open':'Start')+'</em></div></div>';
 }
