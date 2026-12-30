@@ -158,7 +158,7 @@ function hxtSteps(txt){
   B.forEach(function(b,bi){
     for(var r=0;r<b.n;r++){
       if(b.k==='amrap') out.push({k:'amrap',nt:b.note||'',sec:b.mins*60,b:bi,r:r,n:b.n,mv:b.mv});
-      else b.mv.forEach(function(x){ (x.sub?b.sub[r]||[]:[x]).forEach(function(m){ out.push({k:'st',nt:b.note||'',b:bi,r:r,n:b.n,every:b.k==='every'?b.every:0,m:{s:m.s,name:m.name,amt:m.by?m.by[r]:m.amt,load:m.load}}); }); });
+      else b.mv.forEach(function(x,xi){ (x.sub?b.sub[r]||[]:[x]).forEach(function(m){ out.push({k:'st',nt:b.note||'',b:bi,r:r,n:b.n,every:b.k==='every'?b.every:0,m:{s:m.s,name:m.name,amt:m.by?m.by[r]:m.amt,load:m.load}}); }); if(b.tr && xi<b.mv.length-1) out.push({k:'rest',tr:1,sec:0,b:bi,r:r,n:b.n}); });
       if(r<b.n-1 || (bi<B.length-1 && b.n>1)){ if(b.k==='every') out.push({k:'rest',every:b.every,b:bi,r:r,n:b.n}); else if(b.rest) out.push({k:'rest',sec:b.rest>0?b.rest:0,b:bi,r:r,n:b.n}); }
     }
     if(b.gap && bi<B.length-1) out.push({k:'rest',sec:b.gap,b:bi,r:0,n:1});
@@ -357,7 +357,7 @@ window.addEventListener && window.addEventListener('message',function(e){
   if(d.event==='ready') ['play','playProgress'].forEach(function(n){ f.contentWindow.postMessage(JSON.stringify({method:'addEventListener',value:n}),'*'); });
   if(d.event==='play' || d.event==='playProgress') v.className='hxt-rv on';
 });
-function hxtNxt(i){ var S=hxtRun.S; for(i++;i<S.length;i++){ if(S[i].k==='rest') return 'Rest'; if(S[i].k==='amrap') return S[i].mins||'AMRAP'; if(S[i].m) return [S[i].m.amt&&S[i].m.amt.length<9?S[i].m.amt.replace(' reps',''):'',S[i].m.name].filter(Boolean).join(' '); } return 'Finish'; }
+function hxtNxt(i){ var S=hxtRun.S; for(i++;i<S.length;i++){ if(S[i].tr) continue; if(S[i].k==='rest') return 'Rest'; if(S[i].k==='amrap') return S[i].mins||'AMRAP'; if(S[i].m) return [S[i].m.amt&&S[i].m.amt.length<9?S[i].m.amt.replace(' reps',''):'',S[i].m.name].filter(Boolean).join(' '); } return 'Finish'; }
 function hxtStep(at){
   var R=hxtRun, s=R.S[R.i], h='', n, tot, pos; if(!s) return hxtFinish();
   R.s0=at||R.pz||Date.now(); R.bp=0; R.rd=0;
@@ -370,6 +370,7 @@ function hxtStep(at){
     s.left=s.every?Math.max(0,s.every-(R.s0-R.ev)/1000):s.sec;
     h='<i class="hxt-k">Rest</i><h1 class="hxt-w" id="hxt-rest">'+(s.left?hxtClk(s.left):'Rest')+'</h1><p class="hxt-am">'+(s.left?'Tarik nafas. Seterusnya:':'Ambil masa awak. Seterusnya:')+' <b>'+hesc(hxtNxt(R.i))+'</b></p><button class="hxt-btn gh" onclick="hxtNext()">'+(s.left?'Skip rest':'I\'m ready')+'</button>';
     if(s.every && !s.left){ hxtNext(1); return; }
+    if(s.tr) h='<i class="hxt-k">Transition</i><h1 class="hxt-w tr" id="hxt-lap">0:00</h1><p class="hxt-am">Seterusnya: <b>'+hesc(hxtNxt(R.i))+'</b></p><button class="hxt-btn" onclick="hxtNext()">Start Next</button>';
   } else if(s.k==='amrap'){
     hxtShow(s.mv[0].s);
     h='<div class="hxt-ah"><div><i class="hxt-k">Time left</i><h1 class="hxt-w" id="hxt-rest">'+hxtClk(s.sec)+'</h1></div><div><i class="hxt-k">Rounds</i><h1 class="hxt-w y" id="hxt-rd">0</h1></div></div><div class="hxt-al">'+
@@ -414,7 +415,7 @@ function hxtNext(auto){
   var R=hxtRun; if(!R) return; var s=R.S[R.i], n=Date.now(); if(!auto && R.tap && n-R.tap<350) return; R.tap=n; if(R.pz) hxtPause();
   var at=auto?Math.min(n,R.s0+(s?s.k==='rest'?s.left:s.sec||0:0)*1000):0;   // a rest that ran out while the phone was away ended on time
   if(!auto) R.u={i:R.i,s:R.s0-R.t0,ev:R.ev?R.ev-R.t0:null,l:R.laps.length,r:R.rds.length,rd:R.rd,t:hxtT()}; else if(R.i===R.S.length-1) R.u=null;
-  if(s){ if(s.k==='st') R.laps.push([s.m.s,Math.round(hxtST()),s.m.name]); if(s.k==='amrap') R.rds.push(R.rd); }
+  if(s){ if(s.tr) R.laps.push(['_tr',Math.round(hxtST()),'']); if(s.k==='st') R.laps.push([s.m.s,Math.round(hxtST()),s.m.name]); if(s.k==='amrap') R.rds.push(R.rd); }
   R.i++; hxtStep(at); hxtKeep();
 }
 function hxtQuit(){
@@ -422,30 +423,31 @@ function hxtQuit(){
   var d=document.createElement('div'); d.className='hxt-ask'; d.innerHTML='<div><b class="hxt-w">End workout?</b><p>Belum siap lagi. Masa ni tak akan disimpan.</p><button class="hxt-btn" onclick="this.parentNode.parentNode.remove();hxtPause()">Keep going</button><button class="hxt-btn gh" onclick="hxtEnd()">End</button></div>';
   $('hxt').appendChild(d);
 }
-function hxtEnd(){ hxtDrop(); hxtStop(); hxtRun=null; hxtGo('wk'); }
+function hxtEnd(){ hxtDrop(); hxtStop(); hxtRun=null; hxtOut(); }
+function hxtOut(){ hxtGo(hxtSel&&hxtSel.sim?'sim':'wk'); }
 
 /* 5 · done */
 var hxtRes=null;
 function hxtFinish(){
   var R=hxtRun, by={}, o=[]; hxtKeep(1); hxtStop();
-  R.laps.forEach(function(l){ var k=l[2]; if(!by[k]) o.push(by[k]={n:k,s:l[0],t:0,c:0}); by[k].t+=l[1]; by[k].c++; });
+  R.laps.forEach(function(l){ var k=l[2]; if(l[0]==='_tr') return; if(!by[k]) o.push(by[k]={n:k,s:l[0],t:0,c:0}); by[k].t+=l[1]; by[k].c++; });
   hxtRes={x:R.x,t:Math.round(hxtT()),st:o,rds:R.rds,laps:R.laps.length,lap:R.laps,old:HF.data.sessions[R.x.key]||null,R:R}; hxtRun=null; hxtGo('done');
 }
 function hxtDoneHTML(){
   var r=hxtRes, f=hxtFacts(r.x), mx=1, sum=r.rds.reduce(function(a,b){ return a+b; },0), was=r.old&&r.old.sec, h;
   var L=r.st.map(function(s){ return {n:s.n,a:Math.round(s.t/s.c),c:s.c}; }); L.forEach(function(l){ mx=Math.max(mx,l.a); });
-  h='<div class="hxt-hero dn" style="background-image:url(\''+hxtImg(f.img)+'\')"></div>'+(r.R&&r.R.u?'<button class="hxt-pill hxt-nf" onclick="hxtUnfinish()">Not finished? Go back</button>':'')+'<div class="hxt-fh"><i class="hxt-k">Workout done</i><h1 class="hxt-w">'+hxtClk(r.t)+'</h1><p>'+hesc(r.x.t)+' · Week '+(r.x.w+1)+' Day '+(r.x.d+1)+(was?' · <b class="y">'+(was>r.t?hxtClk(was-r.t)+' faster than last time':'last time '+hxtClk(was))+'</b>':'')+'</p></div>';
+  h='<div class="hxt-hero dn" style="background-image:url(\''+hxtImg(f.img)+'\')"></div>'+(r.R&&r.R.u?'<button class="hxt-pill hxt-nf" onclick="hxtUnfinish()">Not finished? Go back</button>':'')+'<div class="hxt-fh"><i class="hxt-k">Workout done</i><h1 class="hxt-w">'+hxtClk(r.t)+'</h1><p>'+hesc(r.x.t)+(r.x.sim?' · '+rlsCat(r.x.cat):' · Week '+(r.x.w+1)+' Day '+(r.x.d+1))+(was?' · <b class="y">'+(was>r.t?hxtClk(was-r.t)+' faster than last time':'last time '+hxtClk(was))+'</b>':'')+'</p></div>';
   if(sum) h+='<section class="hxt-bx"><h2>Rounds</h2><div class="hxt-rl">'+r.rds.map(function(n,i){ return '<div><b class="hxt-w">'+n+'</b><span>'+(r.rds.length>1?'Block '+(i+1):'rounds')+'</span></div>'; }).join('')+'</div></section>';
   if(hxtK.done) h+=hxtK.done(r);
-  if(L.length) h+='<section class="hxt-bx"><h2>'+(r.laps>L.length?'Average per station':'Time per station')+'</h2>'+L.map(function(l){ return '<div class="hxt-br"><span>'+hesc(l.n)+'</span><i><u style="width:'+Math.max(4,Math.round(l.a/mx*100))+'%"></u></i><b>'+hxtClk(l.a)+'</b></div>'; }).join('')+'</section>';
-  return h+hxtBub('Kerja bagus. Minum, jalan perlahan 5 minit, baru duduk.')+'<div class="hxt-ft two"><button class="hxt-btn" onclick="hxtSave(1)">Save &amp; share'+(hxtK.share?'':' with Team')+'</button><button class="hxt-btn gh" onclick="hxtSave(0)">Save</button><button class="hxt-tx" onclick="hxtDrop();hxtGo(\'wk\')">Don\'t save</button></div>';
+  if(L.length && !r.x.sim) h+='<section class="hxt-bx"><h2>'+(r.laps>L.length?'Average per station':'Time per station')+'</h2>'+L.map(function(l){ return '<div class="hxt-br"><span>'+hesc(l.n)+'</span><i><u style="width:'+Math.max(4,Math.round(l.a/mx*100))+'%"></u></i><b>'+hxtClk(l.a)+'</b></div>'; }).join('')+'</section>';
+  return h+hxtBub('Kerja bagus. Minum, jalan perlahan 5 minit, baru duduk.')+'<div class="hxt-ft two"><button class="hxt-btn" onclick="hxtSave(1)">Save &amp; share'+(hxtK.share?'':' with Team')+'</button><button class="hxt-btn gh" onclick="hxtSave(0)">Save</button><button class="hxt-tx" onclick="hxtDrop();hxtOut()">Don\'t save</button></div>';
 }
 function hxtSave(share){
   var r=hxtRes; if(!r) return;
   HF.markDone(r.x.key,Object.assign(hxtK.extra?hxtK.extra(r):{},{name:hxtK.short+' · '+r.x.t,mins:Math.max(1,Math.round(r.t/60)),res:hxtClk(r.t),sec:r.t,sp:r.st.map(function(s){ return [s.n,Math.round(s.t/s.c)]; })}));
   hxtK.sync(); if(typeof scEvent==='function') scEvent('workout');
   if(share && !hxtK.share) hxtPost({c:1,t:r.x.t,r:hxtClk(r.t),i:hxtFacts(r.x).img});
-  HF.save(); hxtDrop(); hxtRes=null; hxtGo(share&&!hxtK.share?'team':'today'); if(share && hxtK.share) hxtK.share(r.x.w,r.x.d);
+  HF.save(); hxtDrop(); hxtRes=null; if(r.x.sim) rlsOpen(r.x.key); else hxtGo(share&&!hxtK.share?'team':'today'); if(share && hxtK.share) hxtK.share(r.x.w,r.x.d,r.x);
 }
 
 /* 6 · the plan */
