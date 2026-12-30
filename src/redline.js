@@ -32,15 +32,15 @@ function rlDoor(){ return rlPath() && ramToday()<=RL_LAST && hxtAs('rl',hxtOn); 
   var q=new URLSearchParams(location.search), c=q.get('redline')||(rlPath()?q.get('k'):null); if(c===null) return;
   if(RL_GUEST && rlSum(c)===RL_GUEST[0]){
     localStorage.setItem('hf_rl_guest',c); localStorage.setItem('hf_push_go','redline');
-    q.delete('redline'); q.set('k',c); history.replaceState(null,'','/redline?'+q.toString()+location.hash); return;
+    if(!rlPath() || q.get('k')!==c){ q.delete('redline'); q.set('k',c); location.replace('/redline?'+q.toString()+location.hash); } return;   // a real visit: a phone reads the name and icon from the page as it arrives
   }
-  q.delete('redline'); q.delete('k'); c=q.toString(); history.replaceState(null,'',(rlPath()?'/':location.pathname)+(c?'?'+c:'')+location.hash);
+  q.delete('redline'); q.delete('k'); c=(rlPath()?'/':location.pathname)+((c=q.toString())?'?'+c:'')+location.hash; if(rlPath()) location.replace(c); else history.replaceState(null,'',c);
 }catch(e){} })();
-/* the icon and name a phone saves. An iPhone goes by the address, so it gets no manifest (its start_url would drop the code) */
+/* build.py writes /redline.html with Redline's name and icon already in it, and no manifest: an iPhone reads one before
+   any script runs, and takes its name and address. Android needs one to install, so it gets it here */
 function rlHead(){
-  if(!rlDoor()) return; function at(s,k,v){ var e=document.querySelector(s); if(e) e.setAttribute(k,v); }
-  at('link[rel="apple-touch-icon"]','href','/img/icon/rl-apple-180.png'); at('meta[name="apple-mobile-web-app-title"]','content','Redline Prep'); document.title='Redline Prep · HITFAT+';
-  if(hfPhone()==='ios'){ var m=document.querySelector('link[rel="manifest"]'); if(m) m.remove(); } else at('link[rel="manifest"]','href','/redline.webmanifest');
+  if(!rlDoor() || hfPhone()==='ios' || document.querySelector('link[rel="manifest"]')) return;
+  var m=document.createElement('link'); m.rel='manifest'; m.href='/redline.webmanifest'; document.head.appendChild(m);
 }
 /* signed in through the door: straight to Redline. HITFAT+'s own questions wait until Redline is closed */
 function rlEnter(){
@@ -856,4 +856,4 @@ HXT_KINDS.rl={slim:1,today:rltTodayHTML,pages:{about:rltAboutHTML,team:rltTeamHT
 function openRl(sc){ rltV=rltC=null; rltF=''; rltO={}; rltY={}; hxtOpenAs('rl',sc); }
 function rlHomeCard(){ return hxtAs('rl',function(){ return hxtHomeCard(); }); }
 /* last: it needs everything above */
-if(rlPath() && window.addEventListener){ rlHead(); window.addEventListener('beforeinstallprompt',function(e){ if(rlDoor()){ e.preventDefault(); rlAsk=e; } }); }
+if(rlPath() && window.addEventListener){ if(RL_LIVE||rlGuest()) rlHead(); /* a tester is known only after sign-in: rlEnter */ window.addEventListener('beforeinstallprompt',function(e){ if(rlDoor()){ e.preventDefault(); rlAsk=e; } }); }

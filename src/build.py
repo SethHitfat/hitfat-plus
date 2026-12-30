@@ -111,6 +111,15 @@ _page=_page.replace('<script>'+_js+'</script>','<script src="%s" onerror="hfAgai
 if _n1!=1 or _page.count('<style>')!=1 or len(_page)>200000: sys.exit('index.html was not split as expected')
 _page=re.sub(r'<!--.*?-->\n?','',_page,flags=re.S)
 open('../index.html','w').write(_page)
+# Redline Prep's own door (/redline): the same page with its own name and icon, and no manifest (see rlHead in redline.js)
+_rl=_page
+for _a,_b in (('<title>HITFAT+</title>','<title>Redline Prep · HITFAT+</title><meta name="robots" content="noindex">'),
+              ('<meta name="apple-mobile-web-app-title" content="Hitfat+">','<meta name="apple-mobile-web-app-title" content="Redline Prep">'),
+              ('href="/img/icon/app-apple-180.png?v=1"','href="/img/icon/rl-apple-180.png?v=1"'),
+              ('<link rel="manifest" href="/manifest.webmanifest">','')):
+    if _rl.count(_a)!=1: sys.exit('redline.html: cannot find '+_a)
+    _rl=_rl.replace(_a,_b)
+open('../redline.html','w').write(_rl)
 print('page %d KB, code %d KB, css %d KB'%tuple(os.path.getsize('../'+f.lstrip('/'))//1024 for f in ('index.html',_jsf,_cssf)))
 # ── the TV's page, app.hitfat.io/play (24 Dec 2026) ──
 # Its line to the phone and its QR code are the app's own files, so the two ends cannot drift apart.
