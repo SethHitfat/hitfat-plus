@@ -6053,6 +6053,11 @@ print("\n── REDLINE PREP (preview) ──");
     h=rlRaceHTML(); ok("the race: countdown, ten stations with loads, seven sessions to rehearse, the facts", h.indexOf('data-to="2027-05-28"')>0 && rlRace().every(function(r){ return h.indexOf(hesc(r[1]))>0; }) && h.indexOf('RM329')>0 && h.split('class="rlt-try"').length-1===hxtWeeks().filter(function(w){ return w.block!=='Race'; }).length && !/undefined|NaN/.test(h), h.split('class="rlt-try"').length-1);
     ramToday=function(){ return '2027-05-28'; }; ok("race day: no countdown", rlRaceHTML().indexOf('rlt-cd')<0);
     ok("the race page has every ticket phase and the member's own start", RL_TIX.every(function(x){ return rlRaceHTML().indexOf(x[4])>0; }) && rlRaceHTML().indexOf(rlSlot())>0);
+    /* the organiser's trial link */
+    (function(){ var T=ramTester, G=RL_GUEST, L=localStorage.getItem('hf_rl_guest'), D=ramToday, k=hxtK; ramTester=function(){ return false; }; hxtK=HXT_KINDS.rl; RL_GUEST=[rlSum('abc'),'2027-02-28']; ramToday=function(){ return '2027-01-05'; };
+      localStorage.setItem('hf_rl_guest','abd'); ok("a wrong code opens nothing", !hxtOn()); localStorage.setItem('hf_rl_guest','abc'); ok("the trial link opens Redline", hxtOn()); hxtK=HXT_KINDS.hx; ok("...and not HYROX", !hxtOn()); hxtK=HXT_KINDS.rl;
+      ramToday=function(){ return '2027-03-01'; }; ok("...until its last day", !hxtOn()); RL_GUEST=null; ok("...or until it is shut", !hxtOn());
+      RL_GUEST=G; ramToday=D; ramTester=T; hxtK=k; if(L===null) localStorage.removeItem('hf_rl_guest'); else localStorage.setItem('hf_rl_guest',L); })();
     /* Race Simulation */
     HF.data.sessions={}; delete P.sm; delete P.sw; var X=rlsDay(), Q=hxtSteps(X.txt);
     ok("simulation: ten stations with a transition between each", Q.length===19 && Q.filter(function(q){ return q.tr; }).length===9 && !Q[18].tr && X.txt[0].mv.map(function(m){ return m.s+m.amt+m.load; }).join()===rlRace().map(function(r){ return r[0]+r[2]+r[3]; }).join());

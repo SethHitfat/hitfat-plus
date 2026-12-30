@@ -255,6 +255,7 @@ function pushGo(v){
     else if(/^ramt\d+$/.test(v)){ if(typeof openRam==='function') openRam('t:'+v.slice(4)); }
     else if(v==='hfcheer'){ if(typeof openHfChat==='function') openHfChat('cheer'); }
     else if(/^hft\d+$/.test(v)){ if(typeof openHfChat==='function') openHfChat('t:'+v.slice(3)); }
+    else if(v==='redline'){ if(typeof openRl==='function') openRl(); }
     else if(v==='mula'){ if(typeof switchTab==='function') switchTab('home'); if(typeof openProgram==='function') openProgram('mula'); }
   }catch(e){}
 }
