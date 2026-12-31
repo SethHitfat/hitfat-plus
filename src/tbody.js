@@ -6075,6 +6075,20 @@ print("\n── REDLINE PREP (preview) ──");
     ok("...and none of them counts as a session of the program", hxtDoneN()===0 && rltDone().length===0);
     r={x:{sim:'own',cat:'L2M',txt:rlsDay().txt},lap:[['run',100,'Run'],['_tr',9,''],['ski',90,'Ski'],['_tr',7,''],['row',80,'Row']]}; r=rlsKeep(r); ok("...stations and transitions are kept apart", r.lp.map(function(l){ return l[0]+l[1]; }).join()==='run100,ski90,row80' && r.tr.join()==='9,7');
     r=rlpGap({gh:{pb:1,t:[100,9,90]},laps:[['run',110,''],['_tr',5,'']],S:[{},{tr:1},{}],i:2},95); ok("...racing the PB, transitions and all", r.g===11 && r.q===90); ok("...pages hold no blanks", !/undefined|NaN|>null/.test(rlsHTML()+rlsCmpHTML()+rlsReport(HF.data.sessions['rlsim-a'],'rlsim-a')+rlsReport(HF.data.sessions['rlsim-c'],'rlsim-c')));
+    /* the race plan */
+    (function(){
+      var gh=P.gh, go=hxtGo; hxtGo=function(){}; delete P.tp; delete P.gh; delete P.sw; P.sm={k:'full',own:['run','ski']}; HF.data.sessions={}; var c=rlLv()+rlG(), K=rlRace().map(function(x){ return x[0]; }), p=rltpPlan(), z=rltpSum(p);
+      ok("race plan: starts from an estimate, and says so", p.w==='est' && p.own===0 && z>1200 && z<4800 && /our own estimate/.test(rltpHTML()) && !/Your PB/.test(rltpHTML()), z);
+      rltpTotal(-30); ok("...moving the finish time moves the stations, to the second", rltpSum(P.tp)===Math.round((z-30)/30)*30 && P.tp.tr===p.tr); z=rltpSum(P.tp); rltpAdd('ski',5); rltpAdd('tr',-5); rltpAdd('ski',5); ok("...a station or the transitions on their own", rltpSum(P.tp)===z+5);
+      var r=rlsRef(rlsDay()); ok("...no target unless it is chosen", !r.t); P.gh=2; r=rlsRef(rlsDay()); ok("...the clock runs against all 19 steps of it", r.plan && r.t.length===19 && rlsSum(r.t)===z+5 && r.t[2]===P.tp.t.ski); P.sm.k='half'; ok("...but not in a half", !rlsRef(rlsDay()).t); P.sm.k='full';
+      function full(d,add,o){ var s={date:d+'T09:00:00Z',sim:'full',cat:c,lp:K.map(function(k,i){ return [k,200+i+(add[k]||0),k]; }),tr:[10,10,10,10,10,10,10,10,10]}; s.sec=rlsSum(s.lp.map(function(l){ return l[1]; }))+90; return Object.assign(s,o||{}); }
+      delete P.tp; HF.data.sessions={'rlsim-1':full('2027-02-01',{run:40}),'rlsim-2':full('2027-03-01',{ski:20,row:5},{pl:2200})}; p=rltpPlan(); ok("...then from the PB, not the estimate", p.w==='pb' && p.own===10 && rltpSum(p)===HF.data.sessions['rlsim-2'].sec);
+      p=rltpFrom('best'); ok("...or from the best split at every station", p.t.run===200 && p.t.ski===201 && rltpSum(p)===HF.data.sessions['rlsim-2'].sec-25);
+      var h=rlsFind(HF.data.sessions['rlsim-2']); ok("where to find time: the biggest first, nothing that was already the best", h.indexOf('Ski Erg')>0 && h.indexOf('Ski Erg')<h.indexOf('>Row<') && h.indexOf('<span>Run<')<0 && h.indexOf('0:25 faster')>0, h);
+      ok("splits: the race clock ends on the finish time", rlsSplitHTML(HF.data.sessions['rlsim-2']).lastIndexOf('<span>'+hxtClk(HF.data.sessions['rlsim-2'].sec)+'</span></li></ol>')>0);
+      rlsV='rlsim-2'; rlsC=['rlsim-1','rlsim-2']; h=rlsOneHTML(); ok("...the report says how the plan went", h.indexOf(' your plan of 36:40')>0); h=rlsCmpHTML(); ok("compare: the faster side carries the gap", /class="r"><span>4:00<\/span><b>Run<i><u style="width:50%"><\/u><\/i><\/b><span>3:20<em>−0:40/.test(h), h.slice(h.indexOf('rls-vs'),h.indexOf('rls-vs')+400));
+      P.tp={c:'L9X',t:{},tr:0}; ok("...a plan for another category is not used", rltpPlan().w==='pb'); ok("...and no screen has a blank", !/undefined|NaN|>null/.test(rltpHTML()+rlsHTML()+rlsOneHTML()+rlsCmpHTML()+rlRaceHTML()));
+      rlsV=rlsC=null; delete P.tp; if(gh===undefined) delete P.gh; else P.gh=gh; hxtGo=go; HF.data.sessions={}; })();
     delete P.sm; HF.data.sessions={};
     /* after the race */
     (function(){
@@ -6672,6 +6686,8 @@ print("\nBARU MASUK GYM (gym8.js)");
   hxtSel=hxtDay(5,4); [['today',rltTodayHTML],['over',rltOverHTML],['plan',rlPlanHTML],['race',rlRaceHTML],['team',rltTeamHTML],['about',rltAboutHTML],['library',rlbHTML],['simulation',rlsHTML],['workout',function(){ hxtSel=hxtDay(5,4); return rlWkHTML(); }],['none',hxtTodayNone],['none2',function(){ return hxtTodayNone(1); }]].forEach(function(p){ out.push(bad(p[0],p[1]())); });
   out.push(bad('words',[RL_NOTE.join(' '),RL_NOTE_END,JSON.stringify(RL_PH),JSON.stringify(RL_VN),JSON.stringify(HXT_KINDS.rl.bl),hxtK.lead,hxtK.raceCue,RLB.map(function(e){ return e[6]; }).join(' ')].join(' ')));
   out=out.filter(Boolean); ok("...and so is every page of it", out.length===0, out.slice(0,3).join(' | '));
+  HF.data.sessions={a1:0}; delete HF.data.sessions.a1; [['rlsim-p','2027-02-01',200,20],['rlsim-q','2027-03-01',190,10]].forEach(function(q){ HF.data.sessions[q[0]]={date:q[1]+'T09:00:00Z',sim:'own',cat:'L2M',lp:[['run',q[2],'run'],['ski',q[2],'ski']],tr:[q[3]],sec:q[2]*2+q[3]}; });
+  rlsC=['rlsim-p','rlsim-q']; var cm=rlsCmpHTML(); ok("Compare: the headline is the whole time, transitions too", cm.indexOf('<h2>0:30 faster</h2>')>0, cm.slice(cm.indexOf('<h2>'),cm.indexOf('<h2>')+40)); rlsC=null;
   hxtK=HXT_KINDS.hx; ok("...while the HYROX Race Team's stay in Malay", hxtCue('push')===HXT_X.push.cue && /Pinggul/.test(hxtCue('push')[0]) && hxtSay('a','b')==='a');
   P.rl=kp; HF.data.sessions=ks; hxtK=sv; hxtSel=hs;
 })();
