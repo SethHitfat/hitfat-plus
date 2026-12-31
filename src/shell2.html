@@ -1488,6 +1488,7 @@ window.addEventListener('resize', function(){ setNavOffset(); });
 window.addEventListener('orientationchange', function(){ window._saMax=null; setTimeout(function(){ setNavOffset(); },120); });
 
 function boot(){
+  if(typeof rlSmp!=='undefined' && rlSmp){ rlSample(); return; }   // Redline's demo: no account, nothing kept
   /* Fire and forget: nothing on screen waits for the Club, and a user
      with no Club standing never notices it ran. */
   try{ if(typeof Club!=='undefined') Club.load().then(function(){

@@ -21,16 +21,18 @@ function rlSum(s){
   a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909); b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);
   return x(b)+x(a);
 }
-function rlGuest(){ if(!RL_GUEST || ramToday()>RL_GUEST[1]) return false; try{ return rlSum(localStorage.getItem('hf_rl_guest')||'')===RL_GUEST[0]; }catch(e){ return false; } }
+function rlGuest(){ if(!RL_GUEST || ramToday()>RL_GUEST[1]) return false; if(rlSmp) return true; try{ return rlSum(localStorage.getItem('hf_rl_guest')||'')===RL_GUEST[0]; }catch(e){ return false; } }
 /* Redline's own door (31 Dec 2026): app.hitfat.io/redline?k=<code> is the same app with Redline's icon and a co-branded
    first page; it opens on Redline every time until the race is over, then it is plain HITFAT+. The code stays in the
    address there: an iPhone saves the address with the icon and gives the saved app an empty storage of its own. */
-var RL_LAST='2027-05-30', rlIn=0, rlAsk=null, rlHeld=0;
+var RL_LAST='2027-05-30', rlSmp=false, rlOff=0, rlIn=0, rlAsk=null, rlHeld=0;
 function rlPath(){ return /^\/redline\/?$/.test(location.pathname); }
 function rlDoor(){ return rlPath() && ramToday()<=RL_LAST && hxtAs('rl',hxtOn); }
 (function(){ try{
   var q=new URLSearchParams(location.search), c=q.get('redline')||(rlPath()?q.get('k'):null); if(c===null) return;
   if(RL_GUEST && rlSum(c)===RL_GUEST[0]){
+    /* &sample=1: the demo, see rlSample. It leaves nothing on the phone, not even the code */
+    if(q.get('sample')==='1' && ramToday()<=RL_GUEST[1]){ if(rlPath() && q.get('k')===c) rlSmp=true; else { q.delete('redline'); q.set('k',c); location.replace('/redline?'+q.toString()); } return; }
     localStorage.setItem('hf_rl_guest',c); localStorage.setItem('hf_push_go','redline');
     if(!rlPath() || q.get('k')!==c){ q.delete('redline'); q.set('k',c); location.replace('/redline?'+q.toString()+location.hash); } return;   // a real visit: a phone reads the name and icon from the page as it arrives
   }
@@ -1009,7 +1011,7 @@ function rltTo(i,now){
 function rltMark(i){ rltC=i; [].forEach.call($('hxt').querySelectorAll('.rlt-d button'),function(b){ var on=+b.getAttribute('data-i')===i&&i>0; b.classList.toggle('on',on); if(on) b.setAttribute('aria-current','true'); else b.removeAttribute('aria-current'); }); }
 function rltTick(){
   var E=$('hxt')?$('hxt').querySelectorAll('.rlt-cd'):[]; if(!E.length){ clearInterval(rltTm); rltTm=null; return; }
-  [].forEach.call(E,function(e){ var t=ramDate(e.getAttribute('data-to')), s; t.setHours(0,0,0,0); s=Math.max(0,Math.floor((t-Date.now())/1000));
+  [].forEach.call(E,function(e){ var t=ramDate(e.getAttribute('data-to')), s; t.setHours(0,0,0,0); s=Math.max(0,Math.floor((t-Date.now()-rlOff)/1000));
     [Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60].forEach(function(n,i){ e.children[i].firstChild.textContent=('0'+n).slice(-Math.max(2,String(n).length)); }); });
 }
 function rltAfter(sc){
@@ -1044,6 +1046,33 @@ HXT_KINDS.rl={slim:1,en:1,cue:RL_CUE,vid:RL_V,today:rltTodayHTML,pages:{about:rl
   tabs:[['today','Today'],['plan','Plan'],['race','Race'],['team','Team','crew']],lead:'Five days a week. If you only have three, choose Monday, Tuesday and Friday.',
   home:'m-finish',raceCue:'The first kilometre will feel easy. Control your pace. The real race starts at the sled.',
   bl:{Base:'Build the base first. Technique before speed.',Build:'Weights go up, rest stays the same. Find your pace.',Redline:'The two hardest weeks. Sleep and eat enough.',Sharpen:'Less work, same speed.',Race:'Race week. Light and confident.'}};
+/* ── the demo (31 Dec 2026) ──
+   /redline?k=<code>&sample=1 opens a half-finished program with made-up results and no account, for someone who only
+   wants to look. boot() comes here instead of signing in. Everything stays in memory: no server, nothing written to the
+   phone, and a member already signed in there keeps their own data. The day is held at RL_SMP so there is a plan to see. */
+var RL_SMP='2027-04-20';
+function rlSmpFill(){
+  var P=HF.data.prefs, S=HF.data.sessions, B=[292,262,205,171,196,301,248,214,142,231], n=0;
+  P.rl={race:'2027-05-28',lv:'L2',g:'M',seen:1};
+  [[0,0],[0,1],[0,2],[0,4],[1,0],[1,1],[1,3],[1,4],[2,0]].forEach(function(a){ var x=hxtDay(a[0],a[1]), t=1980+(n++*137)%700; S[x.key]={name:'REDLINE · '+x.t,date:ramAdd(hxtAt().st,a[0]*7+a[1])+'T09:00:00Z',mins:Math.round(t/60),sec:t,res:hxtClk(t),sp:rlSmpSp(x)}; });
+  [['2027-02-13',1.15,{}],['2027-03-13',1.09,{ski:-34}],['2027-04-10',1,{spp:41,bag:32,step:26}]].forEach(function(q,i){
+    rlsD().k='full'; var x=rlsDay(), mv=x.txt[0].mv, lp=mv.map(function(m,j){ var k=m.from||m.s; return [k,Math.round(B[j]*q[1])+(q[2][k]||0),m.s]; }), tr=mv.slice(1).map(function(m,j){ return Math.round((12+j*7%9)*q[1]); }), t=rlsSum(lp.map(function(l){ return l[1]; }))+rlsSum(tr);
+    S[RLS_ID+'-demo'+i]={name:'REDLINE · '+x.t,date:q[0]+'T09:00:00Z',mins:Math.round(t/60),sec:t,res:hxtClk(t),sim:'full',cat:x.cat,lp:lp,tr:tr}; });
+}
+function rlSmpSp(x){ var o={}, i=0; x.txt.forEach(function(b){ b.mv.forEach(function(m){ o[rlpN(m.s)]=48+(i++*17)%40; }); }); return Object.keys(o).map(function(k){ return [k,o[k]]; }); }
+function rlSample(){
+  sb=null; HF.setUser(null); HF.load=function(){}; HF.save=function(){}; HF.pushCloud=function(){}; HF.pull=function(){ return Promise.resolve(); }; HF.apply(null); HF.data.onboarded=true;
+  HF.markDone=function(k,m){ HF.data.sessions[k]=Object.assign({date:RL_SMP+'T12:00:00Z'},m||{}); };
+  hxtKeep=hxtDrop=hxtAskBack=function(){}; hxtClose=rlSmpAsk; hxtNow=function(){ return RL_SMP; }; rlOff=ramDate(RL_SMP)-ramDate(ramToday());
+  hxtAs('rl',rlSmpFill);
+  var b=document.createElement('div'); b.id='rl-smp'; b.setAttribute('data-noi18n',''); _started=true; b.innerHTML='<span><b>Demo</b> Sample results</span><button onclick="rlSmpJoin()">Create account</button>';
+  document.documentElement.classList.add('rl-demo'); document.body.appendChild(b); openRl('today'); if(typeof hideSplash==='function') hideSplash();
+}
+function rlSmpJoin(){ var q=new URLSearchParams(location.search); q.delete('sample'); location.href='/redline?'+q.toString(); }
+function rlSmpAsk(){
+  var d=document.createElement('div'); d.className='hxt-ask'; d.setAttribute('role','dialog'); d.setAttribute('aria-label','Leave the demo');
+  d.innerHTML='<div><b class="hxt-w">Ready for your own?</b><p>This is a demo with sample results. Nothing you do here is saved. Create an account to start your own prep.</p><button class="hxt-btn" onclick="rlSmpJoin()">Create account</button><button class="hxt-btn gh" onclick="this.parentNode.parentNode.remove()">Keep looking</button></div>'; $('hxt').appendChild(d);
+}
 function openRl(sc){ rltV=rltC=null; rltF=''; rltO={}; rltY={}; hxtOpenAs('rl',sc); }
 function rlHomeCard(){ return hxtAs('rl',function(){ return hxtHomeCard(); }); }
 /* last: it needs everything above */
