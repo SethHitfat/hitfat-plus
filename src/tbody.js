@@ -6075,6 +6075,11 @@ print("\n── REDLINE PREP (preview) ──");
     ok("...and none of them counts as a session of the program", hxtDoneN()===0 && rltDone().length===0);
     r={x:{sim:'own',cat:'L2M',txt:rlsDay().txt},lap:[['run',100,'Run'],['_tr',9,''],['ski',90,'Ski'],['_tr',7,''],['row',80,'Row']]}; r=rlsKeep(r); ok("...stations and transitions are kept apart", r.lp.map(function(l){ return l[0]+l[1]; }).join()==='run100,ski90,row80' && r.tr.join()==='9,7');
     r=rlpGap({gh:{pb:1,t:[100,9,90]},laps:[['run',110,''],['_tr',5,'']],S:[{},{tr:1},{}],i:2},95); ok("...racing the PB, transitions and all", r.g===11 && r.q===90); ok("...pages hold no blanks", !/undefined|NaN|>null/.test(rlsHTML()+rlsCmpHTML()+rlsReport(HF.data.sessions['rlsim-a'],'rlsim-a')+rlsReport(HF.data.sessions['rlsim-c'],'rlsim-c')));
+    /* the demo */
+    (function(){ var D=HF.data, N=hxtNow, p; HF.data={prefs:{},sessions:{}}; hxtNow=function(){ return RL_SMP; }; rlSmpFill(); p=HF.data.prefs.rl;
+      ok("demo: nine sessions done, three simulations, the last one the best", hxtDoneN()===9 && rlsAll().length===3 && rlsIsPB(rlsAll()[0]) && rlsAll().every(function(o){ return o.s.sec===rlsSum(o.s.lp.map(function(l){ return l[1]; }))+rlsSum(o.s.tr); }));
+      rlsV=rlsAll()[0].k; rlsC=null; ok("...with something to see on every results screen", /<u style/.test(rlsFind(rlsAll()[0].s)) && /class="l"/.test(rlsCmpHTML()) && !/undefined|NaN|>null/.test(rltTodayHTML()+rlPlanHTML()+rltTeamHTML()+rlRaceHTML()+rlsOneHTML()+rlsCmpHTML()+rltpHTML()));
+      ok("...and off unless its link is opened", rlSmp===false && rlOff===0); rlsV=rlsC=null; HF.data=D; hxtNow=N; })();
     /* the race plan */
     (function(){
       var gh=P.gh, go=hxtGo; hxtGo=function(){}; delete P.tp; delete P.gh; delete P.sw; P.sm={k:'full',own:['run','ski']}; HF.data.sessions={}; var c=rlLv()+rlG(), K=rlRace().map(function(x){ return x[0]; }), p=rltpPlan(), z=rltpSum(p);
