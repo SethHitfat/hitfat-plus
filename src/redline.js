@@ -509,7 +509,7 @@ function rlpTick(R,e){
   if(R.gh===undefined) R.gh=R.x.sim?rlsRef(R.x):rlD().gh===0?{}:rlpRef(R.x);
   var p=$('hxt-gap'), r; if(!p || !R.gh.t || !R.S[R.i]) return; r=rlpGap(R,e);
   p.hidden=false; p.className=r.g>0?'b':r.n?'a':'';
-  p.textContent=(r.g>0?hxtClk(r.g)+' behind':r.n?(r.g<0?hxtClk(-r.g)+' ahead':'On pace'):R.gh.pb?'PB pace':'Half Race pace')+(r.q?' · target '+hxtClk(r.q):'')+(R.i===1&&r.g<-15?' · ease off':'');
+  p.textContent=(r.g>0?hxtClk(r.g)+' behind':r.n?(r.g<0?hxtClk(-r.g)+' ahead':'On pace'):R.gh.plan?'Plan pace':R.gh.pb?'PB pace':'Half Race pace')+(r.q?' · target '+hxtClk(r.q):'')+(R.i===1&&r.g<-15?' · ease off':'');
 }
 
 /* ── the screens that are Redline's own ── */
@@ -539,7 +539,7 @@ function rlRaceHTML(){
   function it(g,t,b){ return '<div>'+rlGi(g)+'<h2>'+t+'</h2><p>'+b+'</p></div>'; }
   return '<div class="rlt-ah rc" style="background-image:url(\''+hxtImg('m-finish')+'\')"></div>'+rltHead('The Race',[['Edit Category',"hxtGo('join')",hxtIc('plan')],['Simulation',"hxtGo('sim')",rlGi('clock')],['Stations',"rltJump('st')",rlGi('sled')],['Rehearse',"rltJump('re')",rlGi('race')],['Share',"rltShareRace()",rltCam],['Good to Know',"rltJump('in')",hxtIc('team')]])+
     '<div class="rlt-at rc">'+rlLogo()+'<span>Kuala Lumpur · 28–30 May 2027</span><h1 class="hxt-w">10 stations.<br>1 finish line.</h1><p>'+(rlG()==='W'?'Women':'Men')+' · '+rlLvN()+'</p>'+(to>0?rltCount(r):'<p><b>'+(to===0?'It is race day.':'This race is behind you.')+'</b></p>')+'</div>'+
-    '<section class="rlt-ab"><div class="two">'+it('race','Your race',rlNiceD(r))+it('clock','Finish time','30 – 55 min')+'</div></section>'+rlsCard()+
+    '<section class="rlt-ab"><div class="two">'+it('race','Your race',rlNiceD(r))+it('clock','Finish time','30 – 55 min')+'</div></section>'+rlsCard()+'<button class="rls-pl" onclick="hxtGo(\'simp\')">'+rlGi('clock')+'<span><b>Race Plan</b><small>'+(rlD().tp?'Target '+hxtClk(rltpSum(rltpPlan())):'Set a time for every station')+'</small></span>'+hxtIc('back')+'</button>'+
     '<section class="rlt-s" id="rlt-st"><header><h2>The 10 Stations</h2></header><div class="rlt-mv n">'+rlRace().map(function(r,i){ var c=rlClips(r[0]).length; return '<'+(c?'button aria-label="Watch '+hesc(r[1])+'" onclick="rlClip(\''+r[0]+'\')"':'div')+'><i style="background-image:url(\''+hxtImg(hxtPic(r[0]))+'\')">'+(c?hxtIc('play'):'')+'<u class="hxt-w">'+(i+1)+'</u></i><span><b>'+hesc(r[1])+'</b><strong>'+hesc([r[2],r[3]].filter(Boolean).join(' · '))+'</strong><small>'+hesc(r[4])+'</small></span></'+(c?'button':'div')+'>'; }).join('')+'</div></section>'+
     '<section class="rlt-s" id="rlt-re"><header><h2>Rehearse the race</h2><button onclick="rltKind(\'race\')">View all</button></header><div class="rlt-rh">'+R.map(function(l){ var s=HF.data.sessions[hxKey(RL_ID,l[1],l[3])];
       return '<button class="rlt-try" onclick="hxtOpen('+l[1]+','+l[3]+')" style="background-image:url(\''+hxtImg(l[2].img)+'\')"><i class="'+(s?'r':'')+'">'+(s?'Done'+(s.res?' '+hesc(s.res):''):'Week '+(l[1]+1))+'</i><b class="hxt-w">'+hesc(l[2].t).replace(' ','<br>')+'</b><span>'+rltMin(l[0],l[2])+' min · '+RLT_DN[l[3]]+'</span></button>'; }).join('')+'</div></section>'+
@@ -686,11 +686,11 @@ function rlsIsPB(o){ return rlsBest(o.s).k===o.k; }
 function rlsSum(a){ return (a||[]).reduce(function(x,y){ return x+y; },0); }
 function rlsKeep(r){
   var M=r.x.txt[0].mv, L=(r.lap||[]).filter(function(l){ return l[0]!=='_tr'; });
-  return {sim:r.x.sim,cat:r.x.cat,lp:L.map(function(l,i){ return [M[i].from||M[i].s,l[1],M[i].s]; }),tr:(r.lap||[]).filter(function(l){ return l[0]==='_tr'; }).map(function(l){ return l[1]; })};
+  return Object.assign(r.R&&r.R.gh&&r.R.gh.plan?{pl:rlsSum(r.R.gh.t)}:{},{sim:r.x.sim,cat:r.x.cat,lp:L.map(function(l,i){ return [M[i].from||M[i].s,l[1],M[i].s]; }),tr:(r.lap||[]).filter(function(l){ return l[0]==='_tr'; }).map(function(l){ return l[1]; })});
 }
 /* the best one's pace, step by step, for the clock */
 function rlsRef(x){
-  if(rlD().gh===0) return {}; var b=rlsBest({sim:x.sim,cat:x.cat,lp:x.txt[0].mv.map(function(m){ return [m.from||m.s,0,m.s]; })}), t=[]; if(!b) return {};
+  if(rlD().gh===0) return {}; if(rlD().gh===2 && x.sim==='full') return rltpRef(); var b=rlsBest({sim:x.sim,cat:x.cat,lp:x.txt[0].mv.map(function(m){ return [m.from||m.s,0,m.s]; })}), t=[]; if(!b) return {};
   b.s.lp.forEach(function(l,i){ if(i) t.push(b.s.tr[i-1]||0); t.push(l[1]); }); return {t:t,pb:1};
 }
 function rlsSet(k){ rlsD().k=k; HF.save(); rlsRe(); }
@@ -704,7 +704,7 @@ function rlsHTML(){
   h=rlsTop('Race Simulation','race')+'<p class="rls-p">Test yourself any time. Results are kept apart from your plan.</p>'+
     '<div class="hxt-lv" role="group" aria-label="Simulation">'+Object.keys(RLS_N).map(function(k){ return '<button aria-pressed="'+(k===d.k)+'" onclick="rlsSet(\''+k+'\')">'+RLS_N[k]+'</button>'; }).join('')+'</div>'+
     '<div class="rls-i"><span>'+rlGi('clock')+'About '+rlsMin(x)+' min</span><button onclick="hxtGo(\'join\')">'+rlsCat(x.cat)+hxtIc('back')+'</button></div>';
-  if(b) h+='<div class="rlp-c"><div><b>Race your PB</b><span>'+hxtClk(b.s.sec)+' on '+ramNice(String(b.s.date).slice(0,10))+'. See how you compare with this time all the way through.</span></div><button role="switch" aria-checked="'+(rlD().gh!==0)+'" aria-label="Race your PB" onclick="rlD().gh=rlD().gh===0?1:0;HF.save();rlsRe()"><i></i></button></div>';
+  h+=rlsVsHTML(x,b);
   if(d.k==='own') h+='<section class="rlt-s"><header><h2>Pick your stations</h2><span>'+x.txt[0].mv.length+' of 10</span></header><div class="rls-o">'+rlRace().map(function(r){ var on=d.own.indexOf(r[0])>=0; return '<button aria-pressed="'+on+'" onclick="rlsTog(\''+r[0]+'\')"><i style="background-image:url(\''+hxtImg(hxtPic(r[0]))+'\')"></i><span><b>'+hesc(r[1])+'</b><small>'+hesc([r[2],r[3]].filter(Boolean).join(' · '))+'</small></span><em>'+(on?hxtIc('check'):'')+'</em></button>'; }).join('')+'</div></section>';
   h+='<div class="rl-acc wk"><details'+(d.k==='own'?'':' open')+'><summary><b>'+(d.k==='own'?'Clips and swaps':'The stations')+'</b><span>'+x.txt[0].mv.length+'</span></summary><div class="hxt-bk">'+x.txt[0].mv.map(rlMv).join('')+'</div></details></div>';
   h+='<section class="rlt-s"><header><h2>Your simulations</h2>'+(A.length>1?'<button onclick="rlsC=null;hxtGo(\'simc\')">Compare</button>':'')+'</header>'+(A.length?'<div class="rls-l">'+A.map(function(o){
@@ -721,10 +721,11 @@ function rlsReport(s,k){
   if(s.tr.length) h+='<div class="rlp-f"><i class="hxt-k">Between stations</i><b>'+hxtClk(tr)+' · '+Math.round(tr/Math.max(1,s.sec)*100)+'% of your time</b><p>Longest: '+hesc(rlpN(s.lp[slow][0]))+' to '+hesc(rlpN(s.lp[slow+1][0]))+', '+hxtClk(s.tr[slow])+'.</p></div>';
   return h+'</section>';
 }
-function rlsOpen(k){ rlsV=k; hxtGo('simr'); }
+function rlsOpen(k){ rlsV=k; rlsT='st'; hxtGo('simr'); }
 function rlsOneHTML(){
   var s=HF.data.sessions[rlsV]; if(!s||!s.lp) return rlsHTML(); var pb=rlsIsPB({k:rlsV,s:s});
-  return rlsTop(RLS_T[s.sim],'sim')+'<div class="rls-r"><i class="hxt-k">'+rlNiceD(String(s.date).slice(0,10))+' · '+rlsCat(s.cat)+'</i><b class="hxt-w">'+hxtClk(s.sec)+'</b>'+(pb?'<em>PB</em>':'')+'</div>'+rlsReport(s,rlsV)+
+  return rlsTop(RLS_T[s.sim],'sim')+'<div class="rls-r"><i class="hxt-k">'+rlNiceD(String(s.date).slice(0,10))+' · '+rlsCat(s.cat)+'</i><b class="hxt-w">'+hxtClk(s.sec)+'</b>'+(pb?'<em>PB</em>':'')+(s.pl?'<span>'+(s.sec<s.pl?hxtClk(s.pl-s.sec)+' ahead of':s.sec>s.pl?hxtClk(s.sec-s.pl)+' behind':'Exactly on')+' your plan of '+hxtClk(s.pl)+'</span>':'')+'</div>'+
+    '<div class="hxt-lv two" role="group" aria-label="View">'+[['st','Stations'],['sp','Splits']].map(function(q){ return '<button aria-pressed="'+(rlsT===q[0])+'" onclick="rlsT=\''+q[0]+'\';hxtGo(\'simr\')">'+q[1]+'</button>'; }).join('')+'</div>'+(rlsT==='sp'?rlsSplitHTML(s):rlsReport(s,rlsV)+rlsFind(s))+
     '<div class="hxt-ft two"><button class="hxt-btn" onclick="rlsShare(rlsV)">Share</button>'+(rlsAll().length>1?'<button class="hxt-btn gh" onclick="rlsC=null;hxtGo(\'simc\')">Compare</button>':'')+'<button class="hxt-tx" onclick="rlsAsk()">Delete</button></div>';
 }
 function rlsAsk(){ var d=document.createElement('div'); d.className='hxt-ask'; d.setAttribute('role','dialog'); d.setAttribute('aria-label','Delete simulation'); d.innerHTML='<div><b class="hxt-w">Delete this one?</b><p>Its time and station records will be deleted.</p><button class="hxt-btn" onclick="this.parentNode.parentNode.remove()">Keep it</button><button class="hxt-btn gh" onclick="HF.undone(rlsV);hxtGo(\'sim\')">Delete</button></div>'; $('hxt').appendChild(d); }
@@ -742,9 +743,12 @@ function rlsCmpHTML(){
   function sel(i){ return '<label><span>'+(i?'With':'Compare')+'</span><select aria-label="'+(i?'Second':'First')+' simulation" onchange="rlsC['+i+']=this.value;hxtGo(\'simc\')">'+A.map(function(o){ return '<option value="'+o.k+'"'+(o.k===rlsC[i]?' selected':'')+(o.k===rlsC[1-i]?' disabled':'')+'>'+ramNice(String(o.s.date).slice(0,10))+' · '+RLS_T[o.s.sim]+' · '+hxtClk(o.s.sec)+'</option>'; }).join('')+'</select></label>'; }
   var same=p.a===1&&p.b===1&&a.lp.length===b.lp.length&&p.n===a.lp.length, df=same?b.sec-a.sec:p.B-p.A, N=[]; if(p.a>1||p.b>1) N.push('The half is counted twice, so this is only an estimate.'); if(a.cat!==b.cat) N.push('The categories differ, so weights and distances are not the same.'); if(p.L.some(function(l){ return l.d===null; })) N.push('A dash (–) means the station is missing from one of them, or the machine is different. It is not counted in the total.');
   function c(v){ return v===null?'–':hxtClk(v); }
+  /* the faster side is lit and carries the gap; the bar leans towards it */
+  var mx=p.L.reduce(function(m,l){ return Math.max(m,Math.abs(l.d||0)); },same?Math.abs(rlsSum(b.tr)-rlsSum(a.tr)):1)||1;
+  function vs(n,x,y,d,t){ var w=d===null||t?0:Math.round(Math.abs(d)/mx*50); return '<div class="'+(t?'tt ':'')+(d?d<0?'r':'l':'')+'"><span>'+c(x)+(d>0?'<em>−'+hxtClk(d)+'</em>':'')+'</span><b>'+hesc(n)+(w?'<i><u style="width:'+w+'%"></u></i>':t?'':'<i></i>')+'</b><span>'+c(y)+(d<0?'<em>−'+hxtClk(-d)+'</em>':'')+'</span></div>'; }
   return rlsTop('Compare','sim')+'<div class="rls-s">'+sel(0)+sel(1)+'</div><section class="hxt-bx rlp"><h2>'+(p.n?df<0?hxtClk(-df)+' faster':df>0?hxtClk(df)+' slower':'Same time':'Nothing in common')+'</h2>'+N.map(function(t){ return '<p>'+t+'</p>'; }).join('')+
-    '<table><thead><tr><th scope="col">Station</th><th scope="col">'+ramNice(String(a.date).slice(0,10))+(p.a>1?' ×2':'')+'</th><th scope="col">'+ramNice(String(b.date).slice(0,10))+(p.b>1?' ×2':'')+'</th><th scope="col">Diff</th></tr></thead><tbody>'+p.L.map(function(l){ return rlsRow(hesc(rlpN(l.s)),c(l.a),c(l.b),l.d); }).join('')+
-    '</tbody><tfoot>'+(same?rlsRow('Transitions',hxtClk(rlsSum(a.tr)),hxtClk(rlsSum(b.tr)),rlsSum(b.tr)-rlsSum(a.tr))+rlsRow('Total',hxtClk(a.sec),hxtClk(b.sec),b.sec-a.sec):p.n?rlsRow('Stations',c(p.A),c(p.B),p.B-p.A):'')+'</tfoot></table></section>';
+    '<div class="rls-vs"><div class="hd"><b>'+ramNice(String(a.date).slice(0,10))+(p.a>1?' ×2':'')+'</b><b>'+ramNice(String(b.date).slice(0,10))+(p.b>1?' ×2':'')+'</b></div>'+p.L.map(function(l){ return vs(rlpN(l.s),l.a,l.b,l.d); }).join('')+
+    (same?vs('Transitions',rlsSum(a.tr),rlsSum(b.tr),rlsSum(b.tr)-rlsSum(a.tr))+vs('Total',a.sec,b.sec,b.sec-a.sec,1):p.n?vs('Stations',p.A,p.B,p.B-p.A,1):'')+'</div></section>';
 }
 function rlsShare(k){
   var s=HF.data.sessions[k]; if(!s||!s.lp) return; var pb=rlsIsPB({k:k,s:s})&&!!rlsBest(s,k), t=RLS_T[s.sim];
@@ -754,6 +758,68 @@ function rlsShare(k){
 /* the way in, on the Race page */
 function rlsCard(){ var A=rlsAll(), f=A.filter(function(o){ return o.s.sim==='full'; }), b=f.length?rlsBest(f[0].s):null;
   return '<button class="rls-c" onclick="hxtGo(\'sim\')" style="background-image:url(\''+hxtImg('m-bthr')+'\')"><span class="hxt-k">'+(A.length?A.length+(A.length===1?' simulation':' simulations')+(b?' · PB '+hxtClk(b.s.sec):''):'Any day, as often as you like')+'</span><b class="hxt-w">Race<br>Simulation</b><span>Full, Half or the stations you choose, with every station timed.</span></button>'; }
+
+/* ── a race plan (31 Dec 2026) ──
+   A target for every station, to race against. It starts from the member's own times where there are any and
+   from our estimate where there are none, and says which. rlD().tp = {c:'L2M', t:{run:292,…}, tr:135} */
+var RLT_TR=15;
+function rltpFull(cat){ return rlsAll().filter(function(o){ return o.s.sim==='full' && o.s.cat===cat && o.s.lp.length===10; }); }
+function rltpEst(m){ return Math.round((m.s==='spp'?RL_YARD.spp:rlSecs(m))/5)*5; }
+/* the best time at each station over every full simulation, on the machine in use now */
+function rltpSplits(cat){
+  var F=rltpFull(cat), o={n:F.length,t:{},tr:0,sum:0,all:true}; if(!F.length) return null;
+  rlsMoves('full').forEach(function(m){ var k=m.from||m.s, v=[]; F.forEach(function(f){ f.s.lp.forEach(function(l){ if(l[0]===k && l[2]===m.s) v.push(l[1]); }); }); if(v.length) o.t[k]=Math.min.apply(0,v); else o.all=false; });
+  o.tr=Math.min.apply(0,F.map(function(f){ return rlsSum(f.s.tr); })); for(var k in o.t) o.sum+=o.t[k]; o.sum+=o.tr; return o;
+}
+function rltpFrom(w){
+  var c=rlLv()+rlG(), M=rlsMoves('full'), B=w==='est'?null:w==='best'?rltpSplits(c):null, t={}, own=0, p;
+  if(w==='pb'){ p=rltpFull(c).sort(function(a,b){ return a.s.sec-b.s.sec; })[0]; if(p){ B={t:{},tr:rlsSum(p.s.tr)}; p.s.lp.forEach(function(l){ if(M.some(function(m){ return (m.from||m.s)===l[0] && m.s===l[2]; })) B.t[l[0]]=l[1]; }); } }
+  M.forEach(function(m){ var k=m.from||m.s; if(B&&B.t[k]){ t[k]=B.t[k]; own++; } else t[k]=rltpEst(m); });
+  return {c:c,t:t,tr:B?B.tr:RLT_TR*9,own:own,w:B?w:'est'};
+}
+function rltpPlan(){ var p=rlD().tp; return p && p.t && p.c===rlLv()+rlG() && rlRace().every(function(x){ return p.t[x[0]]>0; }) ? p : rltpFrom('pb'); }
+function rltpSum(p){ return rlRace().reduce(function(a,x){ return a+p.t[x[0]]; },p.tr); }
+function rltpKeep(p){ rlD().tp=p; HF.save(); var g=$('hxt').querySelector('.hxt-pg'), y=g?g.scrollTop:0, a=document.activeElement&&document.activeElement.getAttribute('data-k'); hxtGo('simp'); g=$('hxt').querySelector('.hxt-pg'); if(g) g.scrollTop=y; if(a && (a=$('hxt').querySelector('[data-k="'+a+'"]'))) a.focus({preventScroll:true}); }
+function rltpAdd(k,d){ var p=JSON.parse(JSON.stringify(rltpPlan())); if(k==='tr') p.tr=Math.max(0,Math.min(1800,p.tr+d)); else p.t[k]=Math.max(10,Math.min(3600,p.t[k]+d)); p.w='own'; rltpKeep(p); }
+/* move the whole time: every station takes its share, and the sum comes out exact */
+function rltpTotal(d){
+  var p=JSON.parse(JSON.stringify(rltpPlan())), K=rlRace().map(function(x){ return x[0]; }), was=rltpSum(p), to=Math.max(900,Math.min(9000,Math.round((was+d)/30)*30)), st=was-p.tr, left=to-was, big=K[0];
+  K.forEach(function(k){ var q=Math.round((to-was)*p.t[k]/st); p.t[k]+=q; left-=q; if(p.t[k]>p.t[big]) big=k; }); p.t[big]+=left; p.w='own'; rltpKeep(p);
+}
+function rltpRef(){ var p=rltpPlan(), t=[], K=rlRace(); K.forEach(function(x,i){ if(i) t.push(Math.floor(p.tr*i/9)-Math.floor(p.tr*(i-1)/9)); t.push(p.t[x[0]]); }); return {t:t,pb:1,plan:1}; }
+function rltpGo(){ rlD().tp=rltpPlan(); rlD().gh=2; rlsD().k='full'; HF.save(); rlsGo(); }
+function rltpHTML(){
+  var p=rltpPlan(), c=rlLv()+rlG(), F=rltpFull(c), B=rltpSplits(c), sum=rltpSum(p), pb=F.length?Math.min.apply(0,F.map(function(f){ return f.s.sec; })):0, src=[['pb','Your PB'],['best','Best splits'],['est','Estimate']];
+  function st(k,v,n,sub){ return '<li><div><b>'+n+'</b><small>'+sub+'</small></div><button data-k="'+k+'-" aria-label="'+n+', 5 seconds less" onclick="rltpAdd(\''+k+'\',-5)">−</button><strong>'+hxtClk(v)+'</strong><button data-k="'+k+'+" aria-label="'+n+', 5 seconds more" onclick="rltpAdd(\''+k+'\',5)">+</button></li>'; }
+  return rlsTop('Race Plan','sim')+'<p class="rls-p">Choose your finish time, adjust any station, then race against it.</p>'+
+    '<div class="rlt-tp"><i class="hxt-k">Target finish · '+rlsCat(c)+'</i><div><button data-k="all-" aria-label="30 seconds faster" onclick="rltpTotal(-30)">−</button><b class="hxt-w" aria-live="polite">'+hxtClk(sum)+'</b><button data-k="all+" aria-label="30 seconds slower" onclick="rltpTotal(30)">+</button></div>'+
+    '<p>'+(pb?(sum<pb?hxtClk(pb-sum)+' faster than your PB of '+hxtClk(pb):sum>pb?hxtClk(sum-pb)+' slower than your PB of '+hxtClk(pb):'The same as your PB'):'Stations '+hxtClk(sum-p.tr)+' · Transitions '+hxtClk(p.tr))+'</p></div>'+
+    (F.length?'<div class="hxt-lv" role="group" aria-label="Start from">'+src.map(function(x){ return '<button aria-pressed="'+(p.w===x[0])+'" onclick="rltpKeep(rltpFrom(\''+x[0]+'\'))">'+x[1]+'</button>'; }).join('')+'</div>':'')+
+    (p.own<10&&p.w!=='own'||!F.length?'<p class="rls-n">'+(p.own&&F.length?'Stations you have not recorded on this machine use':'These times start from')+' our own estimate for your category, not other racers’ results.</p>':'')+
+    '<ul class="rlt-tl">'+rlsMoves('full').map(function(m){ var k=m.from||m.s, b=B&&B.t[k]; return st(k,p.t[k],hesc(rlpN(k)),hesc([m.from?hxtSt(m.s).n+' '+m.amt:m.amt,m.load].filter(Boolean).join(' · '))+(b?' <span>· Best '+hxtClk(b)+'</span>':'')); }).join('')+st('tr',p.tr,'Transitions','All nine together'+(B?' <span>· Best '+hxtClk(B.tr)+'</span>':''))+'</ul>'+
+    '<div class="hxt-ft"><button class="hxt-btn" onclick="rltpGo()">Race this plan</button></div>';
+}
+/* what the clock runs against. The plan is only for a full race */
+function rlsVs(k){ rlD().gh=k; HF.save(); rlsRe(); }
+function rlsVsHTML(x,b){
+  var full=x.sim==='full', g=rlD().gh, on=g===0||(!b&&g!==2)?0:g===2&&full?2:b?1:0;
+  if(!full && !b) return '';
+  return '<section class="rls-v"><h2>Race against</h2><div class="hxt-lv'+(b&&full?'':' two')+'" role="group" aria-label="Race against">'+[[0,'No target']].concat(b?[[1,'Your PB']]:[],full?[[2,'Your plan']]:[]).map(function(q){ return '<button aria-pressed="'+(q[0]===on)+'" onclick="rlsVs('+q[0]+')">'+q[1]+'</button>'; }).join('')+'</div>'+
+    '<p>'+(on===2?hxtClk(rltpSum(rltpPlan()))+'. You see how far ahead or behind you are at every station.':on===1?hxtClk(b.s.sec)+' on '+ramNice(String(b.s.date).slice(0,10))+'. You see how far ahead or behind you are at every station.':'The clock runs on its own.')+'</p>'+
+    (full?'<button class="rls-e" onclick="hxtGo(\'simp\')">'+(rlD().tp?'Edit race plan':'Make a race plan')+hxtIc('back')+'</button>':'')+'</section>';
+}
+/* where the time is: this attempt against the member's own best split at each station */
+function rlsFind(s){
+  if(s.sim!=='full') return ''; var F=rltpFull(s.cat), T={}, G=[], tr, sum=0, mx; if(F.length<2) return '';
+  s.lp.forEach(function(l){ var v=F.reduce(function(a,f){ var q=f.s.lp.filter(function(o){ return o[0]===l[0]&&o[2]===l[2]; })[0]; return q?Math.min(a,q[1]):a; },l[1]); T[l[0]]=v; sum+=v; if(l[1]>v) G.push([rlpN(l[0]),l[1]-v]); });
+  tr=Math.min(rlsSum(s.tr),Math.min.apply(0,F.map(function(f){ return rlsSum(f.s.tr); }))); sum+=tr; if(rlsSum(s.tr)>tr) G.push(['Transitions',rlsSum(s.tr)-tr]);
+  if(!G.length) return '<section class="hxt-bx rlp rls-w"><h2>Where to find time</h2><p>Every station was your best yet. Make a race plan to set the next target.</p></section>';
+  G.sort(function(a,b){ return b[1]-a[1]; }); mx=G[0][1];
+  return '<section class="hxt-bx rlp rls-w"><h2>Where to find time</h2><p>Your best split at every station adds up to <b>'+hxtClk(sum)+'</b>, '+hxtClk(s.sec-sum)+' faster than this one.</p><ul class="rls-g">'+G.slice(0,3).map(function(g){ return '<li><span>'+hesc(g[0])+'</span><i><u style="width:'+Math.max(4,Math.round(g[1]/mx*100))+'%"></u></i><em>'+hxtClk(g[1])+'</em></li>'; }).join('')+'</ul></section>';
+}
+/* every split in order, with the race clock beside it */
+function rlsSplitHTML(s){ var c=0; return '<section class="hxt-bx rlp rls-sp"><h2>Splits</h2><ol><li class="hd" aria-hidden="true"><b></b><span>Station</span><span>Time</span><span>Clock</span></li>'+s.lp.map(function(l,i){ var t=i?s.tr[i-1]||0:0, o=i?'<li class="tr"><b></b><span>Transition</span><span>'+hxtClk(t)+'</span><span>'+hxtClk(c+=t)+'</span></li>':''; c+=l[1]; return o+'<li><b>'+(i+1)+'</b><span>'+hesc(rlpN(l[0]))+'</span><span>'+hxtClk(l[1])+'</span><span>'+hxtClk(c)+'</span></li>'; }).join('')+'</ol></section>'; }
+var rlsT='st';
 
 /* ── the Library (31 Dec 2026) ──
    Workouts to pick from on any day: before week 1, after the race, or for one weak station. They are the
@@ -973,7 +1039,7 @@ function rltAboutHTML(){
     '<p class="rl-src">A HITFAT training program, not an official REDLINE Fitness Games product.'+rlLogoNote()+'</p><div class="hxt-ft"><button class="hxt-btn" onclick="hxtGo(\''+(mem?'today':'join')+'\')">'+(mem?'Go to today':'Start Redline Prep')+'</button></div>';
 }
 
-HXT_KINDS.rl={slim:1,en:1,cue:RL_CUE,vid:RL_V,today:rltTodayHTML,pages:{about:rltAboutHTML,team:rltTeamHTML,lib:rlbHTML,sim:rlsHTML,simr:rlsOneHTML,simc:rlsCmpHTML},share:rltShare,after:rltAfter,id:RL_ID,cls:'rl',dir:'rl',pic:RL_PIC,name:'Redline Prep',short:'REDLINE',color:'#0A0A0B',live:function(){ return RL_LIVE||rlGuest(); },
+HXT_KINDS.rl={slim:1,en:1,cue:RL_CUE,vid:RL_V,today:rltTodayHTML,pages:{about:rltAboutHTML,team:rltTeamHTML,lib:rlbHTML,sim:rlsHTML,simr:rlsOneHTML,simp:rltpHTML,simc:rlsCmpHTML},share:rltShare,after:rltAfter,id:RL_ID,cls:'rl',dir:'rl',pic:RL_PIC,name:'Redline Prep',short:'REDLINE',color:'#0A0A0B',live:function(){ return RL_LIVE||rlGuest(); },
   d:rlD,weeks:rlWeeks,lvN:rlLvN,race0:function(){ return RL_DAYS[rlLv()]; },sync:function(){},join:rlJoinHTML,plan:rlPlanHTML,wk:rlWkHTML,first:rlFirst,old:function(x){ return x.lib?rlbLast(x):null; },extra:function(r){ return r.x.sim?rlsKeep(r):r.x.lib?{lib:r.x.lib,cat:rlLv()+rlG()}:rlpKeep(r); },done:function(r){ return r.x.sim?rlsReport(Object.assign(rlsKeep(r),{sec:r.t}),r.x.key):rlpHTML(r.x,rlpKeep(r)); },tick:rlpTick,
   tabs:[['today','Today'],['plan','Plan'],['race','Race'],['team','Team','crew']],lead:'Five days a week. If you only have three, choose Monday, Tuesday and Friday.',
   home:'m-finish',raceCue:'The first kilometre will feel easy. Control your pace. The real race starts at the sled.',
