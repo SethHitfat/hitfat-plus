@@ -28,11 +28,12 @@
    "anggaran". Ramadhan's dates are the estimate in score2.js (SC_RAMADAN).
 
    Not here yet: Bara's push reminders (plus-push), the share
-   card, a 30-day menu, its own videos and photos. On sale since 29 Dec 2026
-   (RAM_LIVE): everyone sees it for sale, whoever paid has it, and the listed
-   accounts have it as if bought, with the demo buttons. ES5. */
+   card, a 30-day menu, its own videos and photos. Sold on
+   app.hitfat.io/ramadhan since 29 Dec 2026. Inside the app it is hidden again
+   (RAM_LIVE=false, 31 Dec 2026, Seth): whoever paid has it, the listed accounts
+   have it as if bought, with the demo buttons, and nobody else sees it. ES5. */
 
-var RAM_LIVE=true, RAM_TESTERS=['sethnasser1991@gmail.com','hitfat91@gmail.com'];
+var RAM_LIVE=false, RAM_TESTERS=['sethnasser1991@gmail.com','hitfat91@gmail.com'];
 var RAM_FIRST='2027-02-08', RAM_PREP=14, RAM_EARLY=49, RAM_DAYS=30, RAM_SYAWAL=30, RAM_STEPS=6000;
 /* bought once, kept for good (Seth, 30 Dec 2026: "bayar sekali je, lifetime"): the program runs again every
    Ramadhan, from its Early Start. The dates are SC_RAMADAN's: add the next years there before 2029 is over */
