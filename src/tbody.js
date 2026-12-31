@@ -6081,7 +6081,7 @@ print("\n── REDLINE PREP (preview) ──");
       ok("the ergs are written as the organiser writes them", !/(Ski|Row|Bike)Erg/.test(rlIntroHTML()+rlRaceHTML()+rlBoard(rlWeeks()[5].days[4].B)+['ski','row','bike'].map(rlpN).join()+rlbHTML()+rlsHTML()));
       var N=hxtNow, R=P.race; HF.data.sessions={}; P.race='2027-05-28'; hxtNow=function(){ return '2027-06-02'; };
       var h=rltTodayHTML(), p=rlPlanHTML(), t=rltTeamHTML(); ok("after the race: a way on, not a dead end", /Race done/.test(h) && /rlbOpen\(\)/.test(h) && /Pick next race/.test(h) && !/undefined|NaN/.test(h+p+t));
-      ok("...the plan and the coach know it is over", !/Your phase|>Today</.test(p) && /sudah tamat/.test(p) && /After the race/.test(t));
+      ok("...the plan and the coach know it is over", !/Your phase|>Today</.test(p) && /This plan is finished/.test(p) && /After the race/.test(t));
       hxtNow=function(){ return '2027-05-28'; }; ok("...but not on the day itself", !/rlt-ov/.test(rltTodayHTML()) && /Your phase/.test(rlPlanHTML())); hxtNow=N; P.race=R;
     })();
     /* the Library */
@@ -6123,7 +6123,7 @@ print("\n── REDLINE PREP (preview) ──");
     ok("Half Race is half of the Full Race at the same loads, in all six categories; every weak station has a day next week", !bad.length, bad.join(' | '));
     P.lv='L2'; P.g='M';
     function run(w,f){ var x=hxtDay(w,4), S=hxtSteps(x.txt).filter(function(s){ return s.k==='st'; }); hxtRes={x:x,t:0,st:[],rds:[],laps:S.length,old:null,lap:S.map(function(s,i){ var t=f(s.m.from||s.m.s,i); return [s.m.s,t,s.m.name]; })}; hxtRes.t=hxtRes.lap.reduce(function(a,l){ return a+l[1]; },0); }
-    run(3,function(s){ return s==='push'||s==='pull'?50:s==='ski'?300:100; }); h=hxtDoneHTML(); ok("the report is on the finish screen, before saving", h.indexOf('Race report')>0 && h.indexOf('anggaran HITFAT')>0 && h.indexOf('vs Full Race')<0);
+    run(3,function(s){ return s==='push'||s==='pull'?50:s==='ski'?300:100; }); h=hxtDoneHTML(); ok("the report is on the finish screen, before saving", h.indexOf('Race report')>0 && h.indexOf('HITFAT’s estimates')>0 && h.indexOf('vs Full Race')<0);
     hxtSave(0); r=HF.data.sessions[k4]; ok("ten stations kept, the two sleds as one, with the category", r.lp.length===10 && r.cat==='L2M' && r.lp[5][0]==='spp' && r.lp[5][1]===100 && r.sec===1200 && r.name==='REDLINE · Half Race', JSON.stringify(r));
     r=rlpRead(3,r); ok("the slow Ski Erg is the first thing to work on", r.fix[0].s==='ski' && r.fix.length===3 && r.best.length===3 && !r.self);
     run(5,function(s){ return s==='ski'?500:s==='row'?260:s==='bthr'?290:200; }); hxtSave(0); r=rlpRead(5,HF.data.sessions[k6]);
@@ -6135,7 +6135,7 @@ print("\n── REDLINE PREP (preview) ──");
     ok("racing yourself: level until the station's time is used up, then behind", rlpGap(R,199).g===0 && rlpGap(R,212).g===12 && rlpGap(R,0).q===200);
     R.laps=[['run',180,'Run']]; R.i=1; ok("...a fast kilometre is 20 s ahead, and stays so", rlpGap(R,10).g===-20 && rlpGap(R,630).g===10);
     ok("...the switch is on the Full Race only, and turns off", rlpCard(x).indexOf('aria-checked="true"')>0 && rlpCard(hxtDay(3,4))==='' && (hxtSel=x,rlpGhost(),rlpCard(x).indexOf('aria-checked="false"')>0));
-    HF.data.sessions={}; ok("no Half Race: it says so, no switch", rlpCard(x).indexOf('Rekod Half Race')>0 && rlpCard(x).indexOf('<button')<0);
+    HF.data.sessions={}; ok("no Half Race: it says so, no switch", rlpCard(x).indexOf('Record the week 4 Half Race')>0 && rlpCard(x).indexOf('<button')<0);
     run(0,function(){ return 60; }); ok("an ordinary session keeps no race laps", JSON.stringify(rlpKeep(hxtRes))==='{}'); hxtRes=null; delete P.gh; hxtK=sv;
   })();
   ok("REDLINE: every station but the run and the seated sled pull has a clip", rlRace().filter(function(r){ return !rlClips(r[0]).length; }).map(function(r){ return r[0]; }).join()==='run,spull', rlRace().map(function(r){ return r[0]+rlClips(r[0]).length; }).join());
@@ -6654,6 +6654,26 @@ print("\nBARU MASUK GYM (gym8.js)");
   ok("every move: steps, what to avoid, muscles", Object.keys(GYM.E).every(function(i){ var e=GYM.E[i]; return e[0] && e[1].length>=2 && e[2] && GYM.MU[i][0].every(function(m){ return GYM.M[m]; }) && GYM.MU[i][1].every(function(m){ return GYM.M[m]; }); }));
   var all=HF.data; HF.apply({gym8:{wk:3,log:{'leg-press':{kg:40,reps:12}},done:{'1A':'x'}}}); ok("kept by HF.apply (a reload, another phone)", HF.data.gym8.wk===3 && HF.data.gym8.log['leg-press'].kg===40); HF.data=all;
   HF.email=keep; HF.data.gym8=kd||{};
+})();
+
+/* ── Redline Prep is in English, every word of it (the user, 31 Dec 2026); the HYROX Race Team stays in Malay ── */
+(function(){
+  var P=HF.data.prefs, kp=P.rl, ks=HF.data.sessions, sv=hxtK, hs=hxtSel, MS=/\b(anda|yang|dan|untuk|dengan|tidak|sudah|belum|dahulu|pada|sahaja|minggu|hari|masa|berat|rehat|tarik|tolak|lari|badan|bahu|lutut|pinggul|jangan|stesen|sesi|rentak|langkah|seterusnya|siap|daripada|tahniah|syabas|semua|jika|kali)\b/i;
+  function txt(h){ return String(h).replace(/<[^>]*>/g,' '); }
+  function bad(n,h){ var m=MS.exec(txt(h)); return m?n+': …'+txt(h).slice(Math.max(0,m.index-30),m.index+40):''; }
+  hxtK=HXT_KINDS.rl; HF.data.sessions={}; P.rl={race:'2027-05-28',lv:'L2',g:'M',seen:1};
+  var out=[], mv={}, no=[];
+  ['L1','L2','L3'].forEach(function(l){ P.rl.lv=l; rlWeeks().forEach(function(w,i){ w.days.forEach(function(d,j){ d.B.forEach(function(b){ b.mv.forEach(function(m){ mv[m.s]=1; }); }); out.push(bad('W'+(i+1)+'D'+(j+1),d.notes)); }); }); });
+  rlRace().forEach(function(r){ mv[r[0]]=1; }); Object.keys(RL_ALT).forEach(function(k){ RL_ALT[k].forEach(function(a){ mv[a[0]]=1; }); });
+  Object.keys(mv).forEach(function(k){ if(bad(k,hxtCue(k).join(' ')) || hxtCue(k)===HXT_BOARD.cue) no.push(k); });
+  ok("Redline: the coach's cues are in English for every move it uses", no.length===0 && Object.keys(mv).length>20, no.join());
+  hxtTmp={race:P.rl.race}; out.push(bad('join',rlJoinHTML())); hxtTmp=null;
+  RL_INTRO.forEach(function(x,i){ out.push(bad('intro'+i,x.join(' '))); });
+  hxtSel=hxtDay(5,4); [['today',rltTodayHTML],['over',rltOverHTML],['plan',rlPlanHTML],['race',rlRaceHTML],['team',rltTeamHTML],['about',rltAboutHTML],['library',rlbHTML],['simulation',rlsHTML],['workout',function(){ hxtSel=hxtDay(5,4); return rlWkHTML(); }],['none',hxtTodayNone],['none2',function(){ return hxtTodayNone(1); }]].forEach(function(p){ out.push(bad(p[0],p[1]())); });
+  out.push(bad('words',[RL_NOTE.join(' '),RL_NOTE_END,JSON.stringify(RL_PH),JSON.stringify(RL_VN),JSON.stringify(HXT_KINDS.rl.bl),hxtK.lead,hxtK.raceCue,RLB.map(function(e){ return e[6]; }).join(' ')].join(' ')));
+  out=out.filter(Boolean); ok("...and so is every page of it", out.length===0, out.slice(0,3).join(' | '));
+  hxtK=HXT_KINDS.hx; ok("...while the HYROX Race Team's stay in Malay", hxtCue('push')===HXT_X.push.cue && /Pinggul/.test(hxtCue('push')[0]) && hxtSay('a','b')==='a');
+  P.rl=kp; HF.data.sessions=ks; hxtK=sv; hxtSel=hs;
 })();
 
 print("\n"+pass+" passed, "+fail+" failed");

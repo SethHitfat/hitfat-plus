@@ -71,6 +71,9 @@ var HXT_X={}; HXT_ST.forEach(function(x){ HXT_X[x[0]]={k:x[0],n:x[2],img:x[3],v:
 var HXT_BOARD={k:'board',n:'',img:'room',v:'',cue:['Ikut papan putih coach.','Teknik dahulu, kelajuan kemudian.']};
 function hxtStation(t){ for(var i=0;i<HXT_ST.length;i++) if(HXT_ST[i][1].test(t)) return HXT_X[HXT_ST[i][0]]; return null; }
 function hxtSt(k){ return HXT_X[k]||HXT_BOARD; }
+/* a program in English (Redline Prep, .en) says these in English; the Race Team stays in Malay */
+function hxtSay(ms,en){ return hxtK.en?en:ms; }
+function hxtCue(k){ return hxtK.cue&&hxtK.cue[k]||hxtSt(k).cue; }
 
 /* ── the whiteboard, read ──
    → [{k:'rounds'|'amrap'|'every', n, rest, mins, every, mv:[{s, name, amt, load, by:[per round]}]}] */
@@ -207,7 +210,7 @@ function hxtOpenAs(k,sc){
   if(!hxtAs(k,hxtOn)) return;
   if(hxtRun) return;
   hxtK=HXT_KINDS[k]; hxtSel=hxtTmp=hxtRes=null; hxtEl().setAttribute('aria-label',hxtK.short+' '+hxtK.name);
-  hxtEl().className=(hxtK.cls+' on').trim(); document.documentElement.classList.add('hxt-on');
+  hxtEl().className=(hxtK.cls+' on').trim(); if(hxtK.en) hxtEl().setAttribute('data-noi18n',''); else hxtEl().removeAttribute('data-noi18n'); document.documentElement.classList.add('hxt-on');
   try{ document.querySelector('meta[name="theme-color"]').setAttribute('content','#0A0A0B'); }catch(e){}
   hxtGo(sc||(hxtD().race?'today':hxtK.first?hxtK.first():'join')); hxtAskBack();
 }
@@ -264,7 +267,7 @@ function hxtTodayHTML(){
   return h+hxtBub(hxtBl(w.block));
 }
 function hxtShort(m){ return ({ski:'Ski',push:'Sled push',pull:'Sled pull',bbj:'Broad jump',farmer:'Farmer',bag:'Sandbag',wall:'Wall balls',kbs:'Swing',bdl:'Deadlift',lunge:'Lunge',run:'Run',row:'Row',bike:'Bike'})[m.s]||hxtSt(m.s).n||m.name; }
-function hxtTodayNone(past){ return '<div class="hxt-none"><h2 class="hxt-w">'+(past?'Race done':hxtK.name)+'</h2><p>'+(past?'Tahniah. Ambil rehat, kemudian pilih race seterusnya.':'Pilih tahap dan tarikh race anda dahulu.')+'</p><button class="hxt-btn" onclick="hxtGo(\'join\')">'+(past?'Pick next race':'Start')+'</button></div>'; }
+function hxtTodayNone(past){ return '<div class="hxt-none"><h2 class="hxt-w">'+(past?'Race done':hxtK.name)+'</h2><p>'+(past?hxtSay('Tahniah. Ambil rehat, kemudian pilih race seterusnya.','Congratulations. Rest up, then pick your next race.'):hxtSay('Pilih tahap dan tarikh race anda dahulu.','Choose your level and race date first.'))+'</p><button class="hxt-btn" onclick="hxtGo(\'join\')">'+(past?'Pick next race':'Start')+'</button></div>'; }
 function hxtCard(c){ return '<div class="hxt-card '+(c.cls||'')+'"'+(c.go?' onclick="'+c.go+'" role="button" tabindex="0"':'')+' style="background-image:url(\''+hxtImg(c.img)+'\')"><div class="hxt-tags"><span class="y">'+c.tag+'</span>'+(c.tag2?'<span>'+hesc(c.tag2)+'</span>':'')+'</div><div class="hxt-ct"><b class="hxt-w">'+c.t+'</b><div><span>'+hesc(c.m)+'</span>'+(c.go?'<i class="hxt-go">'+hxtIc(c.ok?'check':'play')+'</i>':'')+'</div></div></div>'; }
 function hxtBub(t,cls){ return t?'<div class="hxt-bub '+(cls||'')+'"><i style="background-image:url(\'/img/p/ram/coach-m.jpg\')"></i><p><b>Coach Seth</b>'+hesc(t)+'</p></div>':''; }
 
@@ -332,7 +335,7 @@ function hxtResume(){
 function hxtAskBack(){
   var o=hxtKept(hxtK.cls||'hx'), S, n, i, d; if(!o) return; S=hxtSteps(o.x.txt); n=S.filter(function(q){ return q.k!=='rest'; }).length; i=S.slice(0,o.i+1).filter(function(q){ return q.k!=='rest'; }).length;
   d=document.createElement('div'); d.className='hxt-ask'; d.setAttribute('role','dialog'); d.setAttribute('aria-label','Resume workout');
-  d.innerHTML='<div><b class="hxt-w">'+(o.i>=o.n?'Save your workout?':'Resume workout?')+'</b><p>'+hesc(o.x.t)+(o.i>=o.n?' sudah selesai, '+hxtClk(Math.floor(o.el))+', tetapi belum disimpan.':', bahagian '+Math.max(1,i)+' daripada '+n+'. '+(hxtOn1(o)?'Jam terus berjalan semasa app ditutup.':'Jam berhenti di '+hxtClk(Math.floor(o.el))+'.'))+'</p><button class="hxt-btn" onclick="this.parentNode.parentNode.remove();hxtResume()">'+(o.i>=o.n?'See result':'Resume')+'</button><button class="hxt-btn gh" onclick="this.parentNode.parentNode.remove();hxtDrop()">Delete it</button></div>';
+  d.innerHTML='<div><b class="hxt-w">'+(o.i>=o.n?'Save your workout?':'Resume workout?')+'</b><p>'+hesc(o.x.t)+(o.i>=o.n?hxtSay(' sudah selesai, ',' is finished, ')+hxtClk(Math.floor(o.el))+hxtSay(', tetapi belum disimpan.',', but not saved yet.'):hxtSay(', bahagian ',', part ')+Math.max(1,i)+hxtSay(' daripada ',' of ')+n+'. '+(hxtOn1(o)?hxtSay('Jam terus berjalan semasa app ditutup.','The clock kept running while the app was closed.'):hxtSay('Jam berhenti di ','The clock stopped at ')+hxtClk(Math.floor(o.el))+'.'))+'</p><button class="hxt-btn" onclick="this.parentNode.parentNode.remove();hxtResume()">'+(o.i>=o.n?'See result':'Resume')+'</button><button class="hxt-btn gh" onclick="this.parentNode.parentNode.remove();hxtDrop()">Delete it</button></div>';
   hxtEl().appendChild(d);
 }
 if(typeof document!=='undefined' && document.addEventListener) document.addEventListener('visibilitychange',function(){ if(!hxtRun) return; if(document.hidden) hxtKeep(); else { hxtWake(); hxtTick(); } });
@@ -371,15 +374,15 @@ function hxtStep(at){
   if(s.k==='rest'){
     n=R.S[R.i+1]; if(n) hxtShow(n.m?n.m.s:n.mv[0].s);
     s.left=s.every?Math.max(0,s.every-(R.s0-R.ev)/1000):s.sec;
-    h='<i class="hxt-k">Rest</i><h1 class="hxt-w" id="hxt-rest">'+(s.left?hxtClk(s.left):'Rest')+'</h1><p class="hxt-am">'+(s.left?'Tarik nafas. Seterusnya:':'Ambil masa anda. Seterusnya:')+' <b>'+hesc(hxtNxt(R.i))+'</b></p><button class="hxt-btn gh" onclick="hxtNext()">'+(s.left?'Skip rest':'I\'m ready')+'</button>';
+    h='<i class="hxt-k">Rest</i><h1 class="hxt-w" id="hxt-rest">'+(s.left?hxtClk(s.left):'Rest')+'</h1><p class="hxt-am">'+(s.left?hxtSay('Tarik nafas. Seterusnya:','Breathe. Next:'):hxtSay('Ambil masa anda. Seterusnya:','Take your time. Next:'))+' <b>'+hesc(hxtNxt(R.i))+'</b></p><button class="hxt-btn gh" onclick="hxtNext()">'+(s.left?'Skip rest':'I\'m ready')+'</button>';
     if(s.every && !s.left){ hxtNext(1); return; }
-    if(s.tr) h='<i class="hxt-k">Transition</i><h1 class="hxt-w tr" id="hxt-lap">0:00</h1><p class="hxt-am">Seterusnya: <b>'+hesc(hxtNxt(R.i))+'</b></p><button class="hxt-btn" onclick="hxtNext()">Start Next</button>';
+    if(s.tr) h='<i class="hxt-k">Transition</i><h1 class="hxt-w tr" id="hxt-lap">0:00</h1><p class="hxt-am">'+hxtSay('Seterusnya','Next')+': <b>'+hesc(hxtNxt(R.i))+'</b></p><button class="hxt-btn" onclick="hxtNext()">Start Next</button>';
   } else if(s.k==='amrap'){
     hxtShow(s.mv[0].s);
     h='<div class="hxt-ah"><div><i class="hxt-k">Time left</i><h1 class="hxt-w" id="hxt-rest">'+hxtClk(s.sec)+'</h1></div><div><i class="hxt-k">Rounds</i><h1 class="hxt-w y" id="hxt-rd">0</h1></div></div><div class="hxt-al">'+
       s.mv.map(function(m,j){ return '<button onclick="hxtShow(\''+m.s+'\')"><b>'+hesc(m.name)+'</b><span>'+hesc(hxtAmt(m))+'</span></button>'; }).join('')+'</div><button class="hxt-btn" onclick="hxtRound()">'+hxtIc('plus')+'Round Done</button>';
   } else {
-    hxtShow(s.m.s); var c=hxtSt(s.m.s).cue;
+    hxtShow(s.m.s); var c=hxtCue(s.m.s);
     if(hxtK.slim) h=hxtSlim(s,c[(s.r+s.b)%c.length],pos,tot.length); else
     h='<div class="hxt-cue"><i style="background-image:url(\'/img/p/ram/coach-m.jpg\')"></i><p>'+hesc(c[(s.r+s.b)%c.length])+'</p></div><i class="hxt-k">'+(tot.length>1?'Station '+pos+' of '+tot.length:hxtDayN(R.x))+'</i><h1 class="hxt-w'+(s.m.name.length>16?' l':'')+'">'+hesc(s.m.name)+'</h1>'+(s.m.amt?'<p class="hxt-am"><b>'+hesc(s.m.amt)+'</b></p>':'')+(s.nt?'<p class="hxt-nt">'+hesc(s.nt.charAt(0).toUpperCase()+s.nt.slice(1))+'</p>':'')+
       '<div class="hxt-ti"><div><i class="hxt-k">'+(s.m.load?'Load':'This station')+'</i><b'+(s.m.load?'':' id="hxt-lap"')+'>'+(s.m.load?hesc(hxtLoad(s.m.load)):'0:00')+'</b></div><div><i class="hxt-k">Next</i><b>'+hesc(hxtNxt(R.i))+'</b></div></div><button class="hxt-btn" onclick="hxtNext()">'+(R.i===R.S.length-1?'Finish':'Station Done')+'</button>';
@@ -423,7 +426,7 @@ function hxtNext(auto){
 }
 function hxtQuit(){
   var R=hxtRun; if(!R) return; if(!R.pz) hxtPause();
-  var d=document.createElement('div'); d.className='hxt-ask'; d.innerHTML='<div><b class="hxt-w">End workout?</b><p>Workout belum selesai. Masa ini tidak akan disimpan.</p><button class="hxt-btn" onclick="this.parentNode.parentNode.remove();hxtPause()">Keep going</button><button class="hxt-btn gh" onclick="hxtEnd()">End</button></div>';
+  var d=document.createElement('div'); d.className='hxt-ask'; d.innerHTML='<div><b class="hxt-w">End workout?</b><p>'+hxtSay('Workout belum selesai. Masa ini tidak akan disimpan.','This workout is not finished. Its time will not be saved.')+'</p><button class="hxt-btn" onclick="this.parentNode.parentNode.remove();hxtPause()">Keep going</button><button class="hxt-btn gh" onclick="hxtEnd()">End</button></div>';
   $('hxt').appendChild(d);
 }
 function hxtEnd(){ hxtDrop(); hxtStop(); hxtRun=null; hxtOut(); }
@@ -443,7 +446,7 @@ function hxtDoneHTML(){
   if(sum) h+='<section class="hxt-bx"><h2>Rounds</h2><div class="hxt-rl">'+r.rds.map(function(n,i){ return '<div><b class="hxt-w">'+n+'</b><span>'+(r.rds.length>1?'Block '+(i+1):'rounds')+'</span></div>'; }).join('')+'</div></section>';
   if(hxtK.done) h+=hxtK.done(r);
   if(L.length && !r.x.sim) h+='<section class="hxt-bx"><h2>'+(r.laps>L.length?'Average per station':'Time per station')+'</h2>'+L.map(function(l){ return '<div class="hxt-br"><span>'+hesc(l.n)+'</span><i><u style="width:'+Math.max(4,Math.round(l.a/mx*100))+'%"></u></i><b>'+hxtClk(l.a)+'</b></div>'; }).join('')+'</section>';
-  return h+hxtBub('Syabas. Minum air dan berjalan perlahan selama 5 minit sebelum duduk.')+'<div class="hxt-ft two"><button class="hxt-btn" onclick="hxtSave(1)">Save &amp; share'+(hxtK.share?'':' with Team')+'</button><button class="hxt-btn gh" onclick="hxtSave(0)">Save</button><button class="hxt-tx" onclick="hxtDrop();hxtOut()">Don\'t save</button></div>';
+  return h+hxtBub(hxtSay('Syabas. Minum air dan berjalan perlahan selama 5 minit sebelum duduk.','Well done. Drink some water and walk slowly for 5 minutes before you sit down.'))+'<div class="hxt-ft two"><button class="hxt-btn" onclick="hxtSave(1)">Save &amp; share'+(hxtK.share?'':' with Team')+'</button><button class="hxt-btn gh" onclick="hxtSave(0)">Save</button><button class="hxt-tx" onclick="hxtDrop();hxtOut()">Don\'t save</button></div>';
 }
 function hxtSave(share){
   var r=hxtRes; if(!r) return;
@@ -483,5 +486,5 @@ function hxtSend(){ var v=String(($('hxt-msg')||{}).value||'').trim(); if(!v) re
 function hxtHomeCard(){
   if(!hxtOn()) return '';
   var r=hxtD().race, A=r?hxtAt():null, on=A&&A.to>=0, x=on&&!A.pre&&A.to>0?hxtDay(A.w,A.d):null;
-  return '<div class="hxt-hc '+hxtK.cls+'" role="button" tabindex="0" onclick="'+(hxtK.cls?'openRl':'openHxt')+'()" style="background-image:url(\''+hxtImg(x?hxtFacts(x).img:hxtK.home||'sled')+'\')"><i class="hxt-k">'+hxtK.short+' · Preview</i><b class="hxt-w">'+(on?A.to===0?'Race day':A.to+(A.to===1?' day':' days')+' to race':hxtK.name)+'</b><div><span>'+(x?hesc(x.t)+(HF.isDone(x.key)?' · done':''):on?'Week '+(A.w+1)+' of 8':'8 minggu ke '+hxtK.short)+'</span><em>'+(hxtKept(hxtK.cls||'hx')?'Resume':on?'Open':'Start')+'</em></div></div>';
+  return '<div class="hxt-hc '+hxtK.cls+'" role="button" tabindex="0" onclick="'+(hxtK.cls?'openRl':'openHxt')+'()" style="background-image:url(\''+hxtImg(x?hxtFacts(x).img:hxtK.home||'sled')+'\')"><i class="hxt-k">'+hxtK.short+' · Preview</i><b class="hxt-w">'+(on?A.to===0?'Race day':A.to+(A.to===1?' day':' days')+' to race':hxtK.name)+'</b><div><span>'+(x?hesc(x.t)+(HF.isDone(x.key)?' · done':''):on?'Week '+(A.w+1)+' of 8':hxtSay('8 minggu ke ','8 weeks to ')+hxtK.short)+'</span><em>'+(hxtKept(hxtK.cls||'hx')?'Resume':on?'Open':'Start')+'</em></div></div>';
 }
