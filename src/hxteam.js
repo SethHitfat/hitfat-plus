@@ -189,8 +189,10 @@ function hxtFacts(x){
   if(B) a=B.map(function(b){ return b.k==='amrap'?(b.n>1?b.n+' × ':'')+b.mins+' min':b.n>1?b.n+' rounds':''; }).filter(Boolean).join(' + ');
   if(!a && st.length===1 && B) a=B[0].mv[0].amt;
   var pic=(st.filter(function(m){ return m.s!=='run'; })[0]||{}).s;
-  return {B:B, S:S, st:st, a:a||(B?'':'At your pace'), img:x.img?x.img:x.test || x.block==='Race' && !pic?'race':pic?hxtSt(pic).img:st.length?'run':'room'};
+  return {B:B, S:S, st:st, a:a||(B?'':'At your pace'), img:x.img?x.img:x.test || x.block==='Race' && !pic?'race':pic?hxtPic(pic):st.length?'run':'room'};
 }
+/* the picture of one station: a program may have its own for it */
+function hxtPic(k){ return hxtK.pic&&hxtK.pic[k]||hxtSt(k).img; }
 function hxtImg(n){ return '/img/p/'+hxtK.dir+'/'+n+'.jpg'; }
 function hxtClk(s){ s=Math.max(0,Math.round(s)); var h=Math.floor(s/3600), m=Math.floor(s%3600/60); return (h?h+':'+('0'+m).slice(-2):m)+':'+('0'+s%60).slice(-2); }
 var HXT_I={lib:'<path d="M4 4.500h4.500v15H4zM8.500 4.500H13v15H8.500zM14.500 6l3.800-1 3 13.800-3.800 1z"/>',crew:'<circle cx="9" cy="8.500" r="3.500"/><path d="M2.500 19.500c.6-3.600 3.200-5.500 6.500-5.500s5.900 1.900 6.500 5.500M16 5.300a3.500 3.500 0 0 1 0 6.400M18 14.500c2 .8 3.200 2.500 3.500 5"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',back:'<path d="M15 5l-7 7 7 7"/>',play:'<path d="M8 5.500v13l10.500-6.500z" fill="currentColor"/>',pause:'<path d="M8.500 6v12M15.500 6v12"/>',check:'<path d="M5 12.500l4.500 4.500L19 7.500"/>',plus:'<path d="M12 5v14M5 12h14"/>',up:'<path d="M12 19V5M6 11l6-6 6 6"/>',
@@ -270,7 +272,7 @@ function hxtBub(t,cls){ return t?'<div class="hxt-bub '+(cls||'')+'"><i style="b
 function hxtOpen(w,d){ var x=hxtDay(w,d); if(x) hxtGo('wk',x); }
 function hxtAmt(m){ return [m.by?m.by.map(function(v){ return v.replace(/ (reps|cal|m)$/,''); }).join('-')+' '+(/(reps|cal|m)$/.exec(m.by[0])||[''])[0]:m.amt,m.load?hxtLoad(m.load):''].filter(Boolean).join(' · '); }
 function hxtLoad(l){ return l.replace(/(\d)(kg)/g,'$1 $2'); }
-function hxtRow(m,x){ return '<div class="hxt-rw"><i style="background-image:url(\''+hxtImg(hxtSt(m.s).img)+'\')"></i><div><b>'+hesc(m.name)+'</b><span>'+hesc(hxtAmt(m)||x||'')+'</span></div>'+(hxtSt(m.s).v?'<em>Video</em>':'')+'</div>'; }
+function hxtRow(m,x){ return '<div class="hxt-rw"><i style="background-image:url(\''+hxtImg(hxtPic(m.s))+'\')"></i><div><b>'+hesc(m.name)+'</b><span>'+hesc(hxtAmt(m)||x||'')+'</span></div>'+(hxtSt(m.s).v?'<em>Video</em>':'')+'</div>'; }
 function hxtWkHTML(){
   var x=hxtSel, f=hxtFacts(x), s=HF.data.sessions[x.key], h='';
   h+='<div class="hxt-hero wk" style="background-image:url(\''+hxtImg(f.img)+'\')"></div><button class="hxt-ic hxt-fl" aria-label="Back" onclick="hxtGo(\'today\')">'+hxtIc('back')+'</button>';
@@ -348,7 +350,7 @@ function hxtPause(){
 }
 /* the picture first; HITFAT's clip over it where one is filmed, and only once it really plays */
 function hxtShow(k){
-  var s=hxtSt(k), R=hxtRun, v=$('hxt-rv'); $('hxt-rp').style.backgroundImage="url('"+hxtImg(s.img)+"')";
+  var s=hxtSt(k), R=hxtRun, v=$('hxt-rv'); $('hxt-rp').style.backgroundImage="url('"+hxtImg(hxtPic(k))+"')";
   if(R.clip===s.v) return; R.clip=s.v; v.innerHTML=''; v.className='hxt-rv';
   if(s.v && !(window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches)) v.innerHTML='<iframe src="https://player.vimeo.com/video/'+s.v+'?background=1&autoplay=1&loop=1&muted=1&controls=0&dnt=1&playsinline=1&autopause=0" allow="autoplay" tabindex="-1" aria-hidden="true"></iframe>';
 }
