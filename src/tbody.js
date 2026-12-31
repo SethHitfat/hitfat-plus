@@ -6138,7 +6138,7 @@ print("\n── REDLINE PREP (preview) ──");
     HF.data.sessions={}; ok("no Half Race: it says so, no switch", rlpCard(x).indexOf('Record the week 4 Half Race')>0 && rlpCard(x).indexOf('<button')<0);
     run(0,function(){ return 60; }); ok("an ordinary session keeps no race laps", JSON.stringify(rlpKeep(hxtRes))==='{}'); hxtRes=null; delete P.gh; hxtK=sv;
   })();
-  ok("REDLINE: every station has a clip", rlRace().filter(function(r){ return !rlClips(r[0]).length; }).length===0 && hxtAs('rl',function(){ return hxtVid('row'); })==='1258894378' && hxtAs('hx',function(){ return hxtVid('row'); })==='1183288160', rlRace().map(function(r){ return r[0]+rlClips(r[0]).length; }).join());
+  ok("REDLINE: every station has a clip", rlRace().filter(function(r){ return !rlClips(r[0]).length; }).length===0 && hxtAs('rl',function(){ return hxtVid('row'); })==='1258894378' && hxtAs('hx',function(){ return hxtVid('row'); })==='1183288160' && rlClips('dbug')[0][0]==='1258896249', rlRace().map(function(r){ return r[0]+rlClips(r[0]).length; }).join());
   hxtClose(); ok("closing hands the screens back to HYROX", hxtK===HXT_KINDS.hx);
   HF.email=keepEmail; ramToday=kt; HF.data.sessions=ks; if(kp===undefined) delete HF.data.prefs.rl; else HF.data.prefs.rl=kp;
 })();

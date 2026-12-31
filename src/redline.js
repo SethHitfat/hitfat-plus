@@ -131,6 +131,7 @@ var RL_V={
   emach:[['1258894378','Row']],   /* any machine; its own key, so HYROX's "Machine" stays as it is */
   step:[['1183237101','Step up']],
   shut:[['1257681331','Shuttle run']],
+  dbug:[['1258896249','Dead bug']],
   spp:[['1258894371','Sled push'],['1185408273','Sled pull']],
   bthr:[['1258894376','Burpee ball thruster']]
 };
