@@ -5256,6 +5256,22 @@ print("\n── HITFAT CLASS · PHYSICAL CLASS MEMBERS ──");
   kelasDemo();
   ok("connected: the door on Home", kelasHomeCard().indexOf('HITFAT Class')>0 && kelasHomeCard().indexOf('kelasQRFull()')>0);
   ok("...Me opens the class screen", kelasMeRow().indexOf('openKelas()')>0);
+  /* (1 Jan 2027) REDLINE's member price: only what plus-perk gave, only in the window, never kept */
+  var pkN=kelasPerkNow, pkU=HF.userId; HF.userId='pk1'; Kelas.perk=null;
+  kelasPerkNow=function(){ return Date.parse('2027-01-02T12:00:00+08:00'); };
+  ok("REDLINE: nothing given, nothing shown", kelasPerkHTML()==='' && kelasPerkLine()==='');
+  Kelas.perk={show:true,state:'active',code:'TEST<1>',url:'https://raceroster.com/x',uid:'pk1'};
+  ok("...before it opens: the code, no Register", kelasPerkHTML().indexOf('TEST&lt;1&gt;')>0 && kelasPerkHTML().indexOf('kelasPerkOpen()')<0 && kelasPerkLine().indexOf('Opens 4 Jan')>0);
+  kelasPerkNow=function(){ return Date.parse('2027-01-06T23:59:00+08:00'); };
+  ok("...the last minute: Register", kelasPerkHTML().indexOf('kelasPerkOpen()')>0 && kelasTodayTab().indexOf('kl-perk')>0);
+  Kelas.perk.uid='pk2'; ok("...another account on this phone: nothing", kelasPerkHTML()==='' && kelasPerkLine()==='');
+  Kelas.perk={show:true,state:'ended',uid:'pk1'};
+  ok("...ended: renew, and no code", kelasPerkHTML().indexOf('kelasRenew()')>0 && kelasPerkHTML().indexOf('klk-code')<0);
+  Kelas.perk={show:true,state:'active',code:'T',url:'https://raceroster.com/x',uid:'pk1'};
+  kelasPerkNow=function(){ return Date.parse('2027-01-07T00:00:00+08:00'); };
+  ok("...closed: gone", kelasPerkHTML()==='' && kelasPerkLine()==='');
+  ok("...the code is not in what the phone keeps", JSON.stringify(Kelas.data).indexOf('raceroster')<0);
+  kelasPerkNow=pkN; HF.userId=pkU; Kelas.perk=null;
   /* (28 Oct 2026) the pass on Home and a Today with one focus */
   ok("...the door on Home is the member's pass: classes, streak, points", kelasHomeCard().indexOf('kl-pass')>0 && kelasHomeCard().indexOf('<b>61</b><small>classes')>0 && kelasHomeCard().indexOf('2,750')>0 && kelasHomeCard().indexOf('ACTIVE MEMBER')>0);
   Kelas.tab='today'; Kelas.ttOpen=false; Kelas.memOpen=false; Kelas.f30All=false; Kelas.wodOpen=false; var T0=kelasTodayTab();

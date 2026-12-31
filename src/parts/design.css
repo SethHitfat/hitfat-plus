@@ -10192,3 +10192,22 @@ html body #plx :is(.px-top b,.px-big,.px-dial b:not(.add),.px-h,.px-rk b){font-f
 #px-dn{margin:14px 0 12px;padding:14px 16px;border-radius:18px;background:#1C1C1E;text-align:left;} #px-dn>b{display:block;margin-bottom:6px;font-size:16px;font-weight:750;} #px-dn div{display:flex;align-items:center;gap:10px;min-height:32px;font-size:15px;} #px-dn em{margin-left:auto;font-style:normal;font-weight:700;} #px-dn u{padding:3px 8px;border-radius:99px;background:#E30613;text-decoration:none;font-size:13px;font-weight:750;}
 @media (max-height:700px){.px-big{font-size:70px;} .px-big.mid{font-size:84px;} .px-rk{bottom:calc(var(--pxb) + 150px);} #plx.rest .px-co{bottom:calc(var(--pxb) + 202px);width:60px;height:60px;} .px-list div{padding-top:6px;padding-bottom:7px;}}
 @media (prefers-reduced-motion:reduce){.px-co.talk{-webkit-animation:none;animation:none;}}
+
+/* REDLINE KL 2027 member price (1 Jan 2027): REDLINE's black, white and red */
+.kl-perk{margin:14px 0;border-radius:22px;background:#0B0B0C;box-shadow:inset 0 5px 0 #CE0E2D;overflow:hidden;color:#FFFFFF;padding:22px 18px 18px;text-align:left;}
+.klk-top{display:flex;justify-content:space-between;align-items:center;gap:10px;}
+.klk-top img{height:32px;width:auto;display:block;}
+.klk-top span{font-size:12px;font-weight:700;color:#FFFFFF;background:#CE0E2D;border-radius:99px;padding:5px 10px;white-space:nowrap;}
+.klk-h{margin:16px 0 4px;font-size:25px;line-height:1.12;font-weight:900;letter-spacing:-.4px;color:#FFFFFF;}
+.klk-p{font-size:14px;line-height:1.45;color:#C9C9CE;} .klk-p.sm{font-size:12.5px;margin-top:11px;}
+.klk-pr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0;border-top:1px solid #2C2C31;border-bottom:1px solid #2C2C31;padding:11px 0;}
+.klk-pr small,.klk-code small{display:block;font-size:12px;color:#C9C9CE;}
+.klk-pr b{display:block;font-size:21px;font-weight:900;color:#FFFFFF;} .klk-pr s{font-size:12.5px;color:#9A9AA2;}
+.klk-code{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1.5px dashed #6B6B73;border-radius:14px;padding:8px 8px 8px 14px;margin-bottom:10px;}
+.klk-code b{font-size:19px;letter-spacing:1.2px;font-weight:800;color:#FFFFFF;-webkit-user-select:text;user-select:text;}
+.klk-code button{border:0;font:inherit;font-size:14px;font-weight:800;border-radius:12px;min-height:44px;padding:0 14px;background:#FFFFFF;color:#0B0B0C;white-space:nowrap;}
+.klk-go{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;border:0;border-radius:12px;background:#CE0E2D;color:#FFFFFF;font:inherit;font-size:16px;font-weight:800;}
+.klk-go.wait{background:#26262B;font-size:15px;} .klk-p+.klk-go{margin-top:16px;}
+@media(max-width:350px){.klk-code b{font-size:16px;letter-spacing:.6px;} .klk-code button{padding:0 10px;font-size:13px;} .klk-pr b{font-size:18px;}}
+.kl-perkl{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;margin:10px 0 0;padding:12px 16px 12px 20px;border:0;border-radius:16px;background:#0B0B0C;box-shadow:inset 5px 0 0 #CE0E2D;overflow:hidden;color:#FFFFFF;font:inherit;text-align:left;}
+.kl-perkl b{display:block;font-size:15px;font-weight:800;color:#FFFFFF;} .kl-perkl small{font-size:12.5px;color:#C9C9CE;} .kl-perkl i{margin-left:auto;font-style:normal;font-size:20px;color:#FFFFFF;}
