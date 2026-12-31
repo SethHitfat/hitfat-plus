@@ -119,17 +119,22 @@ var RL_PIC={spp:'m-push',bike:'m-emach'};
 /* a result to share is the member's own, so with no photo of theirs it gets a picture with nobody in it */
 var RL_SHP={power:'sled',run:'run',grip:'pull',easy:'bike',race:'race'};
 
-/* HITFAT's own clips (Vimeo) for them. A station made of two moves has a clip of each. The seated sled pull
-   has none: the one we have is standing, and would teach it wrong. */
+/* HITFAT's own clips (Vimeo) for this program only: the Race Team keeps its own. The ones from 1258894371 up
+   were filmed for the race's stations (the user, 31 Dec 2026). A station made of two moves has a clip of each. */
 var RL_V={
-  emach:[['1183288160','Row']],   /* any machine; its own key, so HYROX's "Machine" stays as it is */
+  run:[['1258894379','Run']],
+  spull:[['1258894380','Seated sled pull']],
+  row:[['1258894378','Row']],
+  bag:[['1258894377','Sandbag lunges']],
+  farmer:[['1258894381','Farmer carry']],
+  push:[['1258894371','Sled push']],
+  emach:[['1258894378','Row']],   /* any machine; its own key, so HYROX's "Machine" stays as it is */
   step:[['1183237101','Step up']],
   shut:[['1257681331','Shuttle run']],
-  spp:[['1183284247','Sled push'],['1185408273','Sled pull']],
-  bthr:[['1183253168','Burpee'],['1189280849','Thruster']]
+  spp:[['1258894371','Sled push'],['1185408273','Sled pull']],
+  bthr:[['1258894376','Burpee ball thruster']]
 };
-var RL_VN={emach:'This clip shows the rower. The ski or bike is fine too, as long as you keep it easy.',bthr:'In the race these two moves make one rep, done with a ball.',spp:'Push 15 m, then pull 15 m. Twice.',step:'In the race you hold a ball as you step up.'};
-Object.keys(RL_V).forEach(function(k){ HXT_X[k].v=RL_V[k][0][0]; });
+var RL_VN={emach:'This clip shows the rower. The ski or bike is fine too, as long as you keep it easy.',spp:'Push 15 m, then pull 15 m. Twice.',step:'In the race you hold a ball as you step up.'};
 function rlClips(k){ return RL_V[k]||(hxtSt(k).v?[[hxtSt(k).v,hxtSt(k).n]]:[]); }
 /* the clip, to watch before starting. It opens over the page, which stays where it was */
 function rlClip(k,i){
@@ -967,7 +972,7 @@ function rltAboutHTML(){
     '<p class="rl-src">A HITFAT training program, not an official REDLINE Fitness Games product.'+rlLogoNote()+'</p><div class="hxt-ft"><button class="hxt-btn" onclick="hxtGo(\''+(mem?'today':'join')+'\')">'+(mem?'Go to today':'Start Redline Prep')+'</button></div>';
 }
 
-HXT_KINDS.rl={slim:1,en:1,cue:RL_CUE,today:rltTodayHTML,pages:{about:rltAboutHTML,team:rltTeamHTML,lib:rlbHTML,sim:rlsHTML,simr:rlsOneHTML,simc:rlsCmpHTML},share:rltShare,after:rltAfter,id:RL_ID,cls:'rl',dir:'rl',pic:RL_PIC,name:'Redline Prep',short:'REDLINE',color:'#0A0A0B',live:function(){ return RL_LIVE||rlGuest(); },
+HXT_KINDS.rl={slim:1,en:1,cue:RL_CUE,vid:RL_V,today:rltTodayHTML,pages:{about:rltAboutHTML,team:rltTeamHTML,lib:rlbHTML,sim:rlsHTML,simr:rlsOneHTML,simc:rlsCmpHTML},share:rltShare,after:rltAfter,id:RL_ID,cls:'rl',dir:'rl',pic:RL_PIC,name:'Redline Prep',short:'REDLINE',color:'#0A0A0B',live:function(){ return RL_LIVE||rlGuest(); },
   d:rlD,weeks:rlWeeks,lvN:rlLvN,race0:function(){ return RL_DAYS[rlLv()]; },sync:function(){},join:rlJoinHTML,plan:rlPlanHTML,wk:rlWkHTML,first:rlFirst,old:function(x){ return x.lib?rlbLast(x):null; },extra:function(r){ return r.x.sim?rlsKeep(r):r.x.lib?{lib:r.x.lib,cat:rlLv()+rlG()}:rlpKeep(r); },done:function(r){ return r.x.sim?rlsReport(Object.assign(rlsKeep(r),{sec:r.t}),r.x.key):rlpHTML(r.x,rlpKeep(r)); },tick:rlpTick,
   tabs:[['today','Today'],['plan','Plan'],['race','Race'],['team','Team','crew']],lead:'Five days a week. If you only have three, choose Monday, Tuesday and Friday.',
   home:'m-finish',raceCue:'The first kilometre will feel easy. Control your pace. The real race starts at the sled.',

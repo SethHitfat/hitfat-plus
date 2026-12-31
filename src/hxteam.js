@@ -73,6 +73,8 @@ function hxtStation(t){ for(var i=0;i<HXT_ST.length;i++) if(HXT_ST[i][1].test(t)
 function hxtSt(k){ return HXT_X[k]||HXT_BOARD; }
 /* a program in English (Redline Prep, .en) says these in English; the Race Team stays in Malay */
 function hxtSay(ms,en){ return hxtK.en?en:ms; }
+/* the clip of one station: a program may have its own for it */
+function hxtVid(k){ var c=hxtK.vid&&hxtK.vid[k]; return c?c[0][0]:hxtSt(k).v; }
 function hxtCue(k){ return hxtK.cue&&hxtK.cue[k]||hxtSt(k).cue; }
 
 /* ── the whiteboard, read ──
@@ -275,7 +277,7 @@ function hxtBub(t,cls){ return t?'<div class="hxt-bub '+(cls||'')+'"><i style="b
 function hxtOpen(w,d){ var x=hxtDay(w,d); if(x) hxtGo('wk',x); }
 function hxtAmt(m){ return [m.by?m.by.map(function(v){ return v.replace(/ (reps|cal|m)$/,''); }).join('-')+' '+(/(reps|cal|m)$/.exec(m.by[0])||[''])[0]:m.amt,m.load?hxtLoad(m.load):''].filter(Boolean).join(' · '); }
 function hxtLoad(l){ return l.replace(/(\d)(kg)/g,'$1 $2'); }
-function hxtRow(m,x){ return '<div class="hxt-rw"><i style="background-image:url(\''+hxtImg(hxtPic(m.s))+'\')"></i><div><b>'+hesc(m.name)+'</b><span>'+hesc(hxtAmt(m)||x||'')+'</span></div>'+(hxtSt(m.s).v?'<em>Video</em>':'')+'</div>'; }
+function hxtRow(m,x){ return '<div class="hxt-rw"><i style="background-image:url(\''+hxtImg(hxtPic(m.s))+'\')"></i><div><b>'+hesc(m.name)+'</b><span>'+hesc(hxtAmt(m)||x||'')+'</span></div>'+(hxtVid(m.s)?'<em>Video</em>':'')+'</div>'; }
 function hxtWkHTML(){
   var x=hxtSel, f=hxtFacts(x), s=HF.data.sessions[x.key], h='';
   h+='<div class="hxt-hero wk" style="background-image:url(\''+hxtImg(f.img)+'\')"></div><button class="hxt-ic hxt-fl" aria-label="Back" onclick="hxtGo(\'today\')">'+hxtIc('back')+'</button>';
@@ -353,9 +355,9 @@ function hxtPause(){
 }
 /* the picture first; HITFAT's clip over it where one is filmed, and only once it really plays */
 function hxtShow(k){
-  var s=hxtSt(k), R=hxtRun, v=$('hxt-rv'); $('hxt-rp').style.backgroundImage="url('"+hxtImg(hxtPic(k))+"')";
-  if(R.clip===s.v) return; R.clip=s.v; v.innerHTML=''; v.className='hxt-rv';
-  if(s.v && !(window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches)) v.innerHTML='<iframe src="https://player.vimeo.com/video/'+s.v+'?background=1&autoplay=1&loop=1&muted=1&controls=0&dnt=1&playsinline=1&autopause=0" allow="autoplay" tabindex="-1" aria-hidden="true"></iframe>';
+  var cv=hxtVid(k), R=hxtRun, v=$('hxt-rv'); $('hxt-rp').style.backgroundImage="url('"+hxtImg(hxtPic(k))+"')";
+  if(R.clip===cv) return; R.clip=cv; v.innerHTML=''; v.className='hxt-rv';
+  if(cv && !(window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches)) v.innerHTML='<iframe src="https://player.vimeo.com/video/'+cv+'?background=1&autoplay=1&loop=1&muted=1&controls=0&dnt=1&playsinline=1&autopause=0" allow="autoplay" tabindex="-1" aria-hidden="true"></iframe>';
 }
 window.addEventListener && window.addEventListener('message',function(e){
   if(!hxtRun || e.origin!=='https://player.vimeo.com') return; var v=$('hxt-rv'), f=v&&v.querySelector('iframe'); if(!f || e.source!==f.contentWindow) return;
