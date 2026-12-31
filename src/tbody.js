@@ -6672,6 +6672,8 @@ print("\nBARU MASUK GYM (gym8.js)");
   hxtSel=hxtDay(5,4); [['today',rltTodayHTML],['over',rltOverHTML],['plan',rlPlanHTML],['race',rlRaceHTML],['team',rltTeamHTML],['about',rltAboutHTML],['library',rlbHTML],['simulation',rlsHTML],['workout',function(){ hxtSel=hxtDay(5,4); return rlWkHTML(); }],['none',hxtTodayNone],['none2',function(){ return hxtTodayNone(1); }]].forEach(function(p){ out.push(bad(p[0],p[1]())); });
   out.push(bad('words',[RL_NOTE.join(' '),RL_NOTE_END,JSON.stringify(RL_PH),JSON.stringify(RL_VN),JSON.stringify(HXT_KINDS.rl.bl),hxtK.lead,hxtK.raceCue,RLB.map(function(e){ return e[6]; }).join(' ')].join(' ')));
   out=out.filter(Boolean); ok("...and so is every page of it", out.length===0, out.slice(0,3).join(' | '));
+  HF.data.sessions={a1:0}; delete HF.data.sessions.a1; [['rlsim-p','2027-02-01',200,20],['rlsim-q','2027-03-01',190,10]].forEach(function(q){ HF.data.sessions[q[0]]={date:q[1]+'T09:00:00Z',sim:'own',cat:'L2M',lp:[['run',q[2],'run'],['ski',q[2],'ski']],tr:[q[3]],sec:q[2]*2+q[3]}; });
+  rlsC=['rlsim-p','rlsim-q']; var cm=rlsCmpHTML(); ok("Compare: the headline is the whole time, transitions too", cm.indexOf('<h2>0:30 faster</h2>')>0, cm.slice(cm.indexOf('<h2>'),cm.indexOf('<h2>')+40)); rlsC=null;
   hxtK=HXT_KINDS.hx; ok("...while the HYROX Race Team's stay in Malay", hxtCue('push')===HXT_X.push.cue && /Pinggul/.test(hxtCue('push')[0]) && hxtSay('a','b')==='a');
   P.rl=kp; HF.data.sessions=ks; hxtK=sv; hxtSel=hs;
 })();
