@@ -379,11 +379,11 @@ function openRam(seg){
 }
 function ramBack(){ switchTab(curTab||'home'); }
 /* (31 Dec 2026, Seth) whoever has the program: the app opens on it, from the day they paid to the last day of the fast,
-   then on Home again. Once a launch, and not when something else is about to open (a tapped reminder, a class link,
+   then on Home again (2 Jan 2027, Seth: the test accounts open on Home). Once a launch, and not when something else is about to open (a tapped reminder, a class link,
    a payment, Redline's own door). The mark at the top left goes to Home */
 var ramIn=0, ramInNew=false;
 function ramEnter(){
-  if(ramIn || !HF.data.onboarded || !rfOwned() || ['before','prep','ram'].indexOf(ramPhase())<0) return false;
+  if(ramIn || !HF.data.onboarded || !rfOwned() || ramTester() || ['before','prep','ram'].indexOf(ramPhase())<0) return false;
   ramIn=1; curTab='home';
   try{ if(typeof rlDoor==='function' && rlDoor()) return false;
     if(['hf_buy','hf_push_go','hf_kelas_go','hf_plus_pending'].some(function(k){ return localStorage.getItem(k); })) return false; }catch(e){}
