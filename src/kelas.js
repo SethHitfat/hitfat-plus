@@ -132,6 +132,7 @@ async function kelasLoad(){
       toast('Renewed. Your class runs until '+kelasDate(rm&&rm.end_date)+'.'); }
     kelasSyncDays();
     kelasPhotoSync();
+    kelasPerkLoad();
     /* the pass may have moved (renewed, ended, released at the counter):
        read it again so the app opens or closes with it */
     if(was || kelasLinked()) await loadEntitlement();
@@ -373,6 +374,7 @@ function kelasTodayTab(){
   else if(pts) h+=kelasPtNextHTML();
   else if(n){ h+=kelasHero('Next class',kelasWhen(n)+' · '+kelasClock(n.c.start),hesc(n.c.name)+' · '+(n.c.min||60)+' min'+(n.c.coach?' · '+hesc(n.c.coach):''),wod); wod=''; }
   h+=wod;
+  h+=kelasPerkHTML();
   h+='<div class="kl-bara-lite'+(hxs?' hx':lxs?' lx':mxs?' mx':pts?' pt':'')+(act?'':' off')+'">'+kelasBaraHTML()+'</div>';
   h+=kelasGiftHTML();
   if(kelasIsHx()) h+=kelasHxTodayHTML();
@@ -2015,6 +2017,65 @@ function kelasHomeCard(){
     '<button class="klp-ci" onclick="event.stopPropagation();kelasQRFull()">'+glyph('qr')+(act?' Check in':' Renewed? Show QR')+'</button>'+'</div>'+
     (gift?'<div class="klp-gift">'+glyph('star')+' A reward is ready for you</div>':'')+'</div>';
 }
+/* ═══════════════ REDLINE KL 2027: the member price (1 Jan 2027) ═══════════════
+   HITFAT is a REDLINE Training Ground, and its members get the gym's code.
+   The code is never in this file (the repository is public) nor kept on the
+   phone: plus-perk gives it to a member whose Active, Ladies, Mens or HYROX
+   membership is running, and the card is gone when the window closes. */
+var KL_PERK={opens:'2027-01-04T10:00:00+08:00', closes:'2027-01-07T00:00:00+08:00',
+  prices:[['Singles',269,329],['Doubles',239,299],['Team Relay',179,239]]};
+function kelasPerkNow(){ return Date.now(); }
+function kelasPerk(){
+  const p=Kelas.perk;
+  return kelasLinked() && p && p.show && p.uid===HF.userId && kelasPerkNow()<Date.parse(KL_PERK.closes) ? p : null;
+}
+async function kelasPerkLoad(){
+  if(!kelasLinked() || kelasPerkNow()>=Date.parse(KL_PERK.closes)){ Kelas.perk=null; return; }
+  const uid=HF.userId;
+  try{
+    const s=await sb.auth.getSession(), tok=s&&s.data&&s.data.session&&s.data.session.access_token;
+    if(!tok) return;
+    const r=await fetch(SUPA_URL.replace(/\/+$/,'')+'/functions/v1/plus-perk',{method:'POST',
+      headers:{'Content-Type':'application/json', Authorization:'Bearer '+tok, apikey:SUPA_KEY}, body:'{}'});
+    if(!r.ok) return;
+    const j=await r.json();
+    Kelas.perk=j&&j.show?Object.assign(j,{uid:uid}):null;
+    kelasRepaint();
+  }catch(e){}   /* no perk is no error: the Class screen stands without it */
+}
+function kelasPerkHTML(){
+  const p=kelasPerk(); if(!p) return '';
+  const on=p.state==='active' && p.code, open=kelasPerkNow()>=Date.parse(KL_PERK.opens);
+  let h='<div class="kl-perk"><div class="klk-top"><img src="/img/p/rl/rfg.webp" alt="REDLINE Fitness Games"><span>'+
+    (on?(open?'Open now':'Opens 4 Jan'):'Members only')+'</span></div><div class="klk-h">Save RM60 on REDLINE KL 2027</div>';
+  if(!on) return h+'<div class="klk-p">The HITFAT code is for active members. Renew your membership to unlock it.</div>'+
+    '<button class="klk-go" onclick="kelasRenew()">Renew membership</button></div>';
+  h+='<div class="klk-p">Your HITFAT member price, per person.</div><div class="klk-pr">'+KL_PERK.prices.map(x=>
+    '<div><small>'+x[0]+'</small><b>RM'+x[1]+'</b><s>RM'+x[2]+'</s></div>').join('')+'</div>'+
+    '<div class="klk-code"><div><small>Your access code</small><b>'+hesc(p.code)+'</b></div><button onclick="kelasPerkCopy()">Copy code</button></div>'+
+    (open?'<button class="klk-go" onclick="kelasPerkOpen()">Register now</button>'
+         :'<div class="klk-go wait">Registration opens 4 Jan, 10:00 AM</div>')+
+    '<div class="klk-p sm">Closes 6 Jan, 11:59 PM. Limited tickets. For HITFAT members only, please do not share.</div></div>';
+  return h;
+}
+/* Home: one line under the member's pass */
+function kelasPerkLine(){
+  const p=kelasPerk(); if(!p) return '';
+  const open=kelasPerkNow()>=Date.parse(KL_PERK.opens);
+  return '<button class="kl-perkl" onclick="openKelas()"><span><b>Save RM60 on REDLINE KL 2027</b><small>'+
+    (p.state!=='active'?'For active members. Renew to unlock it':open?'Get your member code. Closes 6 Jan, 11:59 PM':'Get your member code. Opens 4 Jan, 10:00 AM')+
+    '</small></span><i>›</i></button>';
+}
+function kelasPerkCopy(){
+  const p=kelasPerk(); if(!p||!p.code) return;
+  const no=function(){ window.prompt('Copy this code',p.code); };
+  try{ navigator.clipboard.writeText(p.code).then(function(){ toast('Code copied.'); },no); }catch(e){ no(); }
+}
+function kelasPerkOpen(){
+  const p=kelasPerk(); if(!p || !/^https:\/\/raceroster\.com\//.test(p.url||'')) return;
+  window.open(p.url,'_blank','noopener');
+}
+
 /* Me: connected, the screen; not connected, the way in */
 function kelasMeRow(){
   if(!KELAS_LIVE) return '';

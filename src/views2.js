@@ -323,7 +323,7 @@ function renderHome(){
      beside the greeting showed the same initial twice. */
 
   // 2) (16 Oct) the week strip went: Progress has the month's calendar
-  $('home-week').innerHTML=(typeof kelasHomeCard==='function') ? kelasHomeCard() : '';   // a class member's door, at the top
+  $('home-week').innerHTML=(typeof kelasHomeCard==='function') ? kelasHomeCard()+kelasPerkLine() : '';   // a class member's door, at the top
 
   // 3) membership, then T42
   /* (9 Nov 2026) someone with one program and no HITFAT+: her own card first,
