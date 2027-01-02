@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- REDLINE RUMBLE on the gym's TV (2 Jan 2027). Served at app.hitfat.io/rumble; no account, no server: the clock, the
+     level and the finish times are kept on the TV itself. Photos and logo are from REDLINE's Gym Pack, the clips are HITFAT's own.
+     ES5 and old CSS on purpose (no flex gap, clamp, inset, optional chaining): a TV's browser can be old. Sizes are in rem = 1vw.
+     Stations and loads are the same as RL_CAT and rlRace() in src/redline.js: change both. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>REDLINE RUMBLE · HITFAT</title>
+<link rel="icon" href="/img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:1vw}html,body{width:100%;height:100%;background:#0A0A0B;color:#fff;overflow:hidden}
+body{font:600 1.5rem/1.35 Montserrat,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.w{font-weight:900;text-transform:uppercase;letter-spacing:-.03em;line-height:.95}
+.num{font-weight:900;letter-spacing:-.04em;line-height:1;-webkit-font-feature-settings:"tnum";font-feature-settings:"tnum";font-variant-numeric:tabular-nums}
+.pg{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;visibility:hidden;transition:opacity .5s}
+.pg.on{opacity:1;visibility:visible}
+.bg{position:absolute;top:0;left:0;width:100%;height:100%;background-size:cover;background-position:50% 40%}
+.pg.on .kb{animation:kb 30s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.1)}}
+.sh{position:absolute;top:0;left:0;width:100%;height:100%}
+.logos{display:flex;align-items:center}.logos img{display:block}.logos .h{height:6.6rem}.logos .r{height:4.4rem}.logos i{width:.12rem;height:5rem;background:#fff;opacity:.5;margin:0 2.2rem}
+.b{display:inline-block;height:5rem;line-height:5rem;padding:0 2.6rem;margin-right:1rem;border-radius:.5rem;background:rgba(255,255,255,.14);font-size:1.6rem;font-weight:700;white-space:nowrap}
+.b.on{background:#fff;color:#0A0A0B}.b.red{background:#CE0E2D;color:#fff}
+button:focus{outline:.35rem solid #fff;outline-offset:.35rem}
+
+#home .sh{background:linear-gradient(90deg,rgba(10,10,11,.95) 0,rgba(10,10,11,.72) 48%,rgba(10,10,11,.25) 100%)}
+#home .line{position:absolute;left:0;bottom:0;height:.9rem;width:100%;background:#CE0E2D;transform:scaleX(0);transform-origin:0 50%}
+#home.on .line{transform:scaleX(1);transition:transform 1.4s .3s cubic-bezier(.2,.8,.2,1)}
+#home .in{position:absolute;left:5.5rem;top:4.6rem;right:5.5rem;bottom:5rem}
+.tag{display:inline-block;background:#CE0E2D;font-weight:700;font-size:1.7rem;padding:.8rem 1.4rem;margin-top:3.4rem}
+#home h1{font-size:9.6rem;margin-top:1.5rem}
+#home p{font-size:2.3rem;margin-top:1.8rem}
+#home .row{position:absolute;left:0;bottom:0}
+.days{position:absolute;right:0;bottom:0;text-align:right}.days b{display:block;font-size:11rem}.days span{display:block;font-size:1.7rem;margin-top:.6rem;white-space:pre-line}
+#home.on .up{animation:up .8s both cubic-bezier(.2,.8,.2,1)}#home.on .u2{animation-delay:.15s}#home.on .u3{animation-delay:.3s}
+@keyframes up{from{opacity:0;transform:translateY(3rem)}to{opacity:1;transform:none}}
+
+#count .sh{background:rgba(10,10,11,.45)}#count.go .sh{background:#CE0E2D}
+#cn{position:absolute;top:50%;left:0;width:100%;text-align:center;font-size:34rem;margin-top:-17rem}
+#cn.p{animation:pop .9s both}@keyframes pop{0%{transform:scale(1.5);opacity:0}25%{transform:scale(1);opacity:1}100%{transform:scale(.96);opacity:1}}
+#cl{position:absolute;bottom:5rem;width:100%;text-align:center;font-size:2.4rem}
+
+#race{background:#0A0A0B}
+#vid{position:absolute;left:0;top:0;width:31.64rem;height:42.4rem;overflow:hidden;background:#17171a}
+#vid div,#vid iframe{position:absolute;left:0;width:31.64rem}
+#vp{top:0;height:42.4rem;background-size:cover;background-position:50% 30%}
+#vid iframe{top:-6.9rem;height:56.25rem;border:0;opacity:0;transition:opacity .5s;pointer-events:none}#vid iframe.now{opacity:1}
+#main{position:absolute;left:35rem;top:2.6rem;width:37.5rem}
+#main .logos .h{height:3.9rem}#main .logos .r{height:2.7rem}#main .logos i{height:3rem;margin:0 1.3rem}
+#ck{font-size:12.6rem;margin-top:1.7rem;white-space:nowrap}#ck.h{font-size:9.6rem;margin-top:3.2rem}
+#sk{color:#FF6B7C;font-weight:700;font-size:1.8rem;margin-top:1.5rem}
+#sn{font-size:4rem;margin-top:.5rem;min-height:8.2rem;display:flex;align-items:center}
+#sa{display:flex;margin-top:1.2rem}#sa div{background:#1B1B1F;border-radius:.6rem;padding:.8rem 1.1rem;margin-right:.7rem;white-space:nowrap}#sa span{display:block;font-size:1.3rem;color:rgba(255,255,255,.78)}#sa b{display:block;font-size:1.95rem;line-height:1.2;font-weight:900}
+#fin{position:absolute;right:2.6rem;top:2.6rem;width:22rem;height:38.6rem;background:#17171A;border-radius:1rem;padding:1.6rem 1.8rem;overflow:hidden}
+#fin h2{font-size:1.9rem;display:flex;justify-content:space-between}
+#fl{margin-top:1rem}#fl div,.cols div{display:flex;justify-content:space-between;align-items:center;border-top:.1rem solid rgba(255,255,255,.18);padding:.62rem 0;font-size:2rem}
+#fl div.new{animation:nw 2.5s both}@keyframes nw{0%{background:#CE0E2D}70%{background:#CE0E2D}100%{background:transparent}}
+#fl i,.cols i{font-style:normal;font-weight:700;color:rgba(255,255,255,.78);font-size:1.5rem}
+#fe{color:rgba(255,255,255,.78);margin-top:1.4rem;font-size:1.5rem}
+#strip{position:absolute;left:2.6rem;right:2.6rem;top:43.5rem;display:flex;justify-content:space-between}
+#strip button{position:relative;width:9.1rem;height:6.6rem;border-radius:.6rem;overflow:hidden;background-size:cover;background-position:50% 25%;text-align:left}
+#strip button:before{content:"";position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(rgba(10,10,11,.45),rgba(10,10,11,.82))}
+#strip button.on:before{background:linear-gradient(rgba(206,14,45,.72),rgba(206,14,45,.95))}
+#strip b{position:absolute;left:.7rem;top:.45rem;font-size:1.9rem;font-weight:900}#strip span{position:absolute;left:.7rem;right:.3rem;bottom:.5rem;font-size:1.06rem;line-height:1.12;font-weight:700}
+#pb{position:absolute;left:0;bottom:0;height:.35rem;width:0;background:#fff}
+#act{position:absolute;left:2.6rem;right:2.6rem;bottom:1.1rem;display:flex;align-items:center}#act .b{height:3.9rem;line-height:3.9rem;font-size:1.45rem;padding:0 2rem}
+#act span{margin-left:auto;font-size:1.35rem;color:rgba(255,255,255,.78)}
+
+#end .sh{background:linear-gradient(rgba(10,10,11,.97) 0,rgba(10,10,11,.9) 22%,rgba(10,10,11,0) 45%),linear-gradient(90deg,rgba(10,10,11,.96) 0,rgba(10,10,11,.82) 60%,rgba(10,10,11,.45) 100%)}
+#end .in{position:absolute;left:5.5rem;top:4rem;right:5.5rem;bottom:4rem}
+#end h1{font-size:6.6rem;margin-top:2.2rem}#end p{font-size:2rem;margin-top:.8rem}
+.cols{display:flex;margin-top:2rem}.cols section{width:20rem;margin-right:2.6rem}
+#end .row{position:absolute;left:0;bottom:0}
+@media (prefers-reduced-motion:reduce){.pg .kb,.pg .up,#cn.p{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="home" class="pg"><div class="bg kb" style="background-image:url(/rumble/img/home.jpg)"></div><div class="sh"></div><div class="in">
+  <div class="logos up"><img class="h" src="/rumble/img/hitfat.webp" alt="HITFAT"><i></i><img class="r" src="/rumble/img/redline.webp" alt="REDLINE Fitness Games"></div>
+  <div class="up u2"><span class="tag">Official REDLINE Training Ground</span><h1 class="w">REDLINE<br>RUMBLE</h1></div>
+  <p class="up u3">10 stations. 1 round. For time.</p>
+  <div class="row" id="hr"></div>
+  <div class="days"><b class="num" id="dn"></b><span id="dl"></span></div>
+</div><div class="line"></div></div>
+
+<div id="count" class="pg"><div class="bg" style="background-image:url(/rumble/img/count.jpg)"></div><div class="sh"></div><div id="cn" class="num"></div><div id="cl"></div></div>
+
+<div id="race" class="pg">
+  <div id="vid"><div id="vp"></div><iframe id="v0" title="Station clip" allow="autoplay" tabindex="-1"></iframe><iframe id="v1" title="Station clip" allow="autoplay" tabindex="-1"></iframe></div>
+  <div id="main"><div class="logos"><img class="h" src="/rumble/img/hitfat.webp" alt="HITFAT"><i></i><img class="r" src="/rumble/img/redline.webp" alt="REDLINE Fitness Games"></div>
+    <div id="ck" class="num">00:00</div><div id="sk"></div><div id="sn" class="w"></div><div id="sa"></div></div>
+  <div id="fin"><h2><span>Finishers</span><span id="fc">0</span></h2><div id="fl"></div><div id="fe">First one home goes here.</div></div>
+  <div id="strip"></div>
+  <div id="act"><button class="b red" id="bf">Finisher</button><button class="b" id="bu">Undo</button><button class="b" id="be">End race</button><span>What is your REDLINE?</span></div>
+</div>
+
+<div id="end" class="pg"><div class="bg" style="background-image:url(/rumble/img/finish.jpg)"></div><div class="sh"></div><div class="in">
+  <div class="logos"><img class="h" src="/rumble/img/hitfat.webp" alt="HITFAT"><i></i><img class="r" src="/rumble/img/redline.webp" alt="REDLINE Fitness Games"></div>
+  <h1 class="w">Race done</h1><p id="ep"></p><div class="cols" id="ec"></div>
+  <div class="row"><button class="b red" id="bn">New race</button></div>
+</div></div>
+
+<script>
+(function(){
+var $=function(i){ return document.getElementById(i); }, LV=['Beginner','Intermediate','Advanced'], KEY='hf_rumble', ROT=15000, RACE=new Date(2027,4,28);
+/* women and men, by level: box, pull, sled, bag, farmer, ball (kg); 0 = bodyweight */
+var C=[[[0,50,70,0,8,4],[8,60,90,10,16,6]],[[8,60,90,10,16,6],[12,70,110,15,24,9]],[[12,70,110,15,24,9],[18,80,130,20,32,12]]];
+/* name, short name, picture, amount, which load (-1 none), clips */
+var ST=[
+ ['Run','Run','run','1 km',-1,['1258894379']],
+ ['Ski Erg','Ski Erg','ski','M',-1,['1258702998']],
+ ['Box Step-Up','Box Step-Up','step','40 reps',0,['1183237101?h=5e9f32a6c8']],
+ ['Seated Sled Pull','Seated Pull','spull','4 × 12 m',1,['1258894380']],
+ ['Shuttle Run','Shuttle Run','shut','20 × 20 m',-1,['1257681331']],
+ ['Sled Push & Pull','Push & Pull','push','2 × (15 + 15 m)',2,['1258894371','1185408273?h=fa8ae46da1']],
+ ['Row Erg','Row Erg','row','M',-1,['1258894378']],
+ ['Sandbag Lunges','Sandbag','bag','4 × 10 m',3,['1258894377']],
+ ['Farmer’s Carry','Farmer','farmer','4 × 40 m',4,['1258894381']],
+ ['Burpee Thruster','Burpee','bthr','40 reps',5,['1258894376']]];
+var D={lv:1,t0:0,f:[],end:0}, cur='', si=0, at=0, turn=0, front=0, V=[null,null], ac=null, sure=0, lock=null, cT=null;
+try{ var o=JSON.parse(localStorage.getItem(KEY)||'{}'); if(o && o.f instanceof Array && o.lv>=0 && o.lv<3) D=o; }catch(e){}
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(D)); }catch(e){} }
+function txt(i,s){ if($(i).textContent!==s) $(i).textContent=s; }
+function two(n){ return (n<10?'0':'')+n; }
+function clk(ms){ var s=Math.max(0,Math.floor(ms/1000)), h=Math.floor(s/3600); return (h?h+':':'')+two(Math.floor(s/60)%60)+':'+two(s%60); }
+function show(k){ cur=k; ['home','count','race','end'].forEach(function(p){ $(p).className='pg'+(p===k?' on':''); }); var b=$(k).querySelector('.red'); if(b) try{ b.focus(); }catch(e){} }
+function beep(f,t){ try{ if(!ac) return; var o=ac.createOscillator(), g=ac.createGain(), n=ac.currentTime; o.frequency.value=f; o.type='square'; g.gain.setValueAtTime(.25,n); g.gain.exponentialRampToValueAtTime(.001,n+t); o.connect(g); g.connect(ac.destination); o.start(n); o.stop(n+t); }catch(e){} }
+function awake(){ try{ if(navigator.wakeLock) navigator.wakeLock.request('screen').then(function(l){ lock=l; },function(){}); }catch(e){} }
+
+/* ── home ── */
+function home(){
+  stop(); show('home'); var h='', n=new Date(), d=Math.round((RACE-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);
+  LV.forEach(function(l,i){ h+='<button class="b'+(i===D.lv?' on':'')+'" data-lv="'+i+'" aria-pressed="'+(i===D.lv)+'">'+l+'</button>'; });
+  $('hr').innerHTML='<button class="b red" id="bs">Start race</button>'+h;
+  $('dn').textContent=d>0?d:''; $('dl').textContent=d>0?'days to REDLINE KL\n28–30 May 2027':'REDLINE KL · 28–30 May 2027';
+  $('bs').onclick=count; [].forEach.call($('hr').querySelectorAll('[data-lv]'),function(b){ b.onclick=function(){ D.lv=+b.getAttribute('data-lv'); save(); home(); $('hr').querySelectorAll('[data-lv]')[D.lv].focus(); }; });
+  $('bs').focus();
+}
+/* ── 10 to go ── */
+function count(){
+  if(cur==='count') return; try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); if(ac.resume) ac.resume(); }catch(e){}
+  awake(); var z=Date.now()+10000, last=11; show('count'); txt('cl','Get to the start line');
+  (function t(){
+    var n=Math.ceil((z-Date.now())/1000);
+    if(n<=0){ txt('cn','GO'); $('count').className='pg on go'; txt('cl',''); beep(1320,.9); D.t0=z; D.f=[]; D.end=0; save(); cT=setTimeout(race,900); return; }
+    if(n!==last){ last=n; txt('cn',String(n)); $('cn').className='num'; void $('cn').offsetWidth; $('cn').className='num p'; if(n<=5) beep(880,.18); }
+    cT=setTimeout(t,60);
+  })();
+}
+/* ── race ── */
+function race(){ show('race'); awake(); fins(); go(Math.floor((Date.now()-D.t0)/ROT)%10); tick(); }
+function src(c){ var p=c.split('?'); return 'https://player.vimeo.com/video/'+p[0]+'?'+(p[1]?p[1]+'&':'')+'background=1&autoplay=1&loop=1&muted=1&controls=0&autopause=0'; }
+function clipOf(i){ var c=ST[i][5]; return c[turn%c.length]; }
+function load(i,c){ V[i]={c:c,live:false}; $('v'+i).className=''; $('v'+i).src=src(c); }
+function stop(){ [0,1].forEach(function(i){ if(V[i]){ V[i]=null; $('v'+i).className=''; $('v'+i).src='about:blank'; } }); }
+function paintV(){ [0,1].forEach(function(i){ $('v'+i).className=i===front&&V[i]&&V[i].live?'now':''; }); }
+function go(i){
+  if(i<si) turn++; si=i; at=Date.now(); var s=ST[i], c=C[D.lv], k=s[4], h, a=s[3]==='M'?(D.lv?'1000 m':'500 m'):s[3], p='url(/img/p/rl/m-'+s[2]+'.jpg)', f=s[2]==='farmer'?'2 × ':'';
+  function kg(x){ return x[k]?f+x[k]+' kg':'Bodyweight'; }
+  txt('sk','Station '+(i+1)+' of 10'); txt('sn',s[0]); $('vp').style.backgroundImage=p;
+  h='<div><span>Distance or reps</span><b>'+a+'</b></div>'; if(k>=0) h+='<div><span>Women</span><b>'+kg(c[0])+'</b></div><div><span>Men</span><b>'+kg(c[1])+'</b></div>';
+  $('sa').innerHTML=h.replace('Distance or reps',/reps/.test(a)?'Reps':'Distance');
+  [].forEach.call($('strip').children,function(b,j){ b.className=j===i?'on':''; if(j===i) b.appendChild($('pb')||bar()); });
+  c=clipOf(i); if(V[1-front]&&V[1-front].c===c) front=1-front; else if(!(V[front]&&V[front].c===c)) load(front,c);
+  paintV(); setTimeout(function(){ if(cur==='race'&&si===i){ var n=(i+1)%10, x=ST[n][5]; x=x[(turn+(n?0:1))%x.length]; if(!(V[1-front]&&V[1-front].c===x)) load(1-front,x); } },4000);
+}
+function bar(){ var e=document.createElement('i'); e.id='pb'; return e; }
+function tick(){
+  if(cur!=='race') return; var n=Date.now(), e=n-D.t0; txt('ck',clk(e)); $('ck').className='num'+(e>=36e5?' h':'');
+  if($('pb')) $('pb').style.width=Math.min(100,(n-at)/ROT*100)+'%';
+  if(n-at>=ROT) go((si+1)%10);
+  if(sure && n-sure>4000){ sure=0; txt('be','End race'); }
+  setTimeout(tick,200);
+}
+function fins(nw){
+  var h='', n=D.f.length, i, from=Math.max(0,n-9); for(i=n-1;i>=from;i--) h+='<div'+(nw&&i===n-1?' class="new"':'')+'><i>'+(i+1)+'</i><b class="num">'+clk(D.f[i])+'</b></div>';
+  $('fl').innerHTML=h; txt('fc',String(n)); $('fe').style.display=n?'none':'block';
+}
+function done(){
+  stop(); D.end=D.end||Date.now(); save(); show('end'); var n=D.f.length, h='', i, j;
+  txt('ep',LV[D.lv]+' · '+(n?n+(n===1?' finisher':' finishers'):'No finish times recorded'));
+  for(i=0;i<Math.min(n,24);i+=8){ h+='<section>'; for(j=i;j<Math.min(n,24,i+8);j++) h+='<div><i>'+(j+1)+'</i><b class="num">'+clk(D.f[j])+'</b></div>'; h+='</section>'; }
+  $('ec').innerHTML=h; if(n>24) txt('ep',$('ep').textContent+', first 24 shown');
+}
+$('bf').onclick=function(){ D.f.push(Date.now()-D.t0); save(); fins(1); beep(1100,.35); };
+$('bu').onclick=function(){ if(D.f.length){ D.f.pop(); save(); fins(); } };
+$('be').onclick=function(){ if(!sure){ sure=Date.now(); txt('be','Press again to end'); return; } sure=0; txt('be','End race'); done(); };
+$('bn').onclick=function(){ D.t0=0; D.f=[]; D.end=0; save(); home(); };
+ST.forEach(function(s,i){ var b=document.createElement('button'); b.style.backgroundImage='url(/img/p/rl/m-'+s[2]+'.jpg)'; b.innerHTML='<b>'+(i+1)+'</b><span>'+s[1].replace('&','&amp;')+'</span>'; b.onclick=function(){ go(i); }; $('strip').appendChild(b); });
+
+/* a remote's arrows: left and right along a row, up and down between rows */
+document.addEventListener('keydown',function(e){
+  var k=e.keyCode, a=document.activeElement, r, L, i;
+  if(k<37||k>40||cur==='count') return; e.preventDefault(); L=[].slice.call($(cur).querySelectorAll('button'));
+  if(L.indexOf(a)<0){ L[0].focus(); return; }
+  if(k===37||k===39){ r=[].slice.call(a.parentNode.querySelectorAll('button')); i=r.indexOf(a)+(k===39?1:-1); if(r[i]) r[i].focus(); }
+  else if(cur==='race'){ if(k===38 && a.parentNode.id==='act') $('strip').children[si].focus(); if(k===40 && a.parentNode.id==='strip') $('bf').focus(); }
+});
+window.addEventListener('message',function(e){
+  if(e.origin!=='https://player.vimeo.com') return; var d=e.data,i; try{ if(typeof d==='string') d=JSON.parse(d); }catch(x){ return; } if(!d) return;
+  for(i=0;i<2;i++) if(V[i] && $('v'+i).contentWindow===e.source){
+    if(d.event==='ready') e.source.postMessage(JSON.stringify({method:'addEventListener',value:'playProgress'}),'https://player.vimeo.com');
+    else if(d.event==='playProgress'||d.event==='play'){ if(!V[i].live){ V[i].live=true; paintV(); } }
+  }
+});
+document.addEventListener('visibilitychange',function(){ if(!document.hidden && cur==='race') awake(); });
+/* the TV was reloaded in the middle of a race: the clock goes on (up to three hours) */
+if(D.t0 && D.end) done(); else if(D.t0 && Date.now()-D.t0<108e5) race(); else home();
+})();
+</script>
+</body>
+</html>
