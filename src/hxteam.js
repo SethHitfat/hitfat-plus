@@ -71,7 +71,7 @@ var HXT_X={}; HXT_ST.forEach(function(x){ HXT_X[x[0]]={k:x[0],n:x[2],img:x[3],v:
 var HXT_BOARD={k:'board',n:'',img:'room',v:'',cue:['Ikut papan putih coach.','Teknik dahulu, kelajuan kemudian.']};
 function hxtStation(t){ for(var i=0;i<HXT_ST.length;i++) if(HXT_ST[i][1].test(t)) return HXT_X[HXT_ST[i][0]]; return null; }
 function hxtSt(k){ return HXT_X[k]||HXT_BOARD; }
-/* a program in English (Redline Prep, .en) says these in English; the Race Team stays in Malay */
+/* a program in English (REDLINE Prep, .en) says these in English; the Race Team stays in Malay */
 function hxtSay(ms,en){ return hxtK.en?en:ms; }
 /* the clip of one station: a program may have its own for it */
 function hxtVid(k){ var c=hxtK.vid&&hxtK.vid[k]; return c?c[0][0]:hxtSt(k).v; }
