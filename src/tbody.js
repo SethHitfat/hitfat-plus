@@ -6284,6 +6284,15 @@ print("\n── RAMADHAN HITFAT 2027 ──");
   var keepK=ramK, kk=0; ramK=function(d){ return kk+(d?ramDiff(ramToday(),d):0); };
   kk=-40; ok("bought early: its card is on Home from that day", ramHomeCard().indexOf('Ramadhan in 40 days')>0 && rfHomeTile()==='');
   kk=-1; ok("the day before says 1 day, not 1 days", ramBandData().big==='Ramadhan in 1 day');
+  /* (31 Dec 2026) the app opens on it, once a launch */
+  (function(){ var g=HF.data.onboarded, sv=ramIn, e=HF.email, r=[], shut=function(){ $('ramp').style.display='none'; }, go=function(k){ ramIn=0; shut(); kk=k; return ramEnter() && $('ramp').style.display==='block'; };
+    HF.data.onboarded=true; r=[-40,-3,0,29].map(go); ok("whoever has it: the app opens on it, from the day they paid to the last day of the fast", r.join()==='true,true,true,true');
+    ok("...once a launch, so Home stays open once they are there", ramEnter()===false);
+    ok("...and on Home again from Raya", go(30)===false && go(61)===false);
+    HF.data.onboarded=false; ok("...never before the first questions are answered", go(3)===false); HF.data.onboarded=true;
+    localStorage.setItem('hf_push_go','eat'); ok("...nor over a reminder that was tapped", go(3)===false && ramEnter()===false); localStorage.removeItem('hf_push_go');
+    { var o=owns; HF.email='someone@example.com'; owns=function(k){ return k!==RF_SKU && o(k); }; ok("...and never for someone who has not bought it", go(3)===false); owns=o; HF.email=e; }
+    HF.data.onboarded=g; ramIn=sv; $('ramp').style.display='block'; })();
   kk=61; ramSet('hari'); ok("after Syawal the program still opens, from the Program row", (document.getElementById('ramp-body').innerHTML||'').indexOf('See you next Ramadhan')>0 && ramHomeCard()==='' && rfHomeTile().indexOf('Yours')>0);
   _ent.skus={}; ok("...and is not sold any more", rfHomeTile()==='' && !rfSelling());
   /* (25 Dec 2026) paid on app.hitfat.io/ramadhan: ?tebus=ramfit */

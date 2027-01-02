@@ -1348,7 +1348,7 @@ function hideSplash(){
 let _started=false, _signingIn=false;
 function startApp(){
   hideSplash();
-  try{ applyCustom(); switchTab('home'); if(!(typeof rlEnter==='function' && rlEnter()) && !HF.data.onboarded) startOnboarding(); _started=true; updateAvatar(); }
+  try{ applyCustom(); if(!(typeof ramEnter==='function' && ramEnter())){ switchTab('home'); if(!(typeof rlEnter==='function' && rlEnter()) && !HF.data.onboarded) startOnboarding(); } _started=true; updateAvatar(); }
   catch(e){ console.error(e); }
   if(_started){ const d=document.getElementById('bootdiag'); if(d) d.remove(); }
 }
@@ -1386,7 +1386,8 @@ async function _onSignedIn(session){
   applyCustom();            // the spec may have arrived from the cloud
   syncProfile(session);
   if(!_started) startApp();
-  else if(quick||same){ try{ updateAvatar(); if($('home') && $('home').style.display!=='none') renderHome(); }catch(e){} }   // fresh data, same screen
+  else if(quick||same){ try{ updateAvatar(); if($('home') && $('home').style.display!=='none'){ if(!(quick && typeof ramEnter==='function' && !$('pwm').classList.contains('on') && ramEnter())) renderHome(); } else if(typeof ramFresh==='function') ramFresh(); }catch(e){} }   // fresh data, same screen; a program bought since the last launch opens
+  else if(typeof ramEnter==='function' && !(ramIn=0) && ramEnter()){}
   else { switchTab('home'); if(typeof rlEnter==='function') rlIn=0; if(!(typeof rlEnter==='function' && rlEnter()) && !HF.data.onboarded) startOnboarding(); }
   if(typeof handleBuyParam==='function') handleBuyParam();   // ?beli= from a landing page
 

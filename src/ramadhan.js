@@ -378,6 +378,24 @@ function openRam(seg){
   renderRam(); $('screen').scrollTop=0;
 }
 function ramBack(){ switchTab(curTab||'home'); }
+/* (31 Dec 2026, Seth) whoever has the program: the app opens on it, from the day they paid to the last day of the fast,
+   then on Home again. Once a launch, and not when something else is about to open (a tapped reminder, a class link,
+   a payment, Redline's own door). The mark at the top left goes to Home */
+var ramIn=0, ramInNew=false;
+function ramEnter(){
+  if(ramIn || !HF.data.onboarded || !rfOwned() || ['before','prep','ram'].indexOf(ramPhase())<0) return false;
+  ramIn=1; curTab='home';
+  try{ if(typeof rlDoor==='function' && rlDoor()) return false;
+    if(['hf_buy','hf_push_go','hf_kelas_go','hf_plus_pending'].some(function(k){ return localStorage.getItem(k); })) return false; }catch(e){}
+  _ruSpl=true;   /* the app's own splash has just been there */
+  ramInNew=!ramTier(); openRam(); return true;
+}
+/* the account's data has arrived from the server: the page that opened by itself shows it */
+function ramFresh(){
+  var p=$('ramp'); if(!p || p.style.display!=='block' || !ramLive()) return;
+  if(ramInNew && ramSeg==='mula' && !rrStep && ramTier()) ramSeg='hari';
+  ramInNew=false; if(ramSeg==='hari') renderRam();
+}
 function ramSet(x){ ruSh=''; if(x!==ramSeg && x==='hari' && ramSeg.indexOf('w:')!==0) ramPick=null; if(x==='mula' && ramSeg!=='mula' && ramSeg!=='g:selamat') rrStep=0; if(x!=='mula') rfVidOn=false; ramSeg=x; renderRam(); try{ $('screen').scrollTop=0; }catch(e){} }
 function ramRefresh(){
   if($('ramp') && $('ramp').style.display==='block') renderRam();
